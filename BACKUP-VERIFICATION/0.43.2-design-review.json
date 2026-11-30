@@ -1,0 +1,58 @@
+{
+  "release": "0.43.2",
+  "sourceCommit": "4d12fa3e1931b11ef527cf1986656fda51783c9b",
+  "baseSourceCommit": "38f05293b65499a6fb4265bfc3c34aa34b3dc4aa",
+  "baseGithubCommit": "04931a28752ba803ea6902728403b3dd4e0e95c1",
+  "reviewedAt": "2026-11-30T22:18:31.274Z",
+  "changes": [
+    "Clearer Home workspace hierarchy, labelled SVG Toolbox and list/grid controls.",
+    "Consistent charcoal surfaces, restrained yellow accents and readable typography.",
+    "Responsive scrolling main navigation and visible keyboard focus.",
+    "Larger manual text and touch targets; neutral catalogue image wells."
+  ],
+  "preserved": [
+    "Existing book/magnifier intro and animated title.",
+    "All six Home feature destinations and detailed/compact preference controls.",
+    "Saved-PDF, storage, updater and feature logic.",
+    "Android0.37.0 and historical release artifacts."
+  ],
+  "verification": {
+    "automated": {
+      "tests": 39,
+      "passed": 39,
+      "failed": 0,
+      "skipped": 0
+    },
+    "finalOfflineManifest": {
+      "tests": 1,
+      "passed": 1,
+      "failed": 0
+    },
+    "productionBuild": "passed",
+    "publicAssetGate": {
+      "passed": true,
+      "publicFiles": 1560
+    },
+    "responsive": {
+      "desktop": "visually reviewed",
+      "embeddedWidths": [
+        320,
+        390,
+        820
+      ],
+      "narrowDocumentOverflow": false,
+      "toolboxAndDensityOverlap": false,
+      "allSixHomeDestinations": true
+    },
+    "interaction": {
+      "densityModes": "both verified",
+      "toolbox": "expanded at320px",
+      "manualSearch": "Gent Nano returned its matching operating manual",
+      "emulatorCatalogue": "rendered existing16panel/keypad families"
+    },
+    "limitations": [
+      "Responsive widths were inspected in managed Chromium preview, not on physical devices.",
+      "No new complete offline download or emulator simulation test run for this presentation-only release."
+    ]
+  }
+}

@@ -83,8 +83,8 @@ export default function Page() {
       </section>
 
       <section id="updates" className="release-updates" aria-labelledby="release-updates-title">
-        <div><p className="release-eyebrow">WEB APP UPDATE / {APP_VERSION}</p><h2 id="release-updates-title">More on screen.<br />Less scrolling.</h2></div>
-        <ul><li><strong>Choose your Home view.</strong> Switch between Detailed and Compact grid. Smaller cards and tighter spacing fit more shortcuts and packs on screen.</li><li><strong>A little hidden Tool box.</strong> Tap the small tools icon below the view switch when you need a battery, voltage-drop, resistor or R1 + R2 calculation.</li><li><strong>Keep the essentials visible.</strong> Saved-PDF counts, offline status and main actions stay available. Compact view folds away the longer installation and help guides.</li><li><strong>A little more life.</strong> Soft yellow sparks fade into the background, and Open Zone Sketch takes you straight to its tester hub. Layout choices stay on this device; Android {APK_VERSION} remains available.</li></ul>
+        <div><p className="release-eyebrow">WEB APP UPDATE / {APP_VERSION}</p><h2 id="release-updates-title">A clearer workspace.<br />Ready for the job.</h2></div>
+        <ul><li><strong>A more considered Home.</strong> Clear section headings, calmer charcoal surfaces and readable tool descriptions make it easier to find what you need.</li><li><strong>Your Toolbox, clearly labelled.</strong> Open the calculators and quick picture guides from the workspace. Detailed and Compact grid views remain one tap away.</li><li><strong>Navigation that fits.</strong> Clear active tabs and a scrollable navigation row keep every section within reach on smaller screens.</li><li><strong>The same field kit.</strong> Your saved PDFs, manuals, Panel Pals and practice tools stay in place. FINDR’s yellow identity and intro remain; Android {APK_VERSION} is still available.</li></ul>
       </section>
 
       <section id="install" className="release-install" aria-labelledby="release-install-title">

@@ -1,20 +1,20 @@
 {
-  "webVersion": "0.43.1",
-  "siteVersion": 97,
+  "webVersion": "0.43.2",
+  "siteVersion": 98,
   "siteProjectId": "appgprj_6ae3125a4f808191a0a5ced2b71065ff",
-  "savedVersionId": "appgprj_6ae3125a4f808191a0a5ced2b71065ff~appgver_ee14cc82222c8191a549ea2e60c08987",
-  "deploymentId": "appgdep_6b09af7a215c8191827e5d6da6888d85",
-  "deploymentStatus": "succeeded",
-  "deploymentUpdatedAt": "2026-11-27T16:27:54.804299+00:00",
+  "savedVersionId": "appgprj_6ae3125a4f808191a0a5ced2b71065ff~appgver_aaff30a610e08191ab51ed44da4f4591",
+  "deploymentId": null,
+  "deploymentStatus": "saved_not_yet_deployed",
+  "deploymentUpdatedAt": null,
   "liveUrl": "https://findr-fault-finder.floodyyy21.chatgpt.site",
-  "sourceCommit": "38f05293b65499a6fb4265bfc3c34aa34b3dc4aa",
+  "sourceCommit": "4d12fa3e1931b11ef527cf1986656fda51783c9b",
   "sourceRepository": "Sites project source repository",
   "githubRepository": "https://github.com/william2535/Findr",
   "githubBranch": "main",
   "backupRevision": "The Git commit containing this provenance and SOURCE-FILES.sha256 identifies the backup; it intentionally differs from the deployment source commit.",
   "sourceManifest": "SOURCE-FILES.sha256",
   "manifestScope": "All source-backup payload files except the checksum manifest itself; includes GitHub setup/export documentation and separately archived recovery files.",
-  "verifiedOriginalSourceFiles": 3214,
+  "verifiedOriginalSourceFiles": 3215,
   "intentionallyDetachedFile": ".openai/hosting.json",
   "detachedHostingReason": "Keep a migrated checkout separate from the original live ChatGPT Site.",
   "intentionalExclusions": "Existing EXPORT-EXCLUSIONS.json remains applicable. Private android/preview.keystore excluded. Hosting identity detached. Legacy0.14.1 APK supplied only to isolated build for existing retention gate; historical GitHub export omits it. Current0.37.0 APK remains separately retained with immutable checksum/source. No downloaded manuals/model weights/user data added.",
@@ -29,44 +29,48 @@
     "recoveryArchive": "WORKSPACE-RECOVERY/original-workspace-files.zip"
   },
   "checks": {
-    "scope": "Home hierarchy, compact shortcuts, manual pack consolidation and display preferences. Existing feature routes and storage retained.",
+    "scope": "Professional presentation of Home, shared navigation, manual catalogue and release-page copy. Existing feature routes, storage modules, intro and device simulator skins retained.",
     "nodeRegression": {
-      "tests": 2084,
-      "passed": 2083,
+      "tests": 39,
+      "passed": 39,
       "failed": 0,
-      "skipped": 1,
-      "skip": "Existing manufacturer PDF fixture not bundled."
+      "skipped": 0
     },
-    "typescript": "passed",
+    "finalOfflineManifest": {
+      "tests": 1,
+      "passed": 1,
+      "failed": 0
+    },
     "productionBuild": "passed",
     "publicAssetGate": "passed",
-    "publicFiles": 1559,
-    "offlineBuildHash": "f522586dca36",
-    "browserEvidence": "research/home-polish-0.43.1/README.md",
-    "chromium": "154.0.8037.57 on Linux; 12 normal and 14 actual-offline checks passed without page errors.",
-    "webkit": "27.2 on Linux; 12 normal checks passed. All 14 offline functional checks completed with a verified cache; zero-error assertion failed on 8 empty-stack Context is stopped errors during rapid reloads. Same errors reproduced on unchanged 0.43.0. WebKit26 older runtime diagnostics retained.",
+    "publicFiles": 1560,
+    "offlineBuildHash": "31593a8e6edb",
+    "browserEvidence": "BACKUP-VERIFICATION/0.43.2-design-review.json",
+    "browser": "Managed Chromium preview: desktop and 320/390/820px embedded viewports, Home density modes, expanded Toolbox, manual search and emulator catalogue.",
     "physicalPhone": false,
-    "nativeBuild": "No new APK/AAB or Play rollout"
+    "offlineBrowser": "No new full offline-download exercise; source manifest integrity and existing update/download regression checks passed.",
+    "nativeBuild": "No new APK/AAB or Play rollout; Android0.37.0 preserved."
   },
   "secretReview": {
-    "scope": "Eight changed tracked runtime/release files scanned for common credential patterns; no matches. Home source and synthetic test evidence reviewed. Existing export exclusions and private keys unchanged.",
-    "limitations": "Focused changed-file review, not a new complete repository audit."
+    "scope": "Ten changed runtime/release source files reviewed; no credentials added. Existing hosting detachment, signing-material and export exclusions retained.",
+    "limitations": "Focused changed-file review, not a new complete repository secret audit."
   },
-  "preparedAt": "2026-11-27T16:30:02.578811+00:00",
+  "preparedAt": "2026-11-30T22:18:31.274Z",
   "deploymentArchive": {
-    "sha256": "95d1861de40edaf73a98b9b91ee95a7693d15e5e24ecbade562961976ddf52b1",
-    "bytes": 169390080,
+    "sha256": "fe4917ea47eb768f68ecfb9182401ff8ce69d46da55bf9ef86bdf235574809dc",
+    "bytes": 169400320,
     "fileCount": 1666,
     "note": "Server-returned normalized saved archive metadata."
   },
   "previousPublishedRelease": {
-    "webVersion": "0.43.0",
-    "siteVersion": 96,
-    "savedVersionId": "appgprj_6ae3125a4f808191a0a5ced2b71065ff~appgver_9c2c627928cc8191a1be4856775110f6",
-    "deploymentId": "appgdep_6b08b88398448191902fb282720a4c21",
-    "sourceCommit": "4c6f09febc768852facb025496818ee0611c1fee"
+    "webVersion": "0.43.1",
+    "siteVersion": 97,
+    "savedVersionId": "appgprj_6ae3125a4f808191a0a5ced2b71065ff~appgver_ee14cc82222c8191a549ea2e60c08987",
+    "deploymentId": "appgdep_6b09af7a215c8191827e5d6da6888d85",
+    "sourceCommit": "38f05293b65499a6fb4265bfc3c34aa34b3dc4aa",
+    "githubBackupCommit": "04931a28752ba803ea6902728403b3dd4e0e95c1"
   },
-  "publicationNote": "Sites returned succeeded for version97. GitHub Pages workflow and public asset bytes/live Home checked. Anonymous native dispatch returned HTTP403/error1010 in this environment; no bypass. Real iPhone/iPad not available.",
+  "publicationNote": "Site version98 has been built and saved. Native publication follows verified GitHub source synchronization. Existing share-card artwork is intentionally retained.",
   "additionalRetainedArtifacts": [
     {
       "path": "public/releases/FINDR-0.37.0.apk",
@@ -108,11 +112,16 @@
     "cors": "*",
     "evidence": "BACKUP-VERIFICATION/0.38.0-pack-public.json"
   },
-  "localBuildArchive": {
-    "sha256": "fa34326269f9d272f1ae6d270ededc96b16790e8fa5c92773b74d9c23c62b26e",
-    "bytes": 169420800
-  },
   "githubPages": {
+    "url": "https://william2535.github.io/Findr/",
+    "appUrl": "https://william2535.github.io/Findr/app/",
+    "status": "awaiting_source_push",
+    "workflow": ".github/workflows/deploy-pages.yml",
+    "deployedCommit": null,
+    "workflowRunId": null,
+    "workflowConclusion": null
+  },
+  "previousGithubPages": {
     "url": "https://william2535.github.io/Findr/",
     "appUrl": "https://william2535.github.io/Findr/app/",
     "status": "published_and_verified",
@@ -125,56 +134,34 @@
     "httpChecks": "BACKUP-VERIFICATION/0.43.1-publication.json",
     "browserSmoke": "BACKUP-VERIFICATION/0.43.1-live-browser.json"
   },
-  "previousGithubPages": {
-    "url": "https://william2535.github.io/Findr/",
-    "appUrl": "https://william2535.github.io/Findr/app/",
-    "status": "published_and_verified",
-    "workflow": ".github/workflows/deploy-pages.yml",
-    "deployedCommit": "fbce139244d0ba25dd9fb783a2f0582fadb9b231",
-    "workflowRunId": 45907628203,
-    "workflowUrl": "https://github.com/william2535/Findr/actions/runs/45907628203",
-    "workflowConclusion": "success",
-    "offlineBuild": "2bc99e1cbdcb",
-    "httpChecks": "BACKUP-VERIFICATION/0.43.0-publication.json",
-    "browserSmoke": "BACKUP-VERIFICATION/0.43.0-live-browser.json"
-  },
   "previousChecks": {
-    "scope": "Real local Protec6500 field investigations: photo OCR/review, sections, actual counters/interval/reset/coverage, corrections, saved jobs, handover and restoration; existing simulation retained.",
+    "scope": "Home hierarchy, compact shortcuts, manual pack consolidation and display preferences. Existing feature routes and storage retained.",
     "nodeRegression": {
       "tests": 2084,
       "passed": 2083,
       "failed": 0,
       "skipped": 1,
-      "skip": "Existing original manufacturer PDF fixture not bundled."
-    },
-    "finalFocusedGates": {
-      "tests": 29,
-      "passed": 29,
-      "failed": 0
+      "skip": "Existing manufacturer PDF fixture not bundled."
     },
     "typescript": "passed",
     "productionBuild": "passed",
     "publicAssetGate": "passed",
-    "publicFiles": 1558,
-    "offlineBuildHash": "2c7d00d2cfc5",
-    "browserEvidence": "research/loop-field-0.43.0/browser-verification.md",
-    "chromium": "154.0.8037.57 on Linux;13fieldchecks +11practicechecks, including verified offline shell/OCR/newphoto/job/reload and savedPDFcitation",
-    "webkit": "27.2 on Linux persistent profile;13fieldchecks +11practicechecks, including verified offline shell/OCR/newphoto/job/reload and savedPDFcitation",
-    "firstPhotoOCRMs": {
-      "chromium": 2165,
-      "webkit": 3985
-    },
+    "publicFiles": 1559,
+    "offlineBuildHash": "f522586dca36",
+    "browserEvidence": "research/home-polish-0.43.1/README.md",
+    "chromium": "154.0.8037.57 on Linux; 12 normal and 14 actual-offline checks passed without page errors.",
+    "webkit": "27.2 on Linux; 12 normal checks passed. All 14 offline functional checks completed with a verified cache; zero-error assertion failed on 8 empty-stack Context is stopped errors during rapid reloads. Same errors reproduced on unchanged 0.43.0. WebKit26 older runtime diagnostics retained.",
     "physicalPhone": false,
     "nativeBuild": "No new APK/AAB or Play rollout"
   },
   "sourceComparison": {
-    "matchedFiles": 3214,
-    "nativeSourceCommit": "38f05293b65499a6fb4265bfc3c34aa34b3dc4aa",
+    "matchedFiles": 3215,
+    "nativeSourceCommit": "4d12fa3e1931b11ef527cf1986656fda51783c9b",
     "intentionalExceptions": [
       ".openai/hosting.json",
       "android/preview.keystore",
       "public/releases/FINDR-0.14.1.apk"
     ],
-    "githubOnlyDocumentationAndRetainedArtifacts": "Preserved; see original export exclusions and additionalRetainedArtifacts."
+    "githubOnlyDocumentationAndRetainedArtifacts": "Preserved; source backup is based on GitHub main04931a28752ba803ea6902728403b3dd4e0e95c1."
   }
 }

@@ -1,5 +1,4 @@
 import type { Metadata } from 'next';
-import {APP_VERSION} from '../public/app/version.mjs';
 import './release.css';
 
 const releaseUrl = 'https://findr-fault-finder.floodyyy21.chatgpt.site';
@@ -28,7 +27,7 @@ export const metadata: Metadata = {
     title: 'FINDR — Fire & Security Field Kit',
     description,
     images: [{
-      url: '/share/findr-release-' + APP_VERSION + '.png',
+      url: '/share/findr-release-0.43.1.png',
       width: 1200,
       height: 630,
       alt: 'FINDR fire-panel logo — panel manuals, fault finding and keypad practice',
@@ -38,7 +37,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'FINDR — Fire & Security Field Kit',
     description,
-    images: ['/share/findr-release-' + APP_VERSION + '.png'],
+    images: ['/share/findr-release-0.43.1.png'],
   },
 };
 
