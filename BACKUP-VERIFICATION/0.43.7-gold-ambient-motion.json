@@ -1,0 +1,84 @@
+{
+  "version": "0.43.7",
+  "siteVersion": 104,
+  "sourceCommit": "adbca2cc66a1602b28c28e7359b7054959b09d8c",
+  "githubCodeCommit": "344640372161e559554f0808ebcaf48a225a082c",
+  "verifiedAt": "2026-11-30T23:34:36.577Z",
+  "request": "Make the background animation more premium and aesthetically pleasing.",
+  "changes": [
+    "Continuous staggered gold motes with slow drift, small soft halos and eased fades.",
+    "Fine curved, tapered edge trails with low opacity.",
+    "Seven motes and one trail on phones; ten/two on tablets; fourteen/two on larger screens.",
+    "Canvas painting capped around30fps; backing pixel count limited to4million.",
+    "Pauses on hidden page, pagehide, editing and reduced motion; preserves one animation chain and cleans up listeners.",
+    "Canvas uses content viewport width to keep right-edge lights clear of desktop scrollbars.",
+    "Web release metadata and exact offline asset hashes updated."
+  ],
+  "preview": {
+    "environment": "Managed Chromium; phone/tablet checks use embedded viewports, not physical devices.",
+    "desktop": {
+      "viewportWidth": 1363,
+      "motes": 14,
+      "trails": 2
+    },
+    "phone": {
+      "iframeWidth": 390,
+      "documentWidth": 375,
+      "motes": 7,
+      "trails": 1,
+      "horizontalOverflow": false
+    },
+    "tablet": {
+      "iframeWidth": 768,
+      "documentWidth": 753,
+      "motes": 10,
+      "trails": 2,
+      "horizontalOverflow": false
+    },
+    "observed": "Small gold points and thin curved trails drift around open space and gutters. Main content, yellow identity and faint white card borders stay readable."
+  },
+  "liveBrowser": {
+    "url": "https://william2535.github.io/Findr/app/",
+    "versionLabel": "0.43.7",
+    "footerVersion": "0.43.7",
+    "canvas": {
+      "kind": "ambient",
+      "active": true,
+      "motes": 14,
+      "trails": 2,
+      "width": 1348,
+      "height": 936,
+      "pointerEvents": "none"
+    },
+    "bodyBackground": "rgb(0, 0, 0)"
+  },
+  "verification": {
+    "testsPassed": 10,
+    "testsFailed": 0,
+    "scope": "Animation lifecycle/performance plus exact offline asset integrity.",
+    "productionBuild": "passed",
+    "publicAssetGate": {
+      "passed": true,
+      "files": 1560
+    },
+    "offlineBuildHash": "ce312b39d550",
+    "githubSourceFilesMatched": 3215,
+    "unexplainedSourceDifferences": [],
+    "previewHarnessAbsentFromSourceBuildAndArchive": true
+  },
+  "publication": {
+    "site": {
+      "status": "succeeded",
+      "id": "appgdep_6b0e07b1a1a481919455a335259ef81e",
+      "versionId": "appgprj_6ae3125a4f808191a0a5ced2b71065ff~appgver_0d9f1bc7a880819192dc4f620fabf2e4",
+      "url": "https://findr-fault-finder.floodyyy21.chatgpt.site"
+    },
+    "githubPages": {
+      "status": "success",
+      "runId": 46537491778,
+      "url": "https://github.com/william2535/Findr/actions/runs/46537491778",
+      "headSha": "344640372161e559554f0808ebcaf48a225a082c"
+    }
+  },
+  "scopeLimit": "Existing offline installation/interruption notification was observed; this release does not claim to repair or fully verify the offline installer. No physical-device test or Android rollout."
+}
