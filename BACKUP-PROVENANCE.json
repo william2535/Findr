@@ -3,9 +3,9 @@
   "siteVersion": 99,
   "siteProjectId": "appgprj_6ae3125a4f808191a0a5ced2b71065ff",
   "savedVersionId": "appgprj_6ae3125a4f808191a0a5ced2b71065ff~appgver_47a16b8851a48191b186cea578bae22a",
-  "deploymentId": null,
-  "deploymentStatus": "saved_not_yet_deployed",
-  "deploymentUpdatedAt": null,
+  "deploymentId": "appgdep_6b0df9190d1c81919679f829d8c172ac",
+  "deploymentStatus": "succeeded",
+  "deploymentUpdatedAt": "2026-11-30T22:31:05.236427+00:00",
   "liveUrl": "https://findr-fault-finder.floodyyy21.chatgpt.site",
   "sourceCommit": "6ab294f40c66c10d29cc2ac71f702c70b68a70a2",
   "sourceRepository": "Sites project source repository",
@@ -43,13 +43,18 @@
     "browserEvidence": "BACKUP-VERIFICATION/0.43.3-oled-black.json",
     "browser": "Managed Chromium preview: computed body background rgb(0,0,0), transparent header, refreshed Home with all six feature destinations.",
     "physicalPhone": false,
-    "nativeBuild": "No new APK/AAB or Play rollout; Android0.37.0 preserved."
+    "nativeBuild": "No new APK/AAB or Play rollout; Android0.37.0 preserved.",
+    "githubSourceVerification": {
+      "matched": 3215,
+      "unexplainedDifferences": []
+    },
+    "liveBrowser": "Pure black background and version0.43.3 verified; full Home rendered after one refresh following an initial loading delay."
   },
   "secretReview": {
     "scope": "Seven changed CSS/release metadata files reviewed; no credentials added. Existing export exclusions retained.",
     "limitations": "Narrow changed-file review."
   },
-  "preparedAt": "2026-11-30T22:30:20.833Z",
+  "preparedAt": "2026-11-30T22:34:37.056Z",
   "deploymentArchive": {
     "sha256": "783b6920a968a44de6daeeda528c8c4def69ee1a77118ec520614bdfa1d5b370",
     "bytes": 169400320,
@@ -64,7 +69,7 @@
     "sourceCommit": "4d12fa3e1931b11ef527cf1986656fda51783c9b",
     "githubBackupCommit": "efe2ae652466f25121cbdb8fd8b8654c7c05eb6d"
   },
-  "publicationNote": "Site version99 is built and saved. Source backup and publication are pending; pure black background has been verified in managed preview.",
+  "publicationNote": "Site99 and GitHub Pages publication succeeded. The live Pages app shows web0.43.3 with computed body background rgb(0,0,0), the refined Home and all six workspace destinations.",
   "additionalRetainedArtifacts": [
     {
       "path": "public/releases/FINDR-0.37.0.apk",
@@ -101,6 +106,11 @@
       "sourceCommit": "4d12fa3e1931b11ef527cf1986656fda51783c9b",
       "backupCommit": "f067d9a065311291ce389360ef19043ce5976c44",
       "status": "Published web0.43.2 / Site98. Later metadata-only commit records publication and current source manifest."
+    },
+    {
+      "sourceCommit": "6ab294f40c66c10d29cc2ac71f702c70b68a70a2",
+      "backupCommit": "36addb67ef71e5b25015c115171d3bd4aab97dd4",
+      "status": "Published web0.43.3 / Site99: pure black background restored. Later metadata-only commit records publication."
     }
   ],
   "toolboxPack": {
@@ -114,11 +124,14 @@
   "githubPages": {
     "url": "https://william2535.github.io/Findr/",
     "appUrl": "https://william2535.github.io/Findr/app/",
-    "status": "awaiting_source_push",
+    "status": "published_and_verified",
     "workflow": ".github/workflows/deploy-pages.yml",
-    "deployedCommit": null,
-    "workflowRunId": null,
-    "workflowConclusion": null
+    "deployedCommit": "36addb67ef71e5b25015c115171d3bd4aab97dd4",
+    "workflowRunId": 46527773152,
+    "workflowConclusion": "success",
+    "workflowUrl": "https://github.com/william2535/Findr/actions/runs/46527773152",
+    "workflowUpdatedAt": "2026-11-30T22:31:01Z",
+    "browserSmoke": "BACKUP-VERIFICATION/0.43.3-oled-black.json"
   },
   "previousGithubPages": {
     "url": "https://william2535.github.io/Findr/",

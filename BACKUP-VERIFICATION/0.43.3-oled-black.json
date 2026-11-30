@@ -33,5 +33,37 @@
     "physicalPhone": false,
     "nativeBuild": "No new APK/AAB or Play rollout; Android0.37.0 preserved."
   },
-  "preparedAt": "2026-11-30T22:30:20.833Z"
+  "preparedAt": "2026-11-30T22:30:20.833Z",
+  "publication": {
+    "siteVersion": 99,
+    "savedVersionId": "appgprj_6ae3125a4f808191a0a5ced2b71065ff~appgver_47a16b8851a48191b186cea578bae22a",
+    "deploymentId": "appgdep_6b0df9190d1c81919679f829d8c172ac",
+    "status": "succeeded",
+    "sourceCommit": "6ab294f40c66c10d29cc2ac71f702c70b68a70a2",
+    "githubPages": {
+      "url": "https://william2535.github.io/Findr/",
+      "appUrl": "https://william2535.github.io/Findr/app/",
+      "status": "published_and_verified",
+      "workflow": ".github/workflows/deploy-pages.yml",
+      "deployedCommit": "36addb67ef71e5b25015c115171d3bd4aab97dd4",
+      "workflowRunId": 46527773152,
+      "workflowConclusion": "success",
+      "workflowUrl": "https://github.com/william2535/Findr/actions/runs/46527773152",
+      "workflowUpdatedAt": "2026-11-30T22:31:01Z",
+      "browserSmoke": "BACKUP-VERIFICATION/0.43.3-oled-black.json"
+    },
+    "sourceVerification": {
+      "matched": 3215,
+      "unexplainedDifferences": []
+    },
+    "liveBrowser": {
+      "url": "https://william2535.github.io/Findr/app/",
+      "bodyBackground": "rgb(0, 0, 0)",
+      "version": "0.43.3",
+      "workspaceHeading": "Your workspace",
+      "workspaceDestinationCount": 6,
+      "loadingObservation": "Initial loading delay resolved after one refresh; Home then rendered. Browser logs showed extension metadata errors only."
+    },
+    "recordedAt": "2026-11-30T22:34:37.056Z"
+  }
 }
