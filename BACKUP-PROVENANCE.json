@@ -1,13 +1,13 @@
 {
-  "webVersion": "0.43.2",
-  "siteVersion": 98,
+  "webVersion": "0.43.3",
+  "siteVersion": 99,
   "siteProjectId": "appgprj_6ae3125a4f808191a0a5ced2b71065ff",
-  "savedVersionId": "appgprj_6ae3125a4f808191a0a5ced2b71065ff~appgver_aaff30a610e08191ab51ed44da4f4591",
-  "deploymentId": "appgdep_6b0df6b0f9f88191801d0186097806a1",
-  "deploymentStatus": "succeeded",
-  "deploymentUpdatedAt": "2026-11-30T22:20:50.329084+00:00",
+  "savedVersionId": "appgprj_6ae3125a4f808191a0a5ced2b71065ff~appgver_47a16b8851a48191b186cea578bae22a",
+  "deploymentId": null,
+  "deploymentStatus": "saved_not_yet_deployed",
+  "deploymentUpdatedAt": null,
   "liveUrl": "https://findr-fault-finder.floodyyy21.chatgpt.site",
-  "sourceCommit": "4d12fa3e1931b11ef527cf1986656fda51783c9b",
+  "sourceCommit": "6ab294f40c66c10d29cc2ac71f702c70b68a70a2",
   "sourceRepository": "Sites project source repository",
   "githubRepository": "https://github.com/william2535/Findr",
   "githubBranch": "main",
@@ -29,58 +29,42 @@
     "recoveryArchive": "WORKSPACE-RECOVERY/original-workspace-files.zip"
   },
   "checks": {
-    "scope": "Professional presentation of Home, shared navigation, manual catalogue and release-page copy. Existing feature routes, storage modules, intro and device simulator skins retained.",
+    "scope": "Restore the pure black app background through one CSS token; retain the 0.43.2 layout, cards, typography, navigation, animations and functionality.",
     "nodeRegression": {
-      "tests": 39,
-      "passed": 39,
-      "failed": 0,
-      "skipped": 0
-    },
-    "finalOfflineManifest": {
       "tests": 1,
       "passed": 1,
-      "failed": 0
+      "failed": 0,
+      "scope": "Existing offline asset-manifest integrity test."
     },
     "productionBuild": "passed",
     "publicAssetGate": "passed",
     "publicFiles": 1560,
-    "offlineBuildHash": "31593a8e6edb",
-    "browserEvidence": "BACKUP-VERIFICATION/0.43.2-design-review.json",
-    "browser": "Managed Chromium preview: desktop and 320/390/820px embedded viewports, Home density modes, expanded Toolbox, manual search and emulator catalogue.",
+    "offlineBuildHash": "b1a1f51e9bca",
+    "browserEvidence": "BACKUP-VERIFICATION/0.43.3-oled-black.json",
+    "browser": "Managed Chromium preview: computed body background rgb(0,0,0), transparent header, refreshed Home with all six feature destinations.",
     "physicalPhone": false,
-    "offlineBrowser": "No new full offline-download exercise; source manifest integrity and existing update/download regression checks passed.",
-    "nativeBuild": "No new APK/AAB or Play rollout; Android0.37.0 preserved.",
-    "liveBrowser": "GitHub Pages Home rendered web0.43.2 and the expected professional-ui.css; all six workspace destinations and no desktop document overflow.",
-    "githubSourceVerification": {
-      "matchedFiles": 3215,
-      "unexplainedDifferences": 0,
-      "baselineExceptions": [
-        ".openai/hosting.json",
-        "android/preview.keystore",
-        "public/releases/FINDR-0.14.1.apk"
-      ]
-    }
+    "nativeBuild": "No new APK/AAB or Play rollout; Android0.37.0 preserved."
   },
   "secretReview": {
-    "scope": "Ten changed runtime/release source files reviewed; no credentials added. Existing hosting detachment, signing-material and export exclusions retained.",
-    "limitations": "Focused changed-file review, not a new complete repository secret audit."
+    "scope": "Seven changed CSS/release metadata files reviewed; no credentials added. Existing export exclusions retained.",
+    "limitations": "Narrow changed-file review."
   },
-  "preparedAt": "2026-11-30T22:22:02.051Z",
+  "preparedAt": "2026-11-30T22:30:20.833Z",
   "deploymentArchive": {
-    "sha256": "fe4917ea47eb768f68ecfb9182401ff8ce69d46da55bf9ef86bdf235574809dc",
+    "sha256": "783b6920a968a44de6daeeda528c8c4def69ee1a77118ec520614bdfa1d5b370",
     "bytes": 169400320,
     "fileCount": 1666,
     "note": "Server-returned normalized saved archive metadata."
   },
   "previousPublishedRelease": {
-    "webVersion": "0.43.1",
-    "siteVersion": 97,
-    "savedVersionId": "appgprj_6ae3125a4f808191a0a5ced2b71065ff~appgver_ee14cc82222c8191a549ea2e60c08987",
-    "deploymentId": "appgdep_6b09af7a215c8191827e5d6da6888d85",
-    "sourceCommit": "38f05293b65499a6fb4265bfc3c34aa34b3dc4aa",
-    "githubBackupCommit": "04931a28752ba803ea6902728403b3dd4e0e95c1"
+    "webVersion": "0.43.2",
+    "siteVersion": 98,
+    "savedVersionId": "appgprj_6ae3125a4f808191a0a5ced2b71065ff~appgver_aaff30a610e08191ab51ed44da4f4591",
+    "deploymentId": "appgdep_6b0df6b0f9f88191801d0186097806a1",
+    "sourceCommit": "4d12fa3e1931b11ef527cf1986656fda51783c9b",
+    "githubBackupCommit": "efe2ae652466f25121cbdb8fd8b8654c7c05eb6d"
   },
-  "publicationNote": "Sites reported succeeded for version98. GitHub Pages publication succeeded for the source-backup commit, and its live Home/version0.43.2, six feature destinations, labelled Toolbox and refreshed stylesheet were verified in managed Chromium. Original Site success is backend-confirmed; no physical-device or new full offline-download test is claimed.",
+  "publicationNote": "Site version99 is built and saved. Source backup and publication are pending; pure black background has been verified in managed preview.",
   "additionalRetainedArtifacts": [
     {
       "path": "public/releases/FINDR-0.37.0.apk",
@@ -130,6 +114,15 @@
   "githubPages": {
     "url": "https://william2535.github.io/Findr/",
     "appUrl": "https://william2535.github.io/Findr/app/",
+    "status": "awaiting_source_push",
+    "workflow": ".github/workflows/deploy-pages.yml",
+    "deployedCommit": null,
+    "workflowRunId": null,
+    "workflowConclusion": null
+  },
+  "previousGithubPages": {
+    "url": "https://william2535.github.io/Findr/",
+    "appUrl": "https://william2535.github.io/Findr/app/",
     "status": "published_and_verified",
     "workflow": ".github/workflows/deploy-pages.yml",
     "deployedCommit": "f067d9a065311291ce389360ef19043ce5976c44",
@@ -139,51 +132,47 @@
     "workflowUpdatedAt": "2026-11-30T22:19:40Z",
     "browserSmoke": "BACKUP-VERIFICATION/0.43.2-publication.json"
   },
-  "previousGithubPages": {
-    "url": "https://william2535.github.io/Findr/",
-    "appUrl": "https://william2535.github.io/Findr/app/",
-    "status": "published_and_verified",
-    "workflow": ".github/workflows/deploy-pages.yml",
-    "deployedCommit": "6017eb00d89a59a4cb3a77a63dd4a94b6cb675f5",
-    "workflowRunId": 46033638643,
-    "workflowUrl": "https://github.com/william2535/Findr/actions/runs/46033638643",
-    "workflowConclusion": "success",
-    "offlineBuild": "61a31cf2dbe4",
-    "httpChecks": "BACKUP-VERIFICATION/0.43.1-publication.json",
-    "browserSmoke": "BACKUP-VERIFICATION/0.43.1-live-browser.json"
-  },
   "previousChecks": {
-    "scope": "Home hierarchy, compact shortcuts, manual pack consolidation and display preferences. Existing feature routes and storage retained.",
+    "scope": "Professional presentation of Home, shared navigation, manual catalogue and release-page copy. Existing feature routes, storage modules, intro and device simulator skins retained.",
     "nodeRegression": {
-      "tests": 2084,
-      "passed": 2083,
+      "tests": 39,
+      "passed": 39,
       "failed": 0,
-      "skipped": 1,
-      "skip": "Existing manufacturer PDF fixture not bundled."
+      "skipped": 0
     },
-    "typescript": "passed",
+    "finalOfflineManifest": {
+      "tests": 1,
+      "passed": 1,
+      "failed": 0
+    },
     "productionBuild": "passed",
     "publicAssetGate": "passed",
-    "publicFiles": 1559,
-    "offlineBuildHash": "f522586dca36",
-    "browserEvidence": "research/home-polish-0.43.1/README.md",
-    "chromium": "154.0.8037.57 on Linux; 12 normal and 14 actual-offline checks passed without page errors.",
-    "webkit": "27.2 on Linux; 12 normal checks passed. All 14 offline functional checks completed with a verified cache; zero-error assertion failed on 8 empty-stack Context is stopped errors during rapid reloads. Same errors reproduced on unchanged 0.43.0. WebKit26 older runtime diagnostics retained.",
+    "publicFiles": 1560,
+    "offlineBuildHash": "31593a8e6edb",
+    "browserEvidence": "BACKUP-VERIFICATION/0.43.2-design-review.json",
+    "browser": "Managed Chromium preview: desktop and 320/390/820px embedded viewports, Home density modes, expanded Toolbox, manual search and emulator catalogue.",
     "physicalPhone": false,
-    "nativeBuild": "No new APK/AAB or Play rollout"
+    "offlineBrowser": "No new full offline-download exercise; source manifest integrity and existing update/download regression checks passed.",
+    "nativeBuild": "No new APK/AAB or Play rollout; Android0.37.0 preserved.",
+    "liveBrowser": "GitHub Pages Home rendered web0.43.2 and the expected professional-ui.css; all six workspace destinations and no desktop document overflow.",
+    "githubSourceVerification": {
+      "matchedFiles": 3215,
+      "unexplainedDifferences": 0,
+      "baselineExceptions": [
+        ".openai/hosting.json",
+        "android/preview.keystore",
+        "public/releases/FINDR-0.14.1.apk"
+      ]
+    }
   },
   "sourceComparison": {
     "matchedFiles": 3215,
-    "nativeSourceCommit": "4d12fa3e1931b11ef527cf1986656fda51783c9b",
+    "nativeSourceCommit": "6ab294f40c66c10d29cc2ac71f702c70b68a70a2",
     "intentionalExceptions": [
       ".openai/hosting.json",
       "android/preview.keystore",
       "public/releases/FINDR-0.14.1.apk"
     ],
-    "githubOnlyDocumentationAndRetainedArtifacts": "Preserved; source backup is based on GitHub main04931a28752ba803ea6902728403b3dd4e0e95c1."
-  },
-  "localBuildArchive": {
-    "sha256": "a32ca4b1eadf02d1312da2dd6dcdec04573539ccfcefe6cb65b8461dcbe1e078",
-    "bytes": 110074167
+    "githubOnlyDocumentationAndRetainedArtifacts": "Preserved; source backup is based on GitHub mainefe2ae652466f25121cbdb8fd8b8654c7c05eb6d."
   }
 }

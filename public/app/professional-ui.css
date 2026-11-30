@@ -1,6 +1,6 @@
 /* Shared app chrome and catalogue presentation. Device simulators keep their own skins. */
 :root {
-  --bg: #0b0d10;
+  --bg: #000000;
   --surface: #14191f;
   --surface2: #1b222a;
   --line: #2b333d;
