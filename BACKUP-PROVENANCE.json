@@ -3,9 +3,9 @@
   "siteVersion": 98,
   "siteProjectId": "appgprj_6ae3125a4f808191a0a5ced2b71065ff",
   "savedVersionId": "appgprj_6ae3125a4f808191a0a5ced2b71065ff~appgver_aaff30a610e08191ab51ed44da4f4591",
-  "deploymentId": null,
-  "deploymentStatus": "saved_not_yet_deployed",
-  "deploymentUpdatedAt": null,
+  "deploymentId": "appgdep_6b0df6b0f9f88191801d0186097806a1",
+  "deploymentStatus": "succeeded",
+  "deploymentUpdatedAt": "2026-11-30T22:20:50.329084+00:00",
   "liveUrl": "https://findr-fault-finder.floodyyy21.chatgpt.site",
   "sourceCommit": "4d12fa3e1931b11ef527cf1986656fda51783c9b",
   "sourceRepository": "Sites project source repository",
@@ -49,13 +49,23 @@
     "browser": "Managed Chromium preview: desktop and 320/390/820px embedded viewports, Home density modes, expanded Toolbox, manual search and emulator catalogue.",
     "physicalPhone": false,
     "offlineBrowser": "No new full offline-download exercise; source manifest integrity and existing update/download regression checks passed.",
-    "nativeBuild": "No new APK/AAB or Play rollout; Android0.37.0 preserved."
+    "nativeBuild": "No new APK/AAB or Play rollout; Android0.37.0 preserved.",
+    "liveBrowser": "GitHub Pages Home rendered web0.43.2 and the expected professional-ui.css; all six workspace destinations and no desktop document overflow.",
+    "githubSourceVerification": {
+      "matchedFiles": 3215,
+      "unexplainedDifferences": 0,
+      "baselineExceptions": [
+        ".openai/hosting.json",
+        "android/preview.keystore",
+        "public/releases/FINDR-0.14.1.apk"
+      ]
+    }
   },
   "secretReview": {
     "scope": "Ten changed runtime/release source files reviewed; no credentials added. Existing hosting detachment, signing-material and export exclusions retained.",
     "limitations": "Focused changed-file review, not a new complete repository secret audit."
   },
-  "preparedAt": "2026-11-30T22:18:31.274Z",
+  "preparedAt": "2026-11-30T22:22:02.051Z",
   "deploymentArchive": {
     "sha256": "fe4917ea47eb768f68ecfb9182401ff8ce69d46da55bf9ef86bdf235574809dc",
     "bytes": 169400320,
@@ -70,7 +80,7 @@
     "sourceCommit": "38f05293b65499a6fb4265bfc3c34aa34b3dc4aa",
     "githubBackupCommit": "04931a28752ba803ea6902728403b3dd4e0e95c1"
   },
-  "publicationNote": "Site version98 has been built and saved. Native publication follows verified GitHub source synchronization. Existing share-card artwork is intentionally retained.",
+  "publicationNote": "Sites reported succeeded for version98. GitHub Pages publication succeeded for the source-backup commit, and its live Home/version0.43.2, six feature destinations, labelled Toolbox and refreshed stylesheet were verified in managed Chromium. Original Site success is backend-confirmed; no physical-device or new full offline-download test is claimed.",
   "additionalRetainedArtifacts": [
     {
       "path": "public/releases/FINDR-0.37.0.apk",
@@ -102,6 +112,11 @@
       "sourceCommit": "f32ec2e09f48f94dd482376c5a28aa92af624b73",
       "backupCommit": "eeba7e45a4e1cfed2f62f8982fdd308ad5ff87d9",
       "status": "Immutable Android release tag target. Final web-only Worker serving correction is in the current source backup; APK and bundled application bytes are unchanged."
+    },
+    {
+      "sourceCommit": "4d12fa3e1931b11ef527cf1986656fda51783c9b",
+      "backupCommit": "f067d9a065311291ce389360ef19043ce5976c44",
+      "status": "Published web0.43.2 / Site98. Later metadata-only commit records publication and current source manifest."
     }
   ],
   "toolboxPack": {
@@ -115,11 +130,14 @@
   "githubPages": {
     "url": "https://william2535.github.io/Findr/",
     "appUrl": "https://william2535.github.io/Findr/app/",
-    "status": "awaiting_source_push",
+    "status": "published_and_verified",
     "workflow": ".github/workflows/deploy-pages.yml",
-    "deployedCommit": null,
-    "workflowRunId": null,
-    "workflowConclusion": null
+    "deployedCommit": "f067d9a065311291ce389360ef19043ce5976c44",
+    "workflowRunId": 46525812794,
+    "workflowConclusion": "success",
+    "workflowUrl": "https://github.com/william2535/Findr/actions/runs/46525812794",
+    "workflowUpdatedAt": "2026-11-30T22:19:40Z",
+    "browserSmoke": "BACKUP-VERIFICATION/0.43.2-publication.json"
   },
   "previousGithubPages": {
     "url": "https://william2535.github.io/Findr/",
@@ -163,5 +181,9 @@
       "public/releases/FINDR-0.14.1.apk"
     ],
     "githubOnlyDocumentationAndRetainedArtifacts": "Preserved; source backup is based on GitHub main04931a28752ba803ea6902728403b3dd4e0e95c1."
+  },
+  "localBuildArchive": {
+    "sha256": "a32ca4b1eadf02d1312da2dd6dcdec04573539ccfcefe6cb65b8461dcbe1e078",
+    "bytes": 110074167
   }
 }

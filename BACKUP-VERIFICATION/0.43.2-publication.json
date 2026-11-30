@@ -1,0 +1,53 @@
+{
+  "webVersion": "0.43.2",
+  "site": {
+    "projectId": "appgprj_6ae3125a4f808191a0a5ced2b71065ff",
+    "siteVersion": 98,
+    "savedVersionId": "appgprj_6ae3125a4f808191a0a5ced2b71065ff~appgver_aaff30a610e08191ab51ed44da4f4591",
+    "deploymentId": "appgdep_6b0df6b0f9f88191801d0186097806a1",
+    "status": "succeeded",
+    "updatedAt": "2026-11-30T22:20:50.329084+00:00",
+    "url": "https://findr-fault-finder.floodyyy21.chatgpt.site",
+    "sourceCommit": "4d12fa3e1931b11ef527cf1986656fda51783c9b",
+    "archive": {
+      "sha256": "fe4917ea47eb768f68ecfb9182401ff8ce69d46da55bf9ef86bdf235574809dc",
+      "bytes": 169400320,
+      "fileCount": 1666,
+      "note": "Server-returned normalized saved archive metadata."
+    }
+  },
+  "githubPages": {
+    "url": "https://william2535.github.io/Findr/",
+    "appUrl": "https://william2535.github.io/Findr/app/",
+    "status": "published_and_verified",
+    "workflow": ".github/workflows/deploy-pages.yml",
+    "deployedCommit": "f067d9a065311291ce389360ef19043ce5976c44",
+    "workflowRunId": 46525812794,
+    "workflowConclusion": "success",
+    "workflowUrl": "https://github.com/william2535/Findr/actions/runs/46525812794",
+    "workflowUpdatedAt": "2026-11-30T22:19:40Z",
+    "browserSmoke": "BACKUP-VERIFICATION/0.43.2-publication.json"
+  },
+  "sourceVerification": {
+    "matchedFiles": 3215,
+    "unexplainedDifferences": 0,
+    "baselineExceptions": [
+      ".openai/hosting.json",
+      "android/preview.keystore",
+      "public/releases/FINDR-0.14.1.apk"
+    ]
+  },
+  "liveBrowser": {
+    "url": "https://william2535.github.io/Findr/app/",
+    "footer": "FINDR / 0.43.2",
+    "workspaceHeading": "Your workspace",
+    "toolboxLabel": "Toolbox",
+    "workspaceDestinationCount": 6,
+    "professionalStylesheetPresent": true,
+    "documentClientWidth": 1348,
+    "documentScrollWidth": 1348,
+    "bookAndMagnifierIntro": "visually verified",
+    "offlineInstallation": "52% progress observed; not represented as a completed offline test"
+  },
+  "recordedAt": "2026-11-30T22:22:02.051Z"
+}
