@@ -1,0 +1,74 @@
+{
+  "version": "0.43.6",
+  "siteVersion": 103,
+  "sourceCommit": "0fe92389e0be73c1dea229692861be67e02b2052",
+  "githubCodeCommit": "ef228e95a36f7f80b833e5e3526c29cca9982371",
+  "verifiedAt": "2026-11-30T23:16:08.124356+00:00",
+  "request": "Make the six white workspace card boxes really thin and almost see-through.",
+  "changes": [
+    "Outer card border and hover border set to 0.5px rgba(255,255,255,0.24).",
+    "Scoped inline initial HTML fallback updated to the same width and colour.",
+    "Web release metadata and exact offline asset hashes refreshed."
+  ],
+  "liveBrowser": {
+    "url": "https://william2535.github.io/Findr/app/",
+    "environment": "Managed Chromium desktop at 1363 x 936; devicePixelRatio 1.",
+    "footerVersion": "0.43.6",
+    "cachedModuleVersion": "0.43.5",
+    "views": [
+      "detailed",
+      "grid"
+    ],
+    "cardNames": [
+      "Panel Pals",
+      "Panel Lab",
+      "Emulators",
+      "Menu maps",
+      "Panel downloads",
+      "Quizzes"
+    ],
+    "cardCount": 6,
+    "declaredBorder": "0.5px solid rgba(255,255,255,0.24)",
+    "computedBorder": "1px solid rgba(255,255,255,0.24)",
+    "borderRoundingNote": "Chromium at DPR 1 rounds the fractional width to one device pixel.",
+    "backgroundColour": "rgb(0, 0, 0)",
+    "labelColour": "rgb(255, 218, 61)",
+    "initialStyle": "#home-dashboard .home-action-card{border-width:.5px;border-color:rgba(255,255,255,.24)}",
+    "horizontalOverflow": false,
+    "restoredView": "detailed"
+  },
+  "verification": {
+    "nodeTests": {
+      "passed": 1,
+      "failed": 0,
+      "scope": "Existing exact offline asset hash test."
+    },
+    "builtAssetSourceMatches": 1560,
+    "existingArchiveFilesMatchDist": 1666,
+    "offlineBuildHash": "663d7face13e",
+    "githubSourceFilesMatched": 3215,
+    "githubOnlyFilesPreserved": 44,
+    "unexplainedSourceDifferences": []
+  },
+  "publication": {
+    "site": {
+      "status": "succeeded",
+      "id": "appgdep_6b0e0374ab748191b76ff712ed9d53e9",
+      "versionId": "appgprj_6ae3125a4f808191a0a5ced2b71065ff~appgver_977b5bb9ab24819194603e20b3cd523c",
+      "url": "https://findr-fault-finder.floodyyy21.chatgpt.site"
+    },
+    "githubPages": {
+      "status": "success",
+      "runId": 46534149559,
+      "url": "https://github.com/william2535/Findr/actions/runs/46534149559",
+      "headSha": "ef228e95a36f7f80b833e5e3526c29cca9982371"
+    }
+  },
+  "scopeLimit": "Visual refinement verified; no physical-phone test or full offline-install verification was performed.",
+  "intentionalExportExceptions": [
+    ".openai/hosting.json",
+    "android/preview.keystore",
+    "public/releases/FINDR-0.14.1.apk"
+  ],
+  "androidRelease": "0.37.0 unchanged"
+}
