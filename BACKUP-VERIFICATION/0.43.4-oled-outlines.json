@@ -1,0 +1,88 @@
+{
+  "version": "0.43.4",
+  "siteVersion": 100,
+  "sourceCommit": "b1f7e372b1e5fd7b8b9ab5b007997f2d8cd7aaf9",
+  "githubCodeCommit": "f2263f521843887e5937858c3155261aa2367bd8",
+  "verifiedAt": "2026-11-30T22:51:07.324Z",
+  "scope": "Visual refinement requested from the user's Home screenshot; no feature logic changes.",
+  "preview": {
+    "environment": "Managed Chromium; desktop and a 390px embedded phone viewport, not a physical phone.",
+    "bodyBackground": "rgb(0, 0, 0)",
+    "homeCardCount": 6,
+    "homeCardBackground": "rgb(0, 0, 0)",
+    "homeCardBorder": "rgb(97, 82, 29)",
+    "primaryLabelColour": "rgb(255, 218, 61)",
+    "descriptionColour": "rgb(238, 238, 238)",
+    "iconBackground": "rgba(0, 0, 0, 0)",
+    "toolboxBackground": "rgb(0, 0, 0)",
+    "viewControlBackground": "rgb(0, 0, 0)",
+    "phoneBodyClientWidth": 375,
+    "phoneBodyScrollWidth": 375,
+    "interactionChecks": [
+      "Detailed view renders all six tool names and descriptions.",
+      "Toolbox opens and closes; its tiles have black backgrounds, yellow names and white descriptions.",
+      "Compact grid remains selectable and keeps all six destinations.",
+      "Returned to Detailed view after checking."
+    ],
+    "finalSecondaryControls": "Find a manual, Open all tools, Update app, Storage, Import PDF, Local resources and Install & offline help all use black or transparent backgrounds with yellow text.",
+    "retainedAccentFills": [
+      "Saved PDFs primary action",
+      "Download tool box pack primary action"
+    ],
+    "note": "Temporary responsive review wrapper removed before production build. Offline asset cache regenerated after all CSS changes."
+  },
+  "tests": {
+    "offlineManifest": {
+      "passed": 1,
+      "failed": 0
+    },
+    "productionBuild": "passed",
+    "publicAssetGate": {
+      "passed": true,
+      "files": 1560
+    },
+    "offlineBuildHash": "cf1a98747f65"
+  },
+  "publication": {
+    "site": {
+      "status": "succeeded",
+      "id": "appgdep_6b0dfd76c17481918d23200ae82dcb87",
+      "versionId": "appgprj_6ae3125a4f808191a0a5ced2b71065ff~appgver_21968a2a70f48191b68acdbee06a1194",
+      "url": "https://findr-fault-finder.floodyyy21.chatgpt.site"
+    },
+    "githubPages": {
+      "status": "success",
+      "runId": 46530781746,
+      "url": "https://github.com/william2535/Findr/actions/runs/46530781746",
+      "headSha": "f2263f521843887e5937858c3155261aa2367bd8"
+    }
+  },
+  "liveBrowser": {
+    "url": "https://william2535.github.io/Findr/app/",
+    "renderedVersion": "0.43.4",
+    "homeCardCount": 6,
+    "bodyBackground": "rgb(0, 0, 0)",
+    "cardBackground": "rgb(0, 0, 0)",
+    "cardLabelColour": "rgb(255, 218, 61)",
+    "descriptionColour": "rgb(238, 238, 238)",
+    "iconBackground": "rgba(0, 0, 0, 0)",
+    "secondaryControls": "black or transparent",
+    "documentClientWidth": 1348,
+    "documentScrollWidth": 1348
+  },
+  "sourceBackup": {
+    "matchedNativeFiles": 3215,
+    "unexplainedDifferences": [],
+    "intentionalExceptions": [
+      ".openai/hosting.json",
+      "android/preview.keystore",
+      "public/releases/FINDR-0.14.1.apk"
+    ],
+    "androidRelease": "0.37.0 unchanged"
+  },
+  "limitations": [
+    "No physical handset test.",
+    "No battery measurement or battery-saving estimate.",
+    "No new full offline install test; existing asset integrity test passed."
+  ]
+}
