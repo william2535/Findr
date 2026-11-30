@@ -72,7 +72,7 @@ body[data-interface-motion='on'] .home-dashboard .motion-title{background-image:
 
 /* Stable, flat cards put the tool name and its purpose ahead of decoration. */
 .home-action-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.home-action-card{display:flex;align-items:flex-start;gap:14px;min-width:0;min-height:118px;padding:22px 20px;border:1px solid var(--home-border);border-radius:var(--home-radius);background:var(--home-surface);color:var(--home-text);text-decoration:none}
+.home-action-card{display:flex;align-items:flex-start;gap:14px;min-width:0;min-height:118px;padding:22px 20px;border:1px solid #ffffff;border-radius:var(--home-radius);background:var(--home-surface);color:var(--home-text);text-decoration:none}
 .home-action-icon{display:grid;place-items:center;flex:none;width:36px;height:36px;border:1px solid var(--home-border);border-radius:9px;color:var(--accent);background:transparent}
 .home-action-icon>svg{width:21px;height:21px}
 .home-action-copy{display:flex;flex-direction:column;min-width:0;gap:7px;padding-top:1px}
@@ -197,7 +197,7 @@ body[data-interface-motion='on'] .home-dashboard .motion-title{background-image:
  .home-toolbox-body,.home-utilities{padding:16px}
 }
 @media(hover:hover) and (pointer:fine){
- .home-action-card:hover{border-color:var(--accent);background:var(--home-surface-raised)}
+ .home-action-card:hover{border-color:#ffffff;background:var(--home-surface-raised)}
  .home-view-options button:not([aria-pressed=true]):hover{background:var(--home-surface-raised);color:var(--home-text)}
  .home-dashboard .home-quick-links>.secondary:hover{border-color:var(--accent);background:var(--home-surface)}
  .home-library-links>a:hover,.home-workspace-note>a:hover{text-decoration:underline;text-underline-offset:4px;color:var(--accent)}
