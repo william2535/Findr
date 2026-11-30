@@ -1,0 +1,87 @@
+{
+  "version": "0.43.5",
+  "siteVersion": 102,
+  "sourceCommit": "7830c7975d213d4ac2c6f1835ccc65595dda5020",
+  "githubCodeCommit": "628bf0b24ac75ef286f94cdd305e2e4dd6a1dc50",
+  "verifiedAt": "2026-11-30T23:05:11.957Z",
+  "request": "Change only the six circled Home workspace card outer outlines to white.",
+  "changes": [
+    "White outer card border in home-view.css.",
+    "White hover border in home-view.css.",
+    "Scoped initial HTML style for the six cards, after the stylesheets, covering the observed older cached stylesheet.",
+    "Web version metadata and offline asset hashes refreshed."
+  ],
+  "liveBrowser": {
+    "url": "https://william2535.github.io/Findr/app/",
+    "environment": "Managed Chromium desktop; no new physical handset test.",
+    "renderedAppVersion": "0.43.5",
+    "footerVersion": "0.43.5",
+    "views": [
+      "detailed",
+      "grid"
+    ],
+    "cardNames": [
+      "Panel Pals",
+      "Panel Lab",
+      "Emulators",
+      "Menu maps",
+      "Panel downloads",
+      "Quizzes"
+    ],
+    "cardCount": 6,
+    "borderColour": "rgb(255, 255, 255)",
+    "backgroundColour": "rgb(0, 0, 0)",
+    "labelColour": "rgb(255, 218, 61)",
+    "initialStyle": "#home-dashboard .home-action-card{border-color:#ffffff}",
+    "restoredView": "detailed"
+  },
+  "verification": {
+    "nodeTests": {
+      "passed": 1,
+      "failed": 0,
+      "scope": "Existing exact offline asset hash test on final source."
+    },
+    "productionBuild": "passed",
+    "publicAssetGate": {
+      "passed": true,
+      "files": 1560
+    },
+    "offlineBuildHash": "61d27861b585",
+    "githubSourceFilesMatched": 3215,
+    "unexplainedSourceDifferences": []
+  },
+  "publication": {
+    "site": {
+      "status": "succeeded",
+      "id": "appgdep_6b0e00ca47dc819199095c8e4e29852d",
+      "versionId": "appgprj_6ae3125a4f808191a0a5ced2b71065ff~appgver_4cf5202930f48191917cb252935c5005",
+      "url": "https://findr-fault-finder.floodyyy21.chatgpt.site"
+    },
+    "githubPages": {
+      "status": "success",
+      "runId": 46532932932,
+      "url": "https://github.com/william2535/Findr/actions/runs/46532932932",
+      "headSha": "628bf0b24ac75ef286f94cdd305e2e4dd6a1dc50"
+    }
+  },
+  "cacheObservation": {
+    "initialPage": "Fresh 0.43.5 HTML footer with older 0.43.4 module text and gold card borders; an interrupted offline-install message was present.",
+    "normalUpdate": "Update app offered 0.43.5 and Reload FINDR, but the initial refreshed page retained old styling.",
+    "resolutionForRequestedChange": "Added a narrowly scoped white card border to initial HTML and republished; final live page renders white outlines in both modes and reports 0.43.5.",
+    "scopeLimit": "This visual change does not repair or claim to repair the underlying offline-install interruption."
+  },
+  "preserved": [
+    "Yellow labels and icons",
+    "Pure black card backgrounds",
+    "Card sizing and responsive layout",
+    "Small icon outlines",
+    "Other Home control and section outlines",
+    "Saved data and feature logic"
+  ],
+  "intentionalExportExceptions": [
+    ".openai/hosting.json",
+    "android/preview.keystore",
+    "public/releases/FINDR-0.14.1.apk"
+  ],
+  "androidRelease": "0.37.0 unchanged"
+}

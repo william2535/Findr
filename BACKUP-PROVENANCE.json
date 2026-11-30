@@ -1,13 +1,13 @@
 {
-  "webVersion": "0.43.4",
-  "siteVersion": 100,
+  "webVersion": "0.43.5",
+  "siteVersion": 102,
   "siteProjectId": "appgprj_6ae3125a4f808191a0a5ced2b71065ff",
-  "savedVersionId": "appgprj_6ae3125a4f808191a0a5ced2b71065ff~appgver_21968a2a70f48191b68acdbee06a1194",
-  "deploymentId": "appgdep_6b0dfd76c17481918d23200ae82dcb87",
+  "savedVersionId": "appgprj_6ae3125a4f808191a0a5ced2b71065ff~appgver_4cf5202930f48191917cb252935c5005",
+  "deploymentId": "appgdep_6b0e00ca47dc819199095c8e4e29852d",
   "deploymentStatus": "succeeded",
-  "deploymentUpdatedAt": "2026-11-30T22:49:42.558191+00:00",
+  "deploymentUpdatedAt": "2026-11-30T23:03:54.489367+00:00",
   "liveUrl": "https://findr-fault-finder.floodyyy21.chatgpt.site",
-  "sourceCommit": "b1f7e372b1e5fd7b8b9ab5b007997f2d8cd7aaf9",
+  "sourceCommit": "7830c7975d213d4ac2c6f1835ccc65595dda5020",
   "sourceRepository": "Sites project source repository",
   "githubRepository": "https://github.com/william2535/Findr",
   "githubBranch": "main",
@@ -29,48 +29,48 @@
     "recoveryArchive": "WORKSPACE-RECOVERY/original-workspace-files.zip"
   },
   "checks": {
-    "scope": "Home cards and controls use pure black fills or transparency, thin outlines, yellow primary labels/icons and white supporting copy. Shared navigation uses black backgrounds and yellow labels. Existing layout, routes and device-specific skins are retained.",
+    "scope": "Only the six Home workspace card outer borders and hover borders change to white. A small initial HTML style preserves that requested outline when an older external stylesheet is cached. Black card fills, yellow labels/icons, layout and feature logic remain unchanged.",
     "nodeRegression": {
       "tests": 1,
       "passed": 1,
       "failed": 0,
-      "scope": "Existing offline asset-manifest integrity test."
+      "scope": "Existing offline asset-manifest integrity test after the final HTML change."
     },
     "productionBuild": "passed",
     "publicAssetGate": "passed",
     "publicFiles": 1560,
-    "offlineBuildHash": "cf1a98747f65",
-    "browserEvidence": "BACKUP-VERIFICATION/0.43.4-oled-outlines.json",
-    "browser": "Managed Chromium preview: desktop plus 390px embedded phone viewport, Detailed and Compact views, Toolbox disclosure and computed surface/text colours.",
+    "offlineBuildHash": "61d27861b585",
+    "browserEvidence": "BACKUP-VERIFICATION/0.43.5-white-card-outlines.json",
+    "browser": "Live GitHub Pages checked in managed Chromium in Detailed and Compact grid views; all six card borders compute to rgb(255,255,255).",
     "physicalPhone": false,
-    "offlineBrowser": "No new full offline-download exercise. Exact asset hash integrity passed after the final CSS changes.",
-    "nativeBuild": "No new APK/AAB or Play rollout; Android 0.37.0 preserved.",
+    "offlineBrowser": "A pre-existing interrupted offline installation and mixed cached release were observed. The final live page and module version render 0.43.5 and the requested borders render white. No claim of repairing the underlying offline installer; full offline installation was not verified.",
+    "nativeBuild": "No APK/AAB update or Play rollout; Android 0.37.0 retained.",
     "githubSourceVerification": {
       "matchedFiles": 3215,
       "unexplainedDifferences": 0
     },
-    "liveBrowser": "GitHub Pages rendered web 0.43.4, all six Home destinations, black cards, transparent icon wells, yellow labels and white descriptions. All Home secondary controls are black or transparent. No desktop document overflow."
+    "liveBrowser": "Web 0.43.5 verified with six white card outlines, pure black card backgrounds, yellow labels and both density modes."
   },
   "secretReview": {
-    "scope": "Eight changed CSS/release metadata files reviewed; no credentials added. Existing export exclusions retained.",
+    "scope": "Six changed CSS/HTML/release metadata files reviewed; no credentials added. Existing export exclusions retained.",
     "limitations": "Narrow changed-file review."
   },
-  "preparedAt": "2026-11-30T22:51:07.324Z",
+  "preparedAt": "2026-11-30T23:05:11.957Z",
   "deploymentArchive": {
-    "sha256": "3f5f57d49252f03d85cd8a5d3a8e5da0045f6a5bff18151d86813351676cf9f2",
+    "sha256": "97bd61e2fde1f86a2ecf0c933151e5aadef22e1e4f986a51c96e0ace6d2f98ae",
     "bytes": 169400320,
     "fileCount": 1666,
     "note": "Server-returned normalized saved archive metadata."
   },
   "previousPublishedRelease": {
-    "webVersion": "0.43.3",
-    "siteVersion": 99,
-    "savedVersionId": "appgprj_6ae3125a4f808191a0a5ced2b71065ff~appgver_47a16b8851a48191b186cea578bae22a",
-    "deploymentId": "appgdep_6b0df9190d1c81919679f829d8c172ac",
-    "sourceCommit": "6ab294f40c66c10d29cc2ac71f702c70b68a70a2",
-    "githubBackupCommit": "e05d8ebace59d74c019b78dbf79b38ef54bae316"
+    "webVersion": "0.43.4",
+    "siteVersion": 100,
+    "savedVersionId": "appgprj_6ae3125a4f808191a0a5ced2b71065ff~appgver_21968a2a70f48191b68acdbee06a1194",
+    "deploymentId": "appgdep_6b0dfd76c17481918d23200ae82dcb87",
+    "sourceCommit": "b1f7e372b1e5fd7b8b9ab5b007997f2d8cd7aaf9",
+    "githubBackupCommit": "b1ff5c4d720833a2832f464670f604fd8bd9283c"
   },
-  "publicationNote": "Site 100 and GitHub Pages publication succeeded. Live web 0.43.4 shows the black outlined Home cards, yellow primary labels and white supporting copy.",
+  "publicationNote": "Site 102 and GitHub Pages publication succeeded. The live web 0.43.5 shows all six requested outer card outlines in white in Detailed and Compact grid views.",
   "additionalRetainedArtifacts": [
     {
       "path": "public/releases/FINDR-0.37.0.apk",
@@ -117,6 +117,17 @@
       "sourceCommit": "b1f7e372b1e5fd7b8b9ab5b007997f2d8cd7aaf9",
       "backupCommit": "f2263f521843887e5937858c3155261aa2367bd8",
       "status": "Published web 0.43.4 / Site 100: black outlined Home surfaces, yellow primary labels and white descriptions. A later metadata-only commit records publication."
+    },
+    {
+      "sourceCommit": "fffa410d9aca84ce43936439ebb9041ccc3b4ae0",
+      "backupCommit": "4ad63c829785589e000fb9b1d171602c3b24b638",
+      "status": "Initial web 0.43.5 / Site 101 publication. Superseded in the same release after the browser continued to use an older cached stylesheet.",
+      "workflowRunId": 46531925936
+    },
+    {
+      "sourceCommit": "7830c7975d213d4ac2c6f1835ccc65595dda5020",
+      "backupCommit": "628bf0b24ac75ef286f94cdd305e2e4dd6a1dc50",
+      "status": "Final web 0.43.5 / Site 102 publication. White outlines also included in the initial HTML styling; both live density views verified. Later metadata-only commit records publication."
     }
   ],
   "toolboxPack": {
@@ -132,6 +143,18 @@
     "appUrl": "https://william2535.github.io/Findr/app/",
     "status": "published_and_verified",
     "workflow": ".github/workflows/deploy-pages.yml",
+    "deployedCommit": "628bf0b24ac75ef286f94cdd305e2e4dd6a1dc50",
+    "workflowRunId": 46532932932,
+    "workflowConclusion": "success",
+    "workflowUrl": "https://github.com/william2535/Findr/actions/runs/46532932932",
+    "workflowUpdatedAt": "2026-11-30T23:03:27Z",
+    "browserSmoke": "BACKUP-VERIFICATION/0.43.5-white-card-outlines.json"
+  },
+  "previousGithubPages": {
+    "url": "https://william2535.github.io/Findr/",
+    "appUrl": "https://william2535.github.io/Findr/app/",
+    "status": "published_and_verified",
+    "workflow": ".github/workflows/deploy-pages.yml",
     "deployedCommit": "f2263f521843887e5937858c3155261aa2367bd8",
     "workflowRunId": 46530781746,
     "workflowConclusion": "success",
@@ -139,20 +162,8 @@
     "workflowUpdatedAt": "2026-11-30T22:49:36Z",
     "browserSmoke": "BACKUP-VERIFICATION/0.43.4-oled-outlines.json"
   },
-  "previousGithubPages": {
-    "url": "https://william2535.github.io/Findr/",
-    "appUrl": "https://william2535.github.io/Findr/app/",
-    "status": "published_and_verified",
-    "workflow": ".github/workflows/deploy-pages.yml",
-    "deployedCommit": "36addb67ef71e5b25015c115171d3bd4aab97dd4",
-    "workflowRunId": 46527773152,
-    "workflowConclusion": "success",
-    "workflowUrl": "https://github.com/william2535/Findr/actions/runs/46527773152",
-    "workflowUpdatedAt": "2026-11-30T22:31:01Z",
-    "browserSmoke": "BACKUP-VERIFICATION/0.43.3-oled-black.json"
-  },
   "previousChecks": {
-    "scope": "Restore the pure black app background through one CSS token; retain the 0.43.2 layout, cards, typography, navigation, animations and functionality.",
+    "scope": "Home cards and controls use pure black fills or transparency, thin outlines, yellow primary labels/icons and white supporting copy. Shared navigation uses black backgrounds and yellow labels. Existing layout, routes and device-specific skins are retained.",
     "nodeRegression": {
       "tests": 1,
       "passed": 1,
@@ -162,25 +173,26 @@
     "productionBuild": "passed",
     "publicAssetGate": "passed",
     "publicFiles": 1560,
-    "offlineBuildHash": "b1a1f51e9bca",
-    "browserEvidence": "BACKUP-VERIFICATION/0.43.3-oled-black.json",
-    "browser": "Managed Chromium preview: computed body background rgb(0,0,0), transparent header, refreshed Home with all six feature destinations.",
+    "offlineBuildHash": "cf1a98747f65",
+    "browserEvidence": "BACKUP-VERIFICATION/0.43.4-oled-outlines.json",
+    "browser": "Managed Chromium preview: desktop plus 390px embedded phone viewport, Detailed and Compact views, Toolbox disclosure and computed surface/text colours.",
     "physicalPhone": false,
-    "nativeBuild": "No new APK/AAB or Play rollout; Android0.37.0 preserved.",
+    "offlineBrowser": "No new full offline-download exercise. Exact asset hash integrity passed after the final CSS changes.",
+    "nativeBuild": "No new APK/AAB or Play rollout; Android 0.37.0 preserved.",
     "githubSourceVerification": {
-      "matched": 3215,
-      "unexplainedDifferences": []
+      "matchedFiles": 3215,
+      "unexplainedDifferences": 0
     },
-    "liveBrowser": "Pure black background and version0.43.3 verified; full Home rendered after one refresh following an initial loading delay."
+    "liveBrowser": "GitHub Pages rendered web 0.43.4, all six Home destinations, black cards, transparent icon wells, yellow labels and white descriptions. All Home secondary controls are black or transparent. No desktop document overflow."
   },
   "sourceComparison": {
     "matchedFiles": 3215,
-    "nativeSourceCommit": "b1f7e372b1e5fd7b8b9ab5b007997f2d8cd7aaf9",
+    "nativeSourceCommit": "7830c7975d213d4ac2c6f1835ccc65595dda5020",
     "intentionalExceptions": [
       ".openai/hosting.json",
       "android/preview.keystore",
       "public/releases/FINDR-0.14.1.apk"
     ],
-    "githubOnlyDocumentationAndRetainedArtifacts": "Preserved; source backup is based on GitHub main e05d8ebace59d74c019b78dbf79b38ef54bae316."
+    "githubOnlyDocumentationAndRetainedArtifacts": "Preserved from GitHub main b1ff5c4d720833a2832f464670f604fd8bd9283c through the source publication commits."
   }
 }
