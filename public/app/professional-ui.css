@@ -78,6 +78,32 @@ main { padding-top: 40px; }
 }
 .fess-subject-filter select, .menu-search-row input, .menu-filter-label select,
 .menu-examples .secondary { background: transparent; }
+/* OLED workspace surfaces: mirrored in the HTML while offline stylesheets update. */
+.helper-empty, .helper-card, .helper-choice, .helper-scope, .helper-document-list,
+.helper-download-summary, .helper-settings .helper-customise, .helper-fault-entry,
+.helper-fault-details, .helper-fault-question, .helper-fault-result,
+.helper-fault-observations, .helper-fault-history, .helper-terminal, .helper-sources,
+.pl-matrix-wrap, .pl-output-editor, .pl-challenge-brief, .pl-clock,
+.pl-challenge-card, .pl-lesson, .pll-manuals, .pll-current-step,
+.pll-test-controls, .pll-map-panel, .lfl-modes, .lfl-sources, .lfl-create,
+.lfl-panel, .lfl-review-row, .lfl-map-groups > article, .lfl-device-cards > article,
+.lfl-section-cards > article, .lfl-test-list > article, .lfl-coverage,
+.lfl-comparisons article, .emulator-other-tools {
+  background: transparent;
+  border: .5px solid rgba(255, 255, 255, .24);
+  box-shadow: none;
+}
+.helper-card[data-helper-colour] { border-top: 3px solid var(--helper-accent, #ffda3d); }
+.helper-card-main:hover, .helper-choice:hover, .helper-choice:focus-visible,
+.emulator-other-tools .secondary { background: transparent; }
+.helper-document { background: transparent; border-bottom: .5px solid rgba(255, 255, 255, .24); }
+.helper-setup :is(input:not([type=checkbox]):not([type=radio]), select),
+.helper-fields input:not([type=checkbox]):not([type=radio]),
+.helper-settings #helper-rename, .helper-composer textarea,
+.panel-lab :is(input:not([type=checkbox]), select, textarea) {
+  background-color: transparent;
+}
+/* End OLED workspace surfaces. */
 .panel-info { padding: 18px; }
 .panel-info h3 { font-size: 18px; line-height: 1.35; font-weight: 650; letter-spacing: -.02em; }
 .panel-info small { font-size: 13px; line-height: 1.5; }
