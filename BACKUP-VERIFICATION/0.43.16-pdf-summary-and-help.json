@@ -1,0 +1,69 @@
+{
+  "webVersion": "0.43.16",
+  "sourceCommit": "a52ac017a3c9fe47160ec06c886400c735b5edeb",
+  "deployment": {
+    "runId": 46735561913,
+    "conclusion": "success",
+    "url": "https://github.com/william2535/Findr/actions/runs/46735561913"
+  },
+  "verifiedAt": "2026-12-01T20:21:05.524715+00:00",
+  "pageUrl": "https://william2535.github.io/Findr/app/#downloads/all",
+  "browser": "Managed Chromium desktop",
+  "physicalDevice": false,
+  "footerVersion": "FINDR / 0.43.16",
+  "pdfSummary": {
+    "text": "0\nPDFs saved\n0 MB\nOn this device",
+    "background": "rgba(0, 0, 0, 0)",
+    "backgroundImage": "none",
+    "border": "1px solid rgba(255, 255, 255, 0.24)",
+    "sourceBorderWidth": "0.5px",
+    "boxShadow": "none",
+    "ancestors": [
+      {
+        "tag": "DIV",
+        "class": "section-head motion-watch motion-rail motion-visible",
+        "background": "rgba(0, 0, 0, 0)",
+        "backgroundImage": "none"
+      },
+      {
+        "tag": "SECTION",
+        "class": "manual-library",
+        "background": "rgba(0, 0, 0, 0)",
+        "backgroundImage": "none"
+      },
+      {
+        "tag": "MAIN",
+        "class": "",
+        "background": "rgba(0, 0, 0, 0)",
+        "backgroundImage": "none"
+      }
+    ]
+  },
+  "helpButton": {
+    "text": "?",
+    "color": "rgb(0, 0, 0)",
+    "background": "rgb(255, 218, 61)",
+    "borderColor": "rgb(255, 218, 61)",
+    "borderRadius": "50%",
+    "width": 44,
+    "height": 44
+  },
+  "horizontalOverflow": false,
+  "releaseChecks": {
+    "nodeTestsPassed": 6,
+    "nodeTestsFailed": 0,
+    "testFiles": [
+      "tests/offline-manifest.test.mjs",
+      "tests/github-pages-package.test.mjs"
+    ],
+    "pagesPackaging": "passed",
+    "sourceOfflineBuild": "55380d7dccee",
+    "pagesOfflineBuild": "cd38231a79fe",
+    "precacheAssets": 1471
+  },
+  "limitations": [
+    "Verified in the managed desktop browser; physical iPhone and a complete cold offline installation were not tested.",
+    "An initial preview remained at the loading message; one reload recovered the page before the successful observations recorded here.",
+    "The help dialog handler is unchanged; opening and closing it was verified in release 0.43.15, not retested for this colour-only update."
+  ]
+}
