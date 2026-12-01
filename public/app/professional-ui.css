@@ -67,18 +67,24 @@ body { font-size: 16px; line-height: 1.6; background: var(--bg); }
 #home-dashboard .home-action-card > .home-action-copy { grid-area: copy; align-self: center; }
 #home-dashboard .home-action-card > .home-action-open {
   grid-area: open;
+  display: grid;
+  place-items: center;
   justify-self: start;
   align-self: start;
-  padding: 1px 4px;
-  border: 2px solid var(--accent);
-  border-radius: 4px;
-  background: transparent;
-  color: var(--accent);
-  font-size: 10px;
-  line-height: 13px;
-  font-weight: 750;
-  white-space: nowrap;
+  flex: none;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #000;
   pointer-events: none;
+}
+#home-dashboard .home-action-card > .home-action-open svg {
+  display: block;
+  width: 15px;
+  height: 15px;
 }
 @media (max-width: 600px) {
   #home-dashboard .home-action-card {

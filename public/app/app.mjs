@@ -32,7 +32,7 @@ import {createWiringController} from './wiring-ui.mjs';
 import {createWiringPackController} from './wiring-packs.mjs';
 import {helpBar,panelHintContext} from './onsite.mjs';
 import * as db from './db.mjs';
-import {APP_VERSION, RELEASE_URL, isNewerRelease} from './version.mjs?findr_release=0.43.25';
+import {APP_VERSION, RELEASE_URL, isNewerRelease} from './version.mjs?findr_release=0.43.26';
 import {apiAddressing} from './deployment.mjs';
 import {checkForAppUpdate, describeAppLaunchError} from './app-update.mjs';
 import {createPracticeController} from './practice.mjs';
@@ -176,7 +176,7 @@ function renderHome(){
   <section class="home-workspace" aria-labelledby="home-workspace-title">
   <div class="home-section-head home-workspace-heading"><h2 id="home-workspace-title">Your workspace</h2><p>Tools for the next call-out.</p></div>
   <div class="home-controls"><details id="home-toolbox" class="home-toolbox home-toolbox-secret"><summary aria-label="Toolbox" title="Toolbox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6V4h8v2M3 10h18M9 10v3h6v-3"/><rect x="3" y="6" width="18" height="14" rx="2"/></svg><span class="home-toolbox-label">Toolbox</span></summary><div class="home-toolbox-body">${renderHomeToolbox()}</div></details></div>
-    <div class="home-action-grid">${shortcuts.map(([route,symbol,title,description])=>`<a class="home-action-card" href="#${route}"><span class="home-action-icon">${icon(symbol)}</span><span class="home-action-copy"><strong>${title}</strong><span>${description}</span></span><span class="home-action-open" aria-hidden="true">Open</span></a>`).join('')}</div>
+    <div class="home-action-grid">${shortcuts.map(([route,symbol,title,description])=>`<a class="home-action-card" href="#${route}"><span class="home-action-icon">${icon(symbol)}</span><span class="home-action-copy"><strong>${title}</strong><span>${description}</span></span><span class="home-action-open" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span></a>`).join('')}</div>
     <div class="home-workspace-note"><span>A pal for each panel. A fresh chat for each job.</span><a href="#helpers/new">Make a pal</a></div>
   </section>
   <section class="home-library" aria-labelledby="home-library-title">

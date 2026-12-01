@@ -83,6 +83,18 @@ try {
     assert.equal(await page.locator('[data-home-layout],.home-view-options,.home-view-bar').count(),0);
     assert.equal(await page.locator('.home-action-card').count(),6);
     assert.equal(await page.locator('.home-action-copy>span:visible').count(),6);
+    assert.equal(await page.locator('.home-action-open svg').count(),6,'Every card has the circular navigation chevron');
+    const cues = await page.locator('.home-action-open').evaluateAll(nodes => nodes.map(node => ({
+      text:node.textContent.trim(),
+      width:node.getBoundingClientRect().width,
+      height:node.getBoundingClientRect().height,
+      borderRadius:getComputedStyle(node).borderRadius,
+      background:getComputedStyle(node).backgroundColor,
+      icon:getComputedStyle(node.querySelector('svg')).color,
+      pointerEvents:getComputedStyle(node).pointerEvents
+    })));
+    assert.ok(cues.every(c=>c.text===''&&c.width===28&&c.height===28&&c.borderRadius==='50%'&&c.background==='rgb(255, 204, 0)'&&c.icon==='rgb(0, 0, 0)'&&c.pointerEvents==='none'),
+      'Small brand-yellow chevrons have black arrows and leave the full card clickable');
     const toolbox = await page.locator('#home-toolbox>summary').boundingBox();
     assert.ok(toolbox.width>=44 && toolbox.height>=44);
     await page.locator('#home-toolbox>summary').click();
