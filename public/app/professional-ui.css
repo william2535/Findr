@@ -441,3 +441,14 @@ footer > span { flex: none; }
 @media (prefers-reduced-motion: no-preference) {
   .library-chevron { transition: transform .18s ease; }
 }
+
+/* Transparent emulator chooser cards: let the ambient gold motes remain visible.
+   Keep the existing borders, panel photos, keypad faces and yellow actions. */
+.emulator-landing .emulator-profile-card,
+.emulator-landing .emulator-profile-card:hover,
+.emulator-landing .emulator-profile-card .practice-profile-body,
+.emulator-landing .emulator-profile-card .practice-profile-visual,
+.emulator-landing .emulator-profile-card[class*="practice-tone-"] .practice-profile-visual {
+  background: transparent;
+  background-image: none;
+}
