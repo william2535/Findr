@@ -452,3 +452,30 @@ footer > span { flex: none; }
   background: transparent;
   background-image: none;
 }
+
+/* Clear picture-library cards, image bays and saved-pack previews.
+   The real product photographs and wiring sheets keep their original pixels. */
+:is(.panel-card, .device-card, .pack, .wiring-brand-card, .wiring-family-card),
+:is(.panel-card, .device-card, .pack, .wiring-brand-card, .wiring-family-card):is(:hover, :focus-within),
+:is(.panel-card, .device-card, .pack) :is(.panel-image, .device-image, .panel-info, .pack-photos, .pack-body),
+:is(.panel-detail, .device-detail) .field-photo,
+.home-dashboard .home-pack-card,
+.home-dashboard .home-pack-card:hover,
+.home-dashboard .home-pack-card img,
+:is(.wiring-brand-card, .wiring-family-card) .wiring-pack-preview {
+  background: transparent !important;
+  background-image: none !important;
+  box-shadow: none;
+}
+/* Drop the tinted overlay behind wiring-pack previews while keeping the
+   illustrated manual pages legible. */
+:is(.wiring-brand-card, .wiring-family-card) .wiring-pack-preview::before {
+  background: transparent !important;
+  opacity: 0;
+}
+/* Brand headings remain visible against the genuine OLED-black backdrop. */
+.wiring-brand-card .wiring-brand-strip {
+  background: transparent !important;
+  color: var(--pack-accent);
+  border-bottom: 1px solid currentColor;
+}
