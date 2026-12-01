@@ -1,0 +1,54 @@
+{
+  "webVersion": "0.43.13",
+  "sourceCommit": "8f425b3b3ac9662c9a1f01f243d706798a679e96",
+  "deployment": {
+    "runId": 46729019509,
+    "conclusion": "success",
+    "url": "https://github.com/william2535/Findr/actions/runs/46729019509"
+  },
+  "verifiedAt": "2026-12-01T19:43:25.096329+00:00",
+  "browser": "Managed Chromium desktop",
+  "physicalDevice": false,
+  "home": {
+    "url": "https://william2535.github.io/Findr/app/#home",
+    "footerVersion": "0.43.13",
+    "viewportWidth": 1348,
+    "contentWidth": 1348,
+    "horizontalOverflow": false,
+    "statusBarRulesStillPresent": true
+  },
+  "animation": {
+    "active": true,
+    "observedMotes": 18,
+    "observedTrails": 2,
+    "background": "rgba(0, 0, 0, 0)",
+    "zIndex": -1,
+    "pointerEvents": "none",
+    "visualCheck": "Small gold motes visible in clear central space above and around workspace cards, as well as the outer edges. Existing subtle glow and fine edge trails retained."
+  },
+  "configuredDensity": {
+    "phoneMotes": 10,
+    "tabletMotes": 14,
+    "desktopMotes": 18,
+    "phoneTrails": 1,
+    "largerScreenTrails": 2,
+    "interiorEligibleSlots": "two thirds on all widths"
+  },
+  "sourceReview": "Independent final diff review passed: shared responsive density helper, mobile central/card placement, foreground and opaque surface rejection at spawn, and existing frame/lifecycle limits preserved.",
+  "nodeChecks": {
+    "passed": 17,
+    "failed": 0,
+    "files": [
+      "tests/ambient-sparks.test.mjs",
+      "tests/offline-manifest.test.mjs",
+      "tests/github-pages-package.test.mjs"
+    ],
+    "mobilePlacement": "390px fixture confirms both central and edge motes. Foreground text, controls, editable areas, opaque cards and obstacles crossed by the upward path reject interior placement.",
+    "lifecycle": "Reduced-motion preference, typing pause, pagehide/pageshow, resize, a single frame chain, 30fps drawing and the four-million-pixel canvas limit passed."
+  },
+  "pagesPackaging": "passed",
+  "sourceOfflineBuild": "54931ab111a1",
+  "pagesOfflineBuild": "71fffba55aa4",
+  "precacheAssets": 1471,
+  "limits": "Physical iPhone was not available; mobile placement was tested with a 390px fixture and source review. Placement is checked at spawn, so scrolling can later move foreground content across a living faint particle. The managed browser showed an offline-setup-interrupted toast; a complete cold offline installation was not verified in this session."
+}
