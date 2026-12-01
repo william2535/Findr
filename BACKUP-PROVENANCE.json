@@ -55,7 +55,7 @@
     "scope": "Changed animation module, related tests and web release metadata reviewed; no credentials added. Existing export exclusions retained.",
     "limitations": "Narrow changed-file review."
   },
-  "preparedAt": "2026-11-30T23:34:36.577Z",
+  "preparedAt": "2026-12-01T18:18:28.716463+00:00",
   "deploymentArchive": {
     "sha256": "280bede67553b1fa56ea89937f4e248cdb682571a006ff377d7327796f829881",
     "bytes": 169400320,
@@ -70,7 +70,7 @@
     "sourceCommit": "0fe92389e0be73c1dea229692861be67e02b2052",
     "githubBackupCommit": "65951ff36a6494d4b2b3dfadd20103ce5c801fdb"
   },
-  "publicationNote": "Site 104 and GitHub Pages publication succeeded. Web 0.43.7 with the new gold ambient animation was verified on the live .github.io app.",
+  "publicationNote": "GitHub Pages 0.43.8 is prepared for publication. The separate ChatGPT Site remains the recorded Site 104 / web 0.43.7 deployment.",
   "additionalRetainedArtifacts": [
     {
       "path": "public/releases/FINDR-0.37.0.apk",
@@ -202,5 +202,27 @@
       "public/releases/FINDR-0.14.1.apk"
     ],
     "githubOnlyDocumentationAndRetainedArtifacts": "45 GitHub-only files preserved; current metadata update adds the 0.43.7 verification report."
+  },
+  "githubPagesRelease": {
+    "webVersion": "0.43.8",
+    "liveUrl": "https://william2535.github.io/Findr/app/",
+    "sourceBranch": "main",
+    "baseSourceCommit": "c2753d1ba01f969c8af4b4a9e9a803deb6a02930",
+    "status": "prepared",
+    "change": "Transparent manual cards, PDF icon backgrounds and secondary action fills; Home-matched 0.5px white outlines at 24% opacity; hover remains transparent.",
+    "checks": {
+      "nodeTestsPassed": 6,
+      "nodeTestsFailed": 0,
+      "testFiles": [
+        "tests/offline-manifest.test.mjs",
+        "tests/github-pages-package.test.mjs"
+      ],
+      "pagesPackaging": "passed",
+      "sourceOfflineBuild": "61ed8d12fb5a",
+      "pagesOfflineBuild": "d605b6cb6cbf",
+      "browserVerification": "Pending live verification. Local browser executable unavailable; cloud browser cannot connect to the local preview.",
+      "physicalDevice": false
+    },
+    "separateSite": "Top-level Site metadata retains the verified Site 104 / web 0.43.7 snapshot. This release targets GitHub Pages only."
   }
 }

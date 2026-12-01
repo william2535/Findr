@@ -58,8 +58,13 @@ main { padding-top: 40px; }
 .primary, .secondary { font-weight: 650; }
 .secondary { border-color: #61521d; }
 .secondary:hover { background: #000000; border-color: var(--accent); }
-.panel-card, .pack, .manual { border-color: var(--line); box-shadow: none; }
-.panel-card:hover, .pack:hover, .manual:hover { border-color: var(--accent); }
+.panel-card, .pack { border-color: var(--line); box-shadow: none; }
+.panel-card:hover, .pack:hover { border-color: var(--accent); }
+/* Match Home's fine white outlines while letting the OLED backdrop show through. */
+.manual { background: transparent; border: .5px solid rgba(255, 255, 255, .24); box-shadow: none; }
+.manual:hover { background: transparent; border-color: rgba(255, 255, 255, .24); }
+.manual .file-icon { background: transparent; border: .5px solid rgba(255, 255, 255, .24); }
+.manual .secondary { background: transparent; }
 .panel-info { padding: 18px; }
 .panel-info h3 { font-size: 18px; line-height: 1.35; font-weight: 650; letter-spacing: -.02em; }
 .panel-info small { font-size: 13px; line-height: 1.5; }
