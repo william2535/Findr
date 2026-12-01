@@ -70,7 +70,7 @@
     "sourceCommit": "0fe92389e0be73c1dea229692861be67e02b2052",
     "githubBackupCommit": "65951ff36a6494d4b2b3dfadd20103ce5c801fdb"
   },
-  "publicationNote": "GitHub Pages web 0.43.19 is prepared, including the browser cache-key fix for the picture-first library. Deployment and live verification are pending. Historical Site metadata is unchanged.",
+  "publicationNote": "GitHub Pages web 0.43.19 is published and verified. Picture packs open first, filter controls are compact and collapsed, and release-specific asset URLs refresh the changed UI for online sessions. The full editable source and current checksums are on main. Historical Site metadata is unchanged.",
   "additionalRetainedArtifacts": [
     {
       "path": "public/releases/FINDR-0.37.0.apk",
@@ -208,7 +208,7 @@
     "liveUrl": "https://william2535.github.io/Findr/app/",
     "sourceBranch": "main",
     "baseSourceCommit": "7e2410d61c5b6cb46ab057fef7d5c123f84fabc7",
-    "status": "prepared",
+    "status": "published_and_verified",
     "change": "Picture-first manual library with compact labelled filter disclosures. Use generated release URLs for changed entry/style/dependencies so online loads with incomplete offline installation refresh the new UI consistently.",
     "checks": {
       "syntax": [
@@ -229,12 +229,30 @@
       "pagesOfflineBuild": "4a73cca95ba1",
       "precacheAssets": 1471,
       "physicalDevice": false,
-      "browserVerification": "Pending published verification of versioned library assets.",
-      "releaseURLs": "Entry app.mjs and professional-ui.css plus imported devices.mjs and version.mjs carry the generated release query."
+      "browserVerification": "Live managed Chromium loaded web 0.43.19 and the revised UI. Bare #downloads opens panel picture packs; panel, device and archive filters start closed. Search, combined filter changes, collapsed active summaries and query-preserving Clear filters passed in all three views. Existing panel, device and wiring images loaded. Final page returned to unfiltered panel picture packs.",
+      "releaseURLs": "Entry app.mjs and professional-ui.css plus imported devices.mjs and version.mjs carry the generated release query.",
+      "browserViewport": {
+        "width": 1363,
+        "height": 936,
+        "kind": "managed desktop Chromium"
+      },
+      "mobileVerification": "Responsive stylesheet reviewed; no physical iPhone or mobile browser session was exercised.",
+      "offlineBrowser": "Existing offline setup was in progress. Complete offline installation and flight-mode browsing were not verified.",
+      "publicResources": {
+        "checked": 7,
+        "http200": 7,
+        "exactPackagedByteMatches": 7
+      }
     },
     "browserEvidence": "BACKUP-VERIFICATION/0.43.19-picture-first-library.json",
     "separateSite": "Top-level Site metadata retains the verified Site 104 / web 0.43.7 snapshot. This release targets GitHub Pages only.",
-    "backupRevision": "The commit containing this provenance and current SOURCE-FILES.sha256 records the GitHub Pages source."
+    "backupRevision": "The commit containing this provenance and current SOURCE-FILES.sha256 records the GitHub Pages source.",
+    "sourceCommit": "d4dfa6bc4e59f8370e0f126f7449e1e2d48026b4",
+    "deploymentRunId": 46744961803,
+    "deploymentUrl": "https://github.com/william2535/Findr/actions/runs/46744961803",
+    "deploymentStatus": "succeeded",
+    "deploymentCompletedAt": "2026-12-01T21:06:03Z",
+    "verifiedAt": "2026-12-01T21:10:42.488414+00:00"
   },
   "previousGithubPagesRelease": {
     "webVersion": "0.43.18",
