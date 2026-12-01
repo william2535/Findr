@@ -1,0 +1,53 @@
+{
+  "webVersion": "0.43.17",
+  "sourceCommit": "72b9cd04d9ee6b1e4b870515523cc4c43cdde7e2",
+  "deployment": {
+    "runId": 46737667520,
+    "conclusion": "success",
+    "url": "https://github.com/william2535/Findr/actions/runs/46737667520"
+  },
+  "verifiedAt": "2026-12-01T20:28:15.904263+00:00",
+  "pageUrl": "https://william2535.github.io/Findr/app/#downloads/all",
+  "browser": "Managed Chromium desktop",
+  "physicalDevice": false,
+  "footerVersion": "FINDR / 0.43.17",
+  "helpButton": {
+    "text": "?",
+    "accessibleLabel": "Install and help",
+    "touchWidth": 44,
+    "touchHeight": 44,
+    "borderLeftWidth": "5px",
+    "borderRightWidth": "5px",
+    "border": "5px solid rgba(0, 0, 0, 0)",
+    "background": "rgb(255, 218, 61)",
+    "backgroundClip": "padding-box",
+    "borderRadius": "50%",
+    "color": "rgb(0, 0, 0)",
+    "fontSize": "20px",
+    "fontWeight": "900",
+    "lineHeight": "20px",
+    "display": "grid",
+    "padding": "0px",
+    "visibleCircleDiameter": 34,
+    "visibleCircleMeasurement": "44px border-box minus two 5px transparent borders; fill clipped to padding-box.",
+    "visualReview": "Smaller circular yellow fill and centred heavier black question mark confirmed in a live screenshot.",
+    "interaction": "Click opens Take FINDR on site. Close returns to Manuals; dialog open attribute is absent."
+  },
+  "checks": {
+    "nodeTestsPassed": 6,
+    "nodeTestsFailed": 0,
+    "testFiles": [
+      "tests/offline-manifest.test.mjs",
+      "tests/github-pages-package.test.mjs"
+    ],
+    "pagesPackaging": "passed",
+    "sourceOfflineBuild": "5a5797f6aa53",
+    "pagesOfflineBuild": "07daa849d1e5",
+    "precacheAssets": 1471,
+    "independentSourceReview": "Passed: transparent-border clipping, cached inline override, touch target, focus outline and unchanged handler reviewed."
+  },
+  "limitations": [
+    "Verified in the managed desktop browser; physical iPhone and a complete cold offline installation were not tested.",
+    "Footer and inline help styling are 0.43.17. The previously cached app module displayed 0.43.16 in Help while offline installation progressed to 52%; the help handler itself was unchanged."
+  ]
+}
