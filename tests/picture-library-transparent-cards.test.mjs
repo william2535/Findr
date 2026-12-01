@@ -10,13 +10,13 @@ test('panel, device and pack cards have clear OLED backgrounds, including pictur
  for(const selector of ['.panel-card','.device-card','.pack','.panel-image','.device-image','.pack-photos','.panel-info','.pack-body','.field-photo']){
   assert.ok(pictureRules.includes(selector),`Missing transparent surface: ${selector}`);
  }
- assert.match(pictureRules,/background:\\s*transparent\\s*!important;/);
- assert.match(pictureRules,/background-image:\\s*none\\s*!important;/);
+ assert.match(pictureRules,/background:\s*transparent\s*!important;/);
+ assert.match(pictureRules,/background-image:\s*none\s*!important;/);
 });
 
 test('saved pack previews and wiring picture cards are transparent, labels remain legible',()=>{
  for(const selector of ['.home-dashboard .home-pack-card img','.wiring-brand-card','.wiring-family-card','.wiring-pack-preview::before','.wiring-brand-strip']){
   assert.ok(pictureRules.includes(selector),`Missing clear preview: ${selector}`);
  }
- assert.match(pictureRules,/color:\\s*var\\(--pack-accent\\)/);
+ assert.match(pictureRules,/color:\s*var\(--pack-accent\)/);
 });
