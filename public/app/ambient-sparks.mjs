@@ -44,7 +44,7 @@ export function createAmbientSparks({host=window,doc=document,random=Math.random
   const inset=8+random()*room;
   return slot%2===0?inset:width-inset;
  }
- function moteCount(){return width<600?10:width<1100?14:18;}
+ function moteCount(){return width<600?15:width<1100?19:23;}
  function openBackground(x,y){
   const hit=doc.elementFromPoint(x,y);
   if(!hit)return false;

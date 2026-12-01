@@ -21,7 +21,7 @@ function fixture({reduced=false,noContext=false}={}){
 test('portrait phone maintains a sparse decorative field across particle lifetimes',()=>{
  const f=fixture(),controller=f.create();assert.equal(f.canvas.appended,true);assert.equal(f.canvas['aria-hidden'],'true');assert.equal(f.canvas.width,780);assert.equal(f.canvas.height,1688);assert.equal(f.ctx.lineCap,'round');
  f.advance(300);assert.equal(f.canvas.dataset.active,'true');assert.equal(f.canvas.dataset.kind,'ambient');
- const motes=Number(f.canvas.dataset.motes),trails=Number(f.canvas.dataset.trails);assert.ok(motes>0&&motes<=10);assert.ok(trails>0&&trails<=2);
+ const motes=Number(f.canvas.dataset.motes),trails=Number(f.canvas.dataset.trails);assert.equal(motes,15);assert.ok(trails>0&&trails<=2);
  f.advance(15000);f.advance(1000);assert.equal(f.canvas.dataset.active,'true');assert.equal(Number(f.canvas.dataset.motes),motes);assert.equal(Number(f.canvas.dataset.trails),trails);assert.equal(f.frames.size,1);assert.equal(f.timers.size,0);
  const points=f.calls.filter(c=>['arc','move','line','radial','linear'].includes(c[0]));assert.ok(points.length>0);assert.ok(points.every(c=>c.slice(1).every(Number.isFinite)));controller.destroy();
 });
@@ -107,4 +107,13 @@ test('large displays keep the backing canvas within four million pixels',()=>{
 
 test('canvas unavailable is a harmless no-op rather than a startup failure',()=>{
  const f=fixture({noContext:true});assert.doesNotThrow(()=>f.create().destroy());assert.equal(f.canvas.appended,undefined);assert.equal(f.timers.size,0);
+});
+
+test('spark count stays at 15 on phones and increases proportionally on larger screens',()=>{
+ for(const [width,expected] of [[390,15],[768,19],[1366,23]]){
+  const f=fixture();f.host.innerWidth=width;
+  const controller=f.create();f.advance(300);
+  assert.equal(Number(f.canvas.dataset.motes),expected,`Unexpected mote count at ${width}px`);
+  controller.destroy();
+ }
 });
