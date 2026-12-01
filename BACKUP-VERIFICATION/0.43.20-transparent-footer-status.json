@@ -1,6 +1,6 @@
 {
   "webVersion": "0.43.20",
-  "status": "prepared",
+  "status": "published_and_verified",
   "preparedAt": "2026-12-01T21:15:53.217901+00:00",
   "scope": "Make the bottom offline/readiness status button transparent with a thin white outline, including interaction states. Preserve status content, readiness dot, focus and existing local-resource action.",
   "checks": {
@@ -13,10 +13,61 @@
     "sourceOfflineBuild": "865f8e9f129e",
     "pagesOfflineBuild": "d0da2c119f3c",
     "precacheAssets": 1471,
-    "browserVerification": "Pending published verification.",
-    "physicalDevice": false
+    "browserVerification": "Live Chromium loaded 0.43.20. Footer readiness button computed background rgba(0, 0, 0, 0), border rgba(255, 255, 255, 0.24) and box-shadow none. Clicking opened Local assistant / offline kit; closing restored focus and transparent appearance. Footer visually reviewed at the bottom of Home.",
+    "physicalDevice": false,
+    "publicResources": {
+      "checked": 4,
+      "http200": 4,
+      "exactPackagedByteMatches": 4
+    },
+    "mobileVerification": "Shared CSS applies to all viewports; no physical phone was exercised.",
+    "offlineBrowser": "Full offline installation was not exercised in this presentation-only change."
   },
   "baseSourceCommit": "9dda463c3f7e1c1a245b25e00f68e5d0f6efb9ef",
-  "liveUrl": "https://william2535.github.io/Findr/app/",
-  "nativeBuild": "No Android package changes; APK 0.37.0 and Android version code 27 retained."
+  "liveUrl": "https://william2535.github.io/Findr/app/#home",
+  "nativeBuild": "No Android package changes; APK 0.37.0 and Android version code 27 retained.",
+  "sourceCommit": "894a327434c23a8799bf8e8af53f6df29ea14190",
+  "deploymentRunId": 46746980777,
+  "deploymentUrl": "https://github.com/william2535/Findr/actions/runs/46746980777",
+  "deploymentStatus": "succeeded",
+  "deploymentCompletedAt": "2026-12-01T21:16:57Z",
+  "verifiedAt": "2026-12-01T21:17:52.556008+00:00",
+  "computedStyle": {
+    "backgroundColor": "rgba(0, 0, 0, 0)",
+    "borderColor": "rgba(255, 255, 255, 0.24)",
+    "borderWidth": "1px",
+    "declaredBorderWidth": ".5px",
+    "boxShadow": "none",
+    "focusReturnedAfterDialog": true
+  },
+  "publicResourceVerification": [
+    {
+      "url": "https://william2535.github.io/Findr/app/",
+      "httpStatus": 200,
+      "bytes": 14059,
+      "sha256": "6f9283ca7c49c5ddeb7682426c4f91461e1eaa57692f661a9273e28b0fe4cc43",
+      "matchesPackagedBytes": true
+    },
+    {
+      "url": "https://william2535.github.io/Findr/app/professional-ui.css?findr_release=0.43.20",
+      "httpStatus": 200,
+      "bytes": 17386,
+      "sha256": "b72d33b7e0488103e672aac30801a64f2235e7069398c4638f87e511b961a191",
+      "matchesPackagedBytes": true
+    },
+    {
+      "url": "https://william2535.github.io/Findr/app/version.mjs?findr_release=0.43.20",
+      "httpStatus": 200,
+      "bytes": 723,
+      "sha256": "dfdb8d71df993a920e689a36d96370f38022345c5e09e584ca2574da7eae5dd1",
+      "matchesPackagedBytes": true
+    },
+    {
+      "url": "https://william2535.github.io/Findr/app-release.json",
+      "httpStatus": 200,
+      "bytes": 22,
+      "sha256": "99c3517cc2c75268561037cef954ac8fe6af6a0094b95ea85063c593acc28202",
+      "matchesPackagedBytes": true
+    }
+  ]
 }

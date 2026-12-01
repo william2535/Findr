@@ -70,7 +70,7 @@
     "sourceCommit": "0fe92389e0be73c1dea229692861be67e02b2052",
     "githubBackupCommit": "65951ff36a6494d4b2b3dfadd20103ce5c801fdb"
   },
-  "publicationNote": "GitHub Pages web 0.43.20 is prepared. Transparent footer readiness status replaces the solid fill; deployment and live verification are pending. Historical Site metadata is unchanged.",
+  "publicationNote": "GitHub Pages web 0.43.20 is published and verified. The bottom readiness status button has a transparent background and subtle outline, with its local-resource action and focus behaviour verified. Complete editable source and current checksums are on main. Historical Site metadata is unchanged.",
   "additionalRetainedArtifacts": [
     {
       "path": "public/releases/FINDR-0.37.0.apk",
@@ -208,7 +208,7 @@
     "liveUrl": "https://william2535.github.io/Findr/app/",
     "sourceBranch": "main",
     "baseSourceCommit": "9dda463c3f7e1c1a245b25e00f68e5d0f6efb9ef",
-    "status": "prepared",
+    "status": "published_and_verified",
     "change": "Make the bottom offline/readiness status button transparent with a thin white outline, including interaction states. Preserve status content, readiness dot, focus and existing local-resource action.",
     "checks": {
       "offlineManifestTest": {
@@ -220,12 +220,25 @@
       "sourceOfflineBuild": "865f8e9f129e",
       "pagesOfflineBuild": "d0da2c119f3c",
       "precacheAssets": 1471,
-      "browserVerification": "Pending published verification.",
-      "physicalDevice": false
+      "browserVerification": "Live Chromium loaded 0.43.20. Footer readiness button computed background rgba(0, 0, 0, 0), border rgba(255, 255, 255, 0.24) and box-shadow none. Clicking opened Local assistant / offline kit; closing restored focus and transparent appearance. Footer visually reviewed at the bottom of Home.",
+      "physicalDevice": false,
+      "publicResources": {
+        "checked": 4,
+        "http200": 4,
+        "exactPackagedByteMatches": 4
+      },
+      "mobileVerification": "Shared CSS applies to all viewports; no physical phone was exercised.",
+      "offlineBrowser": "Full offline installation was not exercised in this presentation-only change."
     },
     "browserEvidence": "BACKUP-VERIFICATION/0.43.20-transparent-footer-status.json",
     "separateSite": "Top-level Site metadata retains the historical Site 104 / web 0.43.7 snapshot. This release targets GitHub Pages only.",
-    "backupRevision": "The commit containing this provenance and current SOURCE-FILES.sha256 records the complete editable GitHub Pages source."
+    "backupRevision": "The commit containing this provenance and current SOURCE-FILES.sha256 records the complete editable GitHub Pages source.",
+    "sourceCommit": "894a327434c23a8799bf8e8af53f6df29ea14190",
+    "deploymentRunId": 46746980777,
+    "deploymentUrl": "https://github.com/william2535/Findr/actions/runs/46746980777",
+    "deploymentStatus": "succeeded",
+    "deploymentCompletedAt": "2026-12-01T21:16:57Z",
+    "verifiedAt": "2026-12-01T21:17:52.556008+00:00"
   },
   "previousGithubPagesRelease": {
     "webVersion": "0.43.19",
