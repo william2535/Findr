@@ -208,7 +208,7 @@
     "liveUrl": "https://william2535.github.io/Findr/app/",
     "sourceBranch": "main",
     "baseSourceCommit": "c2753d1ba01f969c8af4b4a9e9a803deb6a02930",
-    "status": "prepared",
+    "status": "preparing-cache-fallback",
     "change": "Transparent manual cards, PDF icon backgrounds and secondary action fills; Home-matched 0.5px white outlines at 24% opacity; hover remains transparent.",
     "checks": {
       "nodeTestsPassed": 6,
@@ -218,11 +218,16 @@
         "tests/github-pages-package.test.mjs"
       ],
       "pagesPackaging": "passed",
-      "sourceOfflineBuild": "61ed8d12fb5a",
-      "pagesOfflineBuild": "d605b6cb6cbf",
-      "browserVerification": "Pending live verification. Local browser executable unavailable; cloud browser cannot connect to the local preview.",
+      "sourceOfflineBuild": "013d89761cb7",
+      "browserVerification": "Initial live verification detected stale external CSS; recheck the inline fallback after publishing.",
       "physicalDevice": false
     },
-    "separateSite": "Top-level Site metadata retains the verified Site 104 / web 0.43.7 snapshot. This release targets GitHub Pages only."
+    "separateSite": "Top-level Site metadata retains the verified Site 104 / web 0.43.7 snapshot. This release targets GitHub Pages only.",
+    "initialDeployment": {
+      "sourceCommit": "fe9ebe6a32825592a4b4a5ff9b71f15f41b29a13",
+      "runId": 46713331608,
+      "conclusion": "success",
+      "observation": "Live footer updated to 0.43.8 while an older stylesheet remained active during offline installation. Added a critical inline style fallback, matching the existing Home workaround."
+    }
   }
 }
