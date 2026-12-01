@@ -1,6 +1,6 @@
 {
   "webVersion": "0.43.22",
-  "status": "prepared",
+  "status": "published_and_verified",
   "preparedAt": "2026-12-01T21:35:11.455022+00:00",
   "scope": "Add a small flat yellow Open tag with black text to all six Home workspace cards. Keep the existing card anchors, destinations, transparency and thin outlines. Responsive positioning preserves the Detailed and Compact views; decorative tags are not extra focus targets.",
   "checks": {
@@ -16,10 +16,82 @@
     "sourceOfflineBuild": "f4c5edcd9256",
     "pagesOfflineBuild": "de2a613eeddc",
     "precacheAssets": 1471,
-    "browserVerification": "Pending published verification.",
-    "physicalDevice": false
+    "browserVerification": "Live Chromium loaded 0.43.22. All six Home workspace cards show a small yellow Open tag with black text in Detailed and Compact views. Each tag measures approximately 40 by 18 CSS px. All six card backgrounds compute as fully transparent; descriptions remain hidden in Compact. Cards retain their existing hrefs and have no nested controls. Clicking the Panel Lab card opened its workspace. Returned to Home Detailed view.",
+    "physicalDevice": false,
+    "publicResources": {
+      "checked": 5,
+      "http200": 5,
+      "exactPackagedByteMatches": 5
+    },
+    "mobileVerification": "Responsive CSS reviewed at the existing 600px and 360px breakpoints; no physical phone or emulated narrow browser was exercised.",
+    "offlineBrowser": "Full offline installation was not exercised for this presentation-only change."
   },
   "baseSourceCommit": "603cd691ed1150e4afc9e10152e17ebf10750b32",
-  "liveUrl": "https://william2535.github.io/Findr/app/",
-  "nativeBuild": "No Android package changes; APK 0.37.0 and Android version code 27 retained."
+  "liveUrl": "https://william2535.github.io/Findr/app/#home",
+  "nativeBuild": "No Android package changes; APK 0.37.0 and Android version code 27 retained.",
+  "sourceCommit": "743a19265b74c5461f7b01dcab681591de0bfe98",
+  "deploymentRunId": 46750530215,
+  "deploymentUrl": "https://github.com/william2535/Findr/actions/runs/46750530215",
+  "deploymentStatus": "succeeded",
+  "deploymentCompletedAt": "2026-12-01T21:36:02Z",
+  "verifiedAt": "2026-12-01T21:38:00.293365+00:00",
+  "computedStyle": {
+    "tagCount": 6,
+    "tagLabel": "Open",
+    "tagWidthPx": 40.125,
+    "tagHeightPx": 18,
+    "tagBackgroundColor": "rgb(255, 218, 61)",
+    "tagTextColor": "rgb(17, 17, 17)",
+    "cardBackgroundColor": "rgba(0, 0, 0, 0)",
+    "viewsChecked": [
+      "detailed",
+      "grid"
+    ],
+    "nestedControlsPerCard": 0
+  },
+  "cardDestinations": {
+    "Panel Pals": "#helpers",
+    "Panel Lab": "#panel-lab",
+    "Emulators": "#emulator",
+    "Menu maps": "#menus",
+    "Panel downloads": "#panel-downloads",
+    "Quizzes": "#quizzes"
+  },
+  "publicResourceVerification": [
+    {
+      "url": "https://william2535.github.io/Findr/app/",
+      "httpStatus": 200,
+      "bytes": 14059,
+      "sha256": "464eeca9280125923ab65400008dcf7a3216ea0cb7fe9014bb21836ff948c28c",
+      "matchesPackagedBytes": true
+    },
+    {
+      "url": "https://william2535.github.io/Findr/app/app.mjs?findr_release=0.43.22",
+      "httpStatus": 200,
+      "bytes": 110144,
+      "sha256": "553f4b635aa662d5b4a933373362ad07bcd7f9f3f63165bff7322e89148ed2c1",
+      "matchesPackagedBytes": true
+    },
+    {
+      "url": "https://william2535.github.io/Findr/app/professional-ui.css?findr_release=0.43.22",
+      "httpStatus": 200,
+      "bytes": 21807,
+      "sha256": "cbf71a9fd6a1d8aaeefbd6fd49695434c192b316b968715eb691d46ba1334845",
+      "matchesPackagedBytes": true
+    },
+    {
+      "url": "https://william2535.github.io/Findr/app/version.mjs?findr_release=0.43.22",
+      "httpStatus": 200,
+      "bytes": 723,
+      "sha256": "51b7682faf578f4f561ca87b838fd02331234425319778448e30914781f29740",
+      "matchesPackagedBytes": true
+    },
+    {
+      "url": "https://william2535.github.io/Findr/app-release.json",
+      "httpStatus": 200,
+      "bytes": 22,
+      "sha256": "970ceb57b639f06a6c83053a9fcb519b66b7b4d9905ad2e942fc4556f4a38c3b",
+      "matchesPackagedBytes": true
+    }
+  ]
 }

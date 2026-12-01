@@ -70,7 +70,7 @@
     "sourceCommit": "0fe92389e0be73c1dea229692861be67e02b2052",
     "githubBackupCommit": "65951ff36a6494d4b2b3dfadd20103ce5c801fdb"
   },
-  "publicationNote": "GitHub Pages web 0.43.22 is prepared. Small yellow Open tags clarify that Home workspace cards are tappable while preserving transparent surfaces. Deployment and live verification are pending. Historical Site metadata is unchanged.",
+  "publicationNote": "GitHub Pages web 0.43.22 is published and verified. Small flat yellow Open tags clarify the six tappable Home workspace cards. Detailed and Compact views preserve fully transparent card backgrounds; card navigation was checked live. Complete editable source and current checksums are on main. Historical Site metadata is unchanged.",
   "additionalRetainedArtifacts": [
     {
       "path": "public/releases/FINDR-0.37.0.apk",
@@ -208,7 +208,7 @@
     "liveUrl": "https://william2535.github.io/Findr/app/",
     "sourceBranch": "main",
     "baseSourceCommit": "603cd691ed1150e4afc9e10152e17ebf10750b32",
-    "status": "prepared",
+    "status": "published_and_verified",
     "change": "Add a small flat yellow Open tag with black text to all six Home workspace cards. Keep the existing card anchors, destinations, transparency and thin outlines. Responsive positioning preserves the Detailed and Compact views; decorative tags are not extra focus targets.",
     "checks": {
       "syntax": [
@@ -223,12 +223,25 @@
       "sourceOfflineBuild": "f4c5edcd9256",
       "pagesOfflineBuild": "de2a613eeddc",
       "precacheAssets": 1471,
-      "browserVerification": "Pending published verification.",
-      "physicalDevice": false
+      "browserVerification": "Live Chromium loaded 0.43.22. All six Home workspace cards show a small yellow Open tag with black text in Detailed and Compact views. Each tag measures approximately 40 by 18 CSS px. All six card backgrounds compute as fully transparent; descriptions remain hidden in Compact. Cards retain their existing hrefs and have no nested controls. Clicking the Panel Lab card opened its workspace. Returned to Home Detailed view.",
+      "physicalDevice": false,
+      "publicResources": {
+        "checked": 5,
+        "http200": 5,
+        "exactPackagedByteMatches": 5
+      },
+      "mobileVerification": "Responsive CSS reviewed at the existing 600px and 360px breakpoints; no physical phone or emulated narrow browser was exercised.",
+      "offlineBrowser": "Full offline installation was not exercised for this presentation-only change."
     },
     "browserEvidence": "BACKUP-VERIFICATION/0.43.22-home-card-open-tags.json",
     "separateSite": "Top-level Site metadata retains the historical Site 104 / web 0.43.7 snapshot. This release targets GitHub Pages only.",
-    "backupRevision": "The commit containing this provenance and current SOURCE-FILES.sha256 records the complete editable GitHub Pages source."
+    "backupRevision": "The commit containing this provenance and current SOURCE-FILES.sha256 records the complete editable GitHub Pages source.",
+    "sourceCommit": "743a19265b74c5461f7b01dcab681591de0bfe98",
+    "deploymentRunId": 46750530215,
+    "deploymentUrl": "https://github.com/william2535/Findr/actions/runs/46750530215",
+    "deploymentStatus": "succeeded",
+    "deploymentCompletedAt": "2026-12-01T21:36:02Z",
+    "verifiedAt": "2026-12-01T21:38:00.293365+00:00"
   },
   "previousGithubPagesRelease": {
     "webVersion": "0.43.21",
