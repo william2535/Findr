@@ -1,6 +1,6 @@
 {
   "webVersion": "0.43.21",
-  "status": "prepared",
+  "status": "published_and_verified",
   "preparedAt": "2026-12-01T21:22:42.797040+00:00",
   "scope": "Give the Home Update app button a polished gold gradient, black label, soft edge highlight and restrained recurring sheen. Preserve existing update actions and state labels. Retain a static finish with reduced motion; pause when hidden and stop the sheen while updating.",
   "checks": {
@@ -14,10 +14,66 @@
     "sourceOfflineBuild": "f639305f941c",
     "pagesOfflineBuild": "12c2d2ba2007",
     "precacheAssets": 1471,
-    "browserVerification": "Pending published verification.",
-    "physicalDevice": false
+    "browserVerification": "Live Chromium loaded 0.43.21. Home Update app button visually shows the gold gradient, dark label and soft edge light. Computed height is 44px. The six-second sheen is running; its transform changed between observations. Keyboard navigation reached the button with a visible two-pixel focus outline. Footer status remains transparent.",
+    "physicalDevice": false,
+    "publicResources": {
+      "checked": 4,
+      "http200": 4,
+      "exactPackagedByteMatches": 4
+    },
+    "motionPreferences": "CSS reviewed: animated sheen is limited to no-preference, pauses while the page is hidden and is absent while disabled. Reduced-motion appearance retains the static gold gradient.",
+    "mobileVerification": "Shared responsive button keeps its existing wrapping container and no fixed width; no physical phone was exercised.",
+    "offlineBrowser": "Existing offline installation was progressing. Complete offline installation and the live update action were not exercised for this visual change; existing updater tests passed."
   },
   "baseSourceCommit": "5362b70563e5e967c04f65b2fa079456012b172f",
-  "liveUrl": "https://william2535.github.io/Findr/app/",
-  "nativeBuild": "No Android package changes; APK 0.37.0 and Android version code 27 retained."
+  "liveUrl": "https://william2535.github.io/Findr/app/#home",
+  "nativeBuild": "No Android package changes; APK 0.37.0 and Android version code 27 retained.",
+  "sourceCommit": "84903b17eefd1793e6e97475f8bdfc286c4fcdae",
+  "deploymentRunId": 46748208460,
+  "deploymentUrl": "https://github.com/william2535/Findr/actions/runs/46748208460",
+  "deploymentStatus": "succeeded",
+  "deploymentCompletedAt": "2026-12-01T21:23:49Z",
+  "verifiedAt": "2026-12-01T21:25:23.767409+00:00",
+  "computedStyle": {
+    "label": "Update app",
+    "heightPx": 44,
+    "widthPx": 110.234375,
+    "color": "rgb(25, 20, 3)",
+    "backgroundImage": "linear-gradient(160deg, rgb(255, 242, 163) 0%, rgb(255, 228, 97) 24%, rgb(255, 212, 50) 58%, rgb(237, 185, 30) 100%)",
+    "animationName": "findr-update-sheen",
+    "animationDuration": "6s",
+    "animationPlayState": "running",
+    "focusOutline": "rgb(255, 242, 163) solid 2px",
+    "footerBackgroundColor": "rgba(0, 0, 0, 0)"
+  },
+  "publicResourceVerification": [
+    {
+      "url": "https://william2535.github.io/Findr/app/",
+      "httpStatus": 200,
+      "bytes": 14059,
+      "sha256": "2b064cab6ecbb87e105ffa82d70a8003d7a062993d9ba972eeff3626a6edab5c",
+      "matchesPackagedBytes": true
+    },
+    {
+      "url": "https://william2535.github.io/Findr/app/professional-ui.css?findr_release=0.43.21",
+      "httpStatus": 200,
+      "bytes": 19819,
+      "sha256": "e03014d8bab12c72d32de5448b53a10aee730a340eb05ab2c4b5be9c90fa77cc",
+      "matchesPackagedBytes": true
+    },
+    {
+      "url": "https://william2535.github.io/Findr/app/version.mjs?findr_release=0.43.21",
+      "httpStatus": 200,
+      "bytes": 723,
+      "sha256": "6ca54565886c496e6ac49d5c3ba1bb2e5dd277f9f96f4155ea3ede969413cb13",
+      "matchesPackagedBytes": true
+    },
+    {
+      "url": "https://william2535.github.io/Findr/app-release.json",
+      "httpStatus": 200,
+      "bytes": 22,
+      "sha256": "e92024b8f1bbf69f9ed1e464898ff53424244fb11aad84020c900b840a07f65e",
+      "matchesPackagedBytes": true
+    }
+  ]
 }

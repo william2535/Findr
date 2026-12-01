@@ -70,7 +70,7 @@
     "sourceCommit": "0fe92389e0be73c1dea229692861be67e02b2052",
     "githubBackupCommit": "65951ff36a6494d4b2b3dfadd20103ce5c801fdb"
   },
-  "publicationNote": "GitHub Pages web 0.43.21 is prepared. The Home Update app button has a polished gold finish and gentle sheen. Deployment and live verification are pending. Historical Site metadata is unchanged.",
+  "publicationNote": "GitHub Pages web 0.43.21 is published and verified. The Home Update app button now has a polished gold finish, black text and restrained recurring sheen. Live appearance and keyboard focus were checked; nine existing update and offline-manifest tests passed. Complete editable source and current checksums are on main. Historical Site metadata is unchanged.",
   "additionalRetainedArtifacts": [
     {
       "path": "public/releases/FINDR-0.37.0.apk",
@@ -208,7 +208,7 @@
     "liveUrl": "https://william2535.github.io/Findr/app/",
     "sourceBranch": "main",
     "baseSourceCommit": "5362b70563e5e967c04f65b2fa079456012b172f",
-    "status": "prepared",
+    "status": "published_and_verified",
     "change": "Give the Home Update app button a polished gold gradient, black label, soft edge highlight and restrained recurring sheen. Preserve existing update actions and state labels. Retain a static finish with reduced motion; pause when hidden and stop the sheen while updating.",
     "checks": {
       "nodeTestsPassed": 9,
@@ -221,12 +221,26 @@
       "sourceOfflineBuild": "f639305f941c",
       "pagesOfflineBuild": "12c2d2ba2007",
       "precacheAssets": 1471,
-      "browserVerification": "Pending published verification.",
-      "physicalDevice": false
+      "browserVerification": "Live Chromium loaded 0.43.21. Home Update app button visually shows the gold gradient, dark label and soft edge light. Computed height is 44px. The six-second sheen is running; its transform changed between observations. Keyboard navigation reached the button with a visible two-pixel focus outline. Footer status remains transparent.",
+      "physicalDevice": false,
+      "publicResources": {
+        "checked": 4,
+        "http200": 4,
+        "exactPackagedByteMatches": 4
+      },
+      "motionPreferences": "CSS reviewed: animated sheen is limited to no-preference, pauses while the page is hidden and is absent while disabled. Reduced-motion appearance retains the static gold gradient.",
+      "mobileVerification": "Shared responsive button keeps its existing wrapping container and no fixed width; no physical phone was exercised.",
+      "offlineBrowser": "Existing offline installation was progressing. Complete offline installation and the live update action were not exercised for this visual change; existing updater tests passed."
     },
     "browserEvidence": "BACKUP-VERIFICATION/0.43.21-polished-update-button.json",
     "separateSite": "Top-level Site metadata retains the historical Site 104 / web 0.43.7 snapshot. This release targets GitHub Pages only.",
-    "backupRevision": "The commit containing this provenance and current SOURCE-FILES.sha256 records the complete editable GitHub Pages source."
+    "backupRevision": "The commit containing this provenance and current SOURCE-FILES.sha256 records the complete editable GitHub Pages source.",
+    "sourceCommit": "84903b17eefd1793e6e97475f8bdfc286c4fcdae",
+    "deploymentRunId": 46748208460,
+    "deploymentUrl": "https://github.com/william2535/Findr/actions/runs/46748208460",
+    "deploymentStatus": "succeeded",
+    "deploymentCompletedAt": "2026-12-01T21:23:49Z",
+    "verifiedAt": "2026-12-01T21:25:23.767409+00:00"
   },
   "previousGithubPagesRelease": {
     "webVersion": "0.43.20",
