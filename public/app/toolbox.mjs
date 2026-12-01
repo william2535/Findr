@@ -1,5 +1,7 @@
-import {createToolboxPackController} from './toolbox-pack.mjs';
+import {createToolboxPackController,BUNDLED_TOOLBOX_CATALOGUE} from './toolbox-pack.mjs';
 import {calculateToolbox,resistorBandOptions} from './toolbox-calculators.mjs';
+import {createExtraToolboxController} from './toolbox-extra.mjs';
+import {EXTRA_TOOLBOX_DEFINITIONS} from './toolbox-extra-calculators.mjs';
 
 const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const list=value=>Array.isArray(value)?value:[];
@@ -10,6 +12,21 @@ const toolRows=[
  ['resistor','resistor-colours','Resistor colour code','Read 4, 5 or 6 bands, including tolerance and temperature coefficient.','resistor'],
  ['resistance','conductor-resistance','Conductor resistance & R1 + R2','Estimate line and protective-conductor resistance for a cable run.','ohm'],
 ];
+const packIcons={'dc-ohms':'bolt',resistors:'resistor','cctv-storage':'camera',bandwidth:'network','poe-budget':'network','dc-load':'bolt'};
+const guideDescriptions={ohms:'The relationship between voltage, current and resistance.',resistors:'See how resistances combine in series and parallel.','dc-points':'Distinguish the supply voltage from the voltage at a device.','camera-path':'Follow the camera, switch and recorder path.','poe-budget':'Understand the switch total and individual port limits.',relay:'Identify COM, normally open and normally closed contacts.'};
+export const TOOLBOX_GROUPS=[
+ {id:'calculators',title:'Calculators',tools:[
+  ...toolRows.map(([slug,,title,description,icon])=>({href:'#toolbox/'+slug,title,description,icon})),
+  ...BUNDLED_TOOLBOX_CATALOGUE.tools.map(tool=>({...tool,icon:packIcons[tool.id]||'ohm'})),
+  ...EXTRA_TOOLBOX_DEFINITIONS.map(tool=>({...tool,href:'#toolbox/'+tool.slug})),
+ ]},
+ {id:'practice',title:'Practice tools',tools:[
+  {href:'#resistor-lab',title:'Resistor lab',description:'Find resistor combinations for a target, or build a series/parallel circuit.',icon:'resistor'},
+  {href:'#fess-mocks',title:'FESS quick mocks',description:'Short practice sets with feedback and an explanation for every question.',icon:'quiz'},
+ ]},
+ {id:'guides',title:'Quick picture guides',tools:BUNDLED_TOOLBOX_CATALOGUE.guides.map(guide=>({...guide,description:guideDescriptions[guide.id]||guide.description,icon:'book'}))},
+];
+export const TOOLBOX_COUNT=TOOLBOX_GROUPS.reduce((count,group)=>count+group.tools.length,0);
 const defaults={
  battery:{standbyCurrent:'',standbyCurrentUnit:'mA',alarmCurrent:'',alarmCurrentUnit:'mA',standbyHours:'24',alarmMinutes:'30',capacityFactor:'1',alarmCurrentMode:'total',selectedCapacity:'',maxCapacity:''},
  'voltage-drop':{supplyVoltage:'24',current:'',currentUnit:'A',lengthM:'',csaMm2:'1.5',temperatureC:'20',resistanceMode:'estimate',resistanceOhmPerKm:''},
@@ -22,8 +39,11 @@ const visibleMetrics={battery:['requiredAh','standbyAh','alarmAh','baseAh','capa
 const readable=value=>String(value??'').replace(/([a-z])([A-Z])/g,'$1 $2').replace(/_/g,' ').replace(/^./,c=>c.toUpperCase());
 const safeURL=value=>{try{const url=new URL(value);return url.protocol==='https:'&&!url.username&&!url.password?url.href:'';}catch{return '';}};
 function icon(type){
- const paths={battery:'<rect x="5" y="4" width="14" height="18" rx="3"/><path d="M9 4V2h6v2M9 10h6m-3-3v6M9 17h6"/>',bolt:'<path d="m14 2-9 12h6l-1 8 9-12h-6z"/>',resistor:'<path d="M1 12h4l2-5 3 10 4-10 3 10 2-5h4"/>',ohm:'<path d="M3 20h6v-3a7 7 0 1 1 6 0v3h6"/>'};
+ const paths={battery:'<rect x="5" y="4" width="14" height="18" rx="3"/><path d="M9 4V2h6v2M9 10h6m-3-3v6M9 17h6"/>',bolt:'<path d="m14 2-9 12h6l-1 8 9-12h-6z"/>',resistor:'<path d="M1 12h4l2-5 3 10 4-10 3 10 2-5h4"/>',ohm:'<path d="M3 20h6v-3a7 7 0 1 1 6 0v3h6"/>',camera:'<rect x="3" y="6" width="18" height="14" rx="2"/><circle cx="12" cy="13" r="4"/><path d="M8 6l1-3h6l1 3"/>',network:'<rect x="9" y="2" width="6" height="5" rx="1"/><rect x="2" y="17" width="6" height="5" rx="1"/><rect x="16" y="17" width="6" height="5" rx="1"/><path d="M12 7v5H5v5m7-5h7v5"/>',convert:'<path d="M4 7h16m-4-4 4 4-4 4M20 17H4m4-4-4 4 4 4"/>',book:'<path d="M3 4h7l2 2 2-2h7v16h-7l-2 1-2-1H3zM12 6v15"/>',quiz:'<circle cx="12" cy="12" r="10"/><path d="M9 8a3 3 0 0 1 6 0c0 2-3 2-3 5m0 4h.01"/>'};
  return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths[type]||paths.ohm}</svg>`;
+}
+export function renderHomeToolbox(){
+ return `<h2 id="home-toolbox-title">Tool box</h2><p>${TOOLBOX_COUNT} tools &amp; guides, all included.</p><a class="secondary" href="#toolbox">Open full tool box →</a>${TOOLBOX_GROUPS.map(group=>`<section class="home-toolbox-category" aria-label="${esc(group.title)}"><h3>${esc(group.title)}</h3><div class="home-toolbox-grid">${group.tools.map(tool=>`<a href="${esc(tool.href)}"><span class="home-toolbox-symbol">${icon(tool.icon)}</span><strong>${esc(tool.title)}</strong><small>${esc(tool.description)}</small></a>`).join('')}</div></section>`).join('')}`;
 }
 const button=(action,label,extra='',style='secondary')=>`<button type="button" class="${style}" data-toolbox-action="${action}" ${extra}>${label}</button>`;
 
@@ -32,6 +52,7 @@ const button=(action,label,extra='',style='secondary')=>`<button type="button" c
 export function createToolboxController({app,toast=()=>{}}){
  let selected='',drafts=structuredClone(defaults),result=null,storageWarning='',loaded=false;
  const pack=createToolboxPackController({app,toast});
+ const extra=createExtraToolboxController({app});
  const find=selector=>app.querySelector(selector);
  function load(){
   if(loaded)return;loaded=true;
@@ -73,8 +94,9 @@ export function createToolboxController({app,toast=()=>{}}){
  }
  function render(slug=''){
   if(slug==='pack'||slug.startsWith('pack-'))return pack.render(slug==='pack'?'':slug.slice(5));
+  if(EXTRA_TOOLBOX_DEFINITIONS.some(tool=>tool.slug===slug))return extra.render(slug);
   load();selected=toolRows.some(row=>row[0]===slug)?slug:'';result=null;
-  if(!selected){app.innerHTML=`<section class="toolbox-page"><a class="back" href="#home">← Home</a><div class="eyebrow">FINDR / TOOL BOX</div><h1>Tool box</h1><p class="toolbox-lead">Quick calculations for the job in front of you. Everything here works on this device, offline.</p><a class="toolbox-pack-banner" style="display:block" href="#toolbox/pack"><h2>Download tool box pack</h2><p>Six more calculators and six quick picture guides, saved from GitHub for offline use.</p><span class="primary" style="display:inline-block">Open pack →</span></a><div class="toolbox-grid"><a class="toolbox-card" href="#resistor-lab"><span class="toolbox-icon" aria-hidden="true">Ω</span><div><h2>Resistor lab</h2><p>Find resistor combinations for a target, or build a series/parallel circuit.</p></div><span aria-hidden="true">→</span></a><a class="toolbox-card" href="#fess-mocks"><span class="toolbox-icon" aria-hidden="true">?</span><div><h2>FESS quick mocks</h2><p>Short practice sets, answer sounds and a full explanation for every question.</p></div><span aria-hidden="true">→</span></a>${toolRows.map(([slug,,title,description,type])=>`<a class="toolbox-card" href="#toolbox/${slug}"><span class="toolbox-icon">${icon(type)}</span><div><h2>${title}</h2><p>${description}</p></div><span aria-hidden="true">→</span></a>`).join('')}</div><p class="toolbox-footnote">Use the actual equipment and cable documentation for required limits. Calculator results are separate from your fault-finding logs.</p></section>`;return;}
+  if(!selected){app.innerHTML=`<section class="toolbox-page"><a class="back" href="#home">← Home</a><div class="eyebrow">FINDR / TOOL BOX</div><h1>Tool box</h1><p class="toolbox-lead">Every tool in one place. Calculators, practice and picture guides are included with FINDR and work on this device.</p><p class="toolbox-included">${TOOLBOX_COUNT} tools &amp; guides · All included</p>${TOOLBOX_GROUPS.map(group=>`<section class="toolbox-category" aria-labelledby="toolbox-category-${group.id}"><div class="toolbox-category-heading"><h2 id="toolbox-category-${group.id}">${group.title}</h2><span>${group.tools.length}</span></div><div class="toolbox-grid">${group.tools.map(tool=>`<a class="toolbox-card" href="${esc(tool.href)}"><span class="toolbox-icon">${icon(tool.icon)}</span><div><h3>${esc(tool.title)}</h3><p>${esc(tool.description)}</p></div><span aria-hidden="true">→</span></a>`).join('')}</div></section>`).join('')}<p class="toolbox-footnote">Let FINDR’s offline setup finish before heading out of signal. Use the actual equipment and cable documentation for required limits. Calculator results are separate from your fault-finding logs.</p></section>`;return;}
   const [, ,title,description,type]=toolRows.find(row=>row[0]===selected);
   app.innerHTML=`<section class="toolbox-page"><div class="toolbox-top"><a class="back" href="#toolbox">← Tool box</a><a class="subtle" href="#home">Home</a></div><div class="eyebrow">FINDR / TOOL BOX</div><div class="toolbox-heading"><span class="toolbox-icon">${icon(type)}</span><h1>${title}</h1></div><p class="toolbox-lead">${description}</p><form id="toolbox-form" class="toolbox-form" novalidate>${({battery:batteryForm,'voltage-drop':voltageForm,resistor:resistorForm,resistance:conductorForm}[selected])()}<div id="toolbox-error-summary" class="toolbox-error-summary" role="alert" hidden></div><div class="toolbox-actions"><button type="submit" class="primary">Calculate</button>${button('reset','Reset')}</div><p id="toolbox-save-status" class="toolbox-footnote">${esc(storageWarning||'Inputs kept on this device · separate from fault logs')}</p></form><section id="toolbox-result" class="toolbox-result" aria-live="polite" tabindex="-1" hidden></section></section>`;
  }

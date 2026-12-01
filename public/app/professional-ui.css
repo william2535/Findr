@@ -104,6 +104,34 @@ main { padding-top: 40px; }
   background-color: transparent;
 }
 /* End OLED workspace surfaces. */
+/* OLED Toolbox surfaces: mirrored in the HTML while offline stylesheets update. */
+.toolbox-card, .toolbox-form, .toolbox-result, .toolbox-icon,
+.toolbox-pack-card, .toolbox-pack-banner, .home-toolbox-body,
+.home-dashboard .home-toolbox-grid > a,
+.lab-result, .lab-total, .lab-diagram, .lab-inspector, .lab-add {
+  background: transparent;
+  border: .5px solid rgba(255, 255, 255, .24);
+  box-shadow: none;
+}
+.toolbox-card:hover, .toolbox-pack-card:hover,
+.home-dashboard .home-toolbox-grid > a:hover {
+  background: transparent;
+  border-color: rgba(255, 255, 255, .24);
+  box-shadow: none;
+}
+.toolbox-page :is(input, select, textarea),
+.resistor-lab :is(input, select, textarea) { background-color: transparent; }
+.toolbox-note { background: transparent; }
+.toolbox-page .secondary:not([aria-pressed=true]),
+.resistor-lab .secondary:not([aria-pressed=true]),
+.home-toolbox-body > .secondary { background: transparent; }
+.home-toolbox-secret > summary,
+.home-toolbox-secret > summary:hover,
+.home-toolbox-secret[open] > summary {
+  background: transparent;
+  border: .5px solid rgba(255, 255, 255, .24);
+}
+/* End OLED Toolbox surfaces. */
 .panel-info { padding: 18px; }
 .panel-info h3 { font-size: 18px; line-height: 1.35; font-weight: 650; letter-spacing: -.02em; }
 .panel-info small { font-size: 13px; line-height: 1.5; }

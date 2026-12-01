@@ -1,40 +1,41 @@
-# Downloadable Tool box packs
+# Built-in Toolbox essentials
 
-FINDR 0.38.0 adds the **On-site essentials 1.0.0** pack. Open Home’s small Tool box control, then **Download tool box pack**, or open `#toolbox/pack`.
+The six On-site essentials calculators and six original picture guides are included in FINDR and listed directly in Toolbox alongside the original tools. There is no separate pack download, installation, storage check or AI model requirement.
 
-The four original calculators stay bundled. This optional pack adds six calculators (DC current/power, two resistors, CCTV storage, camera bandwidth, PoE allocation and DC load totals) and six original picture guides. Its seven downloaded files total **16,473 bytes**. It needs no language model.
+The calculators cover DC current/power, two resistors in series/parallel, CCTV storage, camera bandwidth, PoE allocation and DC load totals. The picture guides cover Ohm’s law, resistor combinations, PSU/device measurement points, camera network paths, PoE limits and relay contacts.
 
-## Content and execution boundary
+## Application content
 
-- `toolbox-packs/onsite-v1/` contains the actual downloadable JSON and original SVG artwork. These files are deliberately outside `public/app`, so the application precache does not secretly install the optional pack.
-- `public/app/toolbox-pack-manifest.mjs` pins each byte length and SHA-256, plus immutable GitHub commit `d6cfb85034994f73cbbf6b24a8490a9002ed7c62`.
-- `public/app/toolbox-pack-store.mjs` fetches only that repository/commit/path, checks every file, and saves actual bytes in the existing `findr-device` IndexedDB settings store, under `toolbox-pack:asset:<sha256>`.
-- `public/app/toolbox-pack-calculators.mjs` implements fixed deterministic arithmetic bundled with the app. Downloaded data is never evaluated as JavaScript.
-- `public/app/toolbox-pack.mjs` renders escaped JSON fields and pictures as inert image URLs. Each calculator and guide exposes its sources, assumptions and applicability limits.
+- `public/app/toolbox-essentials.mjs` contains the built-in definitions, source references and a synchronous navigation catalogue.
+- `public/app/toolbox-guides/` contains six original SVG files. They retain the exact artwork and bytes of the original On-site essentials release.
+- `public/app/toolbox-pack.mjs` re-exports `BUNDLED_TOOLBOX_CATALOGUE`, renders the calculators and guides directly from the bundled content, and performs no download or IndexedDB access. Previously saved pack files cannot override the built-in definitions.
+- `BUNDLED_TOOLBOX_CATALOGUE.tools` includes each calculator’s `id`, `title`, `description`, definition and `href`. Its `guides` array includes each guide’s `id`, `title`, `description`, `alt`, notes, `href` and `imageURL`. Image URLs resolve relative to the module, so they work at both `/app/` and GitHub Pages’ `/Findr/app/` paths.
+- `public/app/toolbox-pack-calculators.mjs` continues to implement fixed deterministic arithmetic. Definitions are not executable expressions.
 
-The source publishers’ artwork and applications are not redistributed. FINDR created the diagrams and calculator implementation. The pack links to Fluke, DigiKey, Axis, Cisco and Omron documentation used to check the underlying concepts. It does not establish panel-specific connections, compliance, lock fail state, or a manufacturer-approved procedure.
+The historical `#toolbox/pack-tool--<id>` and `#toolbox/pack-guide--<id>` links still open their calculators and guides. `#toolbox/pack` remains an index for old bookmarks. All of those pages link directly back to `#toolbox`.
 
-## Persistence and recovery
+The app’s normal offline manifest includes the definitions and SVGs with the rest of the field kit. Once FINDR is available offline, these tools are available with it. Opening a calculator does not require working persistent storage, a saved optional pack, a storage estimate, or a network request. Guide files are ordinary bundled app assets; a first visit still needs the app assets to be delivered, as does any part of FINDR. Publisher reference links need a connection.
 
-Opening the pack verifies all saved bytes before showing **Ready offline**. Its JSON must also pass the supported schema check. A failed schema check explicitly clears the complete state.
+Each calculator and guide retains its formula, assumptions, applicability notes and source links. The publishers’ artwork and applications are not redistributed: FINDR created the illustrations and calculator implementation. The references point to Fluke, DigiKey, Axis, Cisco and Omron documentation. These tools do not establish panel-specific connections, compliance, lock fail state or a manufacturer-approved procedure. The original source-review date is retained; bundling is not a new technical review.
 
-Downloads show observed byte/file progress. Cancellation keeps only already verified and saved files. Resume checks them and fetches missing or corrupt files. Simultaneous download attempts are rejected. Failed/oversized streams are cancelled and readers released. A known shortage from the storage estimate stops downloads before any request; actual write errors remain recoverable if the estimate is unavailable or imprecise.
+## Existing downloaded packs
 
-Removing this pack clears only its content-hash storage keys. It does not remove manuals, Panel Pals, conversations or fault logs. There is currently one pack, so no cross-pack shared-file removal policy is required; add reference counting before shipping multiple independently removable packs sharing these keys.
+The original optional release and its recovery implementation remain intact:
 
-Sources linked to publisher websites need a connection, but downloaded guides and calculations run from saved bytes offline. The browser can still evict site storage; readiness is rechecked on opening. No cloud inference is used by these tools.
+- `toolbox-packs/onsite-v1/` is the immutable historical JSON/SVG release.
+- `public/app/toolbox-pack-manifest.mjs` still pins its exact lengths and SHA-256 values to commit `d6cfb85034994f73cbbf6b24a8490a9002ed7c62`.
+- `public/app/toolbox-pack-store.mjs` remains available for legacy recovery. Its `toolbox-pack:asset:<sha256>` IndexedDB entries are not read, overwritten or removed by the built-in controller.
 
-## Publishing another pack version
+There is no automatic migration or cleanup. Earlier saved pack bytes, manuals, Panel Pals, conversations and fault logs are preserved. Incomplete, corrupt or inaccessible old pack storage cannot hide or disable the bundled tools.
 
-1. Review equations, limits, source documentation and all original guide assets.
-2. Publish only the inert content to the GitHub backup first and verify public bytes and CORS.
-3. Pin the actual immutable content commit and the exact bytes/hashes in the application manifest. Never point to mutable `main`.
-4. Update the supported pack schema/calculator allowlist deliberately; do not add remote executable expressions.
-5. Run the focused tests and normal browser workflow, including fresh download and cold offline reopening after application precache preparation.
-6. Release the app and update the complete GitHub source backup through the established release workflow.
+## Verification
 
-## Verification performed during implementation
+Run:
 
-`node --test tests/toolbox-pack.test.mjs tests/toolbox-calculators.test.mjs`: **36 passed**, including 17 new pack tests and 19 existing calculator tests. New tests cover real content hashes, inert SVGs, actual byte persistence, offline reads, interruption/resume, failed response/retry, corrupt files, low quota, write/read errors, scoped removal, immutable URLs, arithmetic examples and invalid inputs, over-budget results, concurrent requests, cancellation during initial inspection, and oversized-stream cancellation.
+```sh
+node --test tests/toolbox-bundled.test.mjs tests/toolbox-pack.test.mjs tests/toolbox-calculators.test.mjs
+```
 
-This module-level test result does not establish physical iPhone compatibility. Independent browser and final offline-cache checks are recorded with the release evidence separately.
+The bundled-tool checks cover every calculator and guide route without pack/network/storage access, the synchronous catalogue, unchanged original SVG bytes and inert artwork, all six arithmetic examples and their form fields, legacy bookmarks, and controller disposal. Existing tests continue to verify the historical store’s checksum validation, persistence, interruption/resume, failure recovery and scoped removal.
+
+Regenerate the app’s offline manifest after changing bundled content, and run the existing offline-manifest and Pages packaging checks. Browser checks should include opening Toolbox with no saved optional pack, all twelve built-in links and an offline reopen after normal app preparation.
