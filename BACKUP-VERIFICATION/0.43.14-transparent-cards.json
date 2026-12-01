@@ -1,0 +1,135 @@
+{
+  "webVersion": "0.43.14",
+  "sourceCommit": "aa5c2f6561f19128dc1461672f76279ec7aea475",
+  "deployment": {
+    "runId": 46730962457,
+    "conclusion": "success",
+    "url": "https://github.com/william2535/Findr/actions/runs/46730962457"
+  },
+  "verifiedAt": "2026-12-01T19:56:40.369376+00:00",
+  "browser": "Managed Chromium desktop",
+  "physicalDevice": false,
+  "home": {
+    "url": "https://william2535.github.io/Findr/app/#home",
+    "footerVersion": "0.43.14",
+    "allSixWorkspaceCards": "rgba(0, 0, 0, 0)",
+    "primaryActionBackground": "rgb(255, 218, 61)",
+    "statusBarBackground": "rgb(0, 0, 0)",
+    "horizontalOverflow": false
+  },
+  "transparencyChecks": [
+    {
+      "label": "Home detailed cards and panels",
+      "surfaceInstances": 19,
+      "allTransparent": true,
+      "backgroundImages": "none",
+      "opaqueAncestorsAboveBody": 0
+    },
+    {
+      "label": "Home compact cards and panels",
+      "surfaceInstances": 19,
+      "allTransparent": true,
+      "backgroundImages": "none",
+      "opaqueAncestorsAboveBody": 0
+    },
+    {
+      "label": "Home Toolbox open",
+      "surfaceInstances": 23,
+      "allTransparent": true,
+      "backgroundImages": "none",
+      "opaqueAncestorsAboveBody": 0
+    },
+    {
+      "label": "Manual cards",
+      "surfaceInstances": 70,
+      "allTransparent": true,
+      "backgroundImages": "none",
+      "opaqueAncestorsAboveBody": 0
+    },
+    {
+      "label": "FESS mock cards and revision box",
+      "surfaceInstances": 7,
+      "allTransparent": true,
+      "backgroundImages": "none",
+      "opaqueAncestorsAboveBody": 0
+    },
+    {
+      "label": "Subject quiz cards and revision box",
+      "surfaceInstances": 7,
+      "allTransparent": true,
+      "backgroundImages": "none",
+      "opaqueAncestorsAboveBody": 0
+    },
+    {
+      "label": "Menu map cards and search box",
+      "surfaceInstances": 17,
+      "allTransparent": true,
+      "backgroundImages": "none",
+      "opaqueAncestorsAboveBody": 0
+    },
+    {
+      "label": "Panel Pals cards",
+      "surfaceInstances": 1,
+      "allTransparent": true,
+      "backgroundImages": "none",
+      "opaqueAncestorsAboveBody": 0
+    },
+    {
+      "label": "Panel Lab cards",
+      "surfaceInstances": 2,
+      "allTransparent": true,
+      "backgroundImages": "none",
+      "opaqueAncestorsAboveBody": 0
+    },
+    {
+      "label": "Panel Lab loop-log form",
+      "surfaceInstances": 6,
+      "allTransparent": true,
+      "backgroundImages": "none",
+      "opaqueAncestorsAboveBody": 0
+    },
+    {
+      "label": "Emulator task box",
+      "surfaceInstances": 1,
+      "allTransparent": true,
+      "backgroundImages": "none",
+      "opaqueAncestorsAboveBody": 0
+    },
+    {
+      "label": "Toolbox cards and icons",
+      "surfaceInstances": 40,
+      "allTransparent": true,
+      "backgroundImages": "none",
+      "opaqueAncestorsAboveBody": 0
+    },
+    {
+      "label": "Toolbox calculator form",
+      "surfaceInstances": 11,
+      "allTransparent": true,
+      "backgroundImages": "none",
+      "opaqueAncestorsAboveBody": 0
+    }
+  ],
+  "totalSurfaceInstancesAcrossRoutesAndStates": 223,
+  "animation": {
+    "active": true,
+    "motes": 18,
+    "trails": 2,
+    "sourceUnchangedFrom04313": true,
+    "visualEvidence": "Screenshots show a gold mote inside the Emulators card, then motes inside Menu maps and Panel downloads card interiors. Computed styles confirm all six card fills and their ancestors up to body are transparent with no background images."
+  },
+  "sourceReview": "Independent final review passed. Home tokens are scoped locally; normal and hover fills are transparent. Additional Panel Pal support/log cards, fields and source-summary hover are transparent. Inline Home/workspace blocks match external CSS. Yellow primary actions, selected-control outlines, warning notices, status bar, dialogs and device skins retain their styling.",
+  "nodeChecks": {
+    "passed": 6,
+    "failed": 0,
+    "files": [
+      "tests/offline-manifest.test.mjs",
+      "tests/github-pages-package.test.mjs"
+    ]
+  },
+  "pagesPackaging": "passed",
+  "sourceOfflineBuild": "7f5521aab5af",
+  "pagesOfflineBuild": "1cae70cdfe3d",
+  "precacheAssets": 1471,
+  "limits": "Desktop browser verification covered current rendered routes and both Home layouts. A physical iPhone and a complete cold offline installation were not tested. Empty-data support/log states were source-reviewed rather than populated with artificial user records. An initial quiz navigation reported a closing IndexedDB connection; one reload recovered the page and both quiz catalogues were then verified."
+}
