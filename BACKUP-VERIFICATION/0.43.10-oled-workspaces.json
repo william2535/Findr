@@ -1,0 +1,58 @@
+{
+  "webVersion": "0.43.10",
+  "sourceCommit": "562b7c1279a69641b26727f44ff9e5c21536ec0b",
+  "deployment": {
+    "runId": 46718596000,
+    "conclusion": "success",
+    "url": "https://github.com/william2535/Findr/actions/runs/46718596000"
+  },
+  "verifiedAt": "2026-12-01T18:51:13.223533+00:00",
+  "browser": "Managed Chromium desktop",
+  "physicalDevice": false,
+  "panelPals": {
+    "url": "https://william2535.github.io/Findr/app/#helpers",
+    "emptyCardBackground": "rgba(0, 0, 0, 0)",
+    "emptyCardBorder": "rgba(255, 255, 255, 0.24)",
+    "setupUrl": "https://william2535.github.io/Findr/app/#helpers/new",
+    "renderedSystemChoiceBackgrounds": "All inspected rendered helper-choice buttons are transparent with 24%-white outlines.",
+    "savedPalCreated": false,
+    "footerVersion": "0.43.10"
+  },
+  "panelLab": {
+    "url": "https://william2535.github.io/Findr/app/#panel-lab",
+    "matrixWrapperBackground": "rgba(0, 0, 0, 0)",
+    "outputEditorBackground": "rgba(0, 0, 0, 0)",
+    "workspaceBorders": "rgba(255, 255, 255, 0.24)",
+    "siteInvestigationUrl": "https://william2535.github.io/Findr/app/#panel-lab/loop-log",
+    "siteInvestigationBackground": "rgba(0, 0, 0, 0)",
+    "siteInvestigationBorder": "rgba(255, 255, 255, 0.24)",
+    "formFields": 5,
+    "allFormFieldBackgroundsTransparent": true,
+    "yellowActionAndFocusOutline": "Visually retained",
+    "jobCreated": false,
+    "footerVersion": "0.43.10"
+  },
+  "emulators": {
+    "url": "https://william2535.github.io/Findr/app/#emulator",
+    "heading": "Want a task to follow?",
+    "background": "rgba(0, 0, 0, 0)",
+    "border": "rgba(255, 255, 255, 0.24)",
+    "bothLinkBackgrounds": "rgba(0, 0, 0, 0)",
+    "screenshotReview": "Transparent callout and outlined actions visible at the bottom of the emulator library.",
+    "footerVersion": "0.43.10"
+  },
+  "nodeChecks": {
+    "passed": 6,
+    "failed": 0,
+    "files": [
+      "tests/offline-manifest.test.mjs",
+      "tests/github-pages-package.test.mjs"
+    ]
+  },
+  "sourceOfflineBuild": "5371e9d20cfc",
+  "pagesOfflineBuild": "37d0ce557720",
+  "inlineFallbackMatchesStylesheet": true,
+  "sourceReview": "Independent review confirmed personalized pal color stripes, last-document separators, completed challenge borders, dropdown background images and simulator state styling retain their intended cascade.",
+  "limitations": "Desktop browser appearance verified. Phone/tablet rendering, saved-pal conversation flows, local-job persistence, full offline installation and native builds were not tested as part of this CSS update.",
+  "environmentObservation": "The managed browser displayed an existing device-storage-full save notice in Build matrix and an App installing resource status. No save operation was attempted; this verification covers the requested visual surfaces only."
+}

@@ -70,7 +70,7 @@
     "sourceCommit": "0fe92389e0be73c1dea229692861be67e02b2052",
     "githubBackupCommit": "65951ff36a6494d4b2b3dfadd20103ce5c801fdb"
   },
-  "publicationNote": "GitHub Pages 0.43.10 is prepared for publication. The separate ChatGPT Site remains the recorded Site 104 / web 0.43.7 deployment.",
+  "publicationNote": "GitHub Pages 0.43.10 is published and verified. The separate ChatGPT Site remains the recorded Site 104 / web 0.43.7 deployment.",
   "additionalRetainedArtifacts": [
     {
       "path": "public/releases/FINDR-0.37.0.apk",
@@ -208,7 +208,7 @@
     "liveUrl": "https://william2535.github.io/Findr/app/",
     "sourceBranch": "main",
     "baseSourceCommit": "661fb59a1148e56e7d8b506876608e06e2135b43",
-    "status": "prepared",
+    "status": "succeeded",
     "change": "Transparent Panel Pals cards and neutral setup/library surfaces, Panel Lab workspace and site-investigation containers, and the emulator task-follow callout. Match Home white hairline outlines; retain personalized pal accents, simulated hardware/state indicators and functional selected controls. Preserve Panel Lab dropdown chevrons with background-color overrides. Exact inline fallback mirrors the CSS.",
     "checks": {
       "nodeTestsPassed": 6,
@@ -221,10 +221,17 @@
       "sourceOfflineBuild": "5371e9d20cfc",
       "pagesOfflineBuild": "37d0ce557720",
       "inlineFallbackMatchesStylesheet": true,
-      "browserVerification": "Pending live verification of Panel Pals, Panel Lab and emulator task guidance.",
-      "physicalDevice": false
+      "browserVerification": "Live Panel Pals empty card and system choices, Panel Lab matrix/output containers and all five site-investigation inputs, and the emulator task-follow box/actions have transparent backgrounds. Container outlines match Home at 24% white; footers show 0.43.10. The investigation form and emulator callout were visually reviewed.",
+      "physicalDevice": false,
+      "browserLimitations": "Desktop browser appearance verified. Phone/tablet rendering, saved-pal conversation flows, local-job persistence, full offline installation and native builds were not tested as part of this CSS update."
     },
-    "separateSite": "Top-level Site metadata retains the verified Site 104 / web 0.43.7 snapshot. This release targets GitHub Pages only."
+    "separateSite": "Top-level Site metadata retains the verified Site 104 / web 0.43.7 snapshot. This release targets GitHub Pages only.",
+    "sourceCommit": "562b7c1279a69641b26727f44ff9e5c21536ec0b",
+    "deploymentRunId": 46718596000,
+    "deploymentUrl": "https://github.com/william2535/Findr/actions/runs/46718596000",
+    "verifiedAt": "2026-12-01T18:51:13.223533+00:00",
+    "browserEvidence": "BACKUP-VERIFICATION/0.43.10-oled-workspaces.json",
+    "backupRevision": "The commit containing this provenance and current SOURCE-FILES.sha256 records the verified GitHub Pages source."
   },
   "previousGithubPagesRelease": {
     "webVersion": "0.43.9",
