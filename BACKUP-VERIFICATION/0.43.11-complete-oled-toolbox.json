@@ -1,0 +1,235 @@
+{
+  "webVersion": "0.43.11",
+  "sourceCommit": "c590600728519d9b9f5bb3a1046acbd38de15c7d",
+  "deployment": {
+    "runId": 46723529864,
+    "conclusion": "success",
+    "url": "https://github.com/william2535/Findr/actions/runs/46723529864"
+  },
+  "verifiedAt": "2026-12-01T19:17:35.010761+00:00",
+  "browser": "Managed Chromium desktop",
+  "physicalDevice": false,
+  "toolbox": {
+    "url": "https://william2535.github.io/Findr/app/#toolbox",
+    "cards": 20,
+    "groups": {
+      "calculators": 12,
+      "practiceTools": 2,
+      "pictureGuides": 6
+    },
+    "allCardBackgrounds": "rgba(0, 0, 0, 0)",
+    "allCardBorders": "rgba(255, 255, 255, 0.24)",
+    "horizontalOverflow": false,
+    "pageWidth": 1348,
+    "contentWidth": 1348,
+    "footerVersion": "0.43.11"
+  },
+  "homeToolbox": {
+    "url": "https://william2535.github.io/Findr/app/#home",
+    "cards": 20,
+    "openedNormally": true,
+    "bodyAndAllCardBackgroundsTransparent": true,
+    "packDownloadPromptAbsent": true
+  },
+  "calculatorChecks": [
+    {
+      "tool": "battery",
+      "inputs": {
+        "standbyCurrent": "100 mA",
+        "alarmCurrent": "500 mA",
+        "standbyHours": 24,
+        "alarmMinutes": 30
+      },
+      "result": "2.65 Ah"
+    },
+    {
+      "tool": "voltage-drop",
+      "inputs": {
+        "current": "1 A",
+        "lengthM": 50,
+        "csaMm2": 1.5,
+        "volts": 24
+      },
+      "result": "Drop 1.14933 V; arithmetic load voltage 22.8507 V"
+    },
+    {
+      "tool": "resistor",
+      "inputs": {
+        "bands": [
+          "brown",
+          "black",
+          "red",
+          "gold"
+        ]
+      },
+      "result": "1 k\u03a9 \u00b15%"
+    },
+    {
+      "tool": "resistance",
+      "inputs": {
+        "lengthM": 50,
+        "lineCsaMm2": 2.5,
+        "cpcCsaMm2": 1.5
+      },
+      "result": "R1 0.3448 \u03a9 + R2 0.574667 \u03a9 = 0.919467 \u03a9"
+    },
+    {
+      "tool": "dc-ohms",
+      "inputs": {
+        "volts": 24,
+        "ohms": 120
+      },
+      "results": [
+        "0.2 A",
+        "4.8 W"
+      ]
+    },
+    {
+      "tool": "resistors",
+      "inputs": {
+        "r1": 1000,
+        "r2": 1000
+      },
+      "results": [
+        "2000 \u03a9",
+        "500 \u03a9"
+      ]
+    },
+    {
+      "tool": "cctv-storage",
+      "inputs": {
+        "cameras": 4,
+        "mbps": 4,
+        "hours": 24,
+        "days": 7
+      },
+      "results": [
+        "1209.6 GB",
+        "1.2096 TB",
+        "16 Mbit/s"
+      ]
+    },
+    {
+      "tool": "bandwidth",
+      "inputs": {
+        "cameras": 8,
+        "mbps": 4,
+        "streams": 2,
+        "capacity": 100
+      },
+      "results": [
+        "64 Mbit/s",
+        "64%",
+        "36 Mbit/s"
+      ]
+    },
+    {
+      "tool": "poe-budget",
+      "inputs": {
+        "devices": 8,
+        "watts": 15,
+        "budget": 120,
+        "limit": 30
+      },
+      "results": [
+        "120 W",
+        "0 W remaining",
+        "15 W per-port headroom"
+      ]
+    },
+    {
+      "tool": "dc-load",
+      "inputs": {
+        "devices": 10,
+        "milliamps": 50,
+        "volts": 24
+      },
+      "results": [
+        "0.5 A",
+        "500 mA",
+        "12 W"
+      ]
+    },
+    {
+      "tool": "subnet",
+      "examples": [
+        {
+          "address": "192.168.1.50",
+          "prefix": "24",
+          "result": "192.168.1.0/24, mask 255.255.255.0, host slots 192.168.1.1\u2013192.168.1.254, 254 slots"
+        },
+        {
+          "address": "192.168.1.50",
+          "prefix": "255.255.254.0",
+          "result": "192.168.0.0/23 \u2014 510 host slots"
+        }
+      ],
+      "validation": "Non-contiguous mask 255.0.255.0 rejected; editing inputs hides stale result."
+    },
+    {
+      "tool": "units",
+      "results": [
+        "1 m = 3.28083989501 ft",
+        "250 mA = 0.25 A",
+        "1 GB = 0.931322574615 GiB",
+        "1 GiB = 1.073741824 GB"
+      ],
+      "interactions": "Category selection rebuilds unit options; Swap units calculates the reversed pair; blank input rejected; Reset restores defaults."
+    }
+  ],
+  "calculatorFormsSubmitted": 12,
+  "allObservedResultsExpected": true,
+  "guides": {
+    "allLoaded": true,
+    "imageNaturalSize": [
+      240,
+      150
+    ],
+    "files": [
+      "ohms.svg",
+      "resistors.svg",
+      "dc-points.svg",
+      "camera-path.svg",
+      "poe-budget.svg",
+      "relay.svg"
+    ],
+    "assetBase": "https://william2535.github.io/Findr/app/toolbox-guides/",
+    "backLinksReturnToToolbox": true
+  },
+  "resistorLab": {
+    "url": "https://william2535.github.io/Findr/app/#resistor-lab",
+    "searchResult": "1.1 k\u03a9 exact nominal match using 2.2 k\u03a9 in parallel with 2.2 k\u03a9",
+    "resultBackground": "rgba(0, 0, 0, 0)"
+  },
+  "quickMocks": {
+    "url": "https://william2535.github.io/Findr/app/#fess-mocks",
+    "renderedCards": 6,
+    "allCardBackgroundsTransparent": true,
+    "quizRunStarted": false
+  },
+  "extraToolSurfaces": {
+    "subnetResultBackground": "rgba(0, 0, 0, 0)",
+    "subnetResultBorder": "rgba(255, 255, 255, 0.24)",
+    "unitConverterFormResultAndAllFourFieldsTransparent": true,
+    "horizontalOverflow": false
+  },
+  "nodeChecks": {
+    "passed": 102,
+    "failed": 0,
+    "files": [
+      "tests/toolbox-calculators.test.mjs",
+      "tests/toolbox-pack.test.mjs",
+      "tests/toolbox-bundled.test.mjs",
+      "tests/toolbox-extra-calculators.test.mjs",
+      "tests/resistor-lab.test.mjs",
+      "tests/fess-mocks.test.mjs",
+      "tests/offline-manifest.test.mjs",
+      "tests/github-pages-package.test.mjs"
+    ]
+  },
+  "sourceOfflineBuild": "3258d83774ac",
+  "pagesOfflineBuild": "c897363fd46e",
+  "precacheAssets": 1471,
+  "inlineFallbackMatchesStylesheet": true,
+  "limits": "Browser verification used a desktop viewport. Physical iPhone/tablet, complete quiz runs and a cold offline browser reopen were not tested in this session. Normal offline setup was still in progress (73% shown); bundled asset inclusion and exact hashes passed the package/manifest checks. New deterministic calculations and former pack routes were also tested with network/storage APIs unavailable."
+}

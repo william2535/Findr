@@ -70,7 +70,7 @@
     "sourceCommit": "0fe92389e0be73c1dea229692861be67e02b2052",
     "githubBackupCommit": "65951ff36a6494d4b2b3dfadd20103ce5c801fdb"
   },
-  "publicationNote": "GitHub Pages 0.43.11 is prepared for publication. The separate ChatGPT Site remains the recorded Site 104 / web 0.43.7 deployment.",
+  "publicationNote": "GitHub Pages 0.43.11 is published and verified. The separate ChatGPT Site remains the recorded Site 104 / web 0.43.7 deployment.",
   "additionalRetainedArtifacts": [
     {
       "path": "public/releases/FINDR-0.37.0.apk",
@@ -208,7 +208,7 @@
     "liveUrl": "https://william2535.github.io/Findr/app/",
     "sourceBranch": "main",
     "baseSourceCommit": "0f31aa65d382d1f896bad24de044b7592ef5a858",
-    "status": "prepared",
+    "status": "succeeded",
     "change": "Show all 20 Toolbox entries in the main catalogue and Home Toolbox menu. Bundle the six former optional-pack calculators and six SVG guides with no storage/download prerequisite; preserve legacy routes and original pack bytes. Add offline IPv4 subnet and six-category unit calculators with validation. Transparent OLED cards, forms, results, icons and Home Toolbox surfaces match Home hairline outlines.",
     "checks": {
       "nodeTestsPassed": 102,
@@ -229,10 +229,17 @@
       "precacheAssets": 1471,
       "inlineFallbackMatchesStylesheet": true,
       "sourceReview": "Independent review verified 20 unique destinations, main/Home catalogue parity, dynamic unit selection and OLED cascade. Built-in routes tested with storage and network APIs unavailable; guide bytes match the immutable originals.",
-      "browserVerification": "Pending live verification of all Toolbox entries, calculator forms/results, bundled guides and new tools.",
-      "physicalDevice": false
+      "browserVerification": "Live Toolbox and Home menu each display 20 entries. All 12 calculators were submitted and returned expected numerical results, all six bundled SVG guides loaded, resistor search produced an exact match and six quick-mock cards opened. Invalid subnet and blank conversion inputs rejected correctly; category changes, unit swapping and reset worked. Requested card/form/result backgrounds are transparent with 24%-white outlines; footer shows 0.43.11.",
+      "physicalDevice": false,
+      "browserLimitations": "Browser verification used a desktop viewport. Physical iPhone/tablet, complete quiz runs and a cold offline browser reopen were not tested in this session. Normal offline setup was still in progress (73% shown); bundled asset inclusion and exact hashes passed the package/manifest checks. New deterministic calculations and former pack routes were also tested with network/storage APIs unavailable."
     },
-    "separateSite": "Top-level Site metadata retains the verified Site 104 / web 0.43.7 snapshot. This release targets GitHub Pages only."
+    "separateSite": "Top-level Site metadata retains the verified Site 104 / web 0.43.7 snapshot. This release targets GitHub Pages only.",
+    "sourceCommit": "c590600728519d9b9f5bb3a1046acbd38de15c7d",
+    "deploymentRunId": 46723529864,
+    "deploymentUrl": "https://github.com/william2535/Findr/actions/runs/46723529864",
+    "verifiedAt": "2026-12-01T19:17:35.010761+00:00",
+    "browserEvidence": "BACKUP-VERIFICATION/0.43.11-complete-oled-toolbox.json",
+    "backupRevision": "The commit containing this provenance and current SOURCE-FILES.sha256 records the verified GitHub Pages source."
   },
   "previousGithubPagesRelease": {
     "webVersion": "0.43.10",
