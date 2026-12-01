@@ -55,7 +55,7 @@
     "scope": "Changed animation module, related tests and web release metadata reviewed; no credentials added. Existing export exclusions retained.",
     "limitations": "Narrow changed-file review."
   },
-  "preparedAt": "2026-12-01T21:15:53.217901+00:00",
+  "preparedAt": "2026-12-01T21:22:42.797040+00:00",
   "deploymentArchive": {
     "sha256": "280bede67553b1fa56ea89937f4e248cdb682571a006ff377d7327796f829881",
     "bytes": 169400320,
@@ -70,7 +70,7 @@
     "sourceCommit": "0fe92389e0be73c1dea229692861be67e02b2052",
     "githubBackupCommit": "65951ff36a6494d4b2b3dfadd20103ce5c801fdb"
   },
-  "publicationNote": "GitHub Pages web 0.43.20 is published and verified. The bottom readiness status button has a transparent background and subtle outline, with its local-resource action and focus behaviour verified. Complete editable source and current checksums are on main. Historical Site metadata is unchanged.",
+  "publicationNote": "GitHub Pages web 0.43.21 is prepared. The Home Update app button has a polished gold finish and gentle sheen. Deployment and live verification are pending. Historical Site metadata is unchanged.",
   "additionalRetainedArtifacts": [
     {
       "path": "public/releases/FINDR-0.37.0.apk",
@@ -204,6 +204,31 @@
     "githubOnlyDocumentationAndRetainedArtifacts": "45 GitHub-only files preserved; current metadata update adds the 0.43.7 verification report."
   },
   "githubPagesRelease": {
+    "webVersion": "0.43.21",
+    "liveUrl": "https://william2535.github.io/Findr/app/",
+    "sourceBranch": "main",
+    "baseSourceCommit": "5362b70563e5e967c04f65b2fa079456012b172f",
+    "status": "prepared",
+    "change": "Give the Home Update app button a polished gold gradient, black label, soft edge highlight and restrained recurring sheen. Preserve existing update actions and state labels. Retain a static finish with reduced motion; pause when hidden and stop the sheen while updating.",
+    "checks": {
+      "nodeTestsPassed": 9,
+      "nodeTestsFailed": 0,
+      "testFiles": [
+        "tests/home-app-update.test.mjs",
+        "tests/offline-manifest.test.mjs"
+      ],
+      "pagesPackaging": "passed",
+      "sourceOfflineBuild": "f639305f941c",
+      "pagesOfflineBuild": "12c2d2ba2007",
+      "precacheAssets": 1471,
+      "browserVerification": "Pending published verification.",
+      "physicalDevice": false
+    },
+    "browserEvidence": "BACKUP-VERIFICATION/0.43.21-polished-update-button.json",
+    "separateSite": "Top-level Site metadata retains the historical Site 104 / web 0.43.7 snapshot. This release targets GitHub Pages only.",
+    "backupRevision": "The commit containing this provenance and current SOURCE-FILES.sha256 records the complete editable GitHub Pages source."
+  },
+  "previousGithubPagesRelease": {
     "webVersion": "0.43.20",
     "liveUrl": "https://william2535.github.io/Findr/app/",
     "sourceBranch": "main",
@@ -239,56 +264,5 @@
     "deploymentStatus": "succeeded",
     "deploymentCompletedAt": "2026-12-01T21:16:57Z",
     "verifiedAt": "2026-12-01T21:17:52.556008+00:00"
-  },
-  "previousGithubPagesRelease": {
-    "webVersion": "0.43.19",
-    "liveUrl": "https://william2535.github.io/Findr/app/",
-    "sourceBranch": "main",
-    "baseSourceCommit": "7e2410d61c5b6cb46ab057fef7d5c123f84fabc7",
-    "status": "published_and_verified",
-    "change": "Picture-first manual library with compact labelled filter disclosures. Use generated release URLs for changed entry/style/dependencies so online loads with incomplete offline installation refresh the new UI consistently.",
-    "checks": {
-      "syntax": [
-        "public/app/app.mjs",
-        "public/app/devices.mjs"
-      ],
-      "nodeTestsPassed": 31,
-      "nodeTestsFailed": 0,
-      "testFiles": [
-        "tests/manual-search.test.mjs",
-        "tests/wiring.test.mjs",
-        "tests/device-catalog.test.mjs",
-        "tests/offline-manifest.test.mjs",
-        "tests/github-pages-package.test.mjs"
-      ],
-      "pagesPackaging": "passed",
-      "sourceOfflineBuild": "bcbe3c1c20ea",
-      "pagesOfflineBuild": "4a73cca95ba1",
-      "precacheAssets": 1471,
-      "physicalDevice": false,
-      "browserVerification": "Live managed Chromium loaded web 0.43.19 and the revised UI. Bare #downloads opens panel picture packs; panel, device and archive filters start closed. Search, combined filter changes, collapsed active summaries and query-preserving Clear filters passed in all three views. Existing panel, device and wiring images loaded. Final page returned to unfiltered panel picture packs.",
-      "releaseURLs": "Entry app.mjs and professional-ui.css plus imported devices.mjs and version.mjs carry the generated release query.",
-      "browserViewport": {
-        "width": 1363,
-        "height": 936,
-        "kind": "managed desktop Chromium"
-      },
-      "mobileVerification": "Responsive stylesheet reviewed; no physical iPhone or mobile browser session was exercised.",
-      "offlineBrowser": "Existing offline setup was in progress. Complete offline installation and flight-mode browsing were not verified.",
-      "publicResources": {
-        "checked": 7,
-        "http200": 7,
-        "exactPackagedByteMatches": 7
-      }
-    },
-    "browserEvidence": "BACKUP-VERIFICATION/0.43.19-picture-first-library.json",
-    "separateSite": "Top-level Site metadata retains the verified Site 104 / web 0.43.7 snapshot. This release targets GitHub Pages only.",
-    "backupRevision": "The commit containing this provenance and current SOURCE-FILES.sha256 records the GitHub Pages source.",
-    "sourceCommit": "d4dfa6bc4e59f8370e0f126f7449e1e2d48026b4",
-    "deploymentRunId": 46744961803,
-    "deploymentUrl": "https://github.com/william2535/Findr/actions/runs/46744961803",
-    "deploymentStatus": "succeeded",
-    "deploymentCompletedAt": "2026-12-01T21:06:03Z",
-    "verifiedAt": "2026-12-01T21:10:42.488414+00:00"
   }
 }

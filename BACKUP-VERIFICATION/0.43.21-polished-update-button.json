@@ -1,0 +1,23 @@
+{
+  "webVersion": "0.43.21",
+  "status": "prepared",
+  "preparedAt": "2026-12-01T21:22:42.797040+00:00",
+  "scope": "Give the Home Update app button a polished gold gradient, black label, soft edge highlight and restrained recurring sheen. Preserve existing update actions and state labels. Retain a static finish with reduced motion; pause when hidden and stop the sheen while updating.",
+  "checks": {
+    "nodeTestsPassed": 9,
+    "nodeTestsFailed": 0,
+    "testFiles": [
+      "tests/home-app-update.test.mjs",
+      "tests/offline-manifest.test.mjs"
+    ],
+    "pagesPackaging": "passed",
+    "sourceOfflineBuild": "f639305f941c",
+    "pagesOfflineBuild": "12c2d2ba2007",
+    "precacheAssets": 1471,
+    "browserVerification": "Pending published verification.",
+    "physicalDevice": false
+  },
+  "baseSourceCommit": "5362b70563e5e967c04f65b2fa079456012b172f",
+  "liveUrl": "https://william2535.github.io/Findr/app/",
+  "nativeBuild": "No Android package changes; APK 0.37.0 and Android version code 27 retained."
+}
