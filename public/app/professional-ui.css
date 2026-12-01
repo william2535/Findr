@@ -84,7 +84,7 @@ body { font-size: 16px; line-height: 1.6; background: var(--bg); }
 .header > nav a.active { color: var(--accent); background: #000000; border-color: var(--accent); font-weight: 650; }
 .header > nav a:not(.active):hover { background: #000000; color: var(--accent); border-color: #61521d; }
 .header > nav a.active #download-count:not(:empty) { background: #ffcc00; color: #15130a; }
-.header > .icon-button { width: 44px; height: 44px; min-width: 44px; flex: none; margin-left: 0; border-radius: 50%; background: #000000; border-color: var(--line); font-size: 17px; color: var(--accent); }
+.header > .icon-button { width: 44px; height: 44px; min-width: 44px; flex: none; margin-left: 0; border-radius: 50%; background: var(--accent); border-color: var(--accent); font-size: 17px; color: #000000; }
 main { padding-top: 40px; }
 .section-head { gap: 24px; margin-bottom: 28px; }
 .section-head h1 { font-size: clamp(30px, 3.5vw, 42px); line-height: 1.15; letter-spacing: -.035em; font-weight: 700; }
@@ -104,7 +104,7 @@ main { padding-top: 40px; }
 .panel-card, .pack { border-color: var(--line); box-shadow: none; }
 .panel-card:hover, .pack:hover { border-color: var(--accent); }
 /* Match Home's fine white outlines while letting the OLED backdrop show through. */
-.manual { background: transparent; border: .5px solid rgba(255, 255, 255, .24); box-shadow: none; }
+.manual, .storage { background: transparent; border: .5px solid rgba(255, 255, 255, .24); box-shadow: none; }
 .manual:hover { background: transparent; border-color: rgba(255, 255, 255, .24); }
 .manual .file-icon { background: transparent; border: .5px solid rgba(255, 255, 255, .24); }
 .manual .secondary { background: transparent; }
