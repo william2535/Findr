@@ -55,7 +55,7 @@
     "scope": "Changed animation module, related tests and web release metadata reviewed; no credentials added. Existing export exclusions retained.",
     "limitations": "Narrow changed-file review."
   },
-  "preparedAt": "2026-12-01T21:04:44.245339+00:00",
+  "preparedAt": "2026-12-01T21:15:53.217901+00:00",
   "deploymentArchive": {
     "sha256": "280bede67553b1fa56ea89937f4e248cdb682571a006ff377d7327796f829881",
     "bytes": 169400320,
@@ -70,7 +70,7 @@
     "sourceCommit": "0fe92389e0be73c1dea229692861be67e02b2052",
     "githubBackupCommit": "65951ff36a6494d4b2b3dfadd20103ce5c801fdb"
   },
-  "publicationNote": "GitHub Pages web 0.43.19 is published and verified. Picture packs open first, filter controls are compact and collapsed, and release-specific asset URLs refresh the changed UI for online sessions. The full editable source and current checksums are on main. Historical Site metadata is unchanged.",
+  "publicationNote": "GitHub Pages web 0.43.20 is prepared. Transparent footer readiness status replaces the solid fill; deployment and live verification are pending. Historical Site metadata is unchanged.",
   "additionalRetainedArtifacts": [
     {
       "path": "public/releases/FINDR-0.37.0.apk",
@@ -204,6 +204,30 @@
     "githubOnlyDocumentationAndRetainedArtifacts": "45 GitHub-only files preserved; current metadata update adds the 0.43.7 verification report."
   },
   "githubPagesRelease": {
+    "webVersion": "0.43.20",
+    "liveUrl": "https://william2535.github.io/Findr/app/",
+    "sourceBranch": "main",
+    "baseSourceCommit": "9dda463c3f7e1c1a245b25e00f68e5d0f6efb9ef",
+    "status": "prepared",
+    "change": "Make the bottom offline/readiness status button transparent with a thin white outline, including interaction states. Preserve status content, readiness dot, focus and existing local-resource action.",
+    "checks": {
+      "offlineManifestTest": {
+        "passed": 1,
+        "failed": 0,
+        "file": "tests/offline-manifest.test.mjs"
+      },
+      "pagesPackaging": "passed",
+      "sourceOfflineBuild": "865f8e9f129e",
+      "pagesOfflineBuild": "d0da2c119f3c",
+      "precacheAssets": 1471,
+      "browserVerification": "Pending published verification.",
+      "physicalDevice": false
+    },
+    "browserEvidence": "BACKUP-VERIFICATION/0.43.20-transparent-footer-status.json",
+    "separateSite": "Top-level Site metadata retains the historical Site 104 / web 0.43.7 snapshot. This release targets GitHub Pages only.",
+    "backupRevision": "The commit containing this provenance and current SOURCE-FILES.sha256 records the complete editable GitHub Pages source."
+  },
+  "previousGithubPagesRelease": {
     "webVersion": "0.43.19",
     "liveUrl": "https://william2535.github.io/Findr/app/",
     "sourceBranch": "main",
@@ -253,41 +277,5 @@
     "deploymentStatus": "succeeded",
     "deploymentCompletedAt": "2026-12-01T21:06:03Z",
     "verifiedAt": "2026-12-01T21:10:42.488414+00:00"
-  },
-  "previousGithubPagesRelease": {
-    "webVersion": "0.43.18",
-    "liveUrl": "https://william2535.github.io/Findr/app/",
-    "sourceBranch": "main",
-    "baseSourceCommit": "2ac1abd68a18aeecbca73d253835e92152c0384b",
-    "status": "superseded",
-    "change": "Picture packs first in Manuals; compact labelled mobile section selector; slim transparent search and collapsible Filter & sort for archive, wiring, panel packs and device packs; visible active settings with query-preserving clear.",
-    "checks": {
-      "syntax": [
-        "public/app/app.mjs",
-        "public/app/devices.mjs"
-      ],
-      "nodeTestsPassed": 31,
-      "nodeTestsFailed": 0,
-      "testFiles": [
-        "tests/manual-search.test.mjs",
-        "tests/wiring.test.mjs",
-        "tests/device-catalog.test.mjs",
-        "tests/offline-manifest.test.mjs",
-        "tests/github-pages-package.test.mjs"
-      ],
-      "pagesPackaging": "passed",
-      "sourceOfflineBuild": "d77e9c8279a1",
-      "pagesOfflineBuild": "759b5a7bd71e",
-      "precacheAssets": 1471,
-      "physicalDevice": false,
-      "browserVerification": "Published HTML and source assets matched 0.43.18. An existing managed browser reused 0.43.17 unversioned modules after reload; addressed by the following cache-key patch."
-    },
-    "browserEvidence": "BACKUP-VERIFICATION/0.43.18-picture-first-library.json",
-    "separateSite": "Top-level Site metadata retains the verified Site 104 / web 0.43.7 snapshot. This release targets GitHub Pages only.",
-    "backupRevision": "The commit containing this provenance and current SOURCE-FILES.sha256 records the GitHub Pages source.",
-    "sourceCommit": "7e2410d61c5b6cb46ab057fef7d5c123f84fabc7",
-    "deploymentRunId": 46743551683,
-    "deploymentUrl": "https://github.com/william2535/Findr/actions/runs/46743551683",
-    "deploymentStatus": "succeeded"
   }
 }

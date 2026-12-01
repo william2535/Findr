@@ -1,0 +1,22 @@
+{
+  "webVersion": "0.43.20",
+  "status": "prepared",
+  "preparedAt": "2026-12-01T21:15:53.217901+00:00",
+  "scope": "Make the bottom offline/readiness status button transparent with a thin white outline, including interaction states. Preserve status content, readiness dot, focus and existing local-resource action.",
+  "checks": {
+    "offlineManifestTest": {
+      "passed": 1,
+      "failed": 0,
+      "file": "tests/offline-manifest.test.mjs"
+    },
+    "pagesPackaging": "passed",
+    "sourceOfflineBuild": "865f8e9f129e",
+    "pagesOfflineBuild": "d0da2c119f3c",
+    "precacheAssets": 1471,
+    "browserVerification": "Pending published verification.",
+    "physicalDevice": false
+  },
+  "baseSourceCommit": "9dda463c3f7e1c1a245b25e00f68e5d0f6efb9ef",
+  "liveUrl": "https://william2535.github.io/Findr/app/",
+  "nativeBuild": "No Android package changes; APK 0.37.0 and Android version code 27 retained."
+}

@@ -193,6 +193,11 @@ main { padding-top: 40px; }
 .image-kind { font-size: 11px; line-height: 1.4; }
 footer { font-size: 12px; line-height: 1.6; align-items: center; border-color: var(--line); color: #eeeeee; }
 footer > button { font-size: 12px; font-weight: 450; line-height: 1.6; text-align: left; justify-content: flex-start; background: transparent; padding: 8px 0; }
+footer > .subtle[data-action="assistant-resources"] {
+  background: transparent;
+  border: .5px solid rgba(255, 255, 255, .24);
+  box-shadow: none;
+}
 footer > span { flex: none; }
 
 @media (max-width: 1140px) {
