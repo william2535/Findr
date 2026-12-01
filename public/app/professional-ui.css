@@ -78,13 +78,13 @@ body { font-size: 16px; line-height: 1.6; background: var(--bg); }
   border: 0;
   border-radius: 50%;
   background: var(--accent);
-  color: #000;
+  color: #000000;
   pointer-events: none;
 }
 #home-dashboard .home-action-card > .home-action-open svg {
   display: block;
-  width: 15px;
-  height: 15px;
+  width: 22px;
+  height: 22px;
 }
 @media (max-width: 600px) {
   #home-dashboard .home-action-card {

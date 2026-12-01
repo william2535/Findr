@@ -91,10 +91,12 @@ try {
       borderRadius:getComputedStyle(node).borderRadius,
       background:getComputedStyle(node).backgroundColor,
       icon:getComputedStyle(node.querySelector('svg')).color,
+      iconWidth:node.querySelector('svg').getBoundingClientRect().width,
+      strokeWidth:node.querySelector('svg').getAttribute('stroke-width'),
       pointerEvents:getComputedStyle(node).pointerEvents
     })));
-    assert.ok(cues.every(c=>c.text===''&&c.width===28&&c.height===28&&c.borderRadius==='50%'&&c.background==='rgb(255, 204, 0)'&&c.icon==='rgb(0, 0, 0)'&&c.pointerEvents==='none'),
-      'Small brand-yellow chevrons have black arrows and leave the full card clickable');
+    assert.ok(cues.every(c=>c.text===''&&c.width===28&&c.height===28&&c.borderRadius==='50%'&&c.background==='rgb(255, 204, 0)'&&c.icon==='rgb(0, 0, 0)'&&c.iconWidth===22&&c.strokeWidth==='5.5'&&c.pointerEvents==='none'),
+      'Bold OLED-black chevrons fill more of the yellow cues and leave the whole card clickable');
     const toolbox = await page.locator('#home-toolbox>summary').boundingBox();
     assert.ok(toolbox.width>=44 && toolbox.height>=44);
     await page.locator('#home-toolbox>summary').click();
