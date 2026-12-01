@@ -1,0 +1,42 @@
+{
+  "webVersion": "0.43.9",
+  "sourceCommit": "175b3346152e6c3dcdbb05e68299344c57639e20",
+  "deployment": {
+    "runId": 46716050415,
+    "conclusion": "success"
+  },
+  "verifiedAt": "2026-12-01T18:36:46.788206+00:00",
+  "browser": "Managed Chromium desktop",
+  "physicalDevice": false,
+  "quizzes": {
+    "url": "https://william2535.github.io/Findr/app/#quizzes",
+    "renderedCards": 6,
+    "allCardBackgroundsTransparent": true,
+    "allBorders": "rgba(255, 255, 255, 0.24)",
+    "revisionSources": "Transparent when collapsed and expanded; explanation background transparent.",
+    "yellowQuizActionsAndProgressRings": "Visually retained",
+    "footerVersion": "0.43.9"
+  },
+  "menus": {
+    "url": "https://william2535.github.io/Findr/app/#menus",
+    "renderedCards": 16,
+    "allCardBackgroundsTransparent": true,
+    "allBorders": "rgba(255, 255, 255, 0.24)",
+    "searchPanelBackground": "rgba(0, 0, 0, 0)",
+    "phraseButtonBackground": "rgba(0, 0, 0, 0)",
+    "noHorizontalOverflow": true,
+    "footerVersion": "0.43.9"
+  },
+  "nodeChecks": {
+    "passed": 6,
+    "failed": 0,
+    "files": [
+      "tests/offline-manifest.test.mjs",
+      "tests/github-pages-package.test.mjs"
+    ]
+  },
+  "sourceOfflineBuild": "022b0ae3bce4",
+  "pagesOfflineBuild": "c1a6d1c80197",
+  "limitations": "Phone and tablet were not rendered in this session; no layout rules were changed. Full offline installation and native builds were outside this styling update.",
+  "loadingObservation": "The first Quizzes visit initially remained on the loading shell. A normal reload completed; both requested pages then rendered and were verified with 0.43.9 in the footer."
+}
