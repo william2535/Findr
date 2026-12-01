@@ -32,7 +32,7 @@ import {createWiringController} from './wiring-ui.mjs';
 import {createWiringPackController} from './wiring-packs.mjs';
 import {helpBar,panelHintContext} from './onsite.mjs';
 import * as db from './db.mjs';
-import {APP_VERSION, RELEASE_URL, isNewerRelease} from './version.mjs?findr_release=0.43.21';
+import {APP_VERSION, RELEASE_URL, isNewerRelease} from './version.mjs?findr_release=0.43.22';
 import {apiAddressing} from './deployment.mjs';
 import {checkForAppUpdate, describeAppLaunchError} from './app-update.mjs';
 import {createPracticeController} from './practice.mjs';
@@ -45,7 +45,7 @@ import {createXfpController} from './xfp.mjs';
 import {createTwinflexController} from './twinflex.mjs';
 import {createMinervaController} from './minerva-mx.mjs';
 import {manualIdsForPanel,serviceManualsForPanel,serviceManualDelivery,serviceTrainerForPanel} from './fire-service-manuals.mjs';
-import {createDeviceController,matchImportedDocument} from './devices.mjs?findr_release=0.43.21';
+import {createDeviceController,matchImportedDocument} from './devices.mjs?findr_release=0.43.22';
 import {CATEGORIES,categoryLabel,imageKind,filterPanels,sortPanels,sortPacks,groupsForPanel,resolvePanelImage} from './catalog.mjs';
 import {ANSWERS,answerLabel,answerEntries,nextQuestion,assess,validatePDF} from './engine.mjs';
 const $=s=>document.querySelector(s), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -176,7 +176,7 @@ function renderHome(){
   <section class="home-workspace" aria-labelledby="home-workspace-title">
   <div class="home-section-head home-workspace-heading"><h2 id="home-workspace-title">Your workspace</h2><p>Tools for the next call-out.</p></div>
   <div class="home-controls"><details id="home-toolbox" class="home-toolbox home-toolbox-secret"><summary aria-label="Toolbox" title="Toolbox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6V4h8v2M3 10h18M9 10v3h6v-3"/><rect x="3" y="6" width="18" height="14" rx="2"/></svg><span class="home-toolbox-label">Toolbox</span></summary><div class="home-toolbox-body">${renderHomeToolbox()}</div></details><div class="home-view-bar"><div class="home-view-options" role="group" aria-label="Home view"><button type="button" data-home-layout="detailed" aria-pressed="true" aria-label="Detailed view" title="Detailed view"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M9 5h12M9 12h12M9 19h12M3 5h.01M3 12h.01M3 19h.01"/></svg></button><button type="button" data-home-layout="grid" aria-pressed="false" aria-label="Compact grid view" title="Compact grid view"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></button></div></div></div>
-    <div class="home-action-grid">${shortcuts.map(([route,symbol,title,description])=>`<a class="home-action-card" href="#${route}"><span class="home-action-icon">${icon(symbol)}</span><span class="home-action-copy"><strong>${title}</strong><span>${description}</span></span></a>`).join('')}</div>
+    <div class="home-action-grid">${shortcuts.map(([route,symbol,title,description])=>`<a class="home-action-card" href="#${route}"><span class="home-action-icon">${icon(symbol)}</span><span class="home-action-copy"><strong>${title}</strong><span>${description}</span></span><span class="home-action-open" aria-hidden="true">Open</span></a>`).join('')}</div>
     <div class="home-workspace-note"><span>A pal for each panel. A fresh chat for each job.</span><a href="#helpers/new">Make a pal</a></div>
   </section>
   <section class="home-library" aria-labelledby="home-library-title">

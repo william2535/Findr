@@ -1,0 +1,25 @@
+{
+  "webVersion": "0.43.22",
+  "status": "prepared",
+  "preparedAt": "2026-12-01T21:35:11.455022+00:00",
+  "scope": "Add a small flat yellow Open tag with black text to all six Home workspace cards. Keep the existing card anchors, destinations, transparency and thin outlines. Responsive positioning preserves the Detailed and Compact views; decorative tags are not extra focus targets.",
+  "checks": {
+    "syntax": [
+      "public/app/app.mjs"
+    ],
+    "nodeTestsPassed": 1,
+    "nodeTestsFailed": 0,
+    "testFiles": [
+      "tests/offline-manifest.test.mjs"
+    ],
+    "pagesPackaging": "passed",
+    "sourceOfflineBuild": "f4c5edcd9256",
+    "pagesOfflineBuild": "de2a613eeddc",
+    "precacheAssets": 1471,
+    "browserVerification": "Pending published verification.",
+    "physicalDevice": false
+  },
+  "baseSourceCommit": "603cd691ed1150e4afc9e10152e17ebf10750b32",
+  "liveUrl": "https://william2535.github.io/Findr/app/",
+  "nativeBuild": "No Android package changes; APK 0.37.0 and Android version code 27 retained."
+}

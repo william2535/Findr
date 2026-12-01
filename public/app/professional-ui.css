@@ -52,6 +52,58 @@ body { font-size: 16px; line-height: 1.6; background: var(--bg); }
 #home-dashboard :is(.secondary, .subtle),
 #home-dashboard :is(.secondary, .subtle):hover { background: transparent; }
 /* End transparent Home surfaces. */
+/* Small action cues keep the whole transparent workspace card recognisably tappable. */
+#home-dashboard .home-action-card {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  grid-template-areas: "icon copy" "open copy";
+  gap: 4px 14px;
+  align-content: center;
+  align-items: start;
+}
+#home-dashboard .home-action-card > .home-action-icon { grid-area: icon; }
+#home-dashboard .home-action-card > .home-action-copy { grid-area: copy; align-self: center; }
+#home-dashboard .home-action-card > .home-action-open {
+  grid-area: open;
+  justify-self: start;
+  align-self: start;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: var(--accent);
+  color: #111111;
+  font-size: 11px;
+  line-height: 14px;
+  font-weight: 700;
+  white-space: nowrap;
+  pointer-events: none;
+}
+#home-dashboard[data-layout=grid] .home-action-card { column-gap: 12px; }
+@media (max-width: 600px) {
+  #home-dashboard[data-layout=detailed] .home-action-card {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: "icon open" "copy copy";
+    gap: 12px 10px;
+    align-content: start;
+  }
+  #home-dashboard[data-layout=detailed] .home-action-card > .home-action-open { justify-self: end; align-self: center; }
+  #home-dashboard[data-layout=grid] .home-action-card { column-gap: 10px; }
+}
+@media (max-width: 360px) {
+  #home-dashboard[data-layout=detailed] .home-action-card {
+    grid-template-columns: max-content minmax(0, 1fr);
+    grid-template-areas: "icon copy" "open copy";
+    gap: 4px 14px;
+    align-content: center;
+  }
+  #home-dashboard[data-layout=detailed] .home-action-card > .home-action-open { justify-self: start; align-self: start; }
+  #home-dashboard[data-layout=grid] .home-action-card {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: "icon open" "copy copy";
+    gap: 10px;
+    align-content: start;
+  }
+  #home-dashboard[data-layout=grid] .home-action-card > .home-action-open { justify-self: end; align-self: center; }
+}
 /* A warm, polished update control over the otherwise transparent Home cards. */
 #home-dashboard .home-utility-heading > button[data-action="check-app-update"] {
   position: relative;

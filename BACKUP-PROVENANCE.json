@@ -55,7 +55,7 @@
     "scope": "Changed animation module, related tests and web release metadata reviewed; no credentials added. Existing export exclusions retained.",
     "limitations": "Narrow changed-file review."
   },
-  "preparedAt": "2026-12-01T21:22:42.797040+00:00",
+  "preparedAt": "2026-12-01T21:35:11.455022+00:00",
   "deploymentArchive": {
     "sha256": "280bede67553b1fa56ea89937f4e248cdb682571a006ff377d7327796f829881",
     "bytes": 169400320,
@@ -70,7 +70,7 @@
     "sourceCommit": "0fe92389e0be73c1dea229692861be67e02b2052",
     "githubBackupCommit": "65951ff36a6494d4b2b3dfadd20103ce5c801fdb"
   },
-  "publicationNote": "GitHub Pages web 0.43.21 is published and verified. The Home Update app button now has a polished gold finish, black text and restrained recurring sheen. Live appearance and keyboard focus were checked; nine existing update and offline-manifest tests passed. Complete editable source and current checksums are on main. Historical Site metadata is unchanged.",
+  "publicationNote": "GitHub Pages web 0.43.22 is prepared. Small yellow Open tags clarify that Home workspace cards are tappable while preserving transparent surfaces. Deployment and live verification are pending. Historical Site metadata is unchanged.",
   "additionalRetainedArtifacts": [
     {
       "path": "public/releases/FINDR-0.37.0.apk",
@@ -204,6 +204,33 @@
     "githubOnlyDocumentationAndRetainedArtifacts": "45 GitHub-only files preserved; current metadata update adds the 0.43.7 verification report."
   },
   "githubPagesRelease": {
+    "webVersion": "0.43.22",
+    "liveUrl": "https://william2535.github.io/Findr/app/",
+    "sourceBranch": "main",
+    "baseSourceCommit": "603cd691ed1150e4afc9e10152e17ebf10750b32",
+    "status": "prepared",
+    "change": "Add a small flat yellow Open tag with black text to all six Home workspace cards. Keep the existing card anchors, destinations, transparency and thin outlines. Responsive positioning preserves the Detailed and Compact views; decorative tags are not extra focus targets.",
+    "checks": {
+      "syntax": [
+        "public/app/app.mjs"
+      ],
+      "nodeTestsPassed": 1,
+      "nodeTestsFailed": 0,
+      "testFiles": [
+        "tests/offline-manifest.test.mjs"
+      ],
+      "pagesPackaging": "passed",
+      "sourceOfflineBuild": "f4c5edcd9256",
+      "pagesOfflineBuild": "de2a613eeddc",
+      "precacheAssets": 1471,
+      "browserVerification": "Pending published verification.",
+      "physicalDevice": false
+    },
+    "browserEvidence": "BACKUP-VERIFICATION/0.43.22-home-card-open-tags.json",
+    "separateSite": "Top-level Site metadata retains the historical Site 104 / web 0.43.7 snapshot. This release targets GitHub Pages only.",
+    "backupRevision": "The commit containing this provenance and current SOURCE-FILES.sha256 records the complete editable GitHub Pages source."
+  },
+  "previousGithubPagesRelease": {
     "webVersion": "0.43.21",
     "liveUrl": "https://william2535.github.io/Findr/app/",
     "sourceBranch": "main",
@@ -241,42 +268,5 @@
     "deploymentStatus": "succeeded",
     "deploymentCompletedAt": "2026-12-01T21:23:49Z",
     "verifiedAt": "2026-12-01T21:25:23.767409+00:00"
-  },
-  "previousGithubPagesRelease": {
-    "webVersion": "0.43.20",
-    "liveUrl": "https://william2535.github.io/Findr/app/",
-    "sourceBranch": "main",
-    "baseSourceCommit": "9dda463c3f7e1c1a245b25e00f68e5d0f6efb9ef",
-    "status": "published_and_verified",
-    "change": "Make the bottom offline/readiness status button transparent with a thin white outline, including interaction states. Preserve status content, readiness dot, focus and existing local-resource action.",
-    "checks": {
-      "offlineManifestTest": {
-        "passed": 1,
-        "failed": 0,
-        "file": "tests/offline-manifest.test.mjs"
-      },
-      "pagesPackaging": "passed",
-      "sourceOfflineBuild": "865f8e9f129e",
-      "pagesOfflineBuild": "d0da2c119f3c",
-      "precacheAssets": 1471,
-      "browserVerification": "Live Chromium loaded 0.43.20. Footer readiness button computed background rgba(0, 0, 0, 0), border rgba(255, 255, 255, 0.24) and box-shadow none. Clicking opened Local assistant / offline kit; closing restored focus and transparent appearance. Footer visually reviewed at the bottom of Home.",
-      "physicalDevice": false,
-      "publicResources": {
-        "checked": 4,
-        "http200": 4,
-        "exactPackagedByteMatches": 4
-      },
-      "mobileVerification": "Shared CSS applies to all viewports; no physical phone was exercised.",
-      "offlineBrowser": "Full offline installation was not exercised in this presentation-only change."
-    },
-    "browserEvidence": "BACKUP-VERIFICATION/0.43.20-transparent-footer-status.json",
-    "separateSite": "Top-level Site metadata retains the historical Site 104 / web 0.43.7 snapshot. This release targets GitHub Pages only.",
-    "backupRevision": "The commit containing this provenance and current SOURCE-FILES.sha256 records the complete editable GitHub Pages source.",
-    "sourceCommit": "894a327434c23a8799bf8e8af53f6df29ea14190",
-    "deploymentRunId": 46746980777,
-    "deploymentUrl": "https://github.com/william2535/Findr/actions/runs/46746980777",
-    "deploymentStatus": "succeeded",
-    "deploymentCompletedAt": "2026-12-01T21:16:57Z",
-    "verifiedAt": "2026-12-01T21:17:52.556008+00:00"
   }
 }
