@@ -1,0 +1,37 @@
+{
+  "webVersion": "0.43.8",
+  "sourceCommit": "8bbb4e2755e5360cdd0e856f4a5792cd153d1f6c",
+  "url": "https://william2535.github.io/Findr/app/#downloads/all",
+  "deployment": {
+    "runId": 46713804233,
+    "conclusion": "success"
+  },
+  "verifiedAt": "2026-12-01T18:23:22.939597+00:00",
+  "browser": "Managed Chromium",
+  "viewport": {
+    "width": 1363,
+    "height": 936
+  },
+  "physicalDevice": false,
+  "visualCheck": "Published manual library inspected. All 35 rendered manual cards have transparent backgrounds and white outlines at 24% opacity. PDF icon and Save PDF backgrounds also transparent. Version footer reads 0.43.8. No horizontal overflow.",
+  "computedStyles": {
+    "background": "rgba(0, 0, 0, 0)",
+    "borderColor": "rgba(255, 255, 255, 0.24)",
+    "declaredBorderWidth": "0.5px",
+    "computedBorderWidth": "1px",
+    "iconBackground": "rgba(0, 0, 0, 0)",
+    "buttonBackground": "rgba(0, 0, 0, 0)"
+  },
+  "cachedStylesheetFallback": "Verified critical #manual-oled-cards style active while offline installation was still progressing. No cache clearing or removal of user data required.",
+  "nodeChecks": {
+    "passed": 6,
+    "failed": 0,
+    "files": [
+      "tests/offline-manifest.test.mjs",
+      "tests/github-pages-package.test.mjs"
+    ]
+  },
+  "sourceOfflineBuild": "013d89761cb7",
+  "pagesOfflineBuild": "42deb34fe39f",
+  "limitations": "Phone and tablet were not rendered in this session; no layout rules were changed. Full offline installation and native builds were outside this styling change."
+}
