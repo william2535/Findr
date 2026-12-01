@@ -1,5 +1,5 @@
 /* FINDR home: transparent surfaces over the OLED backdrop, yellow outlines and white supporting copy.
-   Display preferences change density only; routes and saved data stay in their owners. */
+   Fixed detailed layout; saved data remain in their owners. */
 .home-dashboard{
  --home-radius:14px;
  --home-border:#61521d;
@@ -41,18 +41,12 @@ body[data-interface-motion='on'] .home-dashboard .motion-title{background-image:
 .home-dashboard .home-section-head.home-workspace-heading{align-items:baseline;gap:6px 20px;margin-bottom:18px}
 .home-dashboard .home-workspace-heading>p{font-size:14px;line-height:1.6;color:var(--home-muted);margin:0}
 
-/* The disclosure reserves room for view controls. Its open body spans the full row. */
-.home-controls{display:grid;align-items:start;margin:0 0 16px}
-.home-controls>details.home-toolbox,.home-controls>.home-view-bar{grid-area:1/1;min-width:0;margin:0}
-.home-controls>.home-view-bar{justify-self:end;z-index:1}
-.home-view-options{display:flex;gap:3px;padding:3px;border:1px solid var(--home-border);border-radius:11px;background:var(--home-surface)}
-.home-view-options button{display:grid;place-items:center;flex:none;width:44px;height:44px;min-height:44px;padding:0;border-radius:8px;background:transparent;color:var(--home-quiet)}
-.home-view-options button[aria-pressed=true]{background:transparent;color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
-.home-view-options button>svg{width:20px;height:20px;pointer-events:none}
+/* Toolbox only: fixed full-card view. */
+.home-controls{display:block;margin:0 0 16px}
 .home-dashboard details.home-toolbox.home-toolbox-secret{padding:0;margin:0;border:0;border-radius:0;background:transparent;overflow:visible}
 .home-toolbox>summary,.home-extra>summary{list-style:none;cursor:pointer}
 .home-toolbox>summary::-webkit-details-marker,.home-extra>summary::-webkit-details-marker{display:none}
-.home-toolbox-secret>summary{width:max-content;max-width:calc(100% - 116px);height:52px;min-height:52px;margin:0;padding:0 15px;display:flex;align-items:center;gap:9px;border:1px solid var(--home-border);border-radius:11px;background:var(--home-surface);color:var(--accent)}
+.home-toolbox-secret>summary{width:max-content;max-width:100%;height:52px;min-height:52px;margin:0;padding:0 15px;display:flex;align-items:center;gap:9px;border:1px solid var(--home-border);border-radius:11px;background:var(--home-surface);color:var(--accent)}
 .home-toolbox-secret>summary::after{content:"";flex:none;width:6px;height:6px;margin-left:3px;border-right:1.5px solid var(--home-quiet);border-bottom:1.5px solid var(--home-quiet);transform:translateY(-2px) rotate(45deg);transition:transform .2s ease}
 .home-toolbox-secret[open]>summary::after{transform:translateY(2px) rotate(225deg)}
 .home-toolbox-secret>summary:hover,.home-toolbox-secret[open]>summary{border-color:var(--accent);background:var(--home-surface-raised)}
@@ -131,15 +125,6 @@ body[data-interface-motion='on'] .home-dashboard .motion-title{background-image:
 .home-dashboard .home-about>small{display:block;font-size:12px;line-height:1.65;color:var(--home-quiet)}
 .home-dashboard #job-slot:empty{display:none}
 
-/* Compact view retains the same six destinations and useful touch targets. */
-.home-dashboard[data-layout=grid]{gap:28px}
-.home-dashboard[data-layout=grid] .home-intro{padding-bottom:24px}
-.home-dashboard[data-layout=grid] .home-action-card{align-items:center;min-height:88px;padding:17px 18px;gap:12px}
-.home-dashboard[data-layout=grid] .home-action-copy>span,.home-dashboard[data-layout=grid] .home-workspace-note>span{display:none}
-.home-dashboard[data-layout=grid] .home-workspace-note{justify-content:flex-end;margin-top:0}
-.home-dashboard[data-layout=grid] .home-pack-card{padding:14px}
-.home-dashboard[data-layout=grid] .home-pack-card small{display:none}
-
 @media(max-width:900px){
  .home-action-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
  .home-action-card{min-height:116px}
@@ -178,11 +163,6 @@ body[data-interface-motion='on'] .home-dashboard .motion-title{background-image:
  .home-dashboard .home-toolbox-grid>a{padding:14px}
  .home-utilities{padding:20px}
  .home-dashboard .home-howto{grid-template-columns:1fr}
- .home-dashboard[data-layout=grid]{gap:24px}
- .home-dashboard[data-layout=grid] .home-action-card{min-height:92px;flex-direction:row;padding:14px 12px;gap:10px}
- .home-dashboard[data-layout=grid] .home-action-copy>strong{font-size:15px}
- .home-dashboard[data-layout=grid] .home-action-icon{width:28px;height:28px;border-radius:7px}
- .home-dashboard[data-layout=grid] .home-action-icon>svg{width:18px;height:18px}
 }
 @media(max-width:360px){
  .home-dashboard .home-intro h1{font-size:32px}
@@ -191,14 +171,12 @@ body[data-interface-motion='on'] .home-dashboard .motion-title{background-image:
  .home-toolbox-secret>summary{padding:0 12px;gap:7px}
  .home-dashboard[data-layout=detailed] .home-action-grid{grid-template-columns:1fr}
  .home-dashboard[data-layout=detailed] .home-action-card{flex-direction:row;align-items:center;min-height:92px;padding:16px;gap:14px}
- .home-dashboard[data-layout=grid] .home-action-card{flex-direction:column;align-items:flex-start;min-height:106px}
  .home-workspace-note>span{max-width:180px}
  .home-dashboard .home-toolbox-grid{grid-template-columns:1fr}
  .home-toolbox-body,.home-utilities{padding:16px}
 }
 @media(hover:hover) and (pointer:fine){
  .home-action-card:hover{border-color:rgba(255,255,255,.24);background:var(--home-surface-raised)}
- .home-view-options button:not([aria-pressed=true]):hover{background:var(--home-surface-raised);color:var(--home-text)}
  .home-dashboard .home-quick-links>.secondary:hover{border-color:var(--accent);background:var(--home-surface)}
  .home-library-links>a:hover,.home-workspace-note>a:hover{text-decoration:underline;text-underline-offset:4px;color:var(--accent)}
 }

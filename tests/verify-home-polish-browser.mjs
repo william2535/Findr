@@ -76,43 +76,42 @@ try {
   results.initialHeight = await page.evaluate(() => ({ page: document.documentElement.scrollHeight, home: document.querySelector('#home-dashboard').offsetHeight }));
   check('Default Home keeps installation and About closed', results.initialHeight);
   await shot('phone', true);
-  stage = 'layouts';
-  for (const width of [320, 390, 820, 1440]) {
-    await page.setViewportSize({ width, height: width === 820 ? 1180 : 844 });
-    for (const layout of ['detailed', 'grid']) {
-      await page.locator('[data-home-layout="' + layout + '"]').click(); await noOverflow();
-      assert.equal(await page.locator('#home-dashboard').getAttribute('data-layout'), layout);
-      const t = await page.locator('#home-toolbox>summary').boundingBox(), v = await page.locator('.home-view-options').boundingBox();
-      assert.ok(t.x < v.x, 'Toolbox stays on the left');
-      assert.ok(Math.abs(t.y - v.y) < 3, 'Toolbox and view controls share their row');
-      assert.ok(t.width >= 44 && t.height >= 44, 'Toolbox touch target');
-      const controls = await page.locator('[data-home-layout]').evaluateAll(xs => xs.map(x => ({ width: x.getBoundingClientRect().width, height: x.getBoundingClientRect().height })));
-      assert.ok(controls.every(x => x.width >= 44 && x.height >= 44), 'View touch targets');
-      await page.locator('#home-toolbox>summary').click();
-      assert.ok(await page.locator('#home-toolbox').evaluate(e => e.open));
-      assert.ok(await page.locator('#home-toolbox a[href="#toolbox/pack"]').isVisible()); await noOverflow();
-      await page.locator('#home-toolbox>summary').click();
-      if (layout === 'detailed' && width === 820) await shot('ipad');
-      if (layout === 'detailed' && width === 1440) await shot('desktop');
-      if (layout === 'grid' && width === 390) await shot('phone-grid', true);
-    }
-    check('Layouts, controls and toolbox fit ' + width + 'px');
+  stage = 'fixed full-card layout';
+  for (const width of [320,390,820,1440]) {
+    await page.setViewportSize({width,height:width===820?1180:844}); await noOverflow();
+    assert.equal(await page.locator('#home-dashboard').getAttribute('data-layout'),'detailed');
+    assert.equal(await page.locator('[data-home-layout],.home-view-options,.home-view-bar').count(),0);
+    assert.equal(await page.locator('.home-action-card').count(),6);
+    assert.equal(await page.locator('.home-action-copy>span:visible').count(),6);
+    const toolbox = await page.locator('#home-toolbox>summary').boundingBox();
+    assert.ok(toolbox.width>=44 && toolbox.height>=44);
+    await page.locator('#home-toolbox>summary').click();
+    assert.ok(await page.locator('#home-toolbox').evaluate(e=>e.open));
+    assert.ok(await page.locator('#home-toolbox a[href="#toolbox/pack"]').isVisible());
+    await page.locator('#home-toolbox>summary').click(); await noOverflow();
+    if(width===390)await shot('phone-detailed',true);
+    if(width===820)await shot('ipad');
+    if(width===1440)await shot('desktop');
+    check('Permanent detailed workspace '+width+'px');
   }
-  stage = 'persist layout and disclosure';
-  await page.setViewportSize({ width: 390, height: 844 });
-  await page.locator('[data-home-layout="grid"]').click();
-  await page.locator('[data-home-extra="install"]>summary').click();
-  await page.locator('[data-home-layout="detailed"]').click();
-  assert.ok(await page.locator('[data-home-extra="install"]').evaluate(e => e.open));
+  stage = 'persist disclosures but ignore old grid choice';
+  await page.setViewportSize({width:390,height:844});
+  await page.evaluate(()=>localStorage.setItem('findr:home-view:v1',JSON.stringify({layout:'grid',toolboxOpen:false,extra:{install:false,about:false}})));
   await page.reload(); await page.locator('#home-dashboard').waitFor();
-  assert.equal(await page.locator('#home-dashboard').getAttribute('data-layout'), 'detailed');
-  assert.ok(await page.locator('[data-home-extra="install"]').evaluate(e => e.open));
-  assert.ok(!(await page.locator('[data-home-extra="about"]').evaluate(e => e.open)));
+  assert.equal(await page.locator('#home-dashboard').getAttribute('data-layout'),'detailed');
   await page.locator('[data-home-extra="install"]>summary').click();
-  await page.locator('[data-home-layout="grid"]').click();
   await page.reload(); await page.locator('#home-dashboard').waitFor();
-  assert.equal(await page.locator('#home-dashboard').getAttribute('data-layout'), 'grid');
-  check('Layout and independent disclosure choices survive reload');
+  assert.equal(await page.locator('#home-dashboard').getAttribute('data-layout'),'detailed');
+  assert.ok(await page.locator('[data-home-extra="install"]').evaluate(e=>e.open));
+  await page.locator('[data-home-extra="install"]>summary').click();
+  check('Legacy grid setting ignored, disclosure preserved');
+  stage = 'prevent iOS zoom gestures';
+  const gesture=await page.evaluate(()=>({html:getComputedStyle(document.documentElement).touchAction,body:getComputedStyle(document.body).touchAction,viewport:document.querySelector('meta[name="viewport"]').content}));
+  assert.equal(gesture.html,'pan-x pan-y');
+  assert.equal(gesture.body,'pan-x pan-y');
+  assert.match(gesture.viewport,/maximum-scale=1/);
+  assert.match(gesture.viewport,/user-scalable=no/);
+  check('Double-tap and pinch zoom disabled; scrolling retained');
   stage = 'navigation';
   for (const route of ['#downloads/saved', '#downloads/all', '#helpers', '#panel-lab', '#emulator', '#menus', '#panel-downloads', '#quizzes']) {
     await home();

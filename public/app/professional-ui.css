@@ -1,4 +1,6 @@
 /* Shared app chrome and catalogue presentation. Device simulators keep their own skins. */
+/* Allow scrolling but stop iOS double-tap and pinch page zoom. */
+html, body { touch-action: pan-x pan-y; }
 /* Status-bar safe area: mirrored in the HTML while offline stylesheets update. */
 @media screen {
   :root { --app-safe-top: env(safe-area-inset-top, 0px); }
@@ -78,32 +80,23 @@ body { font-size: 16px; line-height: 1.6; background: var(--bg); }
   white-space: nowrap;
   pointer-events: none;
 }
-#home-dashboard[data-layout=grid] .home-action-card { column-gap: 12px; }
 @media (max-width: 600px) {
-  #home-dashboard[data-layout=detailed] .home-action-card {
+  #home-dashboard .home-action-card {
     grid-template-columns: minmax(0, 1fr) auto;
     grid-template-areas: "icon open" "copy copy";
     gap: 12px 10px;
     align-content: start;
   }
-  #home-dashboard[data-layout=detailed] .home-action-card > .home-action-open { justify-self: end; align-self: center; }
-  #home-dashboard[data-layout=grid] .home-action-card { column-gap: 10px; }
+  #home-dashboard .home-action-card > .home-action-open { justify-self: end; align-self: center; }
 }
 @media (max-width: 360px) {
-  #home-dashboard[data-layout=detailed] .home-action-card {
+  #home-dashboard .home-action-card {
     grid-template-columns: max-content minmax(0, 1fr);
     grid-template-areas: "icon copy" "open copy";
     gap: 4px 14px;
     align-content: center;
   }
-  #home-dashboard[data-layout=detailed] .home-action-card > .home-action-open { justify-self: start; align-self: start; }
-  #home-dashboard[data-layout=grid] .home-action-card {
-    grid-template-columns: minmax(0, 1fr) auto;
-    grid-template-areas: "icon open" "copy copy";
-    gap: 10px;
-    align-content: start;
-  }
-  #home-dashboard[data-layout=grid] .home-action-card > .home-action-open { justify-self: end; align-self: center; }
+  #home-dashboard .home-action-card > .home-action-open { justify-self: start; align-self: start; }
 }
 /* Glossy brand-yellow update action; keep the surrounding Home UI transparent. */
 #home-dashboard .home-utility-heading > button[data-action="check-app-update"] {
