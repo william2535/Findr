@@ -24,7 +24,7 @@ const records=new Map([
 function harness(inputDevices=devices,inputPacks=packs){
   let saved=new Map(),modal='',manualArgs,downloadIds,opened=0,jobs=0;
   const nodes=new Map();
-  const app={innerHTML:'',querySelector:selector=>{if(!nodes.has(selector))nodes.set(selector,{innerHTML:'',focus(){}});return nodes.get(selector);}};
+  const app={innerHTML:'',querySelector:selector=>{if(!nodes.has(selector))nodes.set(selector,{innerHTML:'',attributes:new Map(),setAttribute(name,value){this.attributes.set(name,String(value));},focus(){}});return nodes.get(selector);}};
   const controller=createDeviceController({app,devices:inputDevices,packs:inputPacks,records,getSaved:()=>saved,showModal:html=>{modal=html;},showManuals:(...args)=>{manualArgs=args;},manualRow:record=>`<article>${record.title}</article>`,startDownload:async ids=>{downloadIds=ids;},renderJob:()=>jobs++,openPacks:()=>opened++});
   return {app,controller,node:selector=>app.querySelector(selector),setSaved:ids=>{saved=new Map(ids.map(id=>[id,records.get(id)]));},get modal(){return modal;},get manualArgs(){return manualArgs;},get downloadIds(){return downloadIds;},get opened(){return opened;},get jobs(){return jobs;}};
 }

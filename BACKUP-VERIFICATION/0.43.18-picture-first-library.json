@@ -1,0 +1,30 @@
+{
+  "webVersion": "0.43.18",
+  "status": "prepared",
+  "preparedAt": "2026-12-01T20:54:53.631531+00:00",
+  "scope": "Picture packs first in Manuals; compact labelled mobile section selector; slim transparent search and collapsible Filter & sort for archive, wiring, panel packs and device packs; visible active settings with query-preserving clear.",
+  "checks": {
+    "syntax": [
+      "public/app/app.mjs",
+      "public/app/devices.mjs"
+    ],
+    "nodeTestsPassed": 31,
+    "nodeTestsFailed": 0,
+    "testFiles": [
+      "tests/manual-search.test.mjs",
+      "tests/wiring.test.mjs",
+      "tests/device-catalog.test.mjs",
+      "tests/offline-manifest.test.mjs",
+      "tests/github-pages-package.test.mjs"
+    ],
+    "pagesPackaging": "passed",
+    "sourceOfflineBuild": "d77e9c8279a1",
+    "pagesOfflineBuild": "759b5a7bd71e",
+    "precacheAssets": 1471,
+    "physicalDevice": false,
+    "browserVerification": "Pending published browser verification. Local browser binary unavailable and remote browser cannot reach local preview."
+  },
+  "baseSourceCommit": "2ac1abd68a18aeecbca73d253835e92152c0384b",
+  "liveUrl": "https://william2535.github.io/Findr/app/#downloads/packs",
+  "nativeBuild": "No Android package changes; APK 0.37.0 and Android version code 27 retained."
+}

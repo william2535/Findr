@@ -55,7 +55,7 @@
     "scope": "Changed animation module, related tests and web release metadata reviewed; no credentials added. Existing export exclusions retained.",
     "limitations": "Narrow changed-file review."
   },
-  "preparedAt": "2026-12-01T20:25:45.811365+00:00",
+  "preparedAt": "2026-12-01T20:54:53.631531+00:00",
   "deploymentArchive": {
     "sha256": "280bede67553b1fa56ea89937f4e248cdb682571a006ff377d7327796f829881",
     "bytes": 169400320,
@@ -70,7 +70,7 @@
     "sourceCommit": "0fe92389e0be73c1dea229692861be67e02b2052",
     "githubBackupCommit": "65951ff36a6494d4b2b3dfadd20103ce5c801fdb"
   },
-  "publicationNote": "GitHub Pages web 0.43.17 is published and verified. The separate Site 104 / web 0.43.7 snapshot remains recorded in the top-level Site metadata.",
+  "publicationNote": "GitHub Pages web 0.43.18 is prepared; deployment and live verification are pending. The separate Site 104 / web 0.43.7 snapshot remains recorded in the top-level Site metadata.",
   "additionalRetainedArtifacts": [
     {
       "path": "public/releases/FINDR-0.37.0.apk",
@@ -204,6 +204,38 @@
     "githubOnlyDocumentationAndRetainedArtifacts": "45 GitHub-only files preserved; current metadata update adds the 0.43.7 verification report."
   },
   "githubPagesRelease": {
+    "webVersion": "0.43.18",
+    "liveUrl": "https://william2535.github.io/Findr/app/",
+    "sourceBranch": "main",
+    "baseSourceCommit": "2ac1abd68a18aeecbca73d253835e92152c0384b",
+    "status": "prepared",
+    "change": "Picture packs first in Manuals; compact labelled mobile section selector; slim transparent search and collapsible Filter & sort for archive, wiring, panel packs and device packs; visible active settings with query-preserving clear.",
+    "checks": {
+      "syntax": [
+        "public/app/app.mjs",
+        "public/app/devices.mjs"
+      ],
+      "nodeTestsPassed": 31,
+      "nodeTestsFailed": 0,
+      "testFiles": [
+        "tests/manual-search.test.mjs",
+        "tests/wiring.test.mjs",
+        "tests/device-catalog.test.mjs",
+        "tests/offline-manifest.test.mjs",
+        "tests/github-pages-package.test.mjs"
+      ],
+      "pagesPackaging": "passed",
+      "sourceOfflineBuild": "d77e9c8279a1",
+      "pagesOfflineBuild": "759b5a7bd71e",
+      "precacheAssets": 1471,
+      "physicalDevice": false,
+      "browserVerification": "Pending published browser verification. Local browser binary unavailable and remote browser cannot reach local preview."
+    },
+    "browserEvidence": "BACKUP-VERIFICATION/0.43.18-picture-first-library.json",
+    "separateSite": "Top-level Site metadata retains the verified Site 104 / web 0.43.7 snapshot. This release targets GitHub Pages only.",
+    "backupRevision": "The commit containing this provenance and current SOURCE-FILES.sha256 records the GitHub Pages source."
+  },
+  "previousGithubPagesRelease": {
     "webVersion": "0.43.17",
     "liveUrl": "https://william2535.github.io/Findr/app/",
     "sourceBranch": "main",
@@ -231,36 +263,6 @@
     "deploymentUrl": "https://github.com/william2535/Findr/actions/runs/46737667520",
     "verifiedAt": "2026-12-01T20:28:15.904263+00:00",
     "browserEvidence": "BACKUP-VERIFICATION/0.43.17-refined-help-button.json",
-    "backupRevision": "The commit containing this provenance and current SOURCE-FILES.sha256 records the verified GitHub Pages source."
-  },
-  "previousGithubPagesRelease": {
-    "webVersion": "0.43.16",
-    "liveUrl": "https://william2535.github.io/Findr/app/",
-    "sourceBranch": "main",
-    "baseSourceCommit": "2c47701442b6716923a2a65e04f31357d26c2fe0",
-    "status": "succeeded",
-    "change": "Make the Manuals header PDF storage summary transparent with the same thin white outline as the manual cards. Fill the circular header help button yellow and render its question mark in black. Mirror both changes inline for cached stylesheets.",
-    "checks": {
-      "nodeTestsPassed": 6,
-      "nodeTestsFailed": 0,
-      "testFiles": [
-        "tests/offline-manifest.test.mjs",
-        "tests/github-pages-package.test.mjs"
-      ],
-      "pagesPackaging": "passed",
-      "sourceOfflineBuild": "55380d7dccee",
-      "pagesOfflineBuild": "cd38231a79fe",
-      "precacheAssets": 1471,
-      "physicalDevice": false,
-      "browserVerification": "Live Manuals page displays 0.43.16. The PDF storage summary and its ancestors through main have transparent backgrounds, no background image and no shadow. Its thin outline remains. The circular help button is 44 by 44 pixels with a 50% radius, yellow fill and border, and a black question mark. No horizontal overflow was observed.",
-      "browserLimitations": "Verified in the managed desktop browser. Physical iPhone and a complete cold offline installation were not tested. An initial loading stall recovered after one reload."
-    },
-    "separateSite": "Top-level Site metadata retains the verified Site 104 / web 0.43.7 snapshot. This release targets GitHub Pages only.",
-    "sourceCommit": "a52ac017a3c9fe47160ec06c886400c735b5edeb",
-    "deploymentRunId": 46735561913,
-    "deploymentUrl": "https://github.com/william2535/Findr/actions/runs/46735561913",
-    "verifiedAt": "2026-12-01T20:21:05.524715+00:00",
-    "browserEvidence": "BACKUP-VERIFICATION/0.43.16-pdf-summary-and-help.json",
     "backupRevision": "The commit containing this provenance and current SOURCE-FILES.sha256 records the verified GitHub Pages source."
   }
 }

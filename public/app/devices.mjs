@@ -64,7 +64,7 @@ function sourceLink(url,label,style=''){
 }
 
 export function createDeviceController({app,devices,packs,records,getSaved,showModal,showManuals,manualRow,startDownload,renderJob,openPacks,wiringPreview=()=>''}){
-  let query='',brand='',type='',category='',order='uk-first',limit=24,packQuery='',packCategory='',packLimit=18;
+  let query='',brand='',type='',category='',order='uk-first',limit=24,packQuery='',packCategory='',packLimit=18,packFiltersOpen=false;
   const byId=new Map(devices.map(device=>[device.id,device]));
   const packsById=new Map(packs.map(pack=>[pack.id,pack]));
   const find=selector=>app.querySelector(selector);
@@ -103,19 +103,61 @@ export function createDeviceController({app,devices,packs,records,getSaved,showM
   }
 
   function packsMarkup(){
-    return `<section class="devices-page"><div class="device-packs-intro"><div><h2>Know your devices.</h2><p>${plural(devices.length,'pictured device family','pictured device families')} across ${plural(packs.length,'brand pack')}. Check the model, open the source and save the matched PDFs.</p></div><a class="secondary" href="#devices">Browse all device pictures →</a></div><div class="toolbar device-toolbar"><div class="search"><input id="device-pack-search" type="search" placeholder="Find a brand, device or part number…" value="${esc(packQuery)}" aria-label="Search device packs"></div>${categorySelect('device-pack-category',packCategory)}</div><div id="device-pack-results" aria-live="polite"></div><div class="notice">Device pictures and identification notes are included with the offline app. PDFs are available offline once marked <strong>Saved on device</strong>. Manufacturer website links need a connection.</div></section>`;
+    const settings=packFilterSettings(),activeCount=settings.length;
+    const icon=path=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${path}"/></svg>`;
+    return `<section class="devices-page">
+      <div class="device-packs-intro library-pack-intro"><p class="small">${plural(devices.length,'pictured device family','pictured device families')} · ${plural(packs.length,'brand pack')}</p><a class="text-button" href="#devices">Browse all device pictures →</a></div>
+      <div class="library-search-controls">
+        <div class="search library-search">${icon('m21 21-5-5M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0')}<input id="device-pack-search" type="search" placeholder="Find a brand, device or part number…" value="${esc(packQuery)}" aria-label="Search device packs"></div>
+        <details id="device-pack-filters" class="library-filter-panel"${packFiltersOpen?' open':''}>
+          <summary class="library-filter-summary">${icon('M4 7h16M4 17h16M8 4v6M16 14v6')}<span class="library-filter-title">Filter &amp; sort</span><span class="library-filter-count" aria-label="${activeCount} active settings"${activeCount?'':' hidden'}>${activeCount}</span><span class="library-filter-preview">${esc(settings.join(' · ')||'All disciplines')}</span><span class="library-chevron">${icon('m7 10 5 5 5-5')}</span></summary>
+          <div class="library-filter-grid"><label class="library-filter-field"><span>Discipline</span><select id="device-pack-category"><option value="">All disciplines</option>${[...new Set(devices.map(device=>device.category))].sort(names).map(value=>`<option value="${esc(value)}"${value===packCategory?' selected':''}>${esc(categoryLabel(value))}</option>`).join('')}</select></label><label class="library-filter-field"><span>Sort by</span><select id="device-pack-order"><option value="uk-first"${order==='uk-first'?' selected':''}>UK first</option><option value="a-z"${order==='a-z'?' selected':''}>Brand A–Z</option></select></label></div>
+        </details>
+        <div class="library-filter-footer" id="device-pack-filters-footer"${activeCount?'':' hidden'}><span id="device-pack-filters-active">${esc(settings.join(' · '))}</span><button type="button" class="library-clear-filters" id="device-pack-clear-filters">Clear filters</button></div>
+      </div><div id="device-pack-results" aria-live="polite"></div><div class="notice">Device pictures and identification notes are included with the offline app. PDFs are available offline once marked <strong>Saved on device</strong>. Manufacturer website links need a connection.</div></section>`;
+  }
+
+  function packFilterSettings(){
+    const settings=[];
+    if(packCategory)settings.push(categoryLabel(packCategory));
+    if(order!=='uk-first')settings.push('Brand A–Z');
+    return settings;
+  }
+
+  function updatePackFilterSummary(){
+    const panel=find('#device-pack-filters');
+    if(!panel)return;
+    const settings=packFilterSettings(),activeCount=settings.length;
+    const preview=find('#device-pack-filters .library-filter-preview');
+    preview.textContent=settings.join(' · ')||'All disciplines';
+    preview.title=preview.textContent;
+    const badge=find('#device-pack-filters .library-filter-count');
+    badge.textContent=String(activeCount);
+    badge.setAttribute('aria-label',activeCount+' active settings');
+    badge.hidden=!activeCount;
+    find('#device-pack-filters-footer').hidden=!activeCount;
+    find('#device-pack-filters-active').textContent=settings.join(' · ');
   }
 
   function mountPacks(){
     renderPackResults();
+    find('#device-pack-filters').ontoggle=event=>{if(event.currentTarget.isConnected)packFiltersOpen=event.currentTarget.open;};
     find('#device-pack-search').oninput=event=>{packQuery=event.target.value;packLimit=18;renderPackResults();};
     find('#device-pack-category').onchange=event=>{packCategory=event.target.value;packLimit=18;renderPackResults();};
+    find('#device-pack-order').onchange=event=>{order=event.target.value;packLimit=18;renderPackResults();};
+    find('#device-pack-clear-filters').onclick=()=>{
+      packCategory='';order='uk-first';packLimit=18;
+      find('#device-pack-category').value='';
+      find('#device-pack-order').value='uk-first';
+      renderPackResults();
+      find('#device-pack-filters > summary').focus();
+    };
   }
 
   function renderPackResults(){
     const matches=filterDevicePacks(packs,devices,{query:packQuery,category:packCategory,order});
-    find('#device-pack-results').innerHTML=`<div class="result-toolbar"><p class="small result-count">${plural(matches.length,'device pack')}<span class="order-note">${order==='uk-first'?'UK device packs first · All packs included':'All packs · Alphabetical by brand'}</span></p>${orderSelect('device-pack-order')}</div><div class="packs">${matches.slice(0,packLimit).map(packCard).join('')}</div>${matches.length?'':'<div class="empty">No matching device packs. Try a brand or model, or clear the system filter.</div>'}${matches.length>packLimit?`<div class="page-end">${button('device-pack-more','Show more device packs')}<small>Showing ${packLimit} of ${matches.length}</small></div>`:''}`;
-    find('#device-pack-order').onchange=event=>{order=event.target.value;packLimit=18;renderPackResults();find('#device-pack-order').focus();};
+    find('#device-pack-results').innerHTML=`<div class="result-toolbar"><p class="small result-count">${plural(matches.length,'device picture pack')}</p></div><div class="packs">${matches.slice(0,packLimit).map(packCard).join('')}</div>${matches.length?'':'<div class="empty">No matching device packs. Try a brand or model, or clear the discipline filter.</div>'}${matches.length>packLimit?`<div class="page-end">${button('device-pack-more','Show more device packs')}<small>Showing ${packLimit} of ${matches.length}</small></div>`:''}`;
+    updatePackFilterSummary();
   }
 
   function renderPack(id){
