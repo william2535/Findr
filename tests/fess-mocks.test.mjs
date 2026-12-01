@@ -1,4 +1,5 @@
 import test from 'node:test';
+import {readFileSync} from 'node:fs';
 import assert from 'node:assert/strict';
 import {validateFessBank,validateFessStore,emptyFessStore,createFessRun,answerFessQuestion,advanceFessQuestion,fessScore,fessUnderstanding,markFessUnderstood,confirmFessUnderstanding,retryFessMissed,createFessPersistence,FESS_STORE_KEY} from '../public/app/fess-mock-engine.mjs';
 import {createFessAudio} from '../public/app/fess-audio.mjs';
@@ -124,3 +125,22 @@ test('mute and leaving cancel a pending audio resume, not just existing tones',a
 test('unsupported audio degrades to visual feedback without throwing',async()=>{
  const sound=createFessAudio({AudioContext:null});assert.equal(sound.isAvailable(),false);assert.equal(await sound.unlock(),false);assert.equal(sound.play('wrong'),false);sound.dispose();
 });
+
+// OLED revision-card regression: the source and offline fallback stay in sync.
+test('revision subject cards stay transparent without affecting quiz buttons',()=>{
+ const fs=requireStyles();
+ assert.match(fs.card,/\.fess-mock-card\{[^}]*background:transparent;box-shadow:none/);
+ assert.match(fs.professional,/\.fess-page \.fess-mock-grid > \.fess-mock-card:hover,[\s\S]*?background: transparent !important;/);
+ assert.match(fs.html,/id="learning-oled-cards"[\s\S]*?fess-mock-grid>\.fess-mock-card:hover,[\s\S]*?background:transparent!important/);
+ assert.match(fs.markup,/class="fess-mock-card"/);
+ assert.match(fs.markup,/Start quiz/);
+});
+function requireStyles(){
+ const fs=readFileSync;
+ return {
+  card:fs('public/app/fess-mocks.css','utf8'),
+  professional:fs('public/app/professional-ui.css','utf8'),
+  html:fs('public/app/index.html','utf8'),
+  markup:fs('public/app/fess-mocks.mjs','utf8')
+ };
+}

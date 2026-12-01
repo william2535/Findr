@@ -217,6 +217,17 @@ main { padding-top: 40px; }
   border: .5px solid rgba(255, 255, 255, .24);
   box-shadow: none;
 }
+/* Keep revision-card interiors fully clear even when old card skins or motion styles are cached. */
+.fess-page .fess-mock-grid > .fess-mock-card,
+.fess-page .fess-mock-grid > .fess-mock-card:hover,
+.fess-page .fess-mock-grid > .fess-mock-card:focus-within {
+  background: transparent !important;
+  background-image: none !important;
+  border: .5px solid rgba(255, 255, 255, .24);
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
 .menu-map-card:hover, body[data-interface-motion='on'] .menu-map-card:hover {
   background: transparent;
   border-color: rgba(255, 255, 255, .24);
