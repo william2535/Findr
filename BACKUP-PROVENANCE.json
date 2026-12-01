@@ -55,7 +55,7 @@
     "scope": "Changed animation module, related tests and web release metadata reviewed; no credentials added. Existing export exclusions retained.",
     "limitations": "Narrow changed-file review."
   },
-  "preparedAt": "2026-12-01T19:39:53.098962+00:00",
+  "preparedAt": "2026-12-01T19:50:08.520274+00:00",
   "deploymentArchive": {
     "sha256": "280bede67553b1fa56ea89937f4e248cdb682571a006ff377d7327796f829881",
     "bytes": 169400320,
@@ -70,7 +70,7 @@
     "sourceCommit": "0fe92389e0be73c1dea229692861be67e02b2052",
     "githubBackupCommit": "65951ff36a6494d4b2b3dfadd20103ce5c801fdb"
   },
-  "publicationNote": "GitHub Pages web 0.43.13 is live and verified; the separate Site 104 / web 0.43.7 snapshot remains recorded in the top-level Site metadata.",
+  "publicationNote": "GitHub Pages web 0.43.14 prepared from current main; separate Site metadata retains the verified Site104 / web0.43.7 snapshot.",
   "additionalRetainedArtifacts": [
     {
       "path": "public/releases/FINDR-0.37.0.apk",
@@ -204,6 +204,30 @@
     "githubOnlyDocumentationAndRetainedArtifacts": "45 GitHub-only files preserved; current metadata update adds the 0.43.7 verification report."
   },
   "githubPagesRelease": {
+    "webVersion": "0.43.14",
+    "liveUrl": "https://william2535.github.io/Findr/app/",
+    "sourceBranch": "main",
+    "baseSourceCommit": "51d5149d7cd85bb966f9d5a2e4d58082fb95c87c",
+    "status": "prepared",
+    "change": "Remove the remaining opaque Home background tokens and hardcoded neutral-button fills, including hover. All Home workspace cards, view controls, empty/library and utility panels now reveal the ambient canvas. Add matching inline fallback. Clear remaining Panel Pal support/log cards, fault/support fields and source-summary hover. Audit the previously cleared manual, quiz, menu, Panel Lab, emulator-footer and Toolbox surfaces for opaque ancestors or pseudo-elements; keep the black status bar, yellow actions and device skins.",
+    "checks": {
+      "nodeTestsPassed": 6,
+      "nodeTestsFailed": 0,
+      "testFiles": [
+        "tests/offline-manifest.test.mjs",
+        "tests/github-pages-package.test.mjs"
+      ],
+      "pagesPackaging": "passed",
+      "sourceOfflineBuild": "7f5521aab5af",
+      "pagesOfflineBuild": "1cae70cdfe3d",
+      "precacheAssets": 1471,
+      "criticalHomeAndWorkspaceCssMatchesStylesheet": true,
+      "sourceReview": "Independent audits confirmed Home black tokens were the cause; canvas stacking is correct. Previously cleared feature surfaces have no opaque page/grid ancestors or painted pseudo-elements.",
+      "physicalDevice": false
+    },
+    "separateSite": "Top-level Site metadata retains the verified Site104 / web0.43.7 snapshot. This release targets GitHub Pages only."
+  },
+  "previousGithubPagesRelease": {
     "webVersion": "0.43.13",
     "liveUrl": "https://william2535.github.io/Findr/app/",
     "sourceBranch": "main",
@@ -234,38 +258,6 @@
     "deploymentUrl": "https://github.com/william2535/Findr/actions/runs/46729019509",
     "verifiedAt": "2026-12-01T19:43:25.096329+00:00",
     "browserEvidence": "BACKUP-VERIFICATION/0.43.13-gold-background.json",
-    "backupRevision": "The commit containing this provenance and current SOURCE-FILES.sha256 records the verified GitHub Pages source."
-  },
-  "previousGithubPagesRelease": {
-    "webVersion": "0.43.12",
-    "liveUrl": "https://william2535.github.io/Findr/app/",
-    "sourceBranch": "main",
-    "baseSourceCommit": "d616713d4ef8d8dd982d6b61646af193f75e0ce0",
-    "status": "succeeded",
-    "change": "Reserve the iPhone top safe area above every app header. Paint that area solid black with a fixed, non-interactive strip so the clock and status icons stay clear while scrolling. Offset document-sticky controls and the skip link, avoid a duplicate inset in the terminal header, and mirror critical CSS inline for cached app shells. Desktop browsers with no top inset retain their existing layout.",
-    "checks": {
-      "nodeTestsPassed": 6,
-      "nodeTestsFailed": 0,
-      "testFiles": [
-        "tests/offline-manifest.test.mjs",
-        "tests/github-pages-package.test.mjs"
-      ],
-      "pagesPackaging": "passed",
-      "sourceOfflineBuild": "5d36ab2af663",
-      "pagesOfflineBuild": "04a84f3c7ce6",
-      "precacheAssets": 1471,
-      "inlineFallbackMatchesStylesheet": true,
-      "sourceReview": "Independent final review passed: inline CSS matches the stylesheet; safe-area spacing applies once; all five document-sticky controls and the skip link stay below the strip; local table sticky headers and print layout are preserved.",
-      "physicalDevice": false,
-      "browserVerification": "Live Home page displays 0.43.12. The opaque black status strip is fixed, non-interactive and uses the device top safe-area inset. Desktop inset is zero with no added gap or overflow; seven navigation links and the transparent header remain. Inline critical CSS works even while the prior external stylesheet is cached.",
-      "browserLimitations": "Physical iPhone/PWA status icons, rotation and nonzero safe-area geometry were not available in the managed desktop browser. The live desktop page confirmed the correct rules, fixed black decoration, zero desktop inset, transparent header and release version. Independent source review checked the mobile cascade and all document-sticky offsets."
-    },
-    "separateSite": "Top-level Site metadata retains the verified Site 104 / web 0.43.7 snapshot. This release targets GitHub Pages only.",
-    "sourceCommit": "b55a5477f0546310a07d8744c40e462014ea0db4",
-    "deploymentRunId": 46727232484,
-    "deploymentUrl": "https://github.com/william2535/Findr/actions/runs/46727232484",
-    "verifiedAt": "2026-12-01T19:32:56.169247+00:00",
-    "browserEvidence": "BACKUP-VERIFICATION/0.43.12-status-bar-safe-area.json",
     "backupRevision": "The commit containing this provenance and current SOURCE-FILES.sha256 records the verified GitHub Pages source."
   }
 }

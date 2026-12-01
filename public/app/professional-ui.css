@@ -37,6 +37,21 @@
 }
 
 body { font-size: 16px; line-height: 1.6; background: var(--bg); }
+/* Transparent Home surfaces: mirrored in the HTML while offline stylesheets update. */
+#home-dashboard {
+  --home-surface: transparent;
+  --home-surface-raised: transparent;
+  --surface: transparent;
+  --surface2: transparent;
+}
+#home-dashboard .home-action-card {
+  background: transparent;
+  border: .5px solid rgba(255, 255, 255, .24);
+  box-shadow: none;
+}
+#home-dashboard :is(.secondary, .subtle),
+#home-dashboard :is(.secondary, .subtle):hover { background: transparent; }
+/* End transparent Home surfaces. */
 .header {
   height: auto;
   min-height: 100px;
@@ -111,6 +126,7 @@ main { padding-top: 40px; }
 .helper-download-summary, .helper-settings .helper-customise, .helper-fault-entry,
 .helper-fault-details, .helper-fault-question, .helper-fault-result,
 .helper-fault-observations, .helper-fault-history, .helper-terminal, .helper-sources,
+.panel-pal-support-page > section, .panel-pal-call-timeline article,
 .pl-matrix-wrap, .pl-output-editor, .pl-challenge-brief, .pl-clock,
 .pl-challenge-card, .pl-lesson, .pll-manuals, .pll-current-step,
 .pll-test-controls, .pll-map-panel, .lfl-modes, .lfl-sources, .lfl-create,
@@ -123,11 +139,14 @@ main { padding-top: 40px; }
 }
 .helper-card[data-helper-colour] { border-top: 3px solid var(--helper-accent, #ffda3d); }
 .helper-card-main:hover, .helper-choice:hover, .helper-choice:focus-visible,
+.helper-sources > summary:hover,
 .emulator-other-tools .secondary { background: transparent; }
 .helper-document { background: transparent; border-bottom: .5px solid rgba(255, 255, 255, .24); }
 .helper-setup :is(input:not([type=checkbox]):not([type=radio]), select),
 .helper-fields input:not([type=checkbox]):not([type=radio]),
 .helper-settings #helper-rename, .helper-composer textarea,
+.helper-fault-details :is(input, textarea),
+.panel-pal-support-page :is(input, select, textarea),
 .panel-lab :is(input:not([type=checkbox]), select, textarea) {
   background-color: transparent;
 }
