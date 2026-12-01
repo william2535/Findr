@@ -55,7 +55,7 @@
     "scope": "Changed animation module, related tests and web release metadata reviewed; no credentials added. Existing export exclusions retained.",
     "limitations": "Narrow changed-file review."
   },
-  "preparedAt": "2026-12-01T19:30:46.676578+00:00",
+  "preparedAt": "2026-12-01T19:39:53.098962+00:00",
   "deploymentArchive": {
     "sha256": "280bede67553b1fa56ea89937f4e248cdb682571a006ff377d7327796f829881",
     "bytes": 169400320,
@@ -70,7 +70,7 @@
     "sourceCommit": "0fe92389e0be73c1dea229692861be67e02b2052",
     "githubBackupCommit": "65951ff36a6494d4b2b3dfadd20103ce5c801fdb"
   },
-  "publicationNote": "GitHub Pages web 0.43.12 is live and verified; the separate Site 104 / web 0.43.7 snapshot remains recorded in the top-level Site metadata.",
+  "publicationNote": "GitHub Pages web 0.43.13 prepared from current main; the separate Site 104 / web 0.43.7 snapshot remains recorded in the top-level Site metadata.",
   "additionalRetainedArtifacts": [
     {
       "path": "public/releases/FINDR-0.37.0.apk",
@@ -204,6 +204,31 @@
     "githubOnlyDocumentationAndRetainedArtifacts": "45 GitHub-only files preserved; current metadata update adds the 0.43.7 verification report."
   },
   "githubPagesRelease": {
+    "webVersion": "0.43.13",
+    "liveUrl": "https://william2535.github.io/Findr/app/",
+    "sourceBranch": "main",
+    "baseSourceCommit": "65e4a38f8b8d4bd96637c71963b65ebee0f19b23",
+    "status": "prepared",
+    "change": "Increase floating gold motes from 7/10/14 to 10/14/18 across phone/tablet/desktop widths. Let two thirds search empty central space on all widths, including transparent card padding, with foreground and whole-path checks at spawn and gutter fallback. Preserve the existing glow, drift speed, trails, 30fps drawing limit, canvas size cap and lifecycle/reduced-motion behavior.",
+    "checks": {
+      "nodeTestsPassed": 17,
+      "nodeTestsFailed": 0,
+      "testFiles": [
+        "tests/ambient-sparks.test.mjs",
+        "tests/offline-manifest.test.mjs",
+        "tests/github-pages-package.test.mjs"
+      ],
+      "pagesPackaging": "passed",
+      "sourceOfflineBuild": "54931ab111a1",
+      "pagesOfflineBuild": "71fffba55aa4",
+      "precacheAssets": 1471,
+      "mobilePlacement": "390px fixture confirms central and edge motes; text, controls, opaque fills and text crossed by the upward path reject central placement.",
+      "physicalDevice": false,
+      "sourceReview": "Independent final diff review passed: responsive density is shared, central phone/card padding is eligible, opaque/foreground hits are excluded at spawn, and frame/lifecycle limits remain unchanged."
+    },
+    "separateSite": "Top-level Site metadata retains the verified Site 104 / web 0.43.7 snapshot. This release targets GitHub Pages only."
+  },
+  "previousGithubPagesRelease": {
     "webVersion": "0.43.12",
     "liveUrl": "https://william2535.github.io/Findr/app/",
     "sourceBranch": "main",
@@ -233,44 +258,6 @@
     "deploymentUrl": "https://github.com/william2535/Findr/actions/runs/46727232484",
     "verifiedAt": "2026-12-01T19:32:56.169247+00:00",
     "browserEvidence": "BACKUP-VERIFICATION/0.43.12-status-bar-safe-area.json",
-    "backupRevision": "The commit containing this provenance and current SOURCE-FILES.sha256 records the verified GitHub Pages source."
-  },
-  "previousGithubPagesRelease": {
-    "webVersion": "0.43.11",
-    "liveUrl": "https://william2535.github.io/Findr/app/",
-    "sourceBranch": "main",
-    "baseSourceCommit": "0f31aa65d382d1f896bad24de044b7592ef5a858",
-    "status": "succeeded",
-    "change": "Show all 20 Toolbox entries in the main catalogue and Home Toolbox menu. Bundle the six former optional-pack calculators and six SVG guides with no storage/download prerequisite; preserve legacy routes and original pack bytes. Add offline IPv4 subnet and six-category unit calculators with validation. Transparent OLED cards, forms, results, icons and Home Toolbox surfaces match Home hairline outlines.",
-    "checks": {
-      "nodeTestsPassed": 102,
-      "nodeTestsFailed": 0,
-      "testFiles": [
-        "tests/toolbox-calculators.test.mjs",
-        "tests/toolbox-pack.test.mjs",
-        "tests/toolbox-bundled.test.mjs",
-        "tests/toolbox-extra-calculators.test.mjs",
-        "tests/resistor-lab.test.mjs",
-        "tests/fess-mocks.test.mjs",
-        "tests/offline-manifest.test.mjs",
-        "tests/github-pages-package.test.mjs"
-      ],
-      "pagesPackaging": "passed",
-      "sourceOfflineBuild": "3258d83774ac",
-      "pagesOfflineBuild": "c897363fd46e",
-      "precacheAssets": 1471,
-      "inlineFallbackMatchesStylesheet": true,
-      "sourceReview": "Independent review verified 20 unique destinations, main/Home catalogue parity, dynamic unit selection and OLED cascade. Built-in routes tested with storage and network APIs unavailable; guide bytes match the immutable originals.",
-      "browserVerification": "Live Toolbox and Home menu each display 20 entries. All 12 calculators were submitted and returned expected numerical results, all six bundled SVG guides loaded, resistor search produced an exact match and six quick-mock cards opened. Invalid subnet and blank conversion inputs rejected correctly; category changes, unit swapping and reset worked. Requested card/form/result backgrounds are transparent with 24%-white outlines; footer shows 0.43.11.",
-      "physicalDevice": false,
-      "browserLimitations": "Browser verification used a desktop viewport. Physical iPhone/tablet, complete quiz runs and a cold offline browser reopen were not tested in this session. Normal offline setup was still in progress (73% shown); bundled asset inclusion and exact hashes passed the package/manifest checks. New deterministic calculations and former pack routes were also tested with network/storage APIs unavailable."
-    },
-    "separateSite": "Top-level Site metadata retains the verified Site 104 / web 0.43.7 snapshot. This release targets GitHub Pages only.",
-    "sourceCommit": "c590600728519d9b9f5bb3a1046acbd38de15c7d",
-    "deploymentRunId": 46723529864,
-    "deploymentUrl": "https://github.com/william2535/Findr/actions/runs/46723529864",
-    "verifiedAt": "2026-12-01T19:17:35.010761+00:00",
-    "browserEvidence": "BACKUP-VERIFICATION/0.43.11-complete-oled-toolbox.json",
     "backupRevision": "The commit containing this provenance and current SOURCE-FILES.sha256 records the verified GitHub Pages source."
   }
 }

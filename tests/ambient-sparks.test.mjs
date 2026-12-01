@@ -26,6 +26,42 @@ test('portrait phone maintains a sparse decorative field across particle lifetim
  const points=f.calls.filter(c=>['arc','move','line','radial','linear'].includes(c[0]));assert.ok(points.length>0);assert.ok(points.every(c=>c.slice(1).every(Number.isFinite)));controller.destroy();
 });
 
+test('phone motes reach empty central card space as well as the outer edges',()=>{
+ const f=fixture(),card={tagName:'A',childNodes:[]};
+ f.doc.elementFromPoint=()=>card;
+ f.host.getComputedStyle=()=>({backgroundColor:'rgba(0, 0, 0, 0)',backgroundImage:'none'});
+ const controller=f.create();f.advance(300);f.advance(2000);
+ const points=f.calls.filter(c=>c[0]==='arc');
+ assert.ok(points.some(([,x])=>x>f.host.innerWidth*.2&&x<f.host.innerWidth*.8),'Phone should show motes through the middle');
+ assert.ok(points.some(([,x])=>x<f.host.innerWidth*.1||x>f.host.innerWidth*.9),'Keep some motes around the outside');
+ controller.destroy();
+});
+
+test('central paths avoid text, controls, opaque cards and text crossed during travel',()=>{
+ const obstacles=[
+  {tagName:'P',childNodes:[]},
+  {tagName:'BUTTON',childNodes:[]},
+  {tagName:'svg',childNodes:[]},
+  {tagName:'DIV',childNodes:[{nodeType:3,textContent:'Keep this label readable'}]},
+  {tagName:'A',childNodes:[],backgroundColor:'rgb(20, 25, 31)'},
+  {tagName:'DIV',childNodes:[],isContentEditable:true},
+  {tagName:'DIV',childNodes:[],getAttribute:()=> 'button'},
+ ];
+ for(const obstacle of obstacles){
+  const f=fixture();f.doc.elementFromPoint=()=>obstacle;
+  f.host.getComputedStyle=hit=>({backgroundColor:hit.backgroundColor||'rgba(0, 0, 0, 0)',backgroundImage:'none'});
+  const controller=f.create();f.advance(300);f.advance(2000);
+  assert.ok(f.calls.filter(c=>c[0]==='arc').every(([,x])=>x<f.host.innerWidth*.1||x>f.host.innerWidth*.9),`Avoid ${obstacle.tagName} foreground`);
+  controller.destroy();
+ }
+ const f=fixture();
+ // The birth point is clear, but its upward path would cross a text line.
+ f.doc.elementFromPoint=(x,y)=>y>500?f.doc.body:{tagName:'P'};
+ const controller=f.create();f.advance(300);f.advance(2000);
+ assert.ok(f.calls.filter(c=>c[0]==='arc').every(([,x])=>x<f.host.innerWidth*.1||x>f.host.innerWidth*.9));
+ controller.destroy();
+});
+
 test('real lifecycle conditions stop all drawing and resume without piled-up timers',()=>{
  const f=fixture(),controller=f.create();f.advance(300);assert.equal(f.frames.size,1);
  f.doc.hidden=true;f.fire('visibilitychange');assert.equal(f.canvas.dataset.active,'false');assert.equal(f.frames.size,0);assert.equal(f.timers.size,0);

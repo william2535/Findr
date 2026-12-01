@@ -44,20 +44,31 @@ export function createAmbientSparks({host=window,doc=document,random=Math.random
   const inset=8+random()*room;
   return slot%2===0?inset:width-inset;
  }
+ function moteCount(){return width<600?10:width<1100?14:18;}
+ function openBackground(x,y){
+  const hit=doc.elementFromPoint(x,y);
+  if(!hit)return false;
+  if(hit===doc.body||hit.id==='app'||hit.id==='home-dashboard')return true;
+  // A direct hit on empty layout/card padding is safe. Text, icons and form
+  // controls return their own foreground element and keep the path clear.
+  if(!['MAIN','SECTION','ARTICLE','DIV','A','LI','UL','OL','ASIDE','DETAILS'].includes(hit.tagName))return false;
+  if(hit.isContentEditable||hit.getAttribute?.('role')==='button')return false;
+  if(Array.from(hit.childNodes||[]).some(node=>node.nodeType===3&&node.textContent.trim()))return false;
+  const style=host.getComputedStyle?.(hit);
+  return !style||((style.backgroundColor==='transparent'||/^rgba\([^)]*,\s*0(?:\.0+)?\s*\)$/.test(style.backgroundColor))&&style.backgroundImage==='none');
+ }
  function backgroundPoint(slot,rise){
   const area=bounds(),low=Math.min(area.bottom-24,area.top+rise+12);
   const high=Math.max(low,area.bottom-28);
   const y=()=>low+random()*(high-low);
-  const open=(x,py)=>{
-   const hit=doc.elementFromPoint(x,py);
-   return hit&&(hit===doc.body||hit.id==='app'||hit.id==='home-dashboard'||hit.classList?.contains('home-intro'));
-  };
-  // Most light stays in the gutters. The occasional mote can cross genuinely
-  // empty space, with its whole short path checked away from text and controls.
-  if(slot%3===0&&width>480){
-   for(let attempt=0;attempt<6;attempt++){
-    const x=40+random()*Math.max(1,width-80),py=y();
-    if([-10,0,10].every(dx=>[0,.5,1].every(t=>open(x+dx,py-rise*t))))return{x,y:py};
+  // Float through empty central space on phones too, including transparent
+  // card padding. Keep some edge motes and check the whole short path once
+  // at birth, rather than adding layout work to every animation frame.
+  if(slot%3!==2){
+   const inset=Math.min(32,width*.08);
+   for(let attempt=0;attempt<8;attempt++){
+    const x=inset+random()*Math.max(1,width-inset*2),py=y();
+    if([-10,0,10].every(dx=>[0,.5,1].every(t=>openBackground(x+dx,py-rise*t))))return{x,y:py};
    }
   }
   return{x:gutter(slot),y:y()};
@@ -79,7 +90,7 @@ export function createAmbientSparks({host=window,doc=document,random=Math.random
  function start(){
   timer=0;if(!allowed())return;
   started=host.performance.now();lastPaint=-Infinity;
-  const count=width<600?7:width<1100?10:14;
+  const count=moteCount();
   motes=Array(count);motes=Array.from({length:count},(_,slot)=>mote(started,slot,true));
   trails=Array.from({length:width<600?1:2},(_,slot)=>trail(started,slot,true));
   canvas.dataset.active='true';canvas.dataset.kind='ambient';
@@ -138,7 +149,7 @@ export function createAmbientSparks({host=window,doc=document,random=Math.random
     const scaleX=width/previousWidth,scaleY=height/previousHeight;
     for(const p of [...motes,...trails]){p.x*=scaleX;p.y*=scaleY;}
     // Refresh density only when the viewport crosses a phone/tablet breakpoint.
-    const count=width<600?7:width<1100?10:14;
+    const count=moteCount();
     if(count!==motes.length){sync();return;}
     host.cancelAnimationFrame(frame);lastPaint=-Infinity;draw(host.performance.now());
    }
