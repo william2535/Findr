@@ -84,7 +84,8 @@ body { font-size: 16px; line-height: 1.6; background: var(--bg); }
 .header > nav a.active { color: var(--accent); background: #000000; border-color: var(--accent); font-weight: 650; }
 .header > nav a:not(.active):hover { background: #000000; color: var(--accent); border-color: #61521d; }
 .header > nav a.active #download-count:not(:empty) { background: #ffcc00; color: #15130a; }
-.header > .icon-button { width: 44px; height: 44px; min-width: 44px; flex: none; margin-left: 0; border-radius: 50%; background: var(--accent); border-color: var(--accent); font-size: 17px; color: #000000; }
+/* A 34px visible circle inside the unchanged 44px tap target. */
+.header > .icon-button { width: 44px; height: 44px; min-width: 44px; flex: none; margin-left: 0; display: grid; place-items: center; padding: 0; border: 5px solid transparent; border-radius: 50%; background: var(--accent); background-clip: padding-box; font-size: 20px; font-weight: 900; line-height: 1; color: #000000; }
 main { padding-top: 40px; }
 .section-head { gap: 24px; margin-bottom: 28px; }
 .section-head h1 { font-size: clamp(30px, 3.5vw, 42px); line-height: 1.15; letter-spacing: -.035em; font-weight: 700; }
