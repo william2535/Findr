@@ -1,0 +1,38 @@
+{
+  "webVersion": "0.43.15",
+  "sourceCommit": "74ae5ab5f5b4e87516c7b00e1c5c0d918a4fd7aa",
+  "deployment": {
+    "runId": 46732800874,
+    "conclusion": "success",
+    "url": "https://github.com/william2535/Findr/actions/runs/46732800874"
+  },
+  "verifiedAt": "2026-12-01T20:03:07.554714+00:00",
+  "browser": "Managed Chromium desktop",
+  "physicalDevice": false,
+  "homeUrl": "https://william2535.github.io/Findr/app/#home",
+  "footerVersion": "0.43.15",
+  "helpButton": {
+    "width": 44,
+    "height": 44,
+    "borderRadius": "50%",
+    "accessibleLabel": "Install and help",
+    "inlineRulePresent": true,
+    "visuallyCircular": true,
+    "opensHelpDialog": true,
+    "helpDialogTitle": "Take FINDR on site.",
+    "closeButtonWorks": true
+  },
+  "nodeChecks": {
+    "passed": 6,
+    "failed": 0,
+    "files": [
+      "tests/offline-manifest.test.mjs",
+      "tests/github-pages-package.test.mjs"
+    ]
+  },
+  "pagesPackaging": "passed",
+  "sourceOfflineBuild": "c8919ac8c1e6",
+  "pagesOfflineBuild": "562011d8a595",
+  "precacheAssets": 1471,
+  "limits": "Verified in the managed desktop browser. Physical iPhone and a complete cold offline installation were not tested."
+}

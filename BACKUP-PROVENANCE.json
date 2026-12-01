@@ -70,7 +70,7 @@
     "sourceCommit": "0fe92389e0be73c1dea229692861be67e02b2052",
     "githubBackupCommit": "65951ff36a6494d4b2b3dfadd20103ce5c801fdb"
   },
-  "publicationNote": "GitHub Pages web 0.43.15 prepared from current main. The separate Site 104 / web 0.43.7 snapshot remains recorded in the top-level Site metadata.",
+  "publicationNote": "GitHub Pages web 0.43.15 is live and verified. The separate Site 104 / web 0.43.7 snapshot remains recorded in the top-level Site metadata.",
   "additionalRetainedArtifacts": [
     {
       "path": "public/releases/FINDR-0.37.0.apk",
@@ -208,7 +208,7 @@
     "liveUrl": "https://william2535.github.io/Findr/app/",
     "sourceBranch": "main",
     "baseSourceCommit": "a5f035e4889605e63ca51de9c505b20c07134021",
-    "status": "prepared",
+    "status": "succeeded",
     "change": "Make the header question-mark help button circular using a 50% corner radius on its existing 44 by 44 pixel target. Include a scoped inline rule so an older cached stylesheet cannot retain square corners.",
     "checks": {
       "nodeTestsPassed": 6,
@@ -221,9 +221,17 @@
       "sourceOfflineBuild": "c8919ac8c1e6",
       "pagesOfflineBuild": "562011d8a595",
       "precacheAssets": 1471,
-      "physicalDevice": false
+      "physicalDevice": false,
+      "browserVerification": "Live Home displays 0.43.15. Help button is 44 by 44 pixels with a computed 50% corner radius and a visible circular outline. Its accessible label remains Install and help. Clicking opens the Take FINDR on site dialog, and Close returns to Home.",
+      "browserLimitations": "Verified in the managed desktop browser. Physical iPhone and a complete cold offline installation were not tested."
     },
-    "separateSite": "Top-level Site metadata retains the verified Site 104 / web 0.43.7 snapshot. This release targets GitHub Pages only."
+    "separateSite": "Top-level Site metadata retains the verified Site 104 / web 0.43.7 snapshot. This release targets GitHub Pages only.",
+    "sourceCommit": "74ae5ab5f5b4e87516c7b00e1c5c0d918a4fd7aa",
+    "deploymentRunId": 46732800874,
+    "deploymentUrl": "https://github.com/william2535/Findr/actions/runs/46732800874",
+    "verifiedAt": "2026-12-01T20:03:07.554714+00:00",
+    "browserEvidence": "BACKUP-VERIFICATION/0.43.15-circular-help-button.json",
+    "backupRevision": "The commit containing this provenance and current SOURCE-FILES.sha256 records the verified GitHub Pages source."
   },
   "previousGithubPagesRelease": {
     "webVersion": "0.43.14",
