@@ -16,7 +16,20 @@ shell_path = p / 'index.html'
 shell = shell_path.read_text()
 shell = re.sub(r'findr-release-\d+\.\d+\.\d+\.png', 'findr-release-' + version + '.png', shell)
 shell = re.sub(r'(FINDR <span class="muted">/</span> )\d+\.\d+\.\d+', lambda match: match.group(1) + version, shell)
+# Online visitors may not have completed service-worker installation yet.
+# Version the changed library entry, stylesheet and direct dependencies so a
+# fresh HTML shell cannot keep using their previous ten-minute HTTP-cache copy.
+# The verified offline worker normalises these queries to its existing assets.
+for asset in ['app.mjs', 'professional-ui.css']:
+    shell = re.sub(r'((?:src|href)="\./' + re.escape(asset) + r')(?:\?findr_release=[^"\s]*)?(")',
+                   lambda match: match.group(1) + '?findr_release=' + version + match.group(2), shell)
 shell_path.write_text(shell)
+entry_path = p / 'app.mjs'
+entry = entry_path.read_text()
+for asset in ['devices.mjs', 'version.mjs']:
+    entry = re.sub(r"(['\"]\./" + re.escape(asset) + r")(?:\?findr_release=[^'\"\s]*)?(['\"])",
+                   lambda match: match.group(1) + '?findr_release=' + version + match.group(2), entry)
+entry_path.write_text(entry)
 practice_path = p / 'data/practice.json'
 practice_path.write_text(re.sub(r'("version"\s*:\s*")\d+\.\d+\.\d+(\")', lambda match: match.group(1) + version + match.group(2), practice_path.read_text(), count=1))
 

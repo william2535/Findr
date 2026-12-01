@@ -1,6 +1,6 @@
 {
   "webVersion": "0.43.18",
-  "status": "prepared",
+  "status": "superseded",
   "preparedAt": "2026-12-01T20:54:53.631531+00:00",
   "scope": "Picture packs first in Manuals; compact labelled mobile section selector; slim transparent search and collapsible Filter & sort for archive, wiring, panel packs and device packs; visible active settings with query-preserving clear.",
   "checks": {
@@ -26,5 +26,9 @@
   },
   "baseSourceCommit": "2ac1abd68a18aeecbca73d253835e92152c0384b",
   "liveUrl": "https://william2535.github.io/Findr/app/#downloads/packs",
-  "nativeBuild": "No Android package changes; APK 0.37.0 and Android version code 27 retained."
+  "nativeBuild": "No Android package changes; APK 0.37.0 and Android version code 27 retained.",
+  "sourceCommit": "7e2410d61c5b6cb46ab057fef7d5c123f84fabc7",
+  "deploymentRunId": 46743551683,
+  "deploymentStatus": "succeeded",
+  "browserVerification": "Published HTML and source assets matched 0.43.18. An existing managed browser reused 0.43.17 unversioned modules after reload; addressed by the following cache-key patch."
 }

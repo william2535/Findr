@@ -1,0 +1,31 @@
+{
+  "webVersion": "0.43.19",
+  "status": "prepared",
+  "preparedAt": "2026-12-01T21:04:44.245339+00:00",
+  "scope": "Picture-first manual library with compact labelled filter disclosures. Use generated release URLs for changed entry/style/dependencies so online loads with incomplete offline installation refresh the new UI consistently.",
+  "checks": {
+    "syntax": [
+      "public/app/app.mjs",
+      "public/app/devices.mjs"
+    ],
+    "nodeTestsPassed": 31,
+    "nodeTestsFailed": 0,
+    "testFiles": [
+      "tests/manual-search.test.mjs",
+      "tests/wiring.test.mjs",
+      "tests/device-catalog.test.mjs",
+      "tests/offline-manifest.test.mjs",
+      "tests/github-pages-package.test.mjs"
+    ],
+    "pagesPackaging": "passed",
+    "sourceOfflineBuild": "bcbe3c1c20ea",
+    "pagesOfflineBuild": "4a73cca95ba1",
+    "precacheAssets": 1471,
+    "physicalDevice": false,
+    "browserVerification": "Pending published verification of versioned library assets.",
+    "releaseURLs": "Entry app.mjs and professional-ui.css plus imported devices.mjs and version.mjs carry the generated release query."
+  },
+  "baseSourceCommit": "7e2410d61c5b6cb46ab057fef7d5c123f84fabc7",
+  "liveUrl": "https://william2535.github.io/Findr/app/#downloads/packs",
+  "nativeBuild": "No Android package changes; APK 0.37.0 and Android version code 27 retained."
+}
