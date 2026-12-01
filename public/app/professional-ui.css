@@ -105,61 +105,56 @@ body { font-size: 16px; line-height: 1.6; background: var(--bg); }
   }
   #home-dashboard[data-layout=grid] .home-action-card > .home-action-open { justify-self: end; align-self: center; }
 }
-/* A warm, polished update control over the otherwise transparent Home cards. */
+/* Glossy brand-yellow update action; keep the surrounding Home UI transparent. */
 #home-dashboard .home-utility-heading > button[data-action="check-app-update"] {
   position: relative;
   isolation: isolate;
   overflow: hidden;
   min-height: 44px;
   padding: 10px 16px;
-  border: 1px solid #ffe88a;
-  background: linear-gradient(160deg, #fff2a3 0%, #ffe461 24%, #ffd432 58%, #edb91e 100%);
-  color: #191403;
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: #101010;
   font-weight: 750;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .65), inset 0 -1px 0 rgba(125, 79, 0, .22), 0 3px 14px rgba(255, 207, 48, .13);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.32), inset 0 -2px 0 rgba(54,39,0,.15);
 }
 #home-dashboard .home-utility-heading > button[data-action="check-app-update"]::after {
   content: '';
   position: absolute;
-  z-index: -1;
-  top: -40%;
-  bottom: -40%;
+  z-index: 0;
+  top: -45%;
+  bottom: -45%;
   left: -55%;
   width: 45%;
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .7), transparent);
-  transform: skewX(-20deg);
-  opacity: 0;
+  background: linear-gradient(90deg,transparent 0%,rgba(255,255,255,.12) 24%,rgba(255,255,255,.62) 50%,rgba(255,255,255,.12) 76%,transparent 100%);
+  transform: translateX(0) skewX(-18deg);
   pointer-events: none;
+  opacity: .75;
 }
 #home-dashboard .home-utility-heading > button[data-action="check-app-update"]:focus-visible {
-  outline: 2px solid #fff2a3;
+  outline: 2px solid var(--accent);
   outline-offset: 4px;
 }
 #home-dashboard .home-utility-heading > button[data-action="check-app-update"]:not(:disabled):active {
-  box-shadow: inset 0 2px 4px rgba(125, 79, 0, .2), 0 1px 6px rgba(255, 207, 48, .1);
+  box-shadow: inset 0 2px 4px rgba(54,39,0,.22);
 }
 #home-dashboard .home-utility-heading > button[data-action="check-app-update"]:disabled { opacity: .72; }
 @media (hover: hover) and (pointer: fine) {
   #home-dashboard .home-utility-heading > button[data-action="check-app-update"]:not(:disabled):hover:not(:active) {
-    border-color: #fff5bc;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .8), inset 0 -1px 0 rgba(125, 79, 0, .18), 0 4px 18px rgba(255, 207, 48, .22);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.45), inset 0 -2px 0 rgba(54,39,0,.17), 0 0 0 1px rgba(255,204,0,.28);
   }
 }
 @media (prefers-reduced-motion: no-preference) {
-  body[data-interface-motion="on"] #home-dashboard .home-utility-heading > button[data-action="check-app-update"]:not(:disabled)::after {
-    animation: findr-update-sheen 6s ease-in-out infinite;
-    animation-play-state: paused;
-  }
-  body[data-interface-motion="on"][data-motion-paused="false"] #home-dashboard .home-utility-heading > button[data-action="check-app-update"]:not(:disabled)::after {
-    animation-play-state: running;
+  #home-dashboard .home-utility-heading > button[data-action="check-app-update"]:not(:disabled)::after {
+    animation: findr-update-sheen 2.8s linear infinite;
   }
 }
 @keyframes findr-update-sheen {
-  0%, 62% { transform: translateX(0) skewX(-20deg); opacity: 0; }
-  65% { opacity: .75; }
-  82% { transform: translateX(360%) skewX(-20deg); opacity: .75; }
-  86%, 100% { transform: translateX(360%) skewX(-20deg); opacity: 0; }
+  0% { transform: translateX(0) skewX(-18deg); opacity: .38; }
+  8%, 92% { opacity: .8; }
+  100% { transform: translateX(440%) skewX(-18deg); opacity: .38; }
 }
+
 .header {
   height: auto;
   min-height: 100px;
