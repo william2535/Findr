@@ -65,6 +65,19 @@ main { padding-top: 40px; }
 .manual:hover { background: transparent; border-color: rgba(255, 255, 255, .24); }
 .manual .file-icon { background: transparent; border: .5px solid rgba(255, 255, 255, .24); }
 .manual .secondary { background: transparent; }
+/* Quiz subjects, revision sources and menu browsing use the same OLED surfaces. */
+.fess-mock-card, .fess-info.fess-resources, .menu-search-panel, .menu-map-card {
+  background: transparent;
+  border: .5px solid rgba(255, 255, 255, .24);
+  box-shadow: none;
+}
+.menu-map-card:hover, body[data-interface-motion='on'] .menu-map-card:hover {
+  background: transparent;
+  border-color: rgba(255, 255, 255, .24);
+  box-shadow: none;
+}
+.fess-subject-filter select, .menu-search-row input, .menu-filter-label select,
+.menu-examples .secondary { background: transparent; }
 .panel-info { padding: 18px; }
 .panel-info h3 { font-size: 18px; line-height: 1.35; font-weight: 650; letter-spacing: -.02em; }
 .panel-info small { font-size: 13px; line-height: 1.5; }
