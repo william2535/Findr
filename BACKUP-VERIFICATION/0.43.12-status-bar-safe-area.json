@@ -1,0 +1,65 @@
+{
+  "webVersion": "0.43.12",
+  "sourceCommit": "b55a5477f0546310a07d8744c40e462014ea0db4",
+  "deployment": {
+    "runId": 46727232484,
+    "conclusion": "success",
+    "url": "https://github.com/william2535/Findr/actions/runs/46727232484"
+  },
+  "verifiedAt": "2026-12-01T19:32:56.169247+00:00",
+  "browser": "Managed Chromium desktop",
+  "physicalDevice": false,
+  "home": {
+    "url": "https://william2535.github.io/Findr/app/#home",
+    "footerVersion": "0.43.12",
+    "viewportWidth": 1348,
+    "contentWidth": 1348,
+    "horizontalOverflow": false,
+    "navigationLinks": 7,
+    "headerTop": 0,
+    "brandTop": 22,
+    "headerBackground": "rgba(0, 0, 0, 0)"
+  },
+  "statusBar": {
+    "inlineRulesPresent": true,
+    "usesDeviceSafeAreaInset": true,
+    "bodyPaddingTop": "0px",
+    "computedHeight": "0px",
+    "position": "fixed",
+    "top": "0px",
+    "background": "rgb(0, 0, 0)",
+    "zIndex": 10001,
+    "pointerEvents": "none",
+    "desktopHasNoExtraGap": true,
+    "inlineFallbackActiveWithPreviouslyCachedExternalStylesheet": true
+  },
+  "sourceReview": {
+    "independentReview": "passed",
+    "inlineFallbackMatchesStylesheet": true,
+    "screenOnly": true,
+    "stickySelectors": [
+      ".onsite-bar",
+      ".fess-paper-clockbar",
+      ".gent-coach",
+      ".gent-help-nav",
+      ".conventional-mobile-cue"
+    ],
+    "terminalHeaderInsetAppliedOnce": true,
+    "containerLocalStickyTablesUnchanged": true,
+    "skipLinkAndScrollAnchorsOffset": true
+  },
+  "nodeChecks": {
+    "passed": 6,
+    "failed": 0,
+    "files": [
+      "tests/offline-manifest.test.mjs",
+      "tests/github-pages-package.test.mjs"
+    ]
+  },
+  "pagesPackaging": "passed",
+  "sourceOfflineBuild": "5d36ab2af663",
+  "pagesOfflineBuild": "04a84f3c7ce6",
+  "precacheAssets": 1471,
+  "reference": "https://webkit.org/blog/7929/designing-websites-for-iphone-x/",
+  "limits": "Physical iPhone/PWA status icons, rotation and nonzero safe-area geometry were not available in the managed desktop browser. The live desktop page confirmed the correct rules, fixed black decoration, zero desktop inset, transparent header and release version. Independent source review checked the mobile cascade and all document-sticky offsets."
+}
