@@ -1,4 +1,4 @@
-import {trainers} from './registry.mjs';
+import {trainers} from './registry.mjs?findr_release=0.43.44';
 
 const content = document.querySelector('#content');
 document.querySelector('.skip').addEventListener('click',event=>{
@@ -124,9 +124,41 @@ function mxproMap() {
     </ul><p class="note">The source manual is linked above. This is a training panel. All data are fictional, and button presses never go to hardware.</p>
   </details>`;
 }
+function id3000Fascia() {
+  const key=(id,label,name=label)=>`<button type="button" data-key="${id}" aria-label="${name}">${label}</button>`;
+  const printed=['MUTE BUZZER','EXTEND DELAY','END DELAY / EVACUATE','SILENCE / RESOUND','RESET',
+    'DAY MODE','FIRE O/P DISABLE','','CHANGE TABS','ZONES IN ALARM'];
+  return `<div class="id3-enclosure" aria-label="Interactive Notifier ID3000 front panel">
+    <div class="id3-lcd-wrap"><div class="lcd id3-lcd" role="status" aria-live="polite" aria-atomic="true"></div></div>
+    <div class="id3-nav" role="group" aria-label="Direction and star keys">
+      ${key('older','▲','Up: previous row or event')}${key('left','◀︎','Left')}${key('search-mode','*','Star')}${key('right','▶︎','Right')}${key('newer','▼','Down: next row or event')}
+    </div>
+    <div class="id3-printed" aria-label="Fascia controls; only Change Tabs is interactive">${printed.map((label,i)=>`
+      <div>${i===8 ? `<button class="id3-tab-key" type="button" data-key="change-tabs"><span>CHANGE TABS</span><b aria-hidden="true"></b></button>`
+        : `<span aria-hidden="true">${label||'&nbsp;'}</span><b aria-hidden="true"></b>`}</div>`).join('')}
+    </div>
+    <div class="id3-digits" role="group" aria-label="Numeric keypad">
+      ${[7,8,9,4,5,6,1,2,3].map(n=>key('digit-'+n,n,String(n))).join('')}
+      ${key('select','✓','Select')}${key('digit-0','0')}${key('back','×','Cancel or back')}
+    </div>
+    <ul class="leds id3-leds" role="list" aria-label="Simulated indicators"></ul>
+    <span class="id3-lock" aria-hidden="true">▏</span>
+  </div>`;
+}
+function id3000Screen(screen) {
+  const selected=' class="id3-selected" aria-current="true"';
+  const rows=screen.rows ? `<div class="id3-rows">${screen.rows.map((row,i)=>
+    `<p${i===screen.selectedRow?selected:''}>${esc(row)}</p>`).join('') || '<p>No demo devices in this zone</p>'}
+    ${screen.extra?'<p class="id3-extra">'+esc(screen.extra)+'</p>':''}
+    ${screen.moreAbove||screen.moreBelow?`<small aria-label="More menu options">${screen.moreAbove?'▲':''}${screen.moreBelow?' ▼':''}</small>`:''}</div>`
+    : screen.fields ? `<div class="id3-fields">${screen.fields.map((field,i)=>`<span${i===screen.selectedField?selected:''}>${esc(field)}</span>`).join('')}</div>
+      ${screen.lines.slice(1).map(line=>`<p>${esc(line)}</p>`).join('')}`
+    : screen.lines.map(line=>`<p>${esc(line)}</p>`).join('');
+  return `<strong>${esc(screen.title)}</strong>${rows}<div class="id3-tab"><b>${esc(screen.footer)}</b><span>18-Nov · 16:12</span></div>`;
+}
 function renderTrainer(t) {
   let state = t.initialState();
-  const mx = t.fascia === 'mxpro5';
+  const mx = t.fascia === 'mxpro5', id3 = t.fascia === 'id3000';
   const workflowLink = w => {
     // Digital copies with numbered HTML pages can link directly to the manual page.
     const source = new URL(t.source.url);
@@ -146,18 +178,28 @@ function renderTrainer(t) {
   content.innerHTML = `<div class="nav"><a class="button" href="#builds">← All test builds</a><a class="button" href="${packPath(t.packId)}">Open manual pack</a></div>
     <p class="eyebrow">OFFLINE TRAINING · ${esc(t.category.toUpperCase())}</p><h1>${esc(t.title)}</h1>
     <p class="intro">${esc(t.scope)}</p>
-    <div class="player${mx?' mx-player':''}"><section class="board${mx?' mx-board':''}" aria-label="Practice panel">
-      ${mx ? mxproFascia() : `${modelPhoto(t).replace('<img','<img class="fascia"')}
+    <div class="player${mx?' mx-player':id3?' id3-player':''}"><section class="board${mx?' mx-board':''}" aria-label="Practice panel">
+      ${mx ? mxproFascia() : id3 ? id3000Fascia() : `${modelPhoto(t).replace('<img','<img class="fascia"')}
       <div class="lcd" role="status" aria-live="polite" aria-atomic="true"></div>
       <ul class="leds" role="list" aria-label="Simulated indicators"></ul>
       ${buttons(false)?`<p class="eyebrow">SUPPORTED PANEL KEYS</p><div class="keys">${buttons(false)}</div>`:''}
       ${buttons(true)?`<p class="eyebrow">FINDR SCENARIO CONTROLS</p><div class="demo">${buttons(true)}</div>`:''}`}
-      ${mx ? '<p class="mx-cursor-label" data-cursor-label aria-hidden="true"></p>' : ''}
+      ${mx || id3 ? '<p class="mx-cursor-label" data-cursor-label aria-hidden="true"></p>' : ''}
+      ${id3 ? `<p class="eyebrow">FINDR SCENARIO CONTROLS</p><div class="demo">${buttons(true)}</div>` : ''}
       <p class="note" data-screen-note></p><button type="button" data-reset>Reset demo</button>
     </section><div><section class="scope"><h2>What you can try</h2>
       <p><a href="${esc(t.source.url)}" target="_blank" rel="noopener noreferrer">${esc(t.source.title)}</a></p>
       <ol class="source-list">${t.workflows.map(w=>`<li><strong>${esc(w.label)}</strong><p>${esc(w.description)}</p>${workflowLink(w)}</li>`).join('')}</ol>
       ${mx ? mxproMap() : ''}
+      ${id3 ? `<p><a href="${esc(t.video.url)}" target="_blank" rel="noopener noreferrer">${esc(t.video.title)}</a><br>
+        <small>Field footage used for the fascia and key layout; read-only menus are mapped from the operating manual.</small></p>
+        <details class="mx-map" open><summary>ID3000 menu map</summary><ul class="mx-tree">
+          <li><b>User → Log/display/print menu</b><ul>
+            <li>Log/display device data → Sensor or Module → Zone → Device.</li>
+            <li>Display/print event log → Event number, Date or Time. No printing.</li></ul></li>
+          <li><b>User → View Alarm Count</b></li>
+          <li>Other labels are for recognition only. This fictional trainer does not connect to equipment.</li>
+        </ul></details>` : ''}
     </section><section class="feedback"><h2>Found a difference?</h2><p>Copy a note to share with your test group. Nothing is sent automatically.</p>
       <label>What did you expect and what happened?<textarea data-feedback rows="3" maxlength="2000"></textarea></label>
       <div class="actions"><button type="button" data-copy>Copy test note</button></div><p class="note" role="status" data-copy-status></p>
@@ -175,8 +217,10 @@ function renderTrainer(t) {
     }).join('');
     const matrix = mx && screen.matrix ? `<div class="mx-menu" style="--mx-columns:${screen.matrix[0].length}">${screen.matrix.flatMap((row,r)=>row.map((label,c)=>
       `<span${r===screen.selected[0]&&c===screen.selected[1]?' class="mx-selected" aria-current="true"':''}>${esc(label || '')}</span>`)).join('')}</div>` : textRows;
-    lcd.innerHTML = `<strong>${esc(screen.title)}</strong>${matrix}`;
-    if (mx) content.querySelector('[data-cursor-label]').textContent = cursorLabel
+    lcd.innerHTML = id3 ? id3000Screen(screen) : `<strong>${esc(screen.title)}</strong>${matrix}`;
+    if (id3) cursorLabel = screen.fields ? screen.fieldLabel + ' ' + screen.fields[screen.selectedField]
+      : screen.rows?.[screen.selectedRow] || '';
+    if (mx || id3) content.querySelector('[data-cursor-label]').textContent = cursorLabel
       ? 'Highlighted: ' + cursorLabel : 'Screen: ' + screen.title;
     leds.innerHTML = (screen.indicators || []).map(indicatorMarker).join('');
     leds.hidden = !screen.indicators?.length;
@@ -195,6 +239,13 @@ function renderTrainer(t) {
       || (/^[0-9]$/.test(event.key) ? 'digit-' + event.key : '');
     if (physical) {event.preventDefault();state=t.press(state,physical);paint();}
   });
+  if (id3) content.querySelector('.id3-enclosure').addEventListener('keydown',event=>{
+    if (event.altKey||event.ctrlKey||event.metaKey||(event.key==='Enter'&&event.target.closest('button'))) return;
+    const physical = {ArrowUp:'older',ArrowDown:'newer',ArrowLeft:'left',ArrowRight:'right',Escape:'back',
+      Enter:'select','*':'search-mode'}[event.key]
+      || (/^[0-9]$/.test(event.key)?'digit-'+event.key:'');
+    if(physical){event.preventDefault();state=t.press(state,physical);paint();}
+  });
   const input = content.querySelector('[data-feedback]'), copied=content.querySelector('[data-copy-status]');
   content.querySelector('[data-copy]').addEventListener('click',async ()=>{
     const screen=t.view(state);
@@ -208,7 +259,8 @@ function renderTrainer(t) {
 function route() {
   const version=++routeVersion, hash=location.hash;
   if (hash==='#packs') { void renderPacks(version);return; }
-  const t=hash.startsWith('#build/') && trainers.find(t=>hash==='#build/'+t.id);
+  const buildHash=hash==='#build/advanced-mxpro5'?'#build/mxpro5':hash;
+  const t=buildHash.startsWith('#build/') && trainers.find(t=>buildHash==='#build/'+t.id);
   if (t) renderTrainer(t);
   else renderBuilds();
 }

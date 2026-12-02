@@ -48,3 +48,50 @@ test('Only bounded offline recognition and read-only log navigation are exposed'
   assert.equal(trainer.image,'notifier-id3000.webp');
   assert.equal(trainer.packId,'notifier-fire');
 });
+
+const keys = (s,...seq) => seq.reduce(press,s);
+test('Original Change Tabs path highlights one row, opens the event log and restores the selection',()=>{
+  const user = keys(initialState(),'change-tabs');
+  assert.equal(view(user).rows.length,4);
+  assert.equal(view(user).selectedRow,0);
+  const menu = keys(user,'newer','newer','search-mode');
+  assert.equal(menu.screen,'log-menu');
+  const open = keys(menu,'digit-3');
+  assert.deepEqual(view(open).fields,['00091','18-Nov','16:12']);
+  assert.equal(view(open).fieldLabel,'Event number');
+  assert.equal(view(keys(open,'search-mode')).fieldLabel,'Date');
+  const returned = keys(open,'back');
+  assert.equal(view(returned).rows[view(returned).selectedRow],'3: Display/print event log');
+  assert.equal(view(keys(returned,'back')).rows[2],'3: Log/display/print menu');
+  assert.equal(keys(returned,'back','back').screen,'status');
+});
+
+test('ID3000 scrolls the menu in a four-line window and keeps non-training options inert',()=>{
+  const user = keys(initialState(),'change-tabs');
+  assert.equal(view(user).moreBelow,true);
+  const count = keys(user,'newer','newer','newer','newer','select');
+  assert.equal(view(count).lines[0],'ALARM COUNT = 0000');
+  const back = keys(count,'back'), screen = view(back);
+  assert.equal(screen.moreAbove,true);
+  assert.equal(screen.rows[screen.selectedRow],'5: View Alarm Count');
+  const reference = keys(back,'digit-2');
+  assert.equal(reference.screen,'user');
+  assert.equal(reference.reference,true);
+  assert.equal(keys(reference,'password').screen,'user');
+  assert.equal(keys(user,'digit-3','digit-2').screen,'log-menu');
+});
+
+test('Device data can be browsed without logging, changing or printing anything',()=>{
+  const user = keys(initialState(),'change-tabs','digit-3','digit-1');
+  assert.deepEqual(view(user).rows,['1: SENSOR','2: MODULE']);
+  const sensors = keys(user,'select','digit-4');
+  assert.deepEqual(view(sensors).rows,['L1 S04: Workshop smoke']);
+  assert.match(view(keys(sensors,'right')).extra,/31%/);
+  assert.equal(view(keys(sensors,'right','left')).extra,'');
+  assert.equal(keys(sensors,'select'),sensors);
+  assert.equal(keys(sensors,'digit-2'),sensors);
+  assert.equal(view(keys(sensors,'back')).rows[2],'4: Workshop');
+  const empty = keys(user,'digit-2','digit-2');
+  assert.equal(view(empty).selectedRow,-1);
+  assert.equal(keys(empty,'right'),empty);
+});

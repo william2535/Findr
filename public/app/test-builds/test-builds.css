@@ -108,3 +108,55 @@ input,textarea{width:100%;min-height:44px;padding:.65rem;border:1px solid #6e6b5
 .mx-tree,.mx-tree ul{padding-left:1.1rem}
 @media(min-width:480px){.mx-arrows button,.mx-digits button{min-height:42px}}
 @media(max-width:760px){.mx-player{grid-template-columns:minmax(0,1fr)}}
+
+/* ID3000: recreate the recognisable dark cabinet, two-tone fascia and LCD. */
+.id3-player{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr)}
+.id3-enclosure{min-width:0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0;padding:.45rem;
+  margin:0 0 .65rem;border:1px solid #808387;border-radius:.45rem;background:linear-gradient(120deg,#383a3e,#2a2c2f);
+  box-shadow:inset 0 1px #929497,0 3px 9px #0008;color:#151515}
+.id3-enclosure button{box-sizing:border-box}
+.id3-lcd-wrap{min-width:0;display:grid;align-items:center;padding:.3rem .4rem;background:#626468;border-top:5px solid #dfdfe2}
+.id3-lcd{min-width:0;min-height:7rem;display:flex;flex-direction:column;gap:1px;margin:0;padding:4px;color:#151800;
+  background:linear-gradient(100deg,#d9e45f,#bad040);border:2px solid #2a300b;border-radius:2px;
+  font:clamp(.62rem,1.35vw,.85rem)/1.16 ui-monospace,monospace;overflow-wrap:anywhere}
+.id3-lcd strong{font-size:1em;color:inherit;border-bottom:1px solid #6c781a;margin-bottom:3px}
+.id3-lcd p{margin:0;color:inherit;font-size:inherit;line-height:inherit}
+.id3-rows{min-width:0;display:grid;align-content:start;gap:2px}
+.id3-rows p,.id3-fields span{padding:2px 3px}
+.id3-lcd .id3-selected{background:#161a04;color:#fff;font-weight:800;border-radius:2px;
+  box-shadow:inset 3px 0 #fff584;padding-left:6px}
+.id3-rows small{font-size:1em}
+.id3-lcd .id3-extra{padding:3px;border-top:1px solid #697514}
+.id3-fields{display:flex;flex-wrap:wrap;gap:2px;margin:0 0 3px}
+.id3-tab{display:flex;gap:4px;flex-wrap:wrap;justify-content:space-between;align-items:center;
+  margin-top:auto;border-top:1px solid #6c781a;font-size:.85em}
+.id3-tab b{padding:1px 2px;border-right:1px solid #6c781a}
+.id3-nav,.id3-digits{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));place-items:center;gap:2px;padding:2px}
+.id3-nav{align-content:center;background:#626468;border-top:5px solid #dfdfe2}
+.id3-nav button[data-key="older"]{grid-area:1/2}
+.id3-nav button[data-key="left"]{grid-area:2/1}
+.id3-nav button[data-key="search-mode"]{grid-area:2/2}
+.id3-nav button[data-key="right"]{grid-area:2/3}
+.id3-nav button[data-key="newer"]{grid-area:3/2}
+.id3-digits{background:#bdbdbf}
+.id3-nav button,.id3-digits button{width:clamp(25px,5.5vw,38px);height:clamp(25px,5.5vw,38px);min-height:0;
+  padding:0;border-radius:50%;border:1px solid #49494b;background:linear-gradient(#2a2a2c,#101012);color:#fff;font-size:.8rem}
+.id3-digits button[data-key="back"]{color:#ff8278}
+.id3-printed{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-content:center;gap:3px;
+  min-width:0;background:#bdbdbf;padding:3px}
+.id3-printed div{display:grid;align-content:start;justify-items:center;text-align:center;min-width:0;gap:2px}
+.id3-printed span{display:grid;place-items:center;min-width:0;width:100%;min-height:2.25em;padding:1px;
+  color:#141414;background:#f5f5f1;font:750 clamp(4px,1vw,8px)/1.05 system-ui;overflow-wrap:anywhere}
+.id3-printed b{display:block;width:15px;height:15px;margin:auto;border-radius:50%;background:#272729;box-shadow:inset 0 1px #636365}
+.id3-printed .id3-tab-key{display:grid;justify-items:center;gap:2px;width:100%;min-height:42px;
+  padding:0;background:transparent;border:0;border-radius:2px;align-content:start}
+.id3-printed .id3-tab-key b{background:#171719;outline:2px solid #7e5500;outline-offset:1px}
+.id3-enclosure button:focus-visible{outline:2px solid #fff;outline-offset:1px}
+.id3-leds{display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,auto);grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:2px 4px;margin:0;padding:.3rem;background:#bdbdbf}
+.id3-leds li,.id3-leds li[data-active="true"]{line-height:1.1;font-size:clamp(6px,1vw,10px);
+  color:#141414;background:#f4f4f0;gap:3px;padding:1px;overflow-wrap:anywhere}
+.id3-leds li b{flex:0 0 7px;width:7px;height:7px;background:#333}
+.id3-lock{align-self:start;justify-self:center;display:grid;place-items:center;
+  margin-top:4px;width:19px;height:19px;border:1px solid #838489;border-radius:50%;background:#c8c9cd}
+@media(max-width:760px){.id3-player{grid-template-columns:minmax(0,1fr)}}
