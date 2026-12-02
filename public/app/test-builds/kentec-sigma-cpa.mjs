@@ -1,0 +1,74 @@
+const manual = 'https://kentec.co.uk/wp-content/uploads/2018/07/Man-1138-SigmaCP-A_ALARMSENSE_08.pdf';
+const indicators = [
+  'Power On', 'Fire (common)', 'Fault', 'Power Fault', 'Sounder Fault',
+  ...Array.from({length: 8}, (_, i) => 'Zone ' + (i + 1) + ' Fire'),
+  ...Array.from({length: 8}, (_, i) => 'Zone ' + (i + 1) + ' Fault'),
+];
+
+// Each scenario is independent and assumes an otherwise powered panel. Man-1138
+// pp. 12–13 describes the indications, not the trainer's scenario buttons.
+const scenarios = {
+  normal: {
+    title: 'Normal condition',
+    active: ['Power On'],
+    lines: ['The green Power On lamp is the only active indication in this example.'],
+  },
+  'zone-fire': {
+    title: 'Simulated fire · zone 2',
+    active: ['Power On', 'Fire (common)', 'Zone 2 Fire'],
+    lines: ['Common Fire is steady. The zone 2 fire lamp is flashing in the documented priority-alarm example.'],
+    note: 'FINDR highlights flashing lamps steadily and describes their pattern in text. Other configurations may indicate fire differently.',
+  },
+  'zone-fault': {
+    title: 'Simulated fault · zone 4',
+    active: ['Power On', 'Fault', 'Zone 4 Fault'],
+    lines: ['The general Fault lamp and the fault lamp for zone 4 identify a fictional zone fault.'],
+  },
+  'sounder-fault': {
+    title: 'Simulated sounder fault',
+    active: ['Power On', 'Fault', 'Sounder Fault'],
+    lines: ['The general Fault lamp and Sounder Fault lamp distinguish this example from a zonal fault.'],
+  },
+  'power-fault': {
+    title: 'Simulated power supply fault',
+    active: ['Power On', 'Fault', 'Power Fault'],
+    lines: ['The general Fault lamp and Power Fault lamp identify a fictional power supply problem.'],
+    note: 'This example represents a still-powered panel with a supply fault, not loss of all power.',
+  },
+};
+
+export const trainer = {
+  id: 'kentec-sigma-cpa',
+  title: 'Kentec Sigma CP-A AlarmSense',
+  category: 'Fire',
+  scope: 'KA11080M2 eight-zone AlarmSense fascia; selected indicator exercises from Issue 08. Not the conventional Sigma CP. Panel keys and the seven-segment display are not simulated.',
+  image: 'kentec-sigma-cp-a-alarmsense.webp',
+  packId: 'kentec-fire',
+  source: { title: 'Kentec Sigma CP-A AlarmSense · Man-1138 Issue 08', url: manual },
+  controls: [
+    { id: 'normal', label: 'Show normal state', demo: true },
+    { id: 'zone-fire', label: 'Show a fictional fire indication', demo: true },
+    { id: 'zone-fault', label: 'Simulate zone 4 fault', demo: true },
+    { id: 'sounder-fault', label: 'Simulate sounder fault', demo: true },
+    { id: 'power-fault', label: 'Simulate power supply fault', demo: true },
+  ],
+  workflows: [
+    { label: 'Identify the AlarmSense fascia', description: 'Compare the common indicators with the separate red and yellow zone groups in the fascia drawing.', pdfPage: 12 },
+    { label: 'Recognise the normal display', description: 'Find the green Power On indicator in the normal-state example.', pdfPage: 13 },
+    { label: 'Recognise the priority fire indication', description: 'Find the common Fire lamp and the fictional zone 2 fire indicator.', pdfPage: 13 },
+    { label: 'Distinguish three fault types', description: 'Compare the extra lamps shown in the zone, sounder and power fault scenarios.', pdfPage: 13 },
+  ],
+  initialState: () => ({ scenario: 'normal' }),
+  press(state, key) {
+    return Object.hasOwn(scenarios, key) ? { scenario: key } : state;
+  },
+  view(state) {
+    const scenario = Object.hasOwn(scenarios, state?.scenario) ? scenarios[state.scenario] : scenarios.normal;
+    return {
+      title: scenario.title,
+      lines: [...scenario.lines],
+      indicators: indicators.map(label => ({ label, active: scenario.active.includes(label) })),
+      note: scenario.note || 'Illustrative recognition exercise, not an exact panel display. No connection to real equipment.',
+    };
+  },
+};

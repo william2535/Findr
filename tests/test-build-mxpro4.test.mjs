@@ -1,0 +1,52 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import {trainer} from '../public/app/test-builds/mxpro4.mjs';
+
+const sequence = (initial, ...keys) => keys.reduce(trainer.press, initial);
+const startView = () => sequence(trainer.initialState(), 'menu', 'enter');
+const startLog = () => sequence(startView(), 'right', 'right', 'right', 'right', 'enter');
+
+test('MxPro 4 uses one two-row view menu, with LOG on the first row', () => {
+  const menu = startView();
+  assert.deepEqual(trainer.view(menu).lines, [
+    '[FIRES]   FAULTS   ALARMS   DISABLED   LOG', 'INPUTS   OUTPUTS   PANEL   NETWORK   LOGIC',
+  ]);
+  const log = startLog();
+  assert.equal(trainer.view(log).title, 'View Log');
+  assert.equal(trainer.view(trainer.press(log, 'esc')).title, 'View Menu');
+});
+
+test('MxPro 4 fault list reports loop, address and state before location detail', () => {
+  const home = trainer.initialState();
+  const byView = sequence(startView(), 'right', 'enter');
+  assert.equal(trainer.view(byView).title, 'Zones in Fault');
+  assert.deepEqual(trainer.view(trainer.press(home, 'right')).lines, trainer.view(byView).lines);
+  const inputs = sequence(byView, 'down', 'right');
+  assert.match(trainer.view(inputs).lines.join(' '), /2\s+026\.0\s+DEVICE MISSING/);
+  const detail = trainer.press(inputs, 'right');
+  assert.equal(trainer.view(detail).title, 'Point detail · Zone 0021');
+  assert.match(trainer.view(detail).lines.join(' '), /Upper landing detector/);
+  assert.equal(trainer.view(sequence(detail, 'esc', 'esc', 'esc')).title, 'View Menu');
+});
+
+test('MxPro 4 log supports newest first, fire-only and the read-only counter', () => {
+  const log = startLog();
+  const all = trainer.press(log, 'enter');
+  assert.match(trainer.view(all).lines[0], /0044/);
+  assert.match(trainer.view(trainer.press(all, 'down')).lines[0], /0043/);
+  const fire = sequence(log, 'down', 'enter');
+  assert.match(trainer.view(fire).lines[0], /0042/);
+  assert.match(trainer.view(fire).lines[1], /FIRE ALARM/);
+  const counter = sequence(log, 'down', 'down', 'enter');
+  assert.deepEqual(trainer.view(counter).lines, ['0000000002']);
+  assert.equal(trainer.press(counter, 'reset'), counter);
+  assert.equal(trainer.view(sequence(counter,'esc')).title, 'View Menu');
+});
+
+test('MxPro 4 does not activate reference-only menus or undocumented inputs', () => {
+  const view = startView();
+  const selectNetwork = sequence(view, 'down', 'right', 'right', 'right', 'enter');
+  assert.match(trainer.view(selectNetwork).note, /reference only/i);
+  for (const key of ['disable','configure','mute','reset','2']) assert.equal(trainer.press(view,key),view);
+  assert.match(trainer.source.title, /680-015-10A/);
+});

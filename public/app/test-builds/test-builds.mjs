@@ -1,10 +1,5 @@
-import {trainer as mxpro} from './mxpro5.mjs';
-import {trainer as id3000} from './notifier-id3000.mjs';
-import {trainer as veritas} from './veritas-r8.mjs';
-import {trainer as menvier} from './menvier-ts510.mjs';
+import {trainers} from './registry.mjs';
 
-const trainers = [mxpro,id3000,veritas,menvier].sort((a,b) =>
-  b.workflows.length-a.workflows.length || a.title.localeCompare(b.title,'en-GB'));
 const content = document.querySelector('#content');
 document.querySelector('.skip').addEventListener('click',event=>{
   event.preventDefault();
