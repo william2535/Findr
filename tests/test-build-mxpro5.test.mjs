@@ -41,11 +41,58 @@ test('MxPro 5 event history opens newest first; fire-only filters out device fau
 
 test('MxPro 5 keeps undocumented controls outside the training scope', () => {
   const viewMenu = simulate(trainer.initialState(),'menu','enter');
-  const reference = trainer.press(viewMenu,'enter');
-  assert.equal(trainer.view(reference).title,'View Menu 1');
+  const reference = simulate(trainer.initialState(),'menu','right','enter');
+  assert.equal(trainer.view(reference).title,'Level 2 Menu');
   assert.match(trainer.view(reference).note,/reference only/i);
+  assert.equal(trainer.view(trainer.press(viewMenu,'enter')).title,'View Menu 1');
   for (const unsupported of ['reset','mute','silence','disable','network','configure','2']) {
     assert.equal(trainer.press(viewMenu,unsupported),viewMenu);
   }
   assert.ok(trainer.workflows.every(({pdfPage})=>pdfPage>=14&&pdfPage<=25));
+});
+
+
+test('Level 2 and both View pages match the UK menu shapes and cursor movement', () => {
+  const main = trainer.press(trainer.initialState(),'menu');
+  assert.deepEqual(trainer.view(main).matrix,[
+    ['VIEW','DISABLE','ENABLE'],['TEST','DELAY','TOOLS'],[null,'STATUS',null],
+  ]);
+  const marked=simulate(main,'right','down');
+  assert.deepEqual(trainer.view(marked).selected,[1,1]);
+  assert.deepEqual(trainer.view(simulate(main,'enter','down','down','enter')).matrix,[
+    ['PANEL','NETWORK','WARNINGS'],['SUPERVISORY','LOG',null],[null,'Next Menu',null],
+  ]);
+});
+
+test('read-only input zone selection supports numbers, cancel and point details', () => {
+  const inputs=simulate(trainer.initialState(),'menu','enter','down','right','enter');
+  assert.equal(trainer.view(inputs).title,'Inputs');
+  let choice=simulate(inputs,'digit-2','digit-0');
+  assert.ok(trainer.view(choice).lines.includes('# 20'));
+  assert.deepEqual(trainer.view(trainer.press(choice,'esc')),trainer.view(inputs));
+  choice=simulate(choice,'enter','right');
+  assert.equal(trainer.view(choice).title,'Inputs in Zone 0020');
+  assert.match(trainer.view(choice).lines.join(' '),/Lobby detector/);
+  assert.equal(trainer.view(simulate(inputs,'digit-4','enter')).title,'Inputs');
+});
+
+test('Panel lists four-loop controller diagnostics and distinguishes software from network', () => {
+  const panel = simulate(trainer.initialState(),'menu','enter','down','down','enter','enter');
+  assert.equal(trainer.view(panel).title,'Panel Information');
+  const local = simulate(panel,'enter',...Array(20).fill('down'));
+  assert.match(trainer.view(local).lines.join(' '),/Loop 4 V.In/);
+  assert.equal(trainer.view(trainer.press(local,'esc')).title,'View Menu 2');
+  const software=simulate(panel,'right','enter','enter');
+  assert.match(trainer.view(software).lines.join(' '),/PROGRAM ID/);
+  const other=simulate(panel,'down','enter','down','right');
+  assert.equal(trainer.view(other).title,'Network Panel Circuits');
+  const network=simulate(trainer.initialState(),'menu','enter','down','down','enter','right','enter');
+  assert.equal(trainer.press(network,'digit-0'),network);
+});
+
+test('number keys select an existing log entry without changing simulated history', () => {
+  const events=simulate(trainer.initialState(),...enterLog,'enter');
+  const chosen=simulate(events,'digit-1','digit-0','digit-1','enter');
+  assert.match(trainer.view(chosen).lines[0],/0101/);
+  assert.match(trainer.view(events).lines[0],/0104/);
 });

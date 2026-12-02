@@ -110,6 +110,17 @@ def smoke(browser, root, models, width, offline):
                     expect(marker).to_have_attribute("data-color", lamp["color"])
                 if flashing:
                     expect(marker).to_have_attribute("data-flashing", "true")
+            if model["id"] == "mxpro5":
+                expect(player.locator(".mx-enclosure")).to_be_visible()
+                expect(player.locator(".mx-digits button")).to_have_count(12)
+                expect(page.get_by_text("Level 2 menu map", exact=True)).to_be_visible()
+                player.get_by_role("button", name="Reset demo").click()
+                player.locator('[data-key="menu"]').click()
+                expect(player.locator(".mx-selected")).to_have_text("VIEW")
+                player.locator('[data-key="menu"]').press("ArrowRight")
+                expect(player.locator(".mx-selected")).to_have_text("DISABLE")
+                player.locator('[data-key="menu"]').press("ArrowLeft")
+                expect(player.locator(".mx-selected")).to_have_text("VIEW")
             player.get_by_role("button", name="Reset demo").click()
             assert state_parts.all_text_contents() == before, model["id"]
             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), model["id"]

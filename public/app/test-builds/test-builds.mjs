@@ -86,8 +86,47 @@ async function renderPacks(version) {
     content.querySelector('button').onclick = ()=>renderPacks(version);
   }
 }
+function mxproFascia() {
+  const key = (id,label,name=label) => `<button type="button" data-key="${id}" aria-label="${name}">${label}</button>`;
+  return `<div class="mx-enclosure" aria-label="Interactive UK MxPro 5 front panel">
+    <div class="mx-face">
+      <div class="mx-left">
+        <div class="lcd mx-lcd" role="status" aria-live="polite" aria-atomic="true"></div>
+        <div class="mx-status">
+          <ul class="leds mx-leds" role="list" aria-label="Simulated indicators"></ul>
+          <div class="mx-printed" aria-label="Panel labels, not interactive"><span>MORE ALARMS</span><span>MUTE</span><span>SILENCE</span><span>RESET</span><span>LED TEST</span></div>
+        </div>
+      </div>
+      <div class="mx-keydeck">
+        <div class="mx-arrows" role="group" aria-label="Panel navigation">
+          ${key('up','↑','Up')}${key('left','←','Left')}${key('enter','✓','Select')}${key('right','→','Right')}${key('down','↓','Down')}
+        </div>
+        <div class="mx-digits" role="group" aria-label="Panel number keys">
+          ${[1,2,3,4,5,6,7,8,9].map(n=>key('digit-'+n,n,String(n))).join('')}${key('esc','ESC')}${key('digit-0','0')}${key('menu','MENU')}
+        </div>
+      </div>
+      <div class="mx-aux" aria-label="Panel labels, not interactive"><span>FIRE ROUTING</span><span>SOUNDER STATUS</span><span>PRE-ALARM</span><span>SYSTEM FAULT</span><span>RESOUND</span><span>EVACUATE</span></div>
+    </div>
+    <span class="mx-badge" aria-hidden="true">MxPro⁵</span>
+    <span class="mx-lock" aria-hidden="true"></span>
+  </div>`;
+}
+function mxproMap() {
+  return `<details class="mx-map" open><summary>Level 2 menu map</summary>
+    <ul class="mx-tree">
+      <li><b>VIEW</b><ul>
+        <li><b>View Menu 1</b>: Fires, Faults, Alarms, Disabled, Inputs, Outputs, Next Menu.</li>
+        <li><b>View Menu 2</b>: Panel, Network, Warnings, Supervisory, Log, Next Menu.</li>
+        <li><b>Panel</b>: Local Hardware · Software (Panel, Display, Loop Cards, Network, PSU, Peripheral, Printer) · Network Hardware.</li>
+        <li><b>Log</b>: All Events · Fire Events Only · Alarm Counter.</li>
+      </ul></li>
+      <li><b>DISABLE · ENABLE · TEST · DELAY · TOOLS · STATUS</b>: visible on the panel menu; not interactive in this build.</li>
+    </ul><p class="note">The source manual is linked above. This is a training panel. All data are fictional, and button presses never go to hardware.</p>
+  </details>`;
+}
 function renderTrainer(t) {
   let state = t.initialState();
+  const mx = t.fascia === 'mxpro5';
   const workflowLink = w => {
     // Digital copies with numbered HTML pages can link directly to the manual page.
     const source = new URL(t.source.url);
@@ -107,16 +146,17 @@ function renderTrainer(t) {
   content.innerHTML = `<div class="nav"><a class="button" href="#builds">← All test builds</a><a class="button" href="${packPath(t.packId)}">Open manual pack</a></div>
     <p class="eyebrow">OFFLINE TRAINING · ${esc(t.category.toUpperCase())}</p><h1>${esc(t.title)}</h1>
     <p class="intro">${esc(t.scope)}</p>
-    <div class="player"><section class="board" aria-label="Practice panel">
-      ${modelPhoto(t).replace('<img','<img class="fascia"')}
+    <div class="player${mx?' mx-player':''}"><section class="board${mx?' mx-board':''}" aria-label="Practice panel">
+      ${mx ? mxproFascia() : `${modelPhoto(t).replace('<img','<img class="fascia"')}
       <div class="lcd" role="status" aria-live="polite" aria-atomic="true"></div>
       <ul class="leds" role="list" aria-label="Simulated indicators"></ul>
       ${buttons(false)?`<p class="eyebrow">SUPPORTED PANEL KEYS</p><div class="keys">${buttons(false)}</div>`:''}
-      ${buttons(true)?`<p class="eyebrow">FINDR SCENARIO CONTROLS</p><div class="demo">${buttons(true)}</div>`:''}
+      ${buttons(true)?`<p class="eyebrow">FINDR SCENARIO CONTROLS</p><div class="demo">${buttons(true)}</div>`:''}`}
       <p class="note" data-screen-note></p><button type="button" data-reset>Reset demo</button>
     </section><div><section class="scope"><h2>What you can try</h2>
       <p><a href="${esc(t.source.url)}" target="_blank" rel="noopener noreferrer">${esc(t.source.title)}</a></p>
       <ol class="source-list">${t.workflows.map(w=>`<li><strong>${esc(w.label)}</strong><p>${esc(w.description)}</p>${workflowLink(w)}</li>`).join('')}</ol>
+      ${mx ? mxproMap() : ''}
     </section><section class="feedback"><h2>Found a difference?</h2><p>Copy a note to share with your test group. Nothing is sent automatically.</p>
       <label>What did you expect and what happened?<textarea data-feedback rows="3" maxlength="2000"></textarea></label>
       <div class="actions"><button type="button" data-copy>Copy test note</button></div><p class="note" role="status" data-copy-status></p>
@@ -124,7 +164,10 @@ function renderTrainer(t) {
   const lcd = content.querySelector('.lcd'), leds = content.querySelector('.leds');
   const paint = ()=>{
     const screen = t.view(state);
-    lcd.innerHTML = `<strong>${esc(screen.title)}</strong>${screen.lines.map(line=>`<p>${esc(line)}</p>`).join('')}`;
+    const textRows = screen.lines.map(line=>`<p>${esc(line)}</p>`).join('');
+    const matrix = mx && screen.matrix ? `<div class="mx-menu" style="--mx-columns:${screen.matrix[0].length}">${screen.matrix.flatMap((row,r)=>row.map((label,c)=>
+      `<span${r===screen.selected[0]&&c===screen.selected[1]?' class="mx-selected" aria-current="true"':''}>${esc(label || '')}</span>`)).join('')}</div>` : textRows;
+    lcd.innerHTML = `<strong>${esc(screen.title)}</strong>${matrix}`;
     leds.innerHTML = (screen.indicators || []).map(indicatorMarker).join('');
     leds.hidden = !screen.indicators?.length;
     const flashNote = screen.indicators?.some(item=>item.active && item.pattern === 'flashing')
@@ -135,6 +178,12 @@ function renderTrainer(t) {
     const key = event.target.closest('button');
     if (key?.dataset.key) { state=t.press(state,key.dataset.key);paint(); }
     else if (key?.hasAttribute('data-reset')) { state=t.initialState();paint(); }
+  });
+  if (mx) content.querySelector('.mx-enclosure').addEventListener('keydown',event=>{
+    if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey || (event.key==='Enter' && event.target.closest('button'))) return;
+    const physical = {ArrowUp:'up',ArrowDown:'down',ArrowLeft:'left',ArrowRight:'right',Escape:'esc',Enter:'enter',m:'menu'}[event.key]
+      || (/^[0-9]$/.test(event.key) ? 'digit-' + event.key : '');
+    if (physical) {event.preventDefault();state=t.press(state,physical);paint();}
   });
   const input = content.querySelector('[data-feedback]'), copied=content.querySelector('[data-copy-status]');
   content.querySelector('[data-copy]').addEventListener('click',async ()=>{
