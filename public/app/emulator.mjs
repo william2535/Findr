@@ -290,6 +290,7 @@ export function createEmulatorController({app, profiles, db, toast}) {
       <div class="emulator-guide-row"><section><span>01</span><h3>Choose your panel</h3><p>Check the model and use the practice access shown in its trainer. Each panel has its own menus and controls.</p></section><section><span>02</span><h3>Use the controls</h3><p>Follow SHOW HINTS for the next button or explore without guidance. Read each selection before you confirm or cancel it.</p></section><section><span>03</span><h3>Check the behaviour</h3><p>The current screen shows its source and any unresolved detail. Reference-only entries remain labelled; physical-panel verification is pending.</p></section></div>
       <div class="emulator-other-tools"><div><h2>Want a task to follow?</h2><p>${profiles.reduce((count,profile)=>count+profile.tasks.length,0)} guided intruder exercises are available. Open a fire panel above for its lessons and help.</p></div><div><a class="secondary" href="#practice">Intruder exercises ${icon('arrow')}</a><a class="secondary" href="#menus">Menu reference ${icon('book')}</a></div></div>
       <p class="emulator-footer-note">All readings, events and configuration values are fictional. FINDR does not connect to a panel. The exact model, software and fitted devices can change a real panel’s available menus.</p>
+      <a class="secondary" href="./test-builds/index.html">Manual-based test builds →</a>
     </section>`;
     void loadLayout();
   }
