@@ -8,6 +8,14 @@ document.querySelector('.skip').addEventListener('click',event=>{
 const esc = value => String(value ?? '').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const categories = {fire:'Fire',security:'Intruder','access-control':'Access control',cctv:'CCTV','warden-call':'Warden call'};
 const packPath = id => '../#pack/' + encodeURIComponent(id);
+const indicatorColors = new Set(['red','amber','yellow','green','blue','white']);
+function indicatorMarker(item) {
+  const active = Boolean(item.active);
+  const color = indicatorColors.has(item.color) ? item.color : '';
+  const flashing = active && item.pattern === 'flashing';
+  return `<li data-active="${active}"${color ? ` data-color="${color}"` : ''}${flashing ? ' data-flashing="true"' : ''}><b aria-hidden="true"></b>${esc(item.label)}: ${flashing ? 'flashing' : active ? 'on' : 'off'}</li>`;
+}
+
 let packPromise, routeVersion = 0;
 try {
   const size = localStorage.getItem('findr-large-text');
@@ -90,9 +98,11 @@ function renderTrainer(t) {
   const paint = ()=>{
     const screen = t.view(state);
     lcd.innerHTML = `<strong>${esc(screen.title)}</strong>${screen.lines.map(line=>`<p>${esc(line)}</p>`).join('')}`;
-    leds.innerHTML = (screen.indicators || []).map(item=>`<li data-active="${Boolean(item.active)}"><b aria-hidden="true"></b>${esc(item.label)}: ${item.active?'on':'off'}</li>`).join('');
+    leds.innerHTML = (screen.indicators || []).map(indicatorMarker).join('');
     leds.hidden = !screen.indicators?.length;
-    content.querySelector('[data-screen-note]').textContent = screen.note || '';
+    const flashNote = screen.indicators?.some(item=>item.active && item.pattern === 'flashing')
+      ? 'Flashing is marked by a ring and label instead of animated.' : '';
+    content.querySelector('[data-screen-note]').textContent = [screen.note, flashNote].filter(Boolean).join(' ');
   };
   content.querySelector('.board').addEventListener('click',event=>{
     const key = event.target.closest('button');

@@ -1,0 +1,46 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {access, readFile} from 'node:fs/promises';
+import {trainer} from '../public/app/test-builds/pyronix-sterling-10.mjs';
+
+const run = (initial, ...actions) => actions.reduce((state, action) => trainer.press(Object.freeze(state), action), initial);
+
+test('the trainer uses the Sterling 10 LCD cabinet asset and exact archived guide', async () => {
+  assert.equal(trainer.id, 'pyronix-sterling-10');
+  assert.match(trainer.source.title, /LCD.*RINS211-4/);
+  assert.equal(new URL(trainer.source.url).protocol, 'https:');
+  assert.deepEqual(trainer.workflows.map(workflow => workflow.pdfPage), [2, 2, 2]);
+  assert.ok(trainer.controls.every(control => control.demo));
+  const app = new URL('../public/app/', import.meta.url);
+  const panels = JSON.parse(await readFile(new URL('data/panels.json', app)));
+  assert.equal(panels.find(panel => panel.image === trainer.image).id, 'pyronix-sterling-10');
+  const packs = JSON.parse(await readFile(new URL('data/packs.json', app)));
+  assert.ok(packs.find(pack => pack.id === trainer.packId).panel_ids.includes(trainer.id));
+  await access(new URL(`panels/${trainer.image}`, app));
+});
+
+test('all four fictional faults reach their matching read-only LCD record', () => {
+  const initial = trainer.initialState();
+  const cases = {
+    bell: 'Bell fuse failure', auxiliary: 'Auxiliary fuse failure',
+    telephone: 'Telephone line failure', mains: 'Mains (AC) failure',
+  };
+  for (const [type, label] of Object.entries(cases)) {
+    const status = run(initial, `show-${type}`);
+    assert.equal(trainer.view(status).lines[0] === 'Power Fail', type === 'mains');
+    const record = run(status, 'view-fault');
+    assert.equal(trainer.view(record).lines[0], label);
+    assert.deepEqual(run(record, 'back'), status);
+    assert.deepEqual(run(record, 'clear'), initial);
+  }
+});
+
+test('clearing and replacing scenarios cannot retain an unrelated or stale record', () => {
+  const initial = trainer.initialState();
+  const first = run(initial, 'show-bell', 'view-fault');
+  const next = run(first, 'show-telephone');
+  assert.equal(trainer.view(next).title, 'Demo LCD status');
+  assert.equal(trainer.view(run(next, 'view-fault')).lines[0], 'Telephone line failure');
+  assert.match(trainer.view(run(next, 'clear', 'view-fault')).lines[0], /No active fault/);
+  for (const key of ['1', '2', 'show-unknown', 'show-constructor', null]) assert.equal(run(next, key), next);
+});

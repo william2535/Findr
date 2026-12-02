@@ -3,6 +3,7 @@ Example: python scripts/qa-manual-test-builds.py http://localhost:8000/Findr/app
 """
 import argparse
 import json
+import re
 from pathlib import Path
 import subprocess
 
@@ -21,6 +22,11 @@ const sequence={
  'notifier-pearl':['open-view','one','select'],
  'menvier-ts690':['open-log','c','b'],
  'haes-esprit':['faults','down'],
+ 'morley-dx-connexion':['open-view','two','down'],
+ 'protec-6100':['fire'],
+ 'risco-agility-4':['ac-fault'],
+ 'protec-6300':['demo-log','next','select'],
+ 'advanced-axis-en':['menu','enter','down','down','enter','enter','enter'],
 };
 console.log(JSON.stringify(trainers.map(t=>{
  const initial=t.initialState(), start=t.view(initial);
@@ -30,7 +36,9 @@ console.log(JSON.stringify(trainers.map(t=>{
  if (keys.some(id=>!t.controls.some(k=>k.id===id))) throw Error('Bad exercise sequence '+t.id);
  const state=keys.reduce((s,k)=>t.press(s,k),initial);
  if (!differs(state)) throw Error('Exercise does not change the visible trainer: '+t.id);
- return {id:t.id,title:t.title,keys,initial:start.title,result:t.view(state).title};
+ const end=t.view(state);
+ const lamps=(end.indicators || []).filter(i=>i.color || i.pattern === 'flashing');
+ return {id:t.id,title:t.title,keys,initial:start.title,result:end.title,lamps};
 })));
 """
 
@@ -66,6 +74,15 @@ def smoke(browser, root, models, width, offline):
                 player.locator('[data-key="' + key + '"]').click()
             expect(display).to_contain_text(model["result"])
             assert state_parts.all_text_contents() != before, model["id"]
+            for lamp in model["lamps"]:
+                flashing = lamp.get("pattern") == "flashing" and lamp["active"]
+                status = "flashing" if flashing else "on" if lamp["active"] else "off"
+                marker = player.locator(".leds li").filter(has_text=re.compile("^" + re.escape(f'{lamp["label"]}: {status}') + "$"))
+                expect(marker).to_be_visible()
+                if lamp.get("color"):
+                    expect(marker).to_have_attribute("data-color", lamp["color"])
+                if flashing:
+                    expect(marker).to_have_attribute("data-flashing", "true")
             player.get_by_role("button", name="Reset demo").click()
             assert state_parts.all_text_contents() == before, model["id"]
             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), model["id"]

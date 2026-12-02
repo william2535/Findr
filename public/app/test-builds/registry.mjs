@@ -15,6 +15,12 @@ import {trainer as pearl} from './notifier-pearl.mjs';
 import {trainer as veritasPlus} from './veritas-r8-plus.mjs';
 import {trainer as esprit} from './haes-esprit.mjs';
 import {trainer as exgo} from './advanced-exgo.mjs';
+import {trainer as morleyDxc} from './morley-dx-connexion.mjs';
+import {trainer as protec6100} from './protec-6100.mjs';
+import {trainer as protec6300} from './protec-6300.mjs';
+import {trainer as agility4} from './risco-agility-4.mjs';
+import {trainer as axisEn} from './advanced-axis-en.mjs';
+import {trainer as sterling10} from './pyronix-sterling-10.mjs';
 
-export const trainers = Object.freeze([mxpro,id3000,veritas,menvier,euroMini,id2000,i9851,mxpro4,kentec,fike,cfpAlarmSense,ts690,pearl,veritasPlus,esprit,exgo].sort((a,b) =>
+export const trainers = Object.freeze([mxpro,id3000,veritas,menvier,euroMini,id2000,i9851,mxpro4,kentec,fike,cfpAlarmSense,ts690,pearl,veritasPlus,esprit,exgo,morleyDxc,protec6100,protec6300,agility4,axisEn,sterling10].sort((a,b) =>
   b.workflows.length-a.workflows.length || a.title.localeCompare(b.title,'en-GB')));

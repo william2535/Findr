@@ -53,3 +53,13 @@ input,textarea{width:100%;min-height:44px;padding:.65rem;border:1px solid #6e6b5
 .feedback textarea{min-height:5rem;resize:vertical}
 .note{font-size:.88rem}
 @media(max-width:760px){.player{grid-template-columns:minmax(0,1fr)}}
+
+/* Training builds can supply an exact manual-backed lamp color.
+   Ring and text distinguish a documented flash without animating it. */
+.leds li[data-active="true"][data-color="red"] b{background:#ff6568;border-color:#ff6568}
+.leds li[data-active="true"][data-color="amber"] b{background:#ffb84d;border-color:#ffb84d}
+.leds li[data-active="true"][data-color="yellow"] b{background:#ffe03e;border-color:#ffe03e}
+.leds li[data-active="true"][data-color="green"] b{background:#6ee897;border-color:#6ee897}
+.leds li[data-active="true"][data-color="blue"] b{background:#86bfff;border-color:#86bfff}
+.leds li[data-active="true"][data-color="white"] b{background:#fafafa;border-color:#fafafa}
+.leds li[data-flashing="true"] b{outline:1px dashed currentColor;outline-offset:2px}
