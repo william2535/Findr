@@ -1,4 +1,9 @@
 const KEY = 'findr-large-text';
+const LEVELS = [
+  ['normal', '100%', 'Increase text size'],
+  ['large', '130%', 'Increase text size again'],
+  ['extra-large', '160%', 'Reset text size'],
+];
 const absolute = /^(?:(?:\d*\.)?\d+(?:px|pt|vw|vh|vmin|vmax)|(?:clamp|min|max|calc)\([\d\s.,+*/%()a-z-]+\))$/i;
 
 export function magnifiedValue(value) {
@@ -41,19 +46,27 @@ export function mountTextSize(document, getStorage = () => globalThis.localStora
   const button = document.getElementById('larger-text');
   if (!button) return;
   const root = document.documentElement;
-  let enabled = false;
-  try { enabled = getStorage()?.getItem(KEY) === 'true'; } catch { /* Default size still works. */ }
+  let level = 0;
+  try {
+    const saved = getStorage()?.getItem(KEY);
+    const index = LEVELS.findIndex(([value]) => value === saved);
+    // Carry over the old on/off setting.
+    level = saved === 'true' ? 1 : Math.max(0, index);
+  } catch { /* Default size still works. */ }
   const prepare = prepareTextRules(document);
   const apply = () => {
-    if (enabled) prepare();
-    root.dataset.largeText = String(enabled);
-    button.setAttribute('aria-pressed', String(enabled));
+    const [value, percentage, action] = LEVELS[level];
+    if (level > 0) prepare();
+    root.dataset.textSize = value;
+    const label = `${action} (currently ${percentage})`;
+    button.setAttribute('aria-label', label);
+    button.title = label;
   };
   apply();
   button.addEventListener('click', () => {
-    enabled = !enabled;
+    level = (level + 1) % LEVELS.length;
     apply();
-    try { getStorage()?.setItem(KEY, String(enabled)); } catch { /* Still works for this session. */ }
+    try { getStorage()?.setItem(KEY, LEVELS[level][0]); } catch { /* Still works for this session. */ }
   });
 }
 
