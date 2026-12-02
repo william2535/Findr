@@ -96,3 +96,16 @@ test('number keys select an existing log entry without changing simulated histor
   assert.match(trainer.view(chosen).lines[0],/0101/);
   assert.match(trainer.view(events).lines[0],/0104/);
 });
+
+test('back highlights the software or network entry the learner just left',()=>{
+  const panel=simulate(trainer.initialState(),'menu','enter','down','down','enter','enter');
+  const software=simulate(panel,'right','enter','right','enter','esc');
+  assert.deepEqual(trainer.view(software).selected,[0,1]);
+  const parent=trainer.press(software,'esc');
+  assert.equal(trainer.view(parent).title,'Panel Information');
+  assert.deepEqual(trainer.view(parent).selected,[0,1]);
+  const nodeMenu=simulate(panel,'down','enter','esc');
+  assert.deepEqual(trainer.view(nodeMenu).selected,[1,0]);
+  const fromNetwork=simulate(panel,'esc','right','enter','esc');
+  assert.deepEqual(trainer.view(fromNetwork).selected,[0,1]);
+});

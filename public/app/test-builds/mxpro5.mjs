@@ -92,6 +92,13 @@ function press(previous, key) {
     if (screen === 'faultInputs') return {...state,screen:'faultZones'};
     if (screen === 'faultZones') return selectMenu(state,state.faultReturn,0,state.faultReturn === 'view1' ? 1 : 0);
     if (screen === 'events' || screen === 'counter' || screen === 'logOptions') return selectMenu(state,'view2',1,1);
+    if (screen === 'softwareDetails') {
+      const row = menus.software.findIndex(choices=>choices.includes(state.softwareCard));
+      return row<0 ? selectMenu(state,'software') : selectMenu(state,'software',row,menus.software[row].indexOf(state.softwareCard));
+    }
+    if (screen === 'software') return selectMenu(state,'panelInfo',0,1);
+    if (screen === 'networkHardware') return selectMenu(state,'panelInfo',1,0);
+    if (screen === 'network') return selectMenu(state,'view2',0,1);
     return submenuParents[screen] ? selectMenu(state,submenuParents[screen]) : state;
   }
   if (screen === 'home') {

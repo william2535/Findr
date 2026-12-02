@@ -152,6 +152,7 @@ function renderTrainer(t) {
       <ul class="leds" role="list" aria-label="Simulated indicators"></ul>
       ${buttons(false)?`<p class="eyebrow">SUPPORTED PANEL KEYS</p><div class="keys">${buttons(false)}</div>`:''}
       ${buttons(true)?`<p class="eyebrow">FINDR SCENARIO CONTROLS</p><div class="demo">${buttons(true)}</div>`:''}`}
+      ${mx ? '<p class="mx-cursor-label" data-cursor-label aria-hidden="true"></p>' : ''}
       <p class="note" data-screen-note></p><button type="button" data-reset>Reset demo</button>
     </section><div><section class="scope"><h2>What you can try</h2>
       <p><a href="${esc(t.source.url)}" target="_blank" rel="noopener noreferrer">${esc(t.source.title)}</a></p>
@@ -164,10 +165,19 @@ function renderTrainer(t) {
   const lcd = content.querySelector('.lcd'), leds = content.querySelector('.leds');
   const paint = ()=>{
     const screen = t.view(state);
-    const textRows = screen.lines.map(line=>`<p>${esc(line)}</p>`).join('');
+    let cursorLabel = mx && screen.matrix ? screen.matrix[screen.selected[0]][screen.selected[1]] : '';
+    const textRows = screen.lines.map(line=>{
+      // The MxPro list views mark exactly one current row in brackets.
+      if (!mx || screen.matrix || !line.startsWith('[') || !line.endsWith(']')) return `<p>${esc(line)}</p>`;
+      const row = line.slice(1,-1);
+      cursorLabel = row.replace(/\s+/g,' ').trim();
+      return `<p class="mx-selected mx-selected-row" aria-current="true">${esc(row)}</p>`;
+    }).join('');
     const matrix = mx && screen.matrix ? `<div class="mx-menu" style="--mx-columns:${screen.matrix[0].length}">${screen.matrix.flatMap((row,r)=>row.map((label,c)=>
       `<span${r===screen.selected[0]&&c===screen.selected[1]?' class="mx-selected" aria-current="true"':''}>${esc(label || '')}</span>`)).join('')}</div>` : textRows;
     lcd.innerHTML = `<strong>${esc(screen.title)}</strong>${matrix}`;
+    if (mx) content.querySelector('[data-cursor-label]').textContent = cursorLabel
+      ? 'Highlighted: ' + cursorLabel : 'Screen: ' + screen.title;
     leds.innerHTML = (screen.indicators || []).map(indicatorMarker).join('');
     leds.hidden = !screen.indicators?.length;
     const flashNote = screen.indicators?.some(item=>item.active && item.pattern === 'flashing')
