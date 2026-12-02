@@ -101,3 +101,16 @@
  .emulator-landing[data-emulator-layout="grid"] .emulator-variant-links{flex-direction:column;gap:4px}
  .emulator-landing[data-emulator-layout="grid"] .emulator-variant-links .primary{min-height:44px;padding:8px 2px;font-size:11px}
 }
+
+/* Home Screen controls are separate from the links that open the controls. */
+.emulator-landing .emulator-profile-card {position:relative}
+.emulator-landing .emulator-shortcut {
+  display:inline-grid;place-items:center;flex:0 0 44px;width:44px;height:44px;
+  border:1px solid #f7d132;border-radius:50%;background:#080808;color:#ffe34a;
+  box-shadow:0 1px 5px #000a;text-decoration:none;z-index:1;
+}
+.emulator-landing .emulator-profile-card > .emulator-shortcut {position:absolute;inset:8px 8px auto auto}
+.emulator-landing .emulator-shortcut svg {width:21px;height:21px}
+.emulator-landing .emulator-shortcut:focus-visible {outline:2px solid #fff;outline-offset:3px}
+.emulator-landing .emulator-shortcut:hover {background:#ffe34a;color:#000}
+.emulator-landing .emulator-variant-choice {display:flex;align-items:center;gap:6px;min-width:0}

@@ -14,6 +14,8 @@ import subprocess
 import tempfile
 from urllib.parse import urlsplit
 
+from emulator_shortcuts import build_shortcuts
+
 FORMAT = 'findr-github-pages-v1'
 DEFAULT_SITE = 'https://william2535.github.io/Findr/'
 DEFAULT_API = 'https://findr-fault-finder.floodyyy21.chatgpt.site'
@@ -59,7 +61,8 @@ def copy_tree(source, target, excluded=frozenset()):
 
 def precache(app, version):
     files = sorted(file for file in app.rglob('*') if file.is_file()
-                   and file.name not in {'sw.js', 'precache.js', 'download-map.json'})
+                   and file.name not in {'sw.js', 'precache.js', 'download-map.json'}
+                   and not re.fullmatch(r'shortcut-.+-(?:sw|precache)\.js', file.name))
     digest = hashlib.sha256()
     hashes = {}
     total = 0
@@ -122,6 +125,7 @@ def build_pages(source, output, site_url, api_origin, revision):
         html = re.sub(r'<link rel="canonical" href="[^"]*">', '<link rel="canonical" href="' + site_url + 'app/">', html)
         html = re.sub(r'(<meta property="og:url" content=")[^"]*(")', lambda m: m.group(1) + site_url + 'app/' + m.group(2), html)
         html = html.replace(DEFAULT_API + '/share/', site_url + 'share/')
+        build_shortcuts(app, app_path, version, html, manifest)
         html = html.replace('</body>', "<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{\"token\": \"b9340aeb4e734b459d645c9e1629cafa\"}'></script><!-- End Cloudflare Web Analytics -->" + '</body>')
         (app / 'index.html').write_text(html, encoding='utf-8')
         # Keep update discovery outside the worker's /<repository>/app/ scope.
