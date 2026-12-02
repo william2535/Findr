@@ -1,0 +1,87 @@
+pack_id,pack,category,models,catalogue_records,linked_pdfs,existing_matches,operator_pdf_candidates,supplementary_review,no_operational_pdf
+acre-vanderbilt-access-control,Acre / Vanderbilt panel pack,access-control,1,1,1,0,0,1,0
+acre-vanderbilt-security,Acre / Vanderbilt panel pack,security,1,0,0,0,0,0,1
+ade-security,ADE panel pack,security,6,3,3,1,0,5,0
+ademco-security,Ademco panel pack,security,1,1,1,0,0,1,0
+advanced-fire,Advanced panel pack,fire,13,10,10,0,3,4,6
+aiphone-access-control,Aiphone panel pack,access-control,2,1,1,0,0,2,0
+ajax-security,Ajax panel pack,security,13,17,0,0,0,0,13
+ampac-fire,Ampac panel pack,fire,1,1,1,0,0,1,0
+aritech-security,Aritech panel pack,security,2,2,2,0,2,0,0
+autocall-fire,Autocall panel pack,fire,3,5,5,0,2,0,1
+axis-access-control,Axis panel pack,access-control,7,7,7,0,7,0,0
+axis-cctv,Axis panel pack,cctv,6,11,11,0,6,0,0
+bell-system-access-control,Bell System panel pack,access-control,3,1,1,0,0,0,3
+bosch-fire,Bosch panel pack,fire,3,3,3,0,0,2,1
+bosch-security,Bosch panel pack,security,1,2,2,0,1,0,0
+c-tec-fire,C-TEC panel pack,fire,18,26,26,3,7,8,0
+came-bpt-access-control,CAME / BPT panel pack,access-control,3,0,0,0,0,0,3
+castle-care-tech-security,Castle Care-Tech panel pack,security,1,0,0,0,0,0,1
+cdvi-access-control,CDVI panel pack,access-control,1,3,0,0,0,0,1
+cerberus-pyrotronics-fire,Cerberus Pyrotronics panel pack,fire,4,4,4,0,1,1,2
+comelit-access-control,Comelit panel pack,access-control,7,0,0,0,0,0,7
+comelit-cctv,Comelit panel pack,cctv,5,3,3,0,3,2,0
+cygnus-fire,Cygnus panel pack,fire,1,2,2,0,1,0,0
+dahua-cctv,Dahua panel pack,cctv,32,1,1,0,32,0,0
+dedicated-micros-cctv,Dedicated Micros panel pack,cctv,1,3,3,0,1,0,0
+dmp-security,DMP panel pack,security,1,2,2,0,1,0,0
+eaton-cooper-fire,Eaton / Cooper panel pack,fire,10,3,3,0,0,2,8
+eaton-scantronic-security,Eaton / Scantronic panel pack,security,7,13,13,1,1,5,0
+edwards-est-fire,Edwards EST panel pack,fire,14,48,48,0,5,4,5
+ems-fire,EMS panel pack,fire,3,2,2,0,2,0,1
+entrotec-access-control,Entrotec panel pack,access-control,2,0,0,0,0,0,2
+esser-fire,ESSER panel pack,fire,3,4,4,0,1,2,0
+faraday-fire,Faraday panel pack,fire,12,29,29,0,2,9,1
+farfisa-access-control,Farfisa panel pack,access-control,1,1,1,0,0,1,0
+fenwal-fire,Fenwal panel pack,fire,3,6,6,0,1,1,1
+fermax-access-control,Fermax panel pack,access-control,4,0,0,0,0,0,4
+fike-fire,Fike panel pack,fire,19,44,44,1,5,3,10
+fire-lite-fire,Fire-Lite panel pack,fire,13,30,30,0,0,13,0
+fireclass-fire,FireClass panel pack,fire,7,9,9,0,4,1,2
+firequest-fire,FireQuest panel pack,fire,3,3,3,0,3,0,0
+gamewell-fci-fire,Gamewell FCI panel pack,fire,12,29,29,0,2,5,5
+ge-security-fire,GE Security panel pack,fire,1,1,1,0,0,1,0
+gent-fire,Gent panel pack,fire,9,17,17,2,2,4,1
+global-fire-equipment-fire,Global Fire Equipment panel pack,fire,1,1,1,0,0,1,0
+haes-fire,Haes panel pack,fire,36,43,43,0,10,24,2
+hikvision-cctv,Hikvision panel pack,cctv,14,14,14,0,7,7,0
+hkc-security,HKC panel pack,security,3,0,0,1,0,0,2
+hochiki-fire,Hochiki panel pack,fire,10,23,23,0,1,7,2
+honeywell-cctv,Honeywell panel pack,cctv,1,2,2,0,1,0,0
+honeywell-security,Honeywell panel pack,security,10,13,13,1,4,1,4
+kentec-fire,Kentec panel pack,fire,42,115,114,1,22,19,0
+kidde-fire,Kidde panel pack,fire,3,7,7,0,0,3,0
+lynteck-security,Lynteck panel pack,security,1,1,1,0,0,1,0
+menvier-security,Menvier panel pack,security,5,8,8,1,2,2,0
+mircom-fire,Mircom panel pack,fire,23,53,53,0,3,13,7
+morley-ias-fire,Morley-IAS panel pack,fire,7,7,7,0,2,4,1
+napco-fire,Napco panel pack,fire,1,1,1,0,0,1,0
+nittan-fire,Nittan panel pack,fire,4,11,11,0,0,4,0
+notifier-fire,Notifier panel pack,fire,7,10,10,0,6,0,1
+orisec-security,Orisec panel pack,security,10,10,10,1,3,0,6
+pac-access-control,PAC panel pack,access-control,1,0,0,0,0,0,1
+paradox-security,Paradox panel pack,security,2,2,2,0,2,0,0
+paxton-access-control,Paxton panel pack,access-control,13,19,19,0,0,13,0
+paxton-cctv,Paxton panel pack,cctv,1,2,2,0,0,1,0
+potter-fire,Potter panel pack,fire,16,41,41,0,1,9,6
+protec-fire,Protec panel pack,fire,8,5,5,0,4,0,4
+pyronix-security,Pyronix panel pack,security,5,5,4,1,2,0,2
+qolsys-security,Qolsys panel pack,security,1,1,1,0,1,0,0
+radionics-fire,Radionics panel pack,fire,2,6,6,0,2,0,0
+risco-security,Risco panel pack,security,11,58,58,1,8,1,1
+salto-access-control,Salto panel pack,access-control,4,4,4,0,0,4,0
+samsung-cctv,Samsung panel pack,cctv,5,1,1,0,5,0,0
+siemens-fire,Siemens panel pack,fire,6,8,8,0,1,0,5
+silent-knight-fire,Silent Knight panel pack,fire,10,21,21,0,0,10,0
+simplex-fire,Simplex panel pack,fire,18,56,56,0,9,6,3
+tdsi-access-control,TDSi panel pack,access-control,6,11,11,0,2,1,3
+texecom-security,Texecom panel pack,security,18,18,18,4,10,4,0
+thorn-fire,Thorn panel pack,fire,1,1,1,0,0,0,1
+tunstall-warden-call,Tunstall panel pack,warden-call,7,13,13,0,7,0,0
+tyco-fire,Tyco panel pack,fire,5,4,4,2,2,1,0
+tynetec-warden-call,Tynetec panel pack,warden-call,9,13,13,0,3,6,0
+ventcroft-fire,Ventcroft panel pack,fire,1,1,1,0,1,0,0
+videx-access-control,Videx panel pack,access-control,11,12,12,0,0,11,0
+visonic-security,Visonic panel pack,security,4,8,8,0,3,1,0
+zeta-fire,Zeta panel pack,fire,11,8,8,0,2,2,7
+ziton-fire,Ziton panel pack,fire,3,11,11,0,2,1,0
