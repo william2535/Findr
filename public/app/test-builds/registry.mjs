@@ -27,6 +27,12 @@ import {trainer as orisecWcp40k} from './orisec-wcp40k.mjs';
 import {trainer as net2Plus} from './paxton-net2-plus.mjs';
 import {trainer as morleyDimension} from './morley-dimension-dx.mjs';
 import {trainer as protec6500} from './protec-6500.mjs';
+import {trainer as comelit125} from './comelit-ipnvr125a.mjs';
+import {trainer as lightsysAir} from './risco-lightsys-air.mjs';
+import {trainer as adventXt2} from './tynetec-advent-xt2-manager.mjs';
+import {trainer as castZfp} from './c-tec-cast-zfp.mjs';
+import {trainer as net2Nano} from './paxton-net2-nano.mjs';
+import {trainer as zitonZp3} from './ziton-zp3.mjs';
 
-export const trainers = Object.freeze([mxpro,id3000,veritas,menvier,euroMini,id2000,i9851,mxpro4,kentec,fike,cfpAlarmSense,ts690,pearl,veritasPlus,esprit,exgo,morleyDxc,protec6100,protec6300,agility4,axisEn,sterling10,duonet,sentriOne,orisecWcp40k,net2Plus,morleyDimension,protec6500].sort((a,b) =>
+export const trainers = Object.freeze([mxpro,id3000,veritas,menvier,euroMini,id2000,i9851,mxpro4,kentec,fike,cfpAlarmSense,ts690,pearl,veritasPlus,esprit,exgo,morleyDxc,protec6100,protec6300,agility4,axisEn,sterling10,duonet,sentriOne,orisecWcp40k,net2Plus,morleyDimension,protec6500,comelit125,lightsysAir,adventXt2,castZfp,net2Nano,zitonZp3].sort((a,b) =>
   b.workflows.length-a.workflows.length || a.title.localeCompare(b.title,'en-GB')));

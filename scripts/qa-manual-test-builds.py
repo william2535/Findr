@@ -31,6 +31,10 @@ const sequence={
  'fike-duonet':['event-log','down'],
  'morley-dimension-dx':['demo-fault','right','right'],
  'orisec-wcp40k':['open-log','down','right'],
+ 'comelit-ipnvr125a':['device-log','exception'],
+ 'tynetec-advent-xt2-manager':['event-log','demo-flat-a','refresh'],
+ 'risco-lightsys-air':['comms-trouble'],
+ 'c-tec-cast-zfp':['demo-fault','faults','down','fault-detail'],
 };
 console.log(JSON.stringify(trainers.map(t=>{
  const initial=t.initialState(), start=t.view(initial);
@@ -42,7 +46,7 @@ console.log(JSON.stringify(trainers.map(t=>{
  if (!differs(state)) throw Error('Exercise does not change the visible trainer: '+t.id);
  const end=t.view(state);
  const lamps=(end.indicators || []).filter(i=>i.color || i.pattern === 'flashing');
- return {id:t.id,title:t.title,keys,initial:start.title,result:end.title,lamps};
+ return {id:t.id,title:t.title,category:t.category,keys,initial:start.title,result:end.title,lamps};
 })));
 """
 
@@ -72,6 +76,11 @@ def smoke(browser, root, models, width, offline):
         expect(page.locator(".grid .card:visible")).to_contain_text("Sterling 10")
         search.fill("wcp40k")
         expect(page.locator(".grid .card:visible")).to_have_count(1)
+        for category in ("CCTV", "Warden call"):
+            count = sum(model["category"] == category for model in models)
+            if count:
+                search.fill(category)
+                expect(page.locator(".grid .card:visible")).to_have_count(count)
         search.fill("no such panel 0000")
         expect(page.locator("[data-trainer-results]")).to_have_text("No matching trainers.")
         expect(page.locator(".grid .card:visible")).to_have_count(0)
