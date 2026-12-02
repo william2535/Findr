@@ -1,4 +1,4 @@
-import {trainers} from './registry.mjs?findr_release=0.43.44';
+import {trainers} from './registry.mjs?findr_release=0.43.46';
 
 const content = document.querySelector('#content');
 document.querySelector('.skip').addEventListener('click',event=>{
@@ -156,9 +156,51 @@ function id3000Screen(screen) {
     : screen.lines.map(line=>`<p>${esc(line)}</p>`).join('');
   return `<strong>${esc(screen.title)}</strong>${rows}<div class="id3-tab"><b>${esc(screen.footer)}</b><span>18-Nov · 16:12</span></div>`;
 }
+function morleyFascia(){
+  const key=(id,label,aria=label)=>`<button type="button" data-key="${id}" aria-label="${aria}">${label}</button>`;
+  const direction=(id,aria,rotation)=>key(id,`<svg viewBox="0 0 12 12" width="9" height="9" aria-hidden="true" style="transform:rotate(${rotation}deg)"><path fill="currentColor" d="M6 2 11 10H1Z"/></svg>`,aria);
+  const digit=n=>key(n===2?'two':n===3?'three':'digit-'+n,
+    n>1?`${n}<small>${['','','ABC','DEF','GHI','JKL','MNO','PQRS','TUV','WXYZ'][n]}</small>`:n,String(n));
+  const printed=['Mute buzzer','Silence / resound','System reset','Extend delay','Show alarm zones','Evacuate','F1','F2'];
+  return `<div class="dx-enclosure" aria-label="Interactive Morley-IAS DXc1 front panel">
+    <div class="dx-fascia">
+      <div class="dx-main">
+        <div class="dx-upper">
+          <div class="lcd dx-lcd" role="status" aria-live="polite" aria-atomic="true"></div>
+          <div class="dx-nav" role="group" aria-label="Navigation keys">
+            ${direction('up','Up',0)}${direction('left','Left',270)}${key('select','OK')}${direction('right','Right',90)}${direction('down','Down',180)}
+          </div>
+          <div class="dx-digits" role="group" aria-label="Numeric keypad">${[1,2,3,4,5,6,7,8,9].map(digit).join('')}
+            ${key('back','↵','Exit or back')}${digit(0)}<span aria-label="C, not simulated">C</span>
+          </div>
+        </div>
+        <ul class="leds dx-leds" role="list" aria-label="Simulated system indicators"></ul>
+      </div>
+      <div class="dx-printed" aria-label="Printed labels; control keys are not simulated">${printed.map(
+        (label,i)=>`<div><i aria-hidden="true">${['◉','◌','↺','◷','▰','→','F1','F2'][i]}</i><span>${label}</span></div>`).join('')}</div>
+    </div>
+    <div class="dx-door" aria-hidden="true"><span class="dx-lock">▏</span><div class="dx-zone-bank">${'<i></i>'.repeat(40)}</div></div>
+  </div>`;
+}
+function morleyMenuMap(t){
+  return `<p><a href="${esc(t.video.url)}" target="_blank" rel="noopener noreferrer">${esc(t.video.title)}</a><br>
+    <small>Footage used for fascia and key placement. The manual defines the read-only menus.</small></p>
+    <details class="mx-map" open><summary>DXc1 menu map</summary><ul class="mx-tree">
+      <li><b>Status → 5: Actions → 4: View</b><ul>
+        <li><b>1: Devices</b> opens Loop 1 directly on the DXc1. Select a demo address to read its details.</li>
+        <li><b>2: Log</b> starts with the latest entry. <b>3: Faults</b> starts with the first active fault.</li>
+        <li><b>4: Disabled</b> shows the status only. <b>6: Alarm Count</b> displays the fictional count.</li></ul></li>
+      <li>Remaining labels are for recognition only. The trainer uses no access codes and never connects to equipment.</li></ul></details>`;
+}
+function morleyRows(screen){
+  const selected=' class="dx-selected" aria-current="true"';
+  if(screen.matrix) return `<div class="dx-menu">${screen.matrix.flatMap((row,r)=>row.map((value,c)=>
+    `<span${r===screen.selected[0]&&c===screen.selected[1]?selected:''}>${esc(value)}</span>`)).join('')}</div>`;
+  return screen.lines.map((value,i)=>`<p${i===screen.selectedRow||(i===0&&screen.current)?selected:''}>${esc(value)}</p>`).join('');
+}
 function renderTrainer(t) {
   let state = t.initialState();
-  const mx = t.fascia === 'mxpro5', id3 = t.fascia === 'id3000';
+  const mx = t.fascia === 'mxpro5', id3 = t.fascia === 'id3000', dx = t.fascia === 'morley-dxc1';
   const workflowLink = w => {
     // Digital copies with numbered HTML pages can link directly to the manual page.
     const source = new URL(t.source.url);
@@ -178,19 +220,20 @@ function renderTrainer(t) {
   content.innerHTML = `<div class="nav"><a class="button" href="#builds">← All test builds</a><a class="button" href="${packPath(t.packId)}">Open manual pack</a></div>
     <p class="eyebrow">OFFLINE TRAINING · ${esc(t.category.toUpperCase())}</p><h1>${esc(t.title)}</h1>
     <p class="intro">${esc(t.scope)}</p>
-    <div class="player${mx?' mx-player':id3?' id3-player':''}"><section class="board${mx?' mx-board':''}" aria-label="Practice panel">
-      ${mx ? mxproFascia() : id3 ? id3000Fascia() : `${modelPhoto(t).replace('<img','<img class="fascia"')}
+    <div class="player${mx?' mx-player':id3?' id3-player':dx?' dx-player':''}"><section class="board${mx?' mx-board':''}" aria-label="Practice panel">
+      ${mx ? mxproFascia() : id3 ? id3000Fascia() : dx ? morleyFascia() : `${modelPhoto(t).replace('<img','<img class="fascia"')}
       <div class="lcd" role="status" aria-live="polite" aria-atomic="true"></div>
       <ul class="leds" role="list" aria-label="Simulated indicators"></ul>
       ${buttons(false)?`<p class="eyebrow">SUPPORTED PANEL KEYS</p><div class="keys">${buttons(false)}</div>`:''}
       ${buttons(true)?`<p class="eyebrow">FINDR SCENARIO CONTROLS</p><div class="demo">${buttons(true)}</div>`:''}`}
-      ${mx || id3 ? '<p class="mx-cursor-label" data-cursor-label aria-hidden="true"></p>' : ''}
-      ${id3 ? `<p class="eyebrow">FINDR SCENARIO CONTROLS</p><div class="demo">${buttons(true)}</div>` : ''}
+      ${mx || id3 || dx ? '<p class="mx-cursor-label" data-cursor-label aria-hidden="true"></p>' : ''}
+      ${id3 || dx ? `<p class="eyebrow">FINDR SCENARIO CONTROLS</p><div class="demo">${buttons(true)}</div>` : ''}
       <p class="note" data-screen-note></p><button type="button" data-reset>Reset demo</button>
     </section><div><section class="scope"><h2>What you can try</h2>
       <p><a href="${esc(t.source.url)}" target="_blank" rel="noopener noreferrer">${esc(t.source.title)}</a></p>
       <ol class="source-list">${t.workflows.map(w=>`<li><strong>${esc(w.label)}</strong><p>${esc(w.description)}</p>${workflowLink(w)}</li>`).join('')}</ol>
       ${mx ? mxproMap() : ''}
+      ${dx ? morleyMenuMap(t) : ''}
       ${id3 ? `<p><a href="${esc(t.video.url)}" target="_blank" rel="noopener noreferrer">${esc(t.video.title)}</a><br>
         <small>Field footage used for the fascia and key layout; read-only menus are mapped from the operating manual.</small></p>
         <details class="mx-map" open><summary>ID3000 menu map</summary><ul class="mx-tree">
@@ -217,10 +260,12 @@ function renderTrainer(t) {
     }).join('');
     const matrix = mx && screen.matrix ? `<div class="mx-menu" style="--mx-columns:${screen.matrix[0].length}">${screen.matrix.flatMap((row,r)=>row.map((label,c)=>
       `<span${r===screen.selected[0]&&c===screen.selected[1]?' class="mx-selected" aria-current="true"':''}>${esc(label || '')}</span>`)).join('')}</div>` : textRows;
-    lcd.innerHTML = id3 ? id3000Screen(screen) : `<strong>${esc(screen.title)}</strong>${matrix}`;
+    lcd.innerHTML = id3 ? id3000Screen(screen) : `<strong>${esc(screen.title)}</strong>${dx?morleyRows(screen):matrix}`;
     if (id3) cursorLabel = screen.fields ? screen.fieldLabel + ' ' + screen.fields[screen.selectedField]
       : screen.rows?.[screen.selectedRow] || '';
-    if (mx || id3) content.querySelector('[data-cursor-label]').textContent = cursorLabel
+    if (dx) cursorLabel=screen.matrix ? screen.matrix[screen.selected[0]][screen.selected[1]]
+      : screen.rows?.[screen.selectedRow] || screen.current || '';
+    if (mx || id3 || dx) content.querySelector('[data-cursor-label]').textContent = cursorLabel
       ? 'Highlighted: ' + cursorLabel : 'Screen: ' + screen.title;
     leds.innerHTML = (screen.indicators || []).map(indicatorMarker).join('');
     leds.hidden = !screen.indicators?.length;
@@ -243,6 +288,12 @@ function renderTrainer(t) {
     if (event.altKey||event.ctrlKey||event.metaKey||(event.key==='Enter'&&event.target.closest('button'))) return;
     const physical = {ArrowUp:'older',ArrowDown:'newer',ArrowLeft:'left',ArrowRight:'right',Escape:'back',
       Enter:'select','*':'search-mode'}[event.key]
+      || (/^[0-9]$/.test(event.key)?'digit-'+event.key:'');
+    if(physical){event.preventDefault();state=t.press(state,physical);paint();}
+  });
+  if (dx) content.querySelector('.dx-enclosure').addEventListener('keydown',event=>{
+    if (event.altKey||event.ctrlKey||event.metaKey||(event.key==='Enter'&&event.target.closest('button'))) return;
+    const physical={ArrowUp:'up',ArrowDown:'down',ArrowLeft:'left',ArrowRight:'right',Enter:'select',Escape:'back'}[event.key]
       || (/^[0-9]$/.test(event.key)?'digit-'+event.key:'');
     if(physical){event.preventDefault();state=t.press(state,physical);paint();}
   });
