@@ -23,6 +23,7 @@ const sequence={
  'menvier-ts690':['open-log','c','b'],
  'haes-esprit':['faults','down'],
  'morley-dx-connexion':['open-view','two','down'],
+ 'ziton-zp3':['demo-faults','view-points','down'],
  'protec-6100':['fire'],
  'risco-agility-4':['ac-fault'],
  'protec-6300':['demo-log','next','select'],
@@ -110,6 +111,32 @@ def smoke(browser, root, models, width, offline):
                     expect(marker).to_have_attribute("data-color", lamp["color"])
                 if flashing:
                     expect(marker).to_have_attribute("data-flashing", "true")
+            if model["id"] == "ziton-zp3":
+                expect(player.locator(".zp3-case")).to_be_visible()
+                expect(player.locator(".zp3-keys").locator("button, span")).to_have_count(20)
+                expect(player.locator(".lcd [aria-current='true']")).to_contain_text("1026")
+                def zkey(value):
+                    return player.locator(f'[data-key="{value}"]')
+                zkey("menu").click()
+                selected = player.locator(".lcd [aria-current='true']")
+                expect(selected).to_have_text("1. Operator")
+                expect(selected).to_have_css("background-color", "rgb(23, 37, 11)")
+                zkey("up").click()
+                expect(selected).to_have_text("1. Operator")
+                zkey("digit-1").click()
+                expect(selected).to_have_text("2. Reports to display")
+                zkey("digit-2").click()
+                expect(selected).to_have_text("2. Software version")
+                zkey("digit-2").click()
+                expect(selected).to_have_text("Main panel: 3.12")
+                zkey("f1").click()
+                expect(display).to_contain_text("PERIPHERAL SOFTWARE")
+                zkey("back").click()
+                zkey("back").click()
+                expect(selected).to_have_text("2. Software version")
+                expect(player.locator("[data-cursor-label]")).to_contain_text("Last choice")
+                zkey("home").click()
+                expect(selected).to_contain_text("1026")
             if model["id"] == "morley-dx-connexion":
                 expect(player.locator(".dx-enclosure")).to_be_visible()
                 expect(player.locator(".dx-zone-bank i")).to_have_count(40)

@@ -1,4 +1,4 @@
-import {trainers} from './registry.mjs?findr_release=0.43.46';
+import {trainers} from './registry.mjs?findr_release=0.43.47';
 
 const content = document.querySelector('#content');
 document.querySelector('.skip').addEventListener('click',event=>{
@@ -198,9 +198,51 @@ function morleyRows(screen){
     `<span${r===screen.selected[0]&&c===screen.selected[1]?selected:''}>${esc(value)}</span>`)).join('')}</div>`;
   return screen.lines.map((value,i)=>`<p${i===screen.selectedRow||(i===0&&screen.current)?selected:''}>${esc(value)}</p>`).join('');
 }
+function zp3Fascia(){
+  const key=(id,label,name=label)=>`<button type="button" data-key="${id}" aria-label="${name}">${label}</button>`;
+  const digit=n=>key('digit-'+n,`${n}<small>${['[ ]','ABC','DEF','GHI','JKL','MNO','PQR','STU','VWX','YZ'][n]}</small>`,String(n));
+  const inactive=(text,name=text)=>`<span class="zp3-faux" title="${name} (not simulated)">${text}</span>`;
+  return `<div class="zp3-case" aria-label="Interactive Ziton ZP3 main-panel front">
+    <div class="zp3-name">FIRE ALARM SYSTEM <b>ZITON</b></div>
+    <div class="zp3-top">
+      <div class="zp3-zones" aria-label="Zone indicator bank, for recognition only">${'<i></i>'.repeat(50)}</div>
+      <div class="zp3-main">
+        <div class="zp3-display">
+          <div>${inactive('Help')}${key('view-points','View points')}</div>
+          <div class="lcd zp3-lcd" role="status" aria-live="polite" aria-atomic="true"></div>
+          <div>${key('up','▲','Previous event')}${key('down','▼','Next event')}</div>
+        </div>
+        <div class="zp3-functions">${['Accept','Reset','Fire'].map(n=>inactive(n)).join('')}
+          ${key('fault','FAULT','Fault display')}${['Disabled','Other','Sounders','Outputs'].map(n=>inactive(n)).join('')}</div>
+        <ul class="leds zp3-leds" role="list" aria-label="Simulated indicators"></ul>
+      </div>
+    </div>
+    <div class="zp3-door"><span class="zp3-printer" aria-hidden="true"></span>
+      <div class="zp3-keys" role="group" aria-label="Operator keypad">
+        ${digit(1)}${digit(2)}${digit(3)}${key('f1','F1')}${key('keypad-up','▲','Keypad up')}
+        ${digit(4)}${digit(5)}${digit(6)}${inactive('F2')}${key('keypad-down','▼','Keypad down')}
+        ${digit(7)}${digit(8)}${digit(9)}${inactive('◂','Left')}${inactive('▸','Right')}
+        ${key('menu','▤','Menu')}${digit(0)}${inactive('↵','Enter')}${key('back','ESC','Escape')}${key('home','⌂','Home')}
+      </div><span class="zp3-lock" aria-hidden="true">▏</span>
+    </div>
+  </div>`;
+}
+function zp3Screen(screen){
+  return `<strong>${esc(screen.title)}</strong><div class="${screen.twoColumns?'zp3-cols':'zp3-rows'}">
+    ${screen.lines.map((line,i)=>`<p${i===screen.selectedRow?' class="zp3-selected" aria-current="true"':''}>${esc(line)}</p>`).join('')}</div>`;
+}
+function zp3Map(t){
+  return `<p><a href="${esc(t.video.url)}" target="_blank" rel="noopener noreferrer">${esc(t.video.title)}</a><br>
+    <small>Fascia reference; menu behaviour is scoped to the software 3.12 guide.</small></p>
+    <details class="mx-map" open><summary>ZP3 menu map</summary><ul class="mx-tree">
+      <li><b>Menu → 1. Operator → 2. Reports to display → 2. Software version</b> (F1: peripheral view).</li>
+      <li><b>Fault</b> shows zones; <b>View points</b> shows device records. Arrows browse events, not numbered menus.</li>
+      <li>Other menu and front-panel labels are for recognition only. This is a fictional display and never connects to equipment.</li>
+    </ul></details>`;
+}
 function renderTrainer(t) {
   let state = t.initialState();
-  const mx = t.fascia === 'mxpro5', id3 = t.fascia === 'id3000', dx = t.fascia === 'morley-dxc1';
+  const mx = t.fascia === 'mxpro5', id3 = t.fascia === 'id3000', dx = t.fascia === 'morley-dxc1', zp = t.fascia === 'ziton-zp3';
   const workflowLink = w => {
     // Digital copies with numbered HTML pages can link directly to the manual page.
     const source = new URL(t.source.url);
@@ -220,20 +262,21 @@ function renderTrainer(t) {
   content.innerHTML = `<div class="nav"><a class="button" href="#builds">← All test builds</a><a class="button" href="${packPath(t.packId)}">Open manual pack</a></div>
     <p class="eyebrow">OFFLINE TRAINING · ${esc(t.category.toUpperCase())}</p><h1>${esc(t.title)}</h1>
     <p class="intro">${esc(t.scope)}</p>
-    <div class="player${mx?' mx-player':id3?' id3-player':dx?' dx-player':''}"><section class="board${mx?' mx-board':''}" aria-label="Practice panel">
-      ${mx ? mxproFascia() : id3 ? id3000Fascia() : dx ? morleyFascia() : `${modelPhoto(t).replace('<img','<img class="fascia"')}
+    <div class="player${mx?' mx-player':id3?' id3-player':dx?' dx-player':zp?' zp3-player':''}"><section class="board${mx?' mx-board':''}" aria-label="Practice panel">
+      ${mx ? mxproFascia() : id3 ? id3000Fascia() : dx ? morleyFascia() : zp ? zp3Fascia() : `${modelPhoto(t).replace('<img','<img class="fascia"')}
       <div class="lcd" role="status" aria-live="polite" aria-atomic="true"></div>
       <ul class="leds" role="list" aria-label="Simulated indicators"></ul>
       ${buttons(false)?`<p class="eyebrow">SUPPORTED PANEL KEYS</p><div class="keys">${buttons(false)}</div>`:''}
       ${buttons(true)?`<p class="eyebrow">FINDR SCENARIO CONTROLS</p><div class="demo">${buttons(true)}</div>`:''}`}
-      ${mx || id3 || dx ? '<p class="mx-cursor-label" data-cursor-label aria-hidden="true"></p>' : ''}
-      ${id3 || dx ? `<p class="eyebrow">FINDR SCENARIO CONTROLS</p><div class="demo">${buttons(true)}</div>` : ''}
+      ${mx || id3 || dx || zp ? '<p class="mx-cursor-label" data-cursor-label aria-hidden="true"></p>' : ''}
+      ${id3 || dx || zp ? `<p class="eyebrow">FINDR SCENARIO CONTROLS</p><div class="demo">${buttons(true)}</div>` : ''}
       <p class="note" data-screen-note></p><button type="button" data-reset>Reset demo</button>
     </section><div><section class="scope"><h2>What you can try</h2>
       <p><a href="${esc(t.source.url)}" target="_blank" rel="noopener noreferrer">${esc(t.source.title)}</a></p>
       <ol class="source-list">${t.workflows.map(w=>`<li><strong>${esc(w.label)}</strong><p>${esc(w.description)}</p>${workflowLink(w)}</li>`).join('')}</ol>
       ${mx ? mxproMap() : ''}
       ${dx ? morleyMenuMap(t) : ''}
+      ${zp ? zp3Map(t) : ''}
       ${id3 ? `<p><a href="${esc(t.video.url)}" target="_blank" rel="noopener noreferrer">${esc(t.video.title)}</a><br>
         <small>Field footage used for the fascia and key layout; read-only menus are mapped from the operating manual.</small></p>
         <details class="mx-map" open><summary>ID3000 menu map</summary><ul class="mx-tree">
@@ -260,12 +303,13 @@ function renderTrainer(t) {
     }).join('');
     const matrix = mx && screen.matrix ? `<div class="mx-menu" style="--mx-columns:${screen.matrix[0].length}">${screen.matrix.flatMap((row,r)=>row.map((label,c)=>
       `<span${r===screen.selected[0]&&c===screen.selected[1]?' class="mx-selected" aria-current="true"':''}>${esc(label || '')}</span>`)).join('')}</div>` : textRows;
-    lcd.innerHTML = id3 ? id3000Screen(screen) : `<strong>${esc(screen.title)}</strong>${dx?morleyRows(screen):matrix}`;
+    lcd.innerHTML = id3 ? id3000Screen(screen) : zp ? zp3Screen(screen) : `<strong>${esc(screen.title)}</strong>${dx?morleyRows(screen):matrix}`;
     if (id3) cursorLabel = screen.fields ? screen.fieldLabel + ' ' + screen.fields[screen.selectedField]
       : screen.rows?.[screen.selectedRow] || '';
     if (dx) cursorLabel=screen.matrix ? screen.matrix[screen.selected[0]][screen.selected[1]]
       : screen.rows?.[screen.selectedRow] || screen.current || '';
-    if (mx || id3 || dx) content.querySelector('[data-cursor-label]').textContent = cursorLabel
+    if (zp) cursorLabel=screen.current || '';
+    if (mx || id3 || dx || zp) content.querySelector('[data-cursor-label]').textContent = cursorLabel
       ? 'Highlighted: ' + cursorLabel : 'Screen: ' + screen.title;
     leds.innerHTML = (screen.indicators || []).map(indicatorMarker).join('');
     leds.hidden = !screen.indicators?.length;
@@ -275,7 +319,7 @@ function renderTrainer(t) {
   };
   content.querySelector('.board').addEventListener('click',event=>{
     const key = event.target.closest('button');
-    if (key?.dataset.key) { state=t.press(state,key.dataset.key);paint(); }
+    if (key?.dataset.key) { state=t.press(state,zp&&key.dataset.key.startsWith('keypad-')?key.dataset.key.slice(7):key.dataset.key);paint(); }
     else if (key?.hasAttribute('data-reset')) { state=t.initialState();paint(); }
   });
   if (mx) content.querySelector('.mx-enclosure').addEventListener('keydown',event=>{
@@ -294,6 +338,12 @@ function renderTrainer(t) {
   if (dx) content.querySelector('.dx-enclosure').addEventListener('keydown',event=>{
     if (event.altKey||event.ctrlKey||event.metaKey||(event.key==='Enter'&&event.target.closest('button'))) return;
     const physical={ArrowUp:'up',ArrowDown:'down',ArrowLeft:'left',ArrowRight:'right',Enter:'select',Escape:'back'}[event.key]
+      || (/^[0-9]$/.test(event.key)?'digit-'+event.key:'');
+    if(physical){event.preventDefault();state=t.press(state,physical);paint();}
+  });
+  if (zp) content.querySelector('.zp3-case').addEventListener('keydown',event=>{
+    if(event.altKey||event.ctrlKey||event.metaKey)return;
+    const physical={ArrowUp:'up',ArrowDown:'down',Escape:'back',Home:'home',m:'menu',F1:'f1'}[event.key]
       || (/^[0-9]$/.test(event.key)?'digit-'+event.key:'');
     if(physical){event.preventDefault();state=t.press(state,physical);paint();}
   });

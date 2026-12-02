@@ -30,3 +30,27 @@ test('ZP3 includes only documented display keys; outputs and control functions a
   assert.equal(trainer.image,'ziton-zp3.webp');
   assert.match(trainer.source.title,/503-1160ZE-U-12/);
 });
+
+test('documented numbered menus do not use arrows or Enter to select',()=>{
+  const main=run('menu');
+  assert.equal(trainer.press(main,'down'),main);
+  assert.equal(trainer.press(main,'enter'),main);
+  const reports=run('menu','digit-1','digit-2');
+  assert.equal(trainer.view(reports).title,'REPORTS TO DISPLAY');
+  assert.equal(trainer.view(reports).selectedRow,1);
+  const version=trainer.press(reports,'digit-2');
+  assert.equal(trainer.view(version).current,'Main panel software 3.12');
+  assert.equal(trainer.view(trainer.press(version,'f1')).title,'PERIPHERAL SOFTWARE');
+  const restored=trainer.press(version,'back');
+  assert.equal(trainer.view(restored).selectedRow,1);
+  assert.equal(trainer.view(restored).current,'Last choice: 2. Software version');
+});
+
+test('Home preserves the report underlying the menu and unsupported actions do not open',()=>{
+  const active=run('demo-faults','view-points','down');
+  const version= ['menu','digit-1','digit-2','digit-2'].reduce(trainer.press,active);
+  assert.deepEqual(trainer.view(trainer.press(version,'home')),trainer.view(active));
+  const blocked=run('menu','digit-3');
+  assert.equal(trainer.view(blocked).title,'MAIN MENU');
+  assert.match(trainer.view(blocked).note,/recognition only/);
+});

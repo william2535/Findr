@@ -9,9 +9,34 @@ const ordinal = value => String(value+1).padStart(2,'0');
 function initialState() {
   return {hasFaults:false,screen:'normal',offset:null};
 }
+// The guide shows number-key selection, not an arrow-driven menu cursor.
+const screens = {
+  main:{title:'MAIN MENU',rows:['1. Operator','2. Maintenance','3. Setup menu'],suggest:1},
+  operator:{title:'OPERATOR',rows:['1. Time and date','2. Reports to display','3. Reports to printer',
+    '4. Lamp test','5. Keypad test'],suggest:2,twoColumns:true},
+  reports:{title:'REPORTS TO DISPLAY',rows:['Point status','2. Software version','Archives','System status'],suggest:2},
+};
+const resume = state => ({...state,menu:null,reference:false,picked:null});
 function press(state,key) {
   if (key==='demo-normal') return initialState();
   if (key==='demo-faults') return {hasFaults:true,screen:'zones',offset:null};
+  if (key==='menu') return {...state,menu:'main',picked:null,reference:false};
+  if (key==='home') return state.menu ? resume(state) : state;
+  if (state.menu) {
+    const menu=state.menu,n=/^digit-[1-9]$/.test(key)?+key.slice(-1):0;
+    if (key==='back') {
+      const parent={peripherals:'version',version:'reports',reports:'operator',operator:'main'}[menu];
+      const picked={version:2,reports:2,operator:1}[menu]||null;
+      return parent?{...state,menu:parent,picked,reference:false}:resume(state);
+    }
+    if (menu==='version'&&key==='f1') return {...state,menu:'peripherals'};
+    if (menu==='main'&&n===1) return {...state,menu:'operator',picked:null,reference:false};
+    if (menu==='operator'&&n===2) return {...state,menu:'reports',picked:null,reference:false};
+    if (menu==='reports'&&n===2) return {...state,menu:'version',picked:null,reference:false};
+    if (screens[menu]&&n&&n<=screens[menu].rows.length) return {...state,reference:true,
+      picked:menu==='reports'?null:n};
+    return state;
+  }
   if (!state.hasFaults) return state;
   if (key==='fault') return {...state,screen:'zones',offset:null};
   if (key==='view-points') return {...state,screen:'points',offset:0};
@@ -31,37 +56,55 @@ function view(state) {
     {label:'More ↑',active:moreAbove},{label:'More ↓',active:moreBelow},
   ];
   const screen = (title,lines,note) => ({title,lines,note,indicators});
+  if (screens[state.menu]) {
+    const {title,rows,suggest,twoColumns=false}=screens[state.menu];
+    const option=state.picked||suggest, index=option-1;
+    return {...screen(title,rows,state.reference?'This function is for recognition only in the trainer.':
+      'Press a number on the keypad. The highlighted read-only practice choice is a FINDR guide, not a physical arrow cursor.'),
+      selectedRow:index,twoColumns,current:(state.picked?'Last choice: ':'Try ') + rows[index]};
+  }
+  if (state.menu==='version') return {...screen('SOFTWARE VERSION',['Main panel: 3.12','F1: Peripheral software'],
+    'The guide models software 3.12. F1 opens the peripheral version display; no live hardware is queried.'),
+    selectedRow:0,current:'Main panel software 3.12'};
+  if (state.menu==='peripherals') return screen('PERIPHERAL SOFTWARE',['Demo peripheral only','No version asserted'],
+    'F1 opens this view on the documented panel. No hardware is configured here; Escape returns.');
   if (!state.hasFaults) return screen('ZITON FIRE SYSTEM',['Wed 02/12/2026    10:00'],
     'Choose the fictional three-zone sample to practise reading the fault display.');
   if (state.screen==='points') {
     const entry=faults[state.offset];
-    return screen('Faults by point',[
+    return {...screen('Faults by point',[
       `FAULT (Point) ${entry.address}   ${entry.device}`,entry.point,
       `Z${entry.zone}  ${entry.place}   ${entry.time}`,`FAULT (${ordinal(faults.length-1)})`,
-    ],'Arrows scroll point records. FAULT opens the zone display; no panel settings change.');
+    ],'Arrows scroll point records. FAULT opens the zone display; no panel settings change.'),selectedRow:0,current:'Point '+entry.address};
   }
   const positions = state.offset===null ? [0,faults.length-1] : [state.offset,state.offset+1];
-  return screen('Fault alarms by zone',[
+  return {...screen('Fault alarms by zone',[
     `FAULT ALARM (Zones)   Total: ${ordinal(faults.length-1)}`,
     ...positions.map(i=>`${ordinal(i)} Z${faults[i].zone}  ${faults[i].place}   ${faults[i].time}`),
     'FAULT',
   ],state.offset===null
     ? 'The default zone display shows the first and latest sample. The More indicator signals another record.'
-    : 'Use the arrows to browse; VIEW POINTS gives device addresses. The training display has no timeout.');
+    : 'Use the arrows to browse; VIEW POINTS gives device addresses. The training display has no timeout.'),selectedRow:state.offset===null?1:2,current:'Zone '+faults[positions[state.offset===null?0:1]].zone};
 }
 export const trainer = {
   id:'ziton-zp3',title:'Ziton ZP3 · main panel',category:'Fire',packId:'ziton-fire',
   image:'ziton-zp3.webp',
-  scope:'ZP3 main panel, source software 3.12. Read-only training for fault displays and point recognition; no repeater, buzzer, timeout or system controls are simulated.',
+  fascia:'ziton-zp3',
+  video:{title:'ZP3 panel demonstration (Vimeo)',url:'https://vimeo.com/510472508'},
+  scope:'ZP3 main panel, source software 3.12. Read-only training for numbered menus, software version and fault displays; no repeater, buzzer, timeout or system controls are simulated.',
   source:{
     title:'Ziton ZP3 Fire Panel User Guide 503-1160ZE-U-12, Rev 12.0',
     url:'https://rfsystems.co.za/wp-content/uploads/2024/07/ZP3-V3.12-User-Guide.pdf',
   },
   controls:[
     {id:'fault',label:'FAULT'},{id:'view-points',label:'VIEW POINTS'},{id:'up',label:'↑'},{id:'down',label:'↓'},
+    {id:'menu',label:'Menu'},{id:'back',label:'Escape'},{id:'home',label:'Home'},{id:'f1',label:'F1'},
+    ...Array.from({length:10},(_,i)=>({id:'digit-'+i,label:String(i)})),
     {id:'demo-normal',label:'Normal sample',demo:true},{id:'demo-faults',label:'Three-zone fault sample',demo:true},
   ],
   workflows:[
+    {label:'Open the numbered operator menus',description:'Press Menu, then the numbers shown beside Operator and Reports to display. Escape goes back; Home leaves the menu.',pdfPage:36},
+    {label:'Read the software version',description:'Select Software version to see main-panel software, or use F1 to open the peripheral version view. No hardware is queried.',pdfPage:38},
     {label:'Read first and latest faults by zone',description:'Start the three-zone sample. Identify the two default rows and follow the More indicator to the additional fault.',pdfPage:26},
     {label:'Read device addresses with View Points',description:'Use VIEW POINTS to read a fictional point address, device type and zone. Scroll the point records and use FAULT to return to the zone display.',pdfPage:28},
   ],
