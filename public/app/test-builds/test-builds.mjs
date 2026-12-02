@@ -32,9 +32,24 @@ const modelPhoto = t => `<img src="../panels/${encodeURIComponent(t.image)}" alt
 
 function renderBuilds() {
   content.innerHTML = intro('builds') + `<p>${trainers.length} playable test builds, sorted by how many documented exercises they cover.</p>
-    <div class="grid">${trainers.map(t=>`<article class="card">${modelPhoto(t)}
+    <label class="pack-search">Find a trainer<input type="search" placeholder="Search by model, brand or type"></label>
+    <p class="note" role="status" data-trainer-results></p>
+    <div class="grid">${trainers.map(t=>`<article class="card" data-lookup="${esc(t.title + ' ' + t.category)}">${modelPhoto(t)}
       <span class="status">${esc(t.category)} · ${t.workflows.length} exercises</span><h2>${esc(t.title)}</h2>
       <p>${esc(t.scope)}</p><a class="button primary" href="#build/${encodeURIComponent(t.id)}">Try ${esc(t.title)}</a></article>`).join('')}</div>`;
+  const cards = [...content.querySelectorAll('.grid .card')];
+  const status = content.querySelector('[data-trainer-results]');
+  const normalize = value => value.toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+  content.querySelector('input[type="search"]').addEventListener('input',event=>{
+    const term = normalize(event.target.value);
+    const terms = term.split(' ').filter(Boolean);
+    for (const card of cards) {
+      const model = normalize(card.dataset.lookup);
+      card.hidden = !terms.every(token=>model.includes(token)) && !model.replaceAll(' ','').includes(terms.join(''));
+    }
+    const count = cards.filter(card=>!card.hidden).length;
+    status.textContent = term ? count === 0 ? 'No matching trainers.' : `${count} matching trainer${count===1?'':'s'}.` : '';
+  });
 }
 function loadPacks() {
   return packPromise ??= fetch('./packs.json').then(r=>{
@@ -73,7 +88,19 @@ async function renderPacks(version) {
 }
 function renderTrainer(t) {
   let state = t.initialState();
-  const sourcePage = n => esc(t.source.url.split('#')[0] + '#page=' + n);
+  const workflowLink = w => {
+    // Digital copies with numbered HTML pages can link directly to the manual page.
+    const source = new URL(t.source.url);
+    if (w.sourceUrl) {
+      try {
+        const direct = new URL(w.sourceUrl);
+        if (direct.protocol === 'https:' && direct.origin === source.origin)
+          return `<a href="${esc(direct.href)}" target="_blank" rel="noopener noreferrer">Manual p. ${w.pdfPage}</a>`;
+      } catch { /* Leave the base source available for invalid optional page links. */ }
+    }
+    source.hash = 'page=' + w.pdfPage;
+    return `<a href="${esc(source.href)}" target="_blank" rel="noopener noreferrer">Manual PDF p. ${w.pdfPage}</a>`;
+  };
   const keyLabels = {'↑':'Up','↓':'Down','←':'Left','→':'Right','✓':'Select'};
   const buttons = demo => t.controls.filter(k=>Boolean(k.demo)===demo).map(k=>
     `<button type="button" data-key="${esc(k.id)}" aria-label="${esc(keyLabels[k.label] || k.label)}">${esc(k.label)}</button>`).join('');
@@ -89,7 +116,7 @@ function renderTrainer(t) {
       <p class="note" data-screen-note></p><button type="button" data-reset>Reset demo</button>
     </section><div><section class="scope"><h2>What you can try</h2>
       <p><a href="${esc(t.source.url)}" target="_blank" rel="noopener noreferrer">${esc(t.source.title)}</a></p>
-      <ol class="source-list">${t.workflows.map(w=>`<li><strong>${esc(w.label)}</strong><p>${esc(w.description)}</p><a href="${sourcePage(w.pdfPage)}" target="_blank" rel="noopener noreferrer">Manual PDF p. ${w.pdfPage}</a></li>`).join('')}</ol>
+      <ol class="source-list">${t.workflows.map(w=>`<li><strong>${esc(w.label)}</strong><p>${esc(w.description)}</p>${workflowLink(w)}</li>`).join('')}</ol>
     </section><section class="feedback"><h2>Found a difference?</h2><p>Copy a note to share with your test group. Nothing is sent automatically.</p>
       <label>What did you expect and what happened?<textarea data-feedback rows="3" maxlength="2000"></textarea></label>
       <div class="actions"><button type="button" data-copy>Copy test note</button></div><p class="note" role="status" data-copy-status></p>

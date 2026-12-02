@@ -21,6 +21,12 @@ import {trainer as protec6300} from './protec-6300.mjs';
 import {trainer as agility4} from './risco-agility-4.mjs';
 import {trainer as axisEn} from './advanced-axis-en.mjs';
 import {trainer as sterling10} from './pyronix-sterling-10.mjs';
+import {trainer as duonet} from './fike-duonet.mjs';
+import {trainer as sentriOne} from './gent-sentri-one.mjs';
+import {trainer as orisecWcp40k} from './orisec-wcp40k.mjs';
+import {trainer as net2Plus} from './paxton-net2-plus.mjs';
+import {trainer as morleyDimension} from './morley-dimension-dx.mjs';
+import {trainer as protec6500} from './protec-6500.mjs';
 
-export const trainers = Object.freeze([mxpro,id3000,veritas,menvier,euroMini,id2000,i9851,mxpro4,kentec,fike,cfpAlarmSense,ts690,pearl,veritasPlus,esprit,exgo,morleyDxc,protec6100,protec6300,agility4,axisEn,sterling10].sort((a,b) =>
+export const trainers = Object.freeze([mxpro,id3000,veritas,menvier,euroMini,id2000,i9851,mxpro4,kentec,fike,cfpAlarmSense,ts690,pearl,veritasPlus,esprit,exgo,morleyDxc,protec6100,protec6300,agility4,axisEn,sterling10,duonet,sentriOne,orisecWcp40k,net2Plus,morleyDimension,protec6500].sort((a,b) =>
   b.workflows.length-a.workflows.length || a.title.localeCompare(b.title,'en-GB')));

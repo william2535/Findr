@@ -27,6 +27,10 @@ const sequence={
  'risco-agility-4':['ac-fault'],
  'protec-6300':['demo-log','next','select'],
  'advanced-axis-en':['menu','enter','down','down','enter','enter','enter'],
+ 'gent-sentri-one':['menu-select','menu-select','cycle','menu-select','menu-select'],
+ 'fike-duonet':['event-log','down'],
+ 'morley-dimension-dx':['demo-fault','right','right'],
+ 'orisec-wcp40k':['open-log','down','right'],
 };
 console.log(JSON.stringify(trainers.map(t=>{
  const initial=t.initialState(), start=t.view(initial);
@@ -62,9 +66,23 @@ def smoke(browser, root, models, width, offline):
             page.goto(root + "#emulator", wait_until="domcontentloaded")
         page.get_by_role("link", name="Manual-based test builds").click()
         expect(page.locator(".grid .card")).to_have_count(len(models))
+        search = page.get_by_role("searchbox", name="Find a trainer")
+        search.fill("Sterling 10")
+        expect(page.locator(".grid .card:visible")).to_have_count(1)
+        expect(page.locator(".grid .card:visible")).to_contain_text("Sterling 10")
+        search.fill("wcp40k")
+        expect(page.locator(".grid .card:visible")).to_have_count(1)
+        search.fill("no such panel 0000")
+        expect(page.locator("[data-trainer-results]")).to_have_text("No matching trainers.")
+        expect(page.locator(".grid .card:visible")).to_have_count(0)
+        search.fill("")
+        expect(page.locator(".grid .card:visible")).to_have_count(len(models))
         for model in models:
             page.locator('a[href="#build/' + model["id"] + '"]').click()
             expect(page.get_by_role("heading", name=model["title"], exact=True)).to_be_visible()
+            if model["id"] == "protec-6500":
+                source_page = page.locator(".source-list").get_by_role("link", name="Manual p. 27")
+                expect(source_page).to_have_attribute("href", re.compile(r"^https://www\.manualslib\.com/"))
             player = page.locator(".board")
             display = player.locator(".lcd")
             state_parts = player.locator(".lcd, .leds, [data-screen-note]")

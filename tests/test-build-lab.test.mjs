@@ -19,6 +19,10 @@ test('all panel packs remain represented, with only real published model/pack cr
     assert.ok(pack);
     assert.ok(panels.some(p=>pack.panel_ids.includes(p.id)&&p.image===t.image),t.id+' must use a photo in its linked pack');
     assert.equal(new URL(t.source.url).protocol,'https:');
+    for (const w of t.workflows.filter(w=>w.sourceUrl)) {
+      assert.equal(new URL(w.sourceUrl).protocol,'https:');
+      assert.equal(new URL(w.sourceUrl).origin,new URL(t.source.url).origin);
+    }
     assert.ok(existsSync(here('panels/'+t.image)));
     assert.ok(t.workflows.length>0 && t.workflows.every(w=>w.label && Number.isInteger(w.pdfPage) && w.pdfPage>0));
     assert.equal(new Set(t.controls.map(k=>k.id)).size,t.controls.length);

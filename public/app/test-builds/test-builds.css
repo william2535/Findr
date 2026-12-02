@@ -63,3 +63,5 @@ input,textarea{width:100%;min-height:44px;padding:.65rem;border:1px solid #6e6b5
 .leds li[data-active="true"][data-color="blue"] b{background:#86bfff;border-color:#86bfff}
 .leds li[data-active="true"][data-color="white"] b{background:#fafafa;border-color:#fafafa}
 .leds li[data-flashing="true"] b{outline:1px dashed currentColor;outline-offset:2px}
+
+.grid > .card[hidden]{display:none}
