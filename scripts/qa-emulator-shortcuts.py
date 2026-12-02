@@ -19,7 +19,19 @@ with sync_playwright() as p:
                                  reduced_motion='reduce') as ctx:
             page = ctx.new_page()
             page.goto(url + '#emulator', wait_until='domcontentloaded')
-            page.locator('[data-emulator-shortcut]').first.wait_for()
+            page.locator('.emulator-landing').wait_for()
+            grid = page.get_by_role('button', name='Grid', exact=True)
+            listing = page.get_by_role('button', name='List', exact=True)
+            grid.click()
+            assert page.locator('[data-emulator-shortcut]:visible').count() == 0
+            assert page.locator('.emulator-shortcut-hint').is_hidden()
+            assert page.locator('.emulator-profile-card:visible').count() == 16
+            listing.click()
+            assert page.locator('[data-emulator-shortcut]:visible').count() == 18
+            assert page.locator('.emulator-shortcut-hint').is_visible()
+            grid.click()
+            assert page.locator('[data-emulator-shortcut]:visible').count() == 0
+            listing.click()
             links = page.locator('[data-emulator-shortcut]').evaluate_all(
                 '(links) => links.map(a => ({url:a.href,label:a.getAttribute("aria-label")}))')
             assert len(links) == 18, links

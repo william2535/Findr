@@ -114,3 +114,7 @@
 .emulator-landing .emulator-shortcut:focus-visible {outline:2px solid #fff;outline-offset:3px}
 .emulator-landing .emulator-shortcut:hover {background:#ffe34a;color:#000}
 .emulator-landing .emulator-variant-choice {display:flex;align-items:center;gap:6px;min-width:0}
+
+/* Home Screen shortcuts belong to the spacious List view. */
+.emulator-landing[data-emulator-layout="grid"] .emulator-shortcut,
+.emulator-landing[data-emulator-layout="grid"] .emulator-shortcut-hint {display:none}
