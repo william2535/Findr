@@ -1,0 +1,1042 @@
+{
+  "trainers": [
+    {
+      "id": "pyronix-enforcer",
+      "title": "Pyronix Enforcer V11",
+      "kind": "Intruder",
+      "route": "#emulator/pyronix-enforcer",
+      "image": "pyronix-enforcer-v11.webp",
+      "packIds": [
+        "pyronix-security"
+      ],
+      "count": 446
+    },
+    {
+      "id": "orisec-cp",
+      "title": "Orisec CP",
+      "kind": "Intruder",
+      "route": "#emulator/orisec-cp",
+      "image": "orisec-cp-50-cp-100-cp-200.webp",
+      "packIds": [
+        "orisec-security"
+      ],
+      "count": 402
+    },
+    {
+      "id": "scantronic-ion",
+      "title": "Eaton / Scantronic i-on40H+",
+      "kind": "Intruder",
+      "route": "#emulator/scantronic-ion",
+      "image": "eaton-scantronic-i-on-series.webp",
+      "packIds": [
+        "eaton-scantronic-security"
+      ],
+      "count": 312
+    },
+    {
+      "id": "galaxy-dimension",
+      "title": "Galaxy Dimension",
+      "kind": "Intruder",
+      "route": "#emulator/galaxy-dimension",
+      "image": "honeywell-galaxy-dimension.webp",
+      "packIds": [
+        "honeywell-security"
+      ],
+      "count": 288
+    },
+    {
+      "id": "menvier-mseries",
+      "title": "Menvier M750 / M800",
+      "kind": "Intruder",
+      "route": "#emulator/menvier-mseries",
+      "image": "menvier-m750-m800-m800id.webp",
+      "packIds": [
+        "menvier-security"
+      ],
+      "count": 275
+    },
+    {
+      "id": "hkc-quantum70",
+      "title": "HKC Quantum70 V4",
+      "kind": "Intruder",
+      "route": "#emulator/hkc-quantum70",
+      "image": "hkc-quantum-70.webp",
+      "packIds": [
+        "hkc-security"
+      ],
+      "count": 251
+    },
+    {
+      "id": "texecom-premier-elite",
+      "title": "Texecom Premier Elite 48",
+      "kind": "Intruder",
+      "route": "#emulator/texecom-premier-elite",
+      "image": "texecom-premier-elite-48.webp",
+      "packIds": [
+        "texecom-security"
+      ],
+      "count": 237
+    },
+    {
+      "id": "risco-lightsys2",
+      "title": "RISCO LightSYS2",
+      "kind": "Intruder",
+      "route": "#emulator/risco-lightsys2",
+      "image": "risco-lightsys-2.webp",
+      "packIds": [
+        "risco-security"
+      ],
+      "count": 206
+    },
+    {
+      "id": "kentec-sigma-cp",
+      "title": "Kentec Sigma CP",
+      "kind": "Fire",
+      "route": "#fire-panel/kentec-sigma-cp",
+      "image": "kentec-sigma-cp.webp",
+      "packIds": [
+        "kentec-fire"
+      ],
+      "count": 89
+    },
+    {
+      "id": "minerva",
+      "title": "Tyco Minerva MX / MX2",
+      "kind": "Fire",
+      "route": "#minerva",
+      "image": "tyco-minerva-mx2.webp",
+      "packIds": [
+        "tyco-fire"
+      ],
+      "count": 63
+    },
+    {
+      "id": "ade-accenta-optima",
+      "title": "ADE / Honeywell Accenta G4 / Optima LCD",
+      "kind": "Intruder",
+      "route": "#emulator/ade-accenta-optima",
+      "image": "ade-accenta-optima-lcd-keypad.webp",
+      "packIds": [
+        "ade-security"
+      ],
+      "count": 56
+    },
+    {
+      "id": "twinflex",
+      "title": "Fike TWINFLEXpro²",
+      "kind": "Fire",
+      "route": "#twinflex",
+      "image": "fike-twinflexpro2.webp",
+      "packIds": [
+        "fike-fire"
+      ],
+      "count": 54
+    },
+    {
+      "id": "xfp",
+      "title": "C-TEC XFP",
+      "kind": "Fire",
+      "route": "#xfp",
+      "image": "c-tec-xfp-32-zone.webp",
+      "packIds": [
+        "c-tec-fire"
+      ],
+      "count": 52
+    },
+    {
+      "id": "c-tec-cfp-standard",
+      "title": "C-TEC CFP Standard",
+      "kind": "Fire",
+      "route": "#fire-panel/c-tec-cfp-standard",
+      "image": "c-tec-cfp-standard.webp",
+      "packIds": [
+        "c-tec-fire"
+      ],
+      "count": 46
+    },
+    {
+      "id": "gent-nano",
+      "title": "GENT Nano",
+      "kind": "Fire",
+      "route": "#nano",
+      "image": "gent-nano.webp",
+      "packIds": [
+        "gent-fire"
+      ],
+      "count": 45
+    },
+    {
+      "id": "gent-vigilon",
+      "title": "GENT Vigilon",
+      "kind": "Fire",
+      "route": "#gent",
+      "image": "gent-vigilon-4-6-loop.webp",
+      "packIds": [
+        "gent-fire"
+      ],
+      "count": 43
+    }
+  ],
+  "packs": [
+    {
+      "id": "c-tec-fire",
+      "title": "C-TEC panel pack",
+      "brand": "C-TEC",
+      "category": "fire",
+      "image": "c-tec-cfp-alarmsense.webp",
+      "manualCount": 26,
+      "modelCount": 18,
+      "trainerCount": 2
+    },
+    {
+      "id": "gent-fire",
+      "title": "Gent panel pack",
+      "brand": "Gent",
+      "category": "fire",
+      "image": "gent-compact-plus.webp",
+      "manualCount": 17,
+      "modelCount": 9,
+      "trainerCount": 2
+    },
+    {
+      "id": "ade-security",
+      "title": "ADE panel pack",
+      "brand": "ADE",
+      "category": "security",
+      "image": "ade-accenta-optima-lcd-keypad.webp",
+      "manualCount": 3,
+      "modelCount": 6,
+      "trainerCount": 1
+    },
+    {
+      "id": "eaton-scantronic-security",
+      "title": "Eaton / Scantronic panel pack",
+      "brand": "Eaton / Scantronic",
+      "category": "security",
+      "image": "eaton-scantronic-9100-9105.webp",
+      "manualCount": 13,
+      "modelCount": 7,
+      "trainerCount": 1
+    },
+    {
+      "id": "fike-fire",
+      "title": "Fike panel pack",
+      "brand": "Fike",
+      "category": "fire",
+      "image": "fike-cheetah.webp",
+      "manualCount": 44,
+      "modelCount": 19,
+      "trainerCount": 1
+    },
+    {
+      "id": "hkc-security",
+      "title": "HKC panel pack",
+      "brand": "HKC",
+      "category": "security",
+      "image": "hkc-quantum-70.webp",
+      "manualCount": 0,
+      "modelCount": 3,
+      "trainerCount": 1
+    },
+    {
+      "id": "honeywell-security",
+      "title": "Honeywell panel pack",
+      "brand": "Honeywell",
+      "category": "security",
+      "image": "honeywell-galaxy-dimension.webp",
+      "manualCount": 13,
+      "modelCount": 10,
+      "trainerCount": 1
+    },
+    {
+      "id": "kentec-fire",
+      "title": "Kentec panel pack",
+      "brand": "Kentec",
+      "category": "fire",
+      "image": "kentec-ecu.webp",
+      "manualCount": 115,
+      "modelCount": 42,
+      "trainerCount": 1
+    },
+    {
+      "id": "menvier-security",
+      "title": "Menvier panel pack",
+      "brand": "Menvier",
+      "category": "security",
+      "image": "menvier-m750-m800-m800id.webp",
+      "manualCount": 8,
+      "modelCount": 5,
+      "trainerCount": 1
+    },
+    {
+      "id": "orisec-security",
+      "title": "Orisec panel pack",
+      "brand": "Orisec",
+      "category": "security",
+      "image": "orisec-ck-ct-10-20-60.webp",
+      "manualCount": 10,
+      "modelCount": 10,
+      "trainerCount": 1
+    },
+    {
+      "id": "pyronix-security",
+      "title": "Pyronix panel pack",
+      "brand": "Pyronix",
+      "category": "security",
+      "image": "pyronix-enforcer-v11.webp",
+      "manualCount": 5,
+      "modelCount": 5,
+      "trainerCount": 1
+    },
+    {
+      "id": "risco-security",
+      "title": "Risco panel pack",
+      "brand": "Risco",
+      "category": "security",
+      "image": "risco-agility-4.webp",
+      "manualCount": 58,
+      "modelCount": 11,
+      "trainerCount": 1
+    },
+    {
+      "id": "texecom-security",
+      "title": "Texecom panel pack",
+      "brand": "Texecom",
+      "category": "security",
+      "image": "texecom-premier-elite-168.webp",
+      "manualCount": 18,
+      "modelCount": 18,
+      "trainerCount": 1
+    },
+    {
+      "id": "tyco-fire",
+      "title": "Tyco panel pack",
+      "brand": "Tyco",
+      "category": "fire",
+      "image": "tyco-mx1000.webp",
+      "manualCount": 4,
+      "modelCount": 5,
+      "trainerCount": 1
+    },
+    {
+      "id": "acre-vanderbilt-access-control",
+      "title": "Acre / Vanderbilt panel pack",
+      "brand": "Acre / Vanderbilt",
+      "category": "access-control",
+      "image": "act-10.webp",
+      "manualCount": 1,
+      "modelCount": 1,
+      "trainerCount": 0
+    },
+    {
+      "id": "acre-vanderbilt-security",
+      "title": "Acre / Vanderbilt panel pack",
+      "brand": "Acre / Vanderbilt",
+      "category": "security",
+      "image": "acre-vanderbilt-spc-comfort-keypad.webp",
+      "manualCount": 0,
+      "modelCount": 1,
+      "trainerCount": 0
+    },
+    {
+      "id": "ademco-security",
+      "title": "Ademco panel pack",
+      "brand": "Ademco",
+      "category": "security",
+      "image": "ademco-accord.webp",
+      "manualCount": 1,
+      "modelCount": 1,
+      "trainerCount": 0
+    },
+    {
+      "id": "advanced-fire",
+      "title": "Advanced panel pack",
+      "brand": "Advanced",
+      "category": "fire",
+      "image": "advanced-axis-ax-ctl-2-ax-ctl-4.webp",
+      "manualCount": 10,
+      "modelCount": 13,
+      "trainerCount": 0
+    },
+    {
+      "id": "aiphone-access-control",
+      "title": "Aiphone panel pack",
+      "brand": "Aiphone",
+      "category": "access-control",
+      "image": "aiphone-gt-modular.webp",
+      "manualCount": 1,
+      "modelCount": 2,
+      "trainerCount": 0
+    },
+    {
+      "id": "ajax-security",
+      "title": "Ajax panel pack",
+      "brand": "Ajax",
+      "category": "security",
+      "image": "ajax-hub-2-jeweller.webp",
+      "manualCount": 17,
+      "modelCount": 13,
+      "trainerCount": 0
+    },
+    {
+      "id": "ampac-fire",
+      "title": "Ampac panel pack",
+      "brand": "Ampac",
+      "category": "fire",
+      "image": "ampac-firefinder-plus-en54.webp",
+      "manualCount": 1,
+      "modelCount": 1,
+      "trainerCount": 0
+    },
+    {
+      "id": "aritech-security",
+      "title": "Aritech panel pack",
+      "brand": "Aritech",
+      "category": "security",
+      "image": "aritech-ats111xa-keypad.webp",
+      "manualCount": 2,
+      "modelCount": 2,
+      "trainerCount": 0
+    },
+    {
+      "id": "autocall-fire",
+      "title": "Autocall panel pack",
+      "brand": "Autocall",
+      "category": "fire",
+      "image": "autocall-4007es.webp",
+      "manualCount": 5,
+      "modelCount": 3,
+      "trainerCount": 0
+    },
+    {
+      "id": "axis-access-control",
+      "title": "Axis panel pack",
+      "brand": "Axis",
+      "category": "access-control",
+      "image": "axis-a1001.webp",
+      "manualCount": 7,
+      "modelCount": 7,
+      "trainerCount": 0
+    },
+    {
+      "id": "axis-cctv",
+      "title": "Axis panel pack",
+      "brand": "Axis",
+      "category": "cctv",
+      "image": "axis-s2208-s2212-original.webp",
+      "manualCount": 11,
+      "modelCount": 6,
+      "trainerCount": 0
+    },
+    {
+      "id": "bell-system-access-control",
+      "title": "Bell System panel pack",
+      "brand": "Bell System",
+      "category": "access-control",
+      "image": "bell-system-bellagio.webp",
+      "manualCount": 1,
+      "modelCount": 3,
+      "trainerCount": 0
+    },
+    {
+      "id": "bosch-fire",
+      "title": "Bosch panel pack",
+      "brand": "Bosch",
+      "category": "fire",
+      "image": "bosch-ds9471.webp",
+      "manualCount": 3,
+      "modelCount": 3,
+      "trainerCount": 0
+    },
+    {
+      "id": "bosch-security",
+      "title": "Bosch panel pack",
+      "brand": "Bosch",
+      "category": "security",
+      "image": "bosch-abacus-lcd-keypad.webp",
+      "manualCount": 2,
+      "modelCount": 1,
+      "trainerCount": 0
+    },
+    {
+      "id": "came-bpt-access-control",
+      "title": "CAME / BPT panel pack",
+      "brand": "CAME / BPT",
+      "category": "access-control",
+      "image": "came-bpt-lithos.webp",
+      "manualCount": 0,
+      "modelCount": 3,
+      "trainerCount": 0
+    },
+    {
+      "id": "castle-care-tech-security",
+      "title": "Castle Care-Tech panel pack",
+      "brand": "Castle Care-Tech",
+      "category": "security",
+      "image": "castle-care-tech-1600-keypad.webp",
+      "manualCount": 0,
+      "modelCount": 1,
+      "trainerCount": 0
+    },
+    {
+      "id": "cdvi-access-control",
+      "title": "CDVI panel pack",
+      "brand": "CDVI",
+      "category": "access-control",
+      "image": "cdvi-a22.webp",
+      "manualCount": 3,
+      "modelCount": 1,
+      "trainerCount": 0
+    },
+    {
+      "id": "cerberus-pyrotronics-fire",
+      "title": "Cerberus Pyrotronics panel pack",
+      "brand": "Cerberus Pyrotronics",
+      "category": "fire",
+      "image": "cerberus-pyrotronics-cp-2er.webp",
+      "manualCount": 4,
+      "modelCount": 4,
+      "trainerCount": 0
+    },
+    {
+      "id": "comelit-access-control",
+      "title": "Comelit panel pack",
+      "brand": "Comelit",
+      "category": "access-control",
+      "image": "comelit-3one6-touch.webp",
+      "manualCount": 0,
+      "modelCount": 7,
+      "trainerCount": 0
+    },
+    {
+      "id": "comelit-cctv",
+      "title": "Comelit panel pack",
+      "brand": "Comelit",
+      "category": "cctv",
+      "image": "comelit-ipnvr109a-116.webp",
+      "manualCount": 3,
+      "modelCount": 5,
+      "trainerCount": 0
+    },
+    {
+      "id": "cygnus-fire",
+      "title": "Cygnus panel pack",
+      "brand": "Cygnus",
+      "category": "fire",
+      "image": "cygnus-smartnet-cie.webp",
+      "manualCount": 2,
+      "modelCount": 1,
+      "trainerCount": 0
+    },
+    {
+      "id": "dahua-cctv",
+      "title": "Dahua panel pack",
+      "brand": "Dahua",
+      "category": "cctv",
+      "image": "dahua-nvr-hs-compact.webp",
+      "manualCount": 1,
+      "modelCount": 32,
+      "trainerCount": 0
+    },
+    {
+      "id": "dedicated-micros-cctv",
+      "title": "Dedicated Micros panel pack",
+      "brand": "Dedicated Micros",
+      "category": "cctv",
+      "image": "dedicated-micros-digital-sprite2.webp",
+      "manualCount": 3,
+      "modelCount": 1,
+      "trainerCount": 0
+    },
+    {
+      "id": "dmp-security",
+      "title": "DMP panel pack",
+      "brand": "DMP",
+      "category": "security",
+      "image": "dmp-xr150-xr550.webp",
+      "manualCount": 2,
+      "modelCount": 1,
+      "trainerCount": 0
+    },
+    {
+      "id": "eaton-cooper-fire",
+      "title": "Eaton / Cooper panel pack",
+      "brand": "Eaton / Cooper",
+      "category": "fire",
+      "image": "eaton-biwire-conventional-repeater.webp",
+      "manualCount": 3,
+      "modelCount": 10,
+      "trainerCount": 0
+    },
+    {
+      "id": "edwards-est-fire",
+      "title": "Edwards EST panel pack",
+      "brand": "Edwards EST",
+      "category": "fire",
+      "image": "edwards-est-2400-series.webp",
+      "manualCount": 48,
+      "modelCount": 14,
+      "trainerCount": 0
+    },
+    {
+      "id": "ems-fire",
+      "title": "EMS panel pack",
+      "brand": "EMS",
+      "category": "fire",
+      "image": "ems-firecell-2xa.webp",
+      "manualCount": 2,
+      "modelCount": 3,
+      "trainerCount": 0
+    },
+    {
+      "id": "entrotec-access-control",
+      "title": "Entrotec panel pack",
+      "brand": "Entrotec",
+      "category": "access-control",
+      "image": "entrotec-apex.webp",
+      "manualCount": 0,
+      "modelCount": 2,
+      "trainerCount": 0
+    },
+    {
+      "id": "esser-fire",
+      "title": "ESSER panel pack",
+      "brand": "ESSER",
+      "category": "fire",
+      "image": "esser-compact.webp",
+      "manualCount": 4,
+      "modelCount": 3,
+      "trainerCount": 0
+    },
+    {
+      "id": "faraday-fire",
+      "title": "Faraday panel pack",
+      "brand": "Faraday",
+      "category": "fire",
+      "image": "faraday-firewatch-200.webp",
+      "manualCount": 29,
+      "modelCount": 12,
+      "trainerCount": 0
+    },
+    {
+      "id": "farfisa-access-control",
+      "title": "Farfisa panel pack",
+      "brand": "Farfisa",
+      "category": "access-control",
+      "image": "farfisa-fc52pl.webp",
+      "manualCount": 1,
+      "modelCount": 1,
+      "trainerCount": 0
+    },
+    {
+      "id": "fenwal-fire",
+      "title": "Fenwal panel pack",
+      "brand": "Fenwal",
+      "category": "fire",
+      "image": "fenwal-2320.webp",
+      "manualCount": 6,
+      "modelCount": 3,
+      "trainerCount": 0
+    },
+    {
+      "id": "fermax-access-control",
+      "title": "Fermax panel pack",
+      "brand": "Fermax",
+      "category": "access-control",
+      "image": "fermax-cityline.webp",
+      "manualCount": 0,
+      "modelCount": 4,
+      "trainerCount": 0
+    },
+    {
+      "id": "fire-lite-fire",
+      "title": "Fire-Lite panel pack",
+      "brand": "Fire-Lite",
+      "category": "fire",
+      "image": "fire-lite-es-series.webp",
+      "manualCount": 30,
+      "modelCount": 13,
+      "trainerCount": 0
+    },
+    {
+      "id": "fireclass-fire",
+      "title": "FireClass panel pack",
+      "brand": "FireClass",
+      "category": "fire",
+      "image": "fireclass-essential.webp",
+      "manualCount": 9,
+      "modelCount": 7,
+      "trainerCount": 0
+    },
+    {
+      "id": "firequest-fire",
+      "title": "FireQuest panel pack",
+      "brand": "FireQuest",
+      "category": "fire",
+      "image": "firequest-control-panel.webp",
+      "manualCount": 3,
+      "modelCount": 3,
+      "trainerCount": 0
+    },
+    {
+      "id": "gamewell-fci-fire",
+      "title": "Gamewell FCI panel pack",
+      "brand": "Gamewell FCI",
+      "category": "fire",
+      "image": "gamewell-fci-7100.webp",
+      "manualCount": 29,
+      "modelCount": 12,
+      "trainerCount": 0
+    },
+    {
+      "id": "ge-security-fire",
+      "title": "GE Security panel pack",
+      "brand": "GE Security",
+      "category": "fire",
+      "image": "ge-security-vs1-and-vs2.webp",
+      "manualCount": 1,
+      "modelCount": 1,
+      "trainerCount": 0
+    },
+    {
+      "id": "global-fire-equipment-fire",
+      "title": "Global Fire Equipment panel pack",
+      "brand": "Global Fire Equipment",
+      "category": "fire",
+      "image": "global-fire-junior-v4.webp",
+      "manualCount": 1,
+      "modelCount": 1,
+      "trainerCount": 0
+    },
+    {
+      "id": "haes-fire",
+      "title": "Haes panel pack",
+      "brand": "Haes",
+      "category": "fire",
+      "image": "haes-2000-series.webp",
+      "manualCount": 43,
+      "modelCount": 36,
+      "trainerCount": 0
+    },
+    {
+      "id": "hikvision-cctv",
+      "title": "Hikvision panel pack",
+      "brand": "Hikvision",
+      "category": "cctv",
+      "image": "hikvision-ds7000hi-s.webp",
+      "manualCount": 14,
+      "modelCount": 14,
+      "trainerCount": 0
+    },
+    {
+      "id": "hochiki-fire",
+      "title": "Hochiki panel pack",
+      "brand": "Hochiki",
+      "category": "fire",
+      "image": "hochiki-firenet-4127.webp",
+      "manualCount": 23,
+      "modelCount": 10,
+      "trainerCount": 0
+    },
+    {
+      "id": "honeywell-cctv",
+      "title": "Honeywell panel pack",
+      "brand": "Honeywell",
+      "category": "cctv",
+      "image": "honeywell-hrde4x4.webp",
+      "manualCount": 2,
+      "modelCount": 1,
+      "trainerCount": 0
+    },
+    {
+      "id": "kidde-fire",
+      "title": "Kidde panel pack",
+      "brand": "Kidde",
+      "category": "fire",
+      "image": "kidde-fx-5-and-fx-10.webp",
+      "manualCount": 7,
+      "modelCount": 3,
+      "trainerCount": 0
+    },
+    {
+      "id": "lynteck-security",
+      "title": "Lynteck panel pack",
+      "brand": "Lynteck",
+      "category": "security",
+      "image": "lynteck-nexus-8-keypad.webp",
+      "manualCount": 1,
+      "modelCount": 1,
+      "trainerCount": 0
+    },
+    {
+      "id": "mircom-fire",
+      "title": "Mircom panel pack",
+      "brand": "Mircom",
+      "category": "fire",
+      "image": "mircom-fa-1000-series.webp",
+      "manualCount": 53,
+      "modelCount": 23,
+      "trainerCount": 0
+    },
+    {
+      "id": "morley-ias-fire",
+      "title": "Morley-IAS panel pack",
+      "brand": "Morley-IAS",
+      "category": "fire",
+      "image": "morley-ias-dimension-dx-series.webp",
+      "manualCount": 7,
+      "modelCount": 7,
+      "trainerCount": 0
+    },
+    {
+      "id": "napco-fire",
+      "title": "Napco panel pack",
+      "brand": "Napco",
+      "category": "fire",
+      "image": "napco-firelink.webp",
+      "manualCount": 1,
+      "modelCount": 1,
+      "trainerCount": 0
+    },
+    {
+      "id": "nittan-fire",
+      "title": "Nittan panel pack",
+      "brand": "Nittan",
+      "category": "fire",
+      "image": "nittan-evo5030.webp",
+      "manualCount": 11,
+      "modelCount": 4,
+      "trainerCount": 0
+    },
+    {
+      "id": "notifier-fire",
+      "title": "Notifier panel pack",
+      "brand": "Notifier",
+      "category": "fire",
+      "image": "notifier-id2000.webp",
+      "manualCount": 10,
+      "modelCount": 7,
+      "trainerCount": 0
+    },
+    {
+      "id": "pac-access-control",
+      "title": "PAC panel pack",
+      "brand": "PAC",
+      "category": "access-control",
+      "image": "pac-511-dci.webp",
+      "manualCount": 0,
+      "modelCount": 1,
+      "trainerCount": 0
+    },
+    {
+      "id": "paradox-security",
+      "title": "Paradox panel pack",
+      "brand": "Paradox",
+      "category": "security",
+      "image": "paradox-esprit-616-626-636-646.webp",
+      "manualCount": 2,
+      "modelCount": 2,
+      "trainerCount": 0
+    },
+    {
+      "id": "paxton-access-control",
+      "title": "Paxton panel pack",
+      "brand": "Paxton",
+      "category": "access-control",
+      "image": "paxton-entry-controller.webp",
+      "manualCount": 19,
+      "modelCount": 13,
+      "trainerCount": 0
+    },
+    {
+      "id": "paxton-cctv",
+      "title": "Paxton panel pack",
+      "brand": "Paxton",
+      "category": "cctv",
+      "image": "paxton10-video.webp",
+      "manualCount": 2,
+      "modelCount": 1,
+      "trainerCount": 0
+    },
+    {
+      "id": "potter-fire",
+      "title": "Potter panel pack",
+      "brand": "Potter",
+      "category": "fire",
+      "image": "potter-afc-1000.webp",
+      "manualCount": 41,
+      "modelCount": 16,
+      "trainerCount": 0
+    },
+    {
+      "id": "protec-fire",
+      "title": "Protec panel pack",
+      "brand": "Protec",
+      "category": "fire",
+      "image": "protec-3300.webp",
+      "manualCount": 5,
+      "modelCount": 8,
+      "trainerCount": 0
+    },
+    {
+      "id": "qolsys-security",
+      "title": "Qolsys panel pack",
+      "brand": "Qolsys",
+      "category": "security",
+      "image": "qolsys-iq-panel-2-family.webp",
+      "manualCount": 1,
+      "modelCount": 1,
+      "trainerCount": 0
+    },
+    {
+      "id": "radionics-fire",
+      "title": "Radionics panel pack",
+      "brand": "Radionics",
+      "category": "fire",
+      "image": "radionics-d7024.webp",
+      "manualCount": 6,
+      "modelCount": 2,
+      "trainerCount": 0
+    },
+    {
+      "id": "salto-access-control",
+      "title": "Salto panel pack",
+      "brand": "Salto",
+      "category": "access-control",
+      "image": "salto-bluenet-controller.webp",
+      "manualCount": 4,
+      "modelCount": 4,
+      "trainerCount": 0
+    },
+    {
+      "id": "samsung-cctv",
+      "title": "Samsung panel pack",
+      "brand": "Samsung",
+      "category": "cctv",
+      "image": "samsung-svr1680c-1660c-1645.webp",
+      "manualCount": 1,
+      "modelCount": 5,
+      "trainerCount": 0
+    },
+    {
+      "id": "siemens-fire",
+      "title": "Siemens panel pack",
+      "brand": "Siemens",
+      "category": "fire",
+      "image": "siemens-fc360.webp",
+      "manualCount": 8,
+      "modelCount": 6,
+      "trainerCount": 0
+    },
+    {
+      "id": "silent-knight-fire",
+      "title": "Silent Knight panel pack",
+      "brand": "Silent Knight",
+      "category": "fire",
+      "image": "silent-knight-5208.webp",
+      "manualCount": 21,
+      "modelCount": 10,
+      "trainerCount": 0
+    },
+    {
+      "id": "simplex-fire",
+      "title": "Simplex panel pack",
+      "brand": "Simplex",
+      "category": "fire",
+      "image": "simplex-2001-series.webp",
+      "manualCount": 56,
+      "modelCount": 18,
+      "trainerCount": 0
+    },
+    {
+      "id": "tdsi-access-control",
+      "title": "TDSi panel pack",
+      "brand": "TDSi",
+      "category": "access-control",
+      "image": "tdsi-excel4.webp",
+      "manualCount": 11,
+      "modelCount": 6,
+      "trainerCount": 0
+    },
+    {
+      "id": "thorn-fire",
+      "title": "Thorn panel pack",
+      "brand": "Thorn",
+      "category": "fire",
+      "image": "thorn-firequest200.webp",
+      "manualCount": 1,
+      "modelCount": 1,
+      "trainerCount": 0
+    },
+    {
+      "id": "tunstall-warden-call",
+      "title": "Tunstall panel pack",
+      "brand": "Tunstall",
+      "category": "warden-call",
+      "image": "tunstall-careassist.webp",
+      "manualCount": 13,
+      "modelCount": 7,
+      "trainerCount": 0
+    },
+    {
+      "id": "tynetec-warden-call",
+      "title": "Tynetec panel pack",
+      "brand": "Tynetec",
+      "category": "warden-call",
+      "image": "tynetec-advent-xt.webp",
+      "manualCount": 13,
+      "modelCount": 9,
+      "trainerCount": 0
+    },
+    {
+      "id": "ventcroft-fire",
+      "title": "Ventcroft panel pack",
+      "brand": "Ventcroft",
+      "category": "fire",
+      "image": "ventcroft-firetrax-professional.webp",
+      "manualCount": 1,
+      "modelCount": 1,
+      "trainerCount": 0
+    },
+    {
+      "id": "videx-access-control",
+      "title": "Videx panel pack",
+      "brand": "Videx",
+      "category": "access-control",
+      "image": "videx-4000-series.webp",
+      "manualCount": 12,
+      "modelCount": 11,
+      "trainerCount": 0
+    },
+    {
+      "id": "visonic-security",
+      "title": "Visonic panel pack",
+      "brand": "Visonic",
+      "category": "security",
+      "image": "visonic-powermax-original.webp",
+      "manualCount": 8,
+      "modelCount": 4,
+      "trainerCount": 0
+    },
+    {
+      "id": "zeta-fire",
+      "title": "Zeta panel pack",
+      "brand": "Zeta",
+      "category": "fire",
+      "image": "zeta-infinity16.webp",
+      "manualCount": 8,
+      "modelCount": 11,
+      "trainerCount": 0
+    },
+    {
+      "id": "ziton-fire",
+      "title": "Ziton panel pack",
+      "brand": "Ziton",
+      "category": "fire",
+      "image": "ziton-zp2.webp",
+      "manualCount": 11,
+      "modelCount": 3,
+      "trainerCount": 0
+    }
+  ]
+}
