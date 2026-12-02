@@ -3,7 +3,7 @@ import {createAmbientSparks} from './ambient-sparks.mjs';
 // Heading glow, edge traces and short surface reveals; the logo and tiles stay matte.
 const SURFACES = '.project-badge,.home-pack-card,.home-import-callout,.panel-card,.pack,.manual,.device-card,.device-pack-card,.emulator-profile-card,.menu-map-card,.menu-result,.wiring-card,.wiring-family-card,.wiring-brand-card,.field-tool,.resume-session';
 const ACTIONS = '.home-quick-links > a,.home-import-callout > .primary,.emulator-landing .primary,.terminal-input-row > .primary';
-const TITLES = '.home-intro h1,.emulator-landing-head h1,.menu-heading h1,.section-head h1';
+const TITLES = '.home-intro h1,.home-dashboard .home-action-grid .home-action-copy > strong,.emulator-landing-head h1,.menu-heading h1,.section-head h1';
 const HEADINGS = '.home-intro,.section-head,.emulator-landing-head,.menu-heading,.wiring-pack-browse-heading';
 const IGNORED = '.terminal-line,.terminal-history,.diagnostic-transcript,.reader-canvas,.pdfViewer,canvas,.practice-keypad,.minerva-fascia,.cfp-fascia,.sigma-fascia';
 
