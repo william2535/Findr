@@ -34,7 +34,7 @@ test('SenTRI ONE Historic opens at entry 1 and the + / − keys stay within the 
 });
 
 test('SenTRI ONE Active Fault list is separate from Historic and contains no configuration controls',()=>{
-  const log = state=>use(state,'menu-select','menu-select','menu-select','menu-select','menu-select');
+  const log = state=>use(state,'menu-select','menu-select','menu-select','cycle','menu-select','menu-select');
   const faults = log(press(initialState(),'demo-fault'));
   assert.equal(view(faults).title,'Fault Log (2)');
   assert.match(view(press(faults,'plus')).lines.join(' '),/Zone 2/);

@@ -1,4 +1,4 @@
-import {trainers} from './registry.mjs?findr_release=0.43.47';
+import {trainers} from './registry.mjs?findr_release=0.43.48';
 
 const content = document.querySelector('#content');
 document.querySelector('.skip').addEventListener('click',event=>{
@@ -240,9 +240,45 @@ function zp3Map(t){
       <li>Other menu and front-panel labels are for recognition only. This is a fictional display and never connects to equipment.</li>
     </ul></details>`;
 }
+function sentriFascia(){
+  const key=(id,label,name)=>`<button type="button" data-key="${id}" aria-label="${name}">${label}</button>`;
+  const inactive=label=>`<span class="sentri-faux" title="${label} (not simulated)">${label}<i aria-hidden="true"></i></span>`;
+  const lamps=['Disablement','Test','Delay','Verify','System Fault','Power Fault','Sounder Fault','Sounder Disablement',
+    ...Array.from({length:16},(_,i)=>'Zone '+(i+1))];
+  return `<div class="sentri-case" aria-label="Interactive SMS SenTRI ONE control panel">
+    <div class="sentri-face">
+      <div class="lcd sentri-lcd" role="status" aria-live="polite" aria-atomic="true"></div>
+      <div class="sentri-keys" role="group" aria-label="Front panel controls">
+        ${key('menu-select','❘','Menu')}${key('minus','−','Previous record')}${key('cycle','⟳','Next menu option')}
+        ${key('plus','+','Next record')}${key('quit','❘','Back')}
+      </div>
+      <div class="sentri-emergency">${['Cancel Buzzer','Reset','Sound Alarms','Silence Alarms'].map(inactive).join('')}</div>
+      <div class="sentri-lamps" aria-label="Unlit status and zone indicators">${lamps.map((label,i)=>
+        `<span class="${i>=8?'sentri-zone':''}"><i aria-hidden="true"></i>${label}</span>`).join('')}</div>
+      <ul class="leds sentri-leds" role="list" aria-label="Simulated common indicators"></ul>
+    </div>
+    <div class="sentri-badge" aria-hidden="true"><b>SenTRI</b> one</div>
+  </div>`;
+}
+function sentriScreen(screen){
+  return `<small class="sentri-clock" aria-hidden="true">11:30 Wed 02/12/26</small>
+    <strong>${esc(screen.title)}</strong><div class="sentri-rows">${screen.lines.map((line,i)=>
+    `<p${i===screen.selectedRow?' class="sentri-selected" aria-current="true"':''}>${esc(line)}</p>`).join('')}</div>
+    <div class="sentri-legend"><span>${esc(screen.legend[0])}</span><span>${esc(screen.legend[1])}</span></div>`;
+}
+function sentriMap(t){
+  return `<p><a href="${esc(t.video.url)}" target="_blank" rel="noopener noreferrer">${esc(t.video.title)}</a><br>
+  <small>Fascia checked against the panel in the video preview and SMS manual. Button actions follow the manual.</small></p>
+  <details class="mx-map" open><summary>SenTRI ONE menu map</summary><ul class="mx-tree">
+    <li><b>Menu → Logs → Historic → View</b> opens sample event history.</li>
+    <li><b>Menu → Logs → Active → Fault → View</b> opens active faults. Load the fault scenario to see records.</li>
+    <li><b>⟳</b> highlights the next option. <b>− / +</b> browse records. The two outer keys use the labels shown on the display.</li>
+    <li>Training only. No site codes, printer connection, alarm operations or changes to a system.</li>
+  </ul></details>`;
+}
 function renderTrainer(t) {
   let state = t.initialState();
-  const mx = t.fascia === 'mxpro5', id3 = t.fascia === 'id3000', dx = t.fascia === 'morley-dxc1', zp = t.fascia === 'ziton-zp3';
+  const mx = t.fascia === 'mxpro5', id3 = t.fascia === 'id3000', dx = t.fascia === 'morley-dxc1', zp = t.fascia === 'ziton-zp3', st = t.fascia === 'gent-sentri-one';
   const workflowLink = w => {
     // Digital copies with numbered HTML pages can link directly to the manual page.
     const source = new URL(t.source.url);
@@ -262,14 +298,14 @@ function renderTrainer(t) {
   content.innerHTML = `<div class="nav"><a class="button" href="#builds">← All test builds</a><a class="button" href="${packPath(t.packId)}">Open manual pack</a></div>
     <p class="eyebrow">OFFLINE TRAINING · ${esc(t.category.toUpperCase())}</p><h1>${esc(t.title)}</h1>
     <p class="intro">${esc(t.scope)}</p>
-    <div class="player${mx?' mx-player':id3?' id3-player':dx?' dx-player':zp?' zp3-player':''}"><section class="board${mx?' mx-board':''}" aria-label="Practice panel">
-      ${mx ? mxproFascia() : id3 ? id3000Fascia() : dx ? morleyFascia() : zp ? zp3Fascia() : `${modelPhoto(t).replace('<img','<img class="fascia"')}
+    <div class="player${mx?' mx-player':id3?' id3-player':dx?' dx-player':zp?' zp3-player':st?' sentri-player':''}"><section class="board${mx?' mx-board':''}" aria-label="Practice panel">
+      ${mx ? mxproFascia() : id3 ? id3000Fascia() : dx ? morleyFascia() : zp ? zp3Fascia() : st ? sentriFascia() : `${modelPhoto(t).replace('<img','<img class="fascia"')}
       <div class="lcd" role="status" aria-live="polite" aria-atomic="true"></div>
       <ul class="leds" role="list" aria-label="Simulated indicators"></ul>
       ${buttons(false)?`<p class="eyebrow">SUPPORTED PANEL KEYS</p><div class="keys">${buttons(false)}</div>`:''}
       ${buttons(true)?`<p class="eyebrow">FINDR SCENARIO CONTROLS</p><div class="demo">${buttons(true)}</div>`:''}`}
-      ${mx || id3 || dx || zp ? '<p class="mx-cursor-label" data-cursor-label aria-hidden="true"></p>' : ''}
-      ${id3 || dx || zp ? `<p class="eyebrow">FINDR SCENARIO CONTROLS</p><div class="demo">${buttons(true)}</div>` : ''}
+      ${mx || id3 || dx || zp || st ? '<p class="mx-cursor-label" data-cursor-label aria-hidden="true"></p>' : ''}
+      ${id3 || dx || zp || st ? `<p class="eyebrow">FINDR SCENARIO CONTROLS</p><div class="demo">${buttons(true)}</div>` : ''}
       <p class="note" data-screen-note></p><button type="button" data-reset>Reset demo</button>
     </section><div><section class="scope"><h2>What you can try</h2>
       <p><a href="${esc(t.source.url)}" target="_blank" rel="noopener noreferrer">${esc(t.source.title)}</a></p>
@@ -277,6 +313,7 @@ function renderTrainer(t) {
       ${mx ? mxproMap() : ''}
       ${dx ? morleyMenuMap(t) : ''}
       ${zp ? zp3Map(t) : ''}
+      ${st ? sentriMap(t) : ''}
       ${id3 ? `<p><a href="${esc(t.video.url)}" target="_blank" rel="noopener noreferrer">${esc(t.video.title)}</a><br>
         <small>Field footage used for the fascia and key layout; read-only menus are mapped from the operating manual.</small></p>
         <details class="mx-map" open><summary>ID3000 menu map</summary><ul class="mx-tree">
@@ -303,15 +340,23 @@ function renderTrainer(t) {
     }).join('');
     const matrix = mx && screen.matrix ? `<div class="mx-menu" style="--mx-columns:${screen.matrix[0].length}">${screen.matrix.flatMap((row,r)=>row.map((label,c)=>
       `<span${r===screen.selected[0]&&c===screen.selected[1]?' class="mx-selected" aria-current="true"':''}>${esc(label || '')}</span>`)).join('')}</div>` : textRows;
-    lcd.innerHTML = id3 ? id3000Screen(screen) : zp ? zp3Screen(screen) : `<strong>${esc(screen.title)}</strong>${dx?morleyRows(screen):matrix}`;
+    lcd.innerHTML = id3 ? id3000Screen(screen) : zp ? zp3Screen(screen) : st ? sentriScreen(screen) : `<strong>${esc(screen.title)}</strong>${dx?morleyRows(screen):matrix}`;
     if (id3) cursorLabel = screen.fields ? screen.fieldLabel + ' ' + screen.fields[screen.selectedField]
       : screen.rows?.[screen.selectedRow] || '';
     if (dx) cursorLabel=screen.matrix ? screen.matrix[screen.selected[0]][screen.selected[1]]
       : screen.rows?.[screen.selectedRow] || screen.current || '';
-    if (zp) cursorLabel=screen.current || '';
-    if (mx || id3 || dx || zp) content.querySelector('[data-cursor-label]').textContent = cursorLabel
+    if (zp || st) cursorLabel=screen.current || '';
+    if (st) {
+      for (const [key,label] of [['menu-select',screen.legend[0]],['quit',screen.legend[1]]]) {
+        const btn=content.querySelector(`[data-key="${key}"]`);
+        btn.setAttribute('aria-label',label||'Inactive soft key');
+        btn.setAttribute('aria-disabled',String(!label));
+      }
+    }
+    if (mx || id3 || dx || zp || st) content.querySelector('[data-cursor-label]').textContent = cursorLabel
       ? 'Highlighted: ' + cursorLabel : 'Screen: ' + screen.title;
-    leds.innerHTML = (screen.indicators || []).map(indicatorMarker).join('');
+    const indicators=screen.indicators || [];
+    leds.innerHTML = (st?[indicators[1],indicators[0],indicators[2]]:indicators).map(indicatorMarker).join('');
     leds.hidden = !screen.indicators?.length;
     const flashNote = screen.indicators?.some(item=>item.active && item.pattern === 'flashing')
       ? 'Flashing is marked by a ring and label instead of animated.' : '';
@@ -319,7 +364,7 @@ function renderTrainer(t) {
   };
   content.querySelector('.board').addEventListener('click',event=>{
     const key = event.target.closest('button');
-    if (key?.dataset.key) { state=t.press(state,zp&&key.dataset.key.startsWith('keypad-')?key.dataset.key.slice(7):key.dataset.key);paint(); }
+    if (key?.dataset.key && key.getAttribute('aria-disabled')!=='true') { state=t.press(state,zp&&key.dataset.key.startsWith('keypad-')?key.dataset.key.slice(7):key.dataset.key);paint(); }
     else if (key?.hasAttribute('data-reset')) { state=t.initialState();paint(); }
   });
   if (mx) content.querySelector('.mx-enclosure').addEventListener('keydown',event=>{

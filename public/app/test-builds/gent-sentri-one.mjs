@@ -20,7 +20,7 @@ const backTargets = {
 };
 
 function initialState() {
-  return {screen:'status',fault:false,type:'active',cursor:0};
+  return {screen:'status',fault:false,type:'active',active:'fire',cursor:0};
 }
 
 function press(state,key) {
@@ -30,12 +30,16 @@ function press(state,key) {
     if (state.screen==='status') return {...state,screen:'menu',cursor:0};
     if (state.screen==='menu') return {...state,screen:'logs'};
     if (state.screen==='logs') return {...state,screen:state.type==='historic'?'historic-view':'active-kind'};
-    if (state.screen==='active-kind') return {...state,screen:'fault-view'};
+    if (state.screen==='active-kind' && state.active==='fault') return {...state,screen:'fault-view'};
     if (state.screen==='historic-view') return {...state,screen:'historic-log',cursor:0};
     if (state.screen==='fault-view') return {...state,screen:'fault-log',cursor:0};
   }
   if (key==='cycle' && state.screen==='logs') {
     return {...state,type:state.type==='active'?'historic':'active'};
+  }
+  if (key==='cycle' && state.screen==='active-kind') {
+    const options=['fire','fault','disablement'];
+    return {...state,active:options[(options.indexOf(state.active)+1)%options.length]};
   }
   if (key==='quit') {
     if (isLog(state.screen)) return {...state,screen:'menu',cursor:0};
@@ -58,15 +62,22 @@ function view(state) {
     {label:'Common Fault',active:state.fault,color:'amber'},
     {label:'Common Fire',active:false,color:'red'},
   ];
-  const frame = (title,lines,note) => ({title,lines,note,indicators});
+  const legend = state.screen==='status' ? ['Menu',''] : isLog(state.screen) ? ['','Quit'] : ['Select','Back'];
+  const frame = (title,lines,note) => {
+    const selected = lines.findIndex(line=>line.startsWith('▶ '));
+    return {title,lines:lines.map(line=>line.replace(/^▶ /,'')),note,indicators,legend,
+      selectedRow:selected<0?null:selected,current:selected<0?'':lines[selected].slice(2)};
+  };
   switch (state.screen) {
     case 'menu':
       return frame('Menu',['▶ Logs'],'Press the left soft key (Select). This study build contains the read-only Logs menu only.');
     case 'logs':
-      return frame('Logs',['▶ '+(state.type==='historic'?'Historic':'Active')+' >'],
+      return frame('Logs',[(state.type==='active'?'▶ ':'')+'Active >',(state.type==='historic'?'▶ ':'')+'Historic >'],
         'Use the cycle key to switch between Active and Historic. Select to continue; Back returns to Menu.');
     case 'active-kind':
-      return frame('Active',['▶ Fault >'],'This study build shows active fault events. Select to continue; Back returns to Logs.');
+      return frame('Active',['Fire >','Fault >','Disablement >'].map((label,i)=>
+        (['fire','fault','disablement'][i]===state.active?'▶ ':'')+label),
+        'Use the circular-arrow key to highlight Fault. Fire and Disablement are for recognition only in this build.');
     case 'historic-view':
     case 'fault-view':
       return frame(state.screen==='historic-view'?'Historic Events':'Active Fault Events',['▶ View'],
@@ -94,7 +105,8 @@ function view(state) {
 export const trainer = {
   id:'gent-sentri-one',title:'Gent SenTRI ONE',category:'Fire',
   scope:'SenTRI ONE control panel with five-key navigation · 4188-978 Issue 1 · read-only status and log review',
-  image:'gent-sentri-one.webp',packId:'gent-fire',
+  image:'gent-sentri-one.webp',packId:'gent-fire',fascia:'gent-sentri-one',
+  video:{title:'SMS SenTRI ONE panel demonstration',url:'https://www.youtube.com/watch?v=g8cF2DxAQus'},
   source:{
     title:'Gent by Honeywell SenTRI ONE Operating Instructions · 4188-978 Issue 1 (04-10)',
     url:'https://www.bacsecurity.com/wp-content/uploads/2020/10/SENTRI-ONE-Fire-Panel-User-Manual.pdf',
@@ -109,7 +121,7 @@ export const trainer = {
     {id:'demo-normal',label:'Load normal scenario',demo:true},
   ],
   workflows:[
-    {label:'Identify the front panel',description:'Compare the catalogue fascia and the Power, Fire and Fault indicators in the operating instructions.',pdfPage:6},
+    {label:'Identify the front panel',description:'Compare the reproduced front and the Power, Fire and Fault indicators in the operating instructions.',pdfPage:6},
     {label:'Read active fault status',description:'Load two fictional device faults and use the + / − keys to review their display details.',pdfPage:15},
     {label:'View Historic Events',description:'Open Menu, select Logs, cycle to Historic, and select View. Entry 1 is the newest sample event.',pdfPage:19},
     {label:'View Active Fault Events',description:'In Logs select Active, then Fault, then View. A normal scenario contains no active fault entries.',pdfPage:20},
