@@ -762,3 +762,35 @@ button.cfp-key:focus-visible{outline:2px solid #fff1ab;outline-offset:1px}
 .d20-badge{display:table;margin:clamp(9px,5%,25px) 0 0 auto;padding:3px 6px;background:#e9e3d3;border:1px solid #a39b84;color:#1e3450;font:800 clamp(8px,2cqi,12px)/1.1 system-ui}
 .d20-badge small{display:block;color:#393b35;text-align:right}
 @container(max-width:310px){.d20-lower{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.d20-digits{grid-column:2}.d20-alarms{grid-column:1/-1;display:grid;grid-template-columns:1fr 1.4fr;gap:5px}.d20-zone{margin:0}.d20-top{grid-template-columns:minmax(0,1fr) auto}.d20-lock{display:none}}
+
+/* Protec 6100 UK compact unit: charcoal shell, blue LCD and circular 1–4 pad. */
+.p61-player .board{min-width:0}
+.p61-case{container-type:inline-size;box-sizing:border-box;width:min(100%,480px);margin-inline:auto;min-width:0;border:2px solid #0f1012;border-radius:5% 5% 4% 4% / 4%;padding:clamp(9px,8%,42px) clamp(7px,5%,26px) clamp(10px,5%,23px);background:linear-gradient(150deg,#575e5c,#343b38 54%,#212422);box-shadow:inset 0 0 0 2px #6a726f,0 8px 18px #0009}
+.p61-face{min-width:0;border:1px solid #121918;border-radius:7px;background:#aeb8b8;color:#182424;box-shadow:0 3px 8px #000a;overflow:hidden}
+.p61-top{padding:clamp(7px,4%,16px) clamp(9px,12%,54px);background:#42606a;border-bottom:2px solid #1e3339}
+.p61-player .p61-lcd{box-sizing:border-box;min-width:0;min-height:90px;margin:0;border:2px solid #18315b;border-radius:3px;background:#83adf9;color:#10234c;padding:4px 6px;font:700 clamp(9px,2.9cqi,14px)/1.17 ui-monospace,monospace;overflow-wrap:anywhere;box-shadow:inset 0 0 7px #2458ac96}
+.p61-screen-title{display:block;font-size:.77em;color:#192f64;margin-bottom:2px}.p61-lcd p{margin:2px 0}
+.p61-lcd [aria-current=true]{background:#143468;color:#fff;outline:1px solid #edf3ff;padding-inline:2px;border-radius:2px}
+.p61-inset{padding:clamp(4px,3%,12px)}
+.p61-face [data-p61-lamp]{display:inline-block;width:clamp(5px,2.3cqi,10px);aspect-ratio:1;flex:none;border:1px solid #354844;border-radius:50%;background:#738281}
+.p61-face [data-p61-lamp][data-active=true]{background:#ffe155;box-shadow:0 0 4px #e9a632}
+.p61-face [data-p61-lamp][data-active=true][data-color=green]{background:#7dfa5a;box-shadow:0 0 5px #7dfa5a}
+.p61-face [data-p61-lamp][data-active=true][data-color=red]{background:#ff4a40;box-shadow:0 0 5px #b91f0d}
+.p61-face [data-p61-lamp][data-flashing=true]{outline:1px dashed #28363b;outline-offset:1px}
+.p61-general,.p61-zones{display:grid;gap:2px;text-align:center}
+.p61-general{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:4px}
+.p61-general span{display:flex;align-items:center;justify-content:center;gap:2px;padding:1px 2px;background:#cbd0cd;border:1px solid #879390;border-radius:5px;font:700 clamp(6px,1.9cqi,9px)/1.1 system-ui;overflow-wrap:anywhere}
+.p61-zones{grid-template-columns:repeat(16,minmax(0,1fr));margin-bottom:6px}.p61-zones span{display:grid;justify-items:center;gap:1px;color:#172324;font:700 clamp(6px,1.65cqi,10px)/1 system-ui}
+.p61-keyboard{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr) minmax(0,1fr);gap:4px;align-items:center}
+.p61-ring{aspect-ratio:1;display:grid;grid-template-columns:repeat(3,1fr);gap:2px;padding:7%;border:2px solid #526365;border-radius:50%;background:radial-gradient(circle,#adbbba,#5b7a83);box-shadow:inset 0 0 0 2px #91a2a3}
+.p61-case button[data-key]{box-sizing:border-box;min-width:0;min-height:0;padding:0;margin:0;aspect-ratio:1;color:#212c34;background:#deebe7;border:1px solid #304e55;border-radius:24%;font:800 clamp(9px,3cqi,16px)/1 system-ui}
+.p61-ring .p61-up{grid-area:1/2}.p61-ring .p61-left{grid-area:2/1}.p61-ring .p61-enter{grid-area:2/2}.p61-ring .p61-right{grid-area:2/3}.p61-ring .p61-down{grid-area:3/2}
+.p61-side{display:grid;align-content:center;justify-items:center;row-gap:3px;text-align:center;font:700 clamp(7px,1.8cqi,10px)/1.03 system-ui}
+.p61-side button[data-key]{width:clamp(17px,7cqi,32px);background:#8a9996}.p61-side button.p61-reset{background:#277e4a}.p61-side button.p61-sound{background:#b8252b}.p61-case button[aria-disabled=true]{cursor:default}
+.p61-case button[data-key]:focus-visible{outline:2px solid #144397;outline-offset:2px}.p61-case button[data-key]:active:not([aria-disabled=true]){background:#82acd2}
+.p61-columns{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(9px,6%,30px);margin-top:7px}
+.p61-columns span{display:flex;align-items:center;min-width:0;gap:4px;font:700 clamp(6px,1.95cqi,10px)/1.2 system-ui;overflow-wrap:anywhere;margin:2px 0}
+.p61-col-left span{flex-direction:row-reverse;text-align:right}.p61-model{display:block;text-align:right;font-size:clamp(8px,3cqi,14px)}
+.p61-badge{display:table;margin:7px auto;padding:2px 8px;border:1px solid #7b8983;border-radius:2px;background:#b5bbb2;color:#263939;font:italic 900 clamp(11px,3cqi,18px)/1 system-ui}
+.p61-lock{display:block;box-sizing:border-box;width:clamp(9px,3cqi,15px);aspect-ratio:1;margin:auto;border:2px double #9aa29b;border-radius:50%;background:#253130}
+.p61-zones small{color:inherit;font-size:clamp(6px,1.75cqi,10px)}

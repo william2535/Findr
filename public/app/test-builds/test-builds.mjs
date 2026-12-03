@@ -1,4 +1,4 @@
-import {trainers} from './registry.mjs?findr_release=0.43.62';
+import {trainers} from './registry.mjs?findr_release=0.43.63';
 
 const content = document.querySelector('#content');
 const labRelease = new URL(import.meta.url).searchParams.get('findr_release') || 'unversioned';
@@ -787,8 +787,42 @@ function dimension20Screen(screen){
   return name+screen.lines.map((line,i)=>`<p${screen.selectedRow===i?' aria-current="true"':''}>${esc(line)}</p>`).join('');
 }
 
+function protec6100Fascia(){
+  const k=(id,label,name,cls='',off=false)=>`<button class="${cls}" type="button" data-key="${id}" aria-label="${name}"${off?' aria-disabled="true" tabindex="-1"':''}>${label}</button>`;
+  const lamp=(label,color)=>`<i data-p61-lamp="${label}" data-color="${color}"></i>`;
+  const left=['Power','Alarms Disabled','Pre-alarm','Fire Link Disabled','Fire Link Operated','Outputs Delayed'];
+  const right=['System Fault','Alarm Fault','PSU Fault','Aux Supply Fault','Repeat Fault','Fire Link Fault'];
+  const column=(list,cls)=>`<div class="${cls}">${list.map(label=>`<span>${lamp(label,label==='Power'?'green':'yellow')}<b>${label}</b></span>`).join('')}</div>`;
+  return `<div class="p61-case" tabindex="0" aria-label="Interactive UK Protec Algo-Tec 6100 fascia">
+    <div class="p61-face">
+      <div class="p61-top"><div class="lcd p61-lcd" role="status" aria-live="polite" aria-atomic="true"></div></div>
+      <div class="p61-inset">
+        <div class="p61-general" aria-hidden="true">${['Fire','Fault','Disablement','Test'].map(label=>`<span>${lamp('General '+label,label==='Fire'?'red':'yellow')}<b>${label}</b></span>`).join('')}</div>
+        <div class="p61-zones" aria-hidden="true">${Array.from({length:16},(_,i)=>`<span>${lamp('Zone '+(i+1),'red')}<small>${i+1}</small></span>`).join('')}</div>
+        <div class="p61-keyboard">
+          <div class="p61-side">${k('inert-reset','', 'Reset Panel','p61-reset',true)}<b>Reset Panel</b>
+            ${k('inert-silence','', 'Silence Alarms','',true)}<b>Silence Alarms</b></div>
+          <div class="p61-ring" role="group" aria-label="Directional keys and Enter">
+            ${k('inert-up','1','Up, recognition only','p61-up',true)}
+            ${k('left','2','Left','p61-left')}${k('enter','↵','Enter','p61-enter')}${k('right','3','Right','p61-right')}
+            ${k('inert-down','4','Down, recognition only','p61-down',true)}
+          </div>
+          <div class="p61-side">${k('inert-sound','', 'Sound Alarms','p61-sound',true)}<b>Sound Alarms</b>
+            ${k('inert-mute','', 'Mute Buzzer','',true)}<b>Mute Buzzer</b></div>
+        </div>
+        <div class="p61-columns" aria-hidden="true">${column(left,'p61-col-left')}${column(right,'p61-col-right')}</div>
+        <b class="p61-model">6100</b>
+      </div>
+    </div><b class="p61-badge">Protec</b><i class="p61-lock" aria-hidden="true"></i>
+  </div><ul class="leds" role="list" aria-label="Simulated indicators"></ul>`;
+}
+function protec6100Screen(screen){
+  return `<span class="p61-screen-title">${esc(screen.title)}</span>`+screen.lines.map((line,i)=>`<p${screen.selectedRow===i?' aria-current="true"':''}>${esc(line)}</p>`).join('');
+}
+
 function renderTrainer(t) {
   let state = t.initialState(), lampTimeout;
+  const p61 = t.fascia === 'protec-6100-uk';
   const d20 = t.fascia === 'morley-dimension-20s';
   const p63 = t.fascia === 'protec-6300-rev6';
   const id2 = t.fascia === 'id2000';
@@ -812,17 +846,17 @@ function renderTrainer(t) {
   content.innerHTML = `<div class="nav"><a class="button" href="#builds">← All test builds</a><a class="button" href="${packPath(t.packId)}">Open manual pack</a></div>
     <p class="eyebrow">OFFLINE TRAINING · ${esc(t.category.toUpperCase())}</p><h1>${esc(t.title)}</h1>
     <p class="intro">${esc(t.scope)}</p>
-    <div class="player${mx?' mx-player':id3?' id3-player':dx?' dx-player':zp?' zp3-player':st?' sentri-player':mx4?' mx4-player':duo?' duo-player':cpa?' cpa-player':cfp?' cfp-player':haes?' haes-player':cast?' cast-zfp-player':xfp?' xfp-player':pearl?' pearl-player':pr65?' pr65-player':axis?' axis-en-player':twin?' tf-player':id2?' id2-player':p63?' p63-player':d20?' d20-player':''}"><section class="board${mx?' mx-board':''}" aria-label="Practice panel">
-      ${mx ? mxproFascia() : id3 ? id3000Fascia() : dx ? morleyFascia() : zp ? zp3Fascia() : st ? sentriFascia() : mx4 ? mx4Fascia() : duo ? duonetFascia() : cpa ? cpaFascia() : cfp ? cfpFascia() : haes ? haesFascia() : cast ? castZfpFascia() : xfp ? castXfpFascia() : pearl ? pearlFascia() : pr65 ? protec6500Fascia() : axis ? axisEnFascia() : twin ? twinflexFascia() : id2 ? id2000Fascia() : p63 ? protec6300Fascia() : d20 ? dimension20Fascia() : `${modelPhoto(t).replace('<img','<img class="fascia"')}
+    <div class="player${mx?' mx-player':id3?' id3-player':dx?' dx-player':zp?' zp3-player':st?' sentri-player':mx4?' mx4-player':duo?' duo-player':cpa?' cpa-player':cfp?' cfp-player':haes?' haes-player':cast?' cast-zfp-player':xfp?' xfp-player':pearl?' pearl-player':pr65?' pr65-player':axis?' axis-en-player':twin?' tf-player':id2?' id2-player':p63?' p63-player':d20?' d20-player':p61?' p61-player':''}"><section class="board${mx?' mx-board':''}" aria-label="Practice panel">
+      ${mx ? mxproFascia() : id3 ? id3000Fascia() : dx ? morleyFascia() : zp ? zp3Fascia() : st ? sentriFascia() : mx4 ? mx4Fascia() : duo ? duonetFascia() : cpa ? cpaFascia() : cfp ? cfpFascia() : haes ? haesFascia() : cast ? castZfpFascia() : xfp ? castXfpFascia() : pearl ? pearlFascia() : pr65 ? protec6500Fascia() : axis ? axisEnFascia() : twin ? twinflexFascia() : id2 ? id2000Fascia() : p63 ? protec6300Fascia() : d20 ? dimension20Fascia() : p61 ? protec6100Fascia() : `${modelPhoto(t).replace('<img','<img class="fascia"')}
       <div class="lcd" role="status" aria-live="polite" aria-atomic="true"></div>
       <ul class="leds" role="list" aria-label="Simulated indicators"></ul>
       ${buttons(false)?`<p class="eyebrow">SUPPORTED PANEL KEYS</p><div class="keys">${buttons(false)}</div>`:''}
       ${buttons(true)?`<p class="eyebrow">FINDR SCENARIO CONTROLS</p><div class="demo">${buttons(true)}</div>`:''}`}
-      ${mx || id3 || dx || zp || st || mx4 || duo || cpa || haes || cast || xfp || pearl || pr65 || axis || twin || id2 || p63 || d20 ? '<p class="mx-cursor-label" data-cursor-label aria-hidden="true"></p>' : ''}
+      ${mx || id3 || dx || zp || st || mx4 || duo || cpa || haes || cast || xfp || pearl || pr65 || axis || twin || id2 || p63 || d20 || p61 ? '<p class="mx-cursor-label" data-cursor-label aria-hidden="true"></p>' : ''}
       ${haes ? `<div class="haes-touch" role="group" aria-label="Larger Apollo navigation buttons">
         ${t.controls.filter(k=>!k.demo).map(k=>`<button type="button" data-haes-key="${esc(k.id)}">${esc(k.label)}</button>`).join('')}
       </div>` : ''}
-      ${id3 || dx || zp || st || duo || cpa || cfp || haes || cast || xfp || pearl || pr65 || twin || id2 || p63 || d20 ? `<p class="eyebrow">FINDR SCENARIO CONTROLS</p><div class="demo">${buttons(true)}</div>` : ''}
+      ${id3 || dx || zp || st || duo || cpa || cfp || haes || cast || xfp || pearl || pr65 || twin || id2 || p63 || d20 || p61 ? `<p class="eyebrow">FINDR SCENARIO CONTROLS</p><div class="demo">${buttons(true)}</div>` : ''}
       <p class="note" data-screen-note></p><button type="button" data-reset>Reset demo</button>
     </section><div><section class="scope"><h2>What you can try</h2>
       <p><a href="${esc(t.source.url)}" target="_blank" rel="noopener noreferrer">${esc(t.source.title)}</a></p>
@@ -831,6 +865,11 @@ function renderTrainer(t) {
       ${mx4 ? mx4Map(t) : ''}
       ${duo ? duonetMap() : ''}
       ${cast ? castZfpAudit(t) : ''}
+      ${p61 ? `<details class="mx-map" open><summary>Protec 6100 menu map and evidence</summary><ul class="mx-tree">
+        <li><b>Open read-only user menu.</b> Left/Right highlights the choice, Enter opens faults, disablement status, alarm count or the two logs.</li>
+        <li><b>Fire overview:</b> view the first and latest zone and use Enter to browse the sample addresses.</li>
+        <li><a href="https://www.protec.co.uk/wp-content/uploads/2025/05/The-6100-Addressable-Solution.pdf#page=21" target="_blank" rel="noopener noreferrer">UK fascia showcase</a> and <a href="https://www.youtube.com/watch?v=5RPgIRPHxSE" target="_blank" rel="noopener noreferrer">Bosch Polska bench demo</a> confirm appearance. Issue 5 defines the UK user menu; the demo does not simulate codes or system controls.</li>
+      </ul></details>` : ''}
       ${d20 ? `<details class="mx-map" open><summary>Dimension DX1e-20S menu map and evidence</summary><ul class="mx-tree">
         <li><b>Read-only menu exercise → 5 View.</b> Page one: Devices, Log, Faults, Disablements and Service Info. Page two: Alarm Count, Voltages and Version.</li>
         <li><b>Zone fault sample:</b> right arrow opens the point, then its text. X returns to the summary. No access or operational controls.</li>
@@ -920,7 +959,7 @@ function renderTrainer(t) {
     const matrix = mx && screen.matrix ? `<div class="mx-menu" style="--mx-columns:${screen.matrix[0].length}">${screen.matrix.flatMap((row,r)=>row.map((label,c)=>
       `<span${r===screen.selected[0]&&c===screen.selected[1]?' class="mx-selected" aria-current="true"':''}>${esc(label || '')}</span>`)).join('')}</div>` : textRows;
     const focusedCastKey=(cast||pr65)&&lcd.contains(document.activeElement)?document.activeElement.dataset.key:null;
-    lcd.innerHTML = d20 ? dimension20Screen(screen) : p63 ? protec6300Screen(screen) : id2 ? id2000Screen(screen) : twin ? twinflexScreen(screen) : axis ? axisEnScreen(screen) : pr65 ? protec6500Screen(screen) : pearl ? pearlScreen(screen) : xfp ? castXfpScreen(screen) : cast ? castZfpScreen(screen) : id3 ? id3000Screen(screen) : zp ? zp3Screen(screen) : st ? sentriScreen(screen) : mx4 ? mx4Display(screen) : duo ? duonetScreen(screen) : haes ? haesScreen(screen) : `<strong>${esc(screen.title)}</strong>${dx?morleyRows(screen):cpa?screen.lines.map((line,i)=>`<p${i===0&&screen.current?' aria-current="true"':''}>${esc(line)}</p>`).join(''):matrix}`;
+    lcd.innerHTML = p61 ? protec6100Screen(screen) : d20 ? dimension20Screen(screen) : p63 ? protec6300Screen(screen) : id2 ? id2000Screen(screen) : twin ? twinflexScreen(screen) : axis ? axisEnScreen(screen) : pr65 ? protec6500Screen(screen) : pearl ? pearlScreen(screen) : xfp ? castXfpScreen(screen) : cast ? castZfpScreen(screen) : id3 ? id3000Screen(screen) : zp ? zp3Screen(screen) : st ? sentriScreen(screen) : mx4 ? mx4Display(screen) : duo ? duonetScreen(screen) : haes ? haesScreen(screen) : `<strong>${esc(screen.title)}</strong>${dx?morleyRows(screen):cpa?screen.lines.map((line,i)=>`<p${i===0&&screen.current?' aria-current="true"':''}>${esc(line)}</p>`).join(''):matrix}`;
     if(focusedCastKey){
       (Array.from(lcd.querySelectorAll('[data-key]')).find(el=>el.dataset.key===focusedCastKey)||
         lcd.querySelector('.cast-zfp-title, .pr65-body > strong')).focus({preventScroll:true});
@@ -929,7 +968,7 @@ function renderTrainer(t) {
       : screen.rows?.[screen.selectedRow] || '';
     if (dx) cursorLabel=screen.matrix ? screen.matrix[screen.selected[0]][screen.selected[1]]
       : screen.rows?.[screen.selectedRow] || screen.current || '';
-    if (zp || st || mx4 || duo || cpa || haes || cast || xfp || pearl || pr65 || axis || twin || id2 || p63 || d20) cursorLabel=screen.current || '';
+    if (zp || st || mx4 || duo || cpa || haes || cast || xfp || pearl || pr65 || axis || twin || id2 || p63 || d20 || p61) cursorLabel=screen.current || '';
     if (st) {
       for (const [key,label] of [['menu-select',screen.legend[0]],['quit',screen.legend[1]]]) {
         const btn=content.querySelector(`[data-key="${key}"]`);
@@ -937,9 +976,15 @@ function renderTrainer(t) {
         btn.setAttribute('aria-disabled',String(!label));
       }
     }
-    if (mx || id3 || dx || zp || st || mx4 || duo || cpa || haes || cast || xfp || pearl || pr65 || axis || twin || id2 || p63 || d20) content.querySelector('[data-cursor-label]').textContent = cursorLabel
+    if (mx || id3 || dx || zp || st || mx4 || duo || cpa || haes || cast || xfp || pearl || pr65 || axis || twin || id2 || p63 || d20 || p61) content.querySelector('[data-cursor-label]').textContent = cursorLabel
       ? 'Highlighted: ' + cursorLabel : 'Screen: ' + screen.title;
     const indicators=screen.indicators || [];
+    if(p61) for(const lamp of content.querySelectorAll('[data-p61-lamp]')){
+      const item=indicators.find(item=>item.label===lamp.dataset.p61Lamp);
+      lamp.dataset.active=String(Boolean(item?.active));
+      lamp.dataset.flashing=String(item?.pattern==='flashing');
+      if(item?.color)lamp.dataset.color=item.color;
+    }
     if(d20) for(const lamp of content.querySelectorAll('[data-d20-lamp]')){
       lamp.dataset.active=String(Boolean(indicators.find(item=>item.label===lamp.dataset.d20Lamp)?.active));
     }
@@ -1083,6 +1128,11 @@ function renderTrainer(t) {
     const physical = {ArrowUp:'up',ArrowDown:'down',ArrowLeft:'left',ArrowRight:'right',Escape:'esc',Enter:'enter',m:'menu'}[event.key]
       || (/^[0-9]$/.test(event.key) ? 'digit-' + event.key : '');
     if (physical) {event.preventDefault();state=t.press(state,physical);paint();}
+  });
+  if(p61)content.querySelector('.p61-case').addEventListener('keydown',event=>{
+    if(event.altKey||event.ctrlKey||event.metaKey||(event.key==='Enter'&&event.target.closest('button')))return;
+    const key={ArrowLeft:'left',ArrowRight:'right',Escape:'back',Enter:'enter'}[event.key];
+    if(key){event.preventDefault();state=t.press(state,key);paint();}
   });
   if(d20)content.querySelector('.d20-case').addEventListener('keydown',event=>{
     if(event.altKey||event.ctrlKey||event.metaKey)return;

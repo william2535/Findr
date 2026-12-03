@@ -116,6 +116,30 @@ def smoke(browser, root, models, width, offline):
                     expect(marker).to_have_attribute("data-color", lamp["color"])
                 if flashing:
                     expect(marker).to_have_attribute("data-flashing", "true")
+            if model["id"] == "protec-6100":
+                def p61key(value):
+                    return player.locator(f'[data-key="{value}"]')
+                front=player.locator(".p61-case")
+                expect(front.locator(".p61-zones i")).to_have_count(16)
+                expect(p61key("inert-sound")).to_have_attribute("aria-disabled","true")
+                expect(front.locator('[data-p61-lamp="Zone 2"]')).to_have_attribute("data-color","red")
+                p61key("enter").click()
+                expect(display.locator('[aria-current="true"]')).to_contain_text("Address 018")
+                p61key("zone-fault").click()
+                expect(front.locator('[data-p61-lamp="Zone 4"]')).to_have_attribute("data-color","yellow")
+                p61key("demo-menu").click()
+                expect(display.locator('[aria-current="true"]')).to_have_text("View Faults")
+                for key in ["left","left","left","left","enter"]:
+                    p61key(key).click()
+                expect(display.locator('[aria-current="true"]')).to_have_text("5 alarms")
+                expect(player.locator("[data-cursor-label]")).to_contain_text("5 alarms")
+                front.focus()
+                for key in ["Enter","ArrowRight","Enter","ArrowLeft"]:
+                    page.keyboard.press(key)
+                expect(display.locator('[aria-current="true"]')).to_have_text("Event 002")
+                expect(player.locator("[data-cursor-label]")).to_contain_text("Address 004")
+                if not offline and width in (320,1440):
+                    front.screenshot(path=f"/tmp/p61-{width}.png")
             if model["id"] == "morley-dimension-dx":
                 def dimkey(value):
                     return player.locator(f'[data-key="{value}"]')

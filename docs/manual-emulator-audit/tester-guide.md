@@ -47,3 +47,6 @@ From normal, press **Menu → Previous → Previous → Silence Alarms** to sele
 
 ### Morley-IAS Dimension DX1e-20S
 Choose **Read-only menu exercise → 5 → ↓ → 6** to read the fictional alarm count. The selected value highlights; **×** returns to View page two. Go back to page one, then **1** to open Loop 1 directly and **↓** to compare devices. Choose **Zone fault sample**, then press the **right arrow twice** to go from the zone through its point to the location. The 20-zone photo and controls are not the newer DX ConneXion.
+
+### Protec Algo-Tec 6100 (UK, Issue 5)
+Choose **Open read-only user menu**, browse left/right to **View Alarm Count** and press **Enter**. Press Enter to return to the selected option, then move right to **View Fire Event Log**. Event 001 is newest. Press left for older sample entries. Under **Show two-zone fire**, Enter opens the sample device details. The centre blue key is read-only; there is no code or panel control simulation.

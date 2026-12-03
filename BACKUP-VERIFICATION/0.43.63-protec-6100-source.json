@@ -1,0 +1,22 @@
+{
+  "version": "0.43.63",
+  "previousCommit": "4caecd506ad2f35b81a60af1804c3970394e0234",
+  "backupBranch": "backup/web-0.43.62-before-protec6100",
+  "scope": "Protec 6100 UK Issue 5 read-only manual trainer",
+  "evidence": "docs/manual-emulator-audit/protec-6100-evidence.md",
+  "sha256": {
+    "docs/manual-emulator-audit/protec-6100-evidence.md": "f5a3b660e59230bea6f8ef6f0a2d764bbf8f9b58b0f8a6231eaeb0ed12bd8aaa",
+    "docs/manual-emulator-audit/tester-guide.md": "d726438046460c6c2017b15980ce1d54d08e5d80ee17992c5642d3e8966a4da5",
+    "public/app-release.json": "582edaf7fa64e9151bbbd5bd083fecf07f30df976c2da79b478255b3f16517f8",
+    "public/app/app.mjs": "8497c649ab083fff187a0ca2d42d7e8df143575009323ea3d49a8495b50a0a46",
+    "public/app/index.html": "bdfd0e40fd663e23f374e8940d7849aa146da990765b3371b233e86f5c602bee",
+    "public/app/test-builds/index.html": "89e9631deb316f0aa24a2c2a2615440d848ba1d44b4176699b27f87f6c6cff51",
+    "public/app/test-builds/protec-6100.mjs": "f3a682457f0e98b4379704ef1a232033d40e62316945a60d39368ec8289f3105",
+    "public/app/test-builds/registry.mjs": "a9802fad8875eccaf12f54447e705f9bac9dbf5775f1ac0e1f9857a01388f769",
+    "public/app/test-builds/test-builds.css": "904935ffc02fa32d64b5da3815328fc2a2cc42fbc5902ed799dd566526cfcc84",
+    "public/app/test-builds/test-builds.mjs": "4ede2803243103fd21e497f7b5baad5c19ee235f6f3e9e0b24a3bb085e2b539a",
+    "public/app/version.mjs": "47b1b6b224c1706f93d990b45033ff073677caf1cdf22c3b6edd811c6bdd7720",
+    "scripts/qa-manual-test-builds.py": "b4e67ffe0e1ab8189f90c087781dda3ef6b71359c84488d9657a7f36d06079cc",
+    "tests/test-build-protec-6100.test.mjs": "e9a5f688f8c5d0cd50d51b05ac08237f6f4e863128aec6909a056ad8e0e3ce96"
+  }
+}
