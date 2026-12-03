@@ -1,4 +1,4 @@
-import {trainers} from './registry.mjs?findr_release=0.43.89';
+import {trainers} from './registry.mjs?findr_release=0.43.90';
 
 const content = document.querySelector('#content');
 const labRelease = new URL(import.meta.url).searchParams.get('findr_release') || 'unversioned';
@@ -810,9 +810,9 @@ function protec6100Fascia(){
           <div class="p61-side">${k('inert-reset','', 'Reset Panel','p61-reset',true)}<b>Reset Panel</b>
             ${k('inert-silence','', 'Silence Alarms','',true)}<b>Silence Alarms</b></div>
           <div class="p61-ring" role="group" aria-label="Directional keys and Enter">
-            ${k('inert-up','1','Up, recognition only','p61-up',true)}
+            ${k('up','1','Up','p61-up')}
             ${k('left','2','Left','p61-left')}${k('enter','↵','Enter','p61-enter')}${k('right','3','Right','p61-right')}
-            ${k('inert-down','4','Down, recognition only','p61-down',true)}
+            ${k('down','4','Down','p61-down')}
           </div>
           <div class="p61-side">${k('inert-sound','', 'Sound Alarms','p61-sound',true)}<b>Sound Alarms</b>
             ${k('inert-mute','', 'Mute Buzzer','',true)}<b>Mute Buzzer</b></div>
@@ -1273,7 +1273,9 @@ function renderTrainer(t) {
         <li><a href="https://www.tynetec.co.uk/wp-content/uploads/2021/03/XT2-Managers-Panel-V3-Update.mp4" target="_blank" rel="noopener noreferrer">Legrand V3 showcase</a> verifies visual details; FM0817-6 defines the training subset.</li>
       </ul></details>` : ''}
       ${p61 ? `<details class="mx-map" open><summary>Protec 6100 menu map and evidence</summary><ul class="mx-tree">
-        <li><b>Open read-only user menu.</b> Left/Right highlights the choice, Enter opens faults, disablement status, alarm count or the two logs.</li>
+        <li><b>User → Zone Options:</b> choose one fictional zone, highlight Testing and change it on or off. Disabled stays read-only.</li>
+        <li><b>Engineer → Program Address Data:</b> use Snum to allocate or deallocate the one logged demo spare. Confirm the demo save. Other addresses and loop scanning are recognition only.</li>
+        <li><b>View-only options:</b> browse faults, disablement status, alarm count and the two logs.</li>
         <li><b>Fire overview:</b> view the first and latest zone and use Enter to browse the sample addresses.</li>
         <li><a href="https://www.protec.co.uk/wp-content/uploads/2025/05/The-6100-Addressable-Solution.pdf#page=21" target="_blank" rel="noopener noreferrer">UK fascia showcase</a> and <a href="https://www.youtube.com/watch?v=5RPgIRPHxSE" target="_blank" rel="noopener noreferrer">Bosch Polska bench demo</a> confirm appearance. Issue 5 defines the UK user menu; the demo does not simulate codes or system controls.</li>
       </ul></details>` : ''}
@@ -1284,6 +1286,8 @@ function renderTrainer(t) {
         <li><a href="https://prod-edam.honeywell.com/content/dam/honeywell-edam/hbt/en-us/documents/literature-and-specs/datasheets/morley-ias-uk/hba-fire-DX1e-Component-Spares.pdf?download=false" target="_blank" rel="noopener noreferrer">Honeywell compact fascia photo</a>. The manual's larger panel has extra zone banks; this build has twenty.</li>
       </ul></details>` : ''}
       ${p63 ? `<details class="mx-map" open><summary>Protec 6300 Rev 6 menu map and evidence</summary><ul class="mx-tree">
+        <li><b>User → Advanced Options → Walk Test:</b> choose a demo zone using Next/Previous, then select with the centre key. Reopen Walk Test and select OFF to clear it. The FINDR fixture can show or hide this option.</li>
+        <li><b>High Security:</b> same-type exchange is documented separately, but standalone add/remove is unverified for this 6300. No engineer codes or exchange actions are reproduced.</li>
         <li><b>Menu → Advanced Options → Display Event Log.</b> Leave counter reset at No, choose the view, then browse the newest-first list.</li>
         <li><b>Read Analogue Data</b> moves through loop, block of eight addresses, channel and time average. <b>View Text</b> alternates loop and address.</li>
         <li>The centre square is labelled Silence Alarms on this variant. It only selects read-only screens here.</li>
@@ -1730,7 +1734,7 @@ function renderTrainer(t) {
   });
   if(p61)content.querySelector('.p61-case').addEventListener('keydown',event=>{
     if(event.altKey||event.ctrlKey||event.metaKey||(event.key==='Enter'&&event.target.closest('button')))return;
-    const key={ArrowLeft:'left',ArrowRight:'right',Escape:'back',Enter:'enter'}[event.key];
+    const key={ArrowUp:'up',ArrowDown:'down',ArrowLeft:'left',ArrowRight:'right',Escape:'back',Enter:'enter'}[event.key];
     if(key){event.preventDefault();state=t.press(state,key);paint();}
   });
   if(d20)content.querySelector('.d20-case').addEventListener('keydown',event=>{

@@ -17,7 +17,9 @@ Status meanings: **functional** is a tested, offline fictional workflow; **refer
 | NOTIFIER Pearl (two-loop) | Level 1 status and Level 2 menus; Level 3 recognition | Unverified; not implemented | AL2 Start/End Tests → Zones; check TEST tab, clear each zone on MENU | Operating manual 997-670-000-2 §§3.2, 5.2.1–5.2.1.2. No other test or commissioning action. |
 | Morley DXc1 ConneXion | Level 1, 2 and 3 implemented | AL3 Loop → Learn adds/removes one fictional spare | AL2 1 Run Test → 4 Zones; choose NOT IN TEST to clear | 996-202-600-3 Rev03 and 996-203 Rev02; separate DXc controls. |
 | Morley Dimension DX1e-20S | Level 1, 2 and 3 implemented | AL3 3 Loop → 2 Learn adds/removes one fictional spare | AL2 2 Test → 3 Zones, separate Stop All | 996-148-000-5 Rev05 and 996-147-000-4 Rev04; not ConneXion. |
-| Protec 6100, 6300 and 6500 | Pending separately | Pending | Pending | 6500 Tests log filter is not walk test; legacy revision differences. |
+| Protec 6100 | Level 1, User and Engineer | Fictional allocation/deallocation of one prelogged spare | Zone Options → Testing on/off, one zone at a time | N93-571-87 Issue 5 §14.6; N93-572-88 Issue 12 §7.18 only. |
+| Protec 6300 (Rev 6) | Normal display, User and High Security recognition | Standalone add/remove unverified; same-type exchange reference only | Configured User → Advanced Options → Walk Test; OFF clears | 93-518-18 Issue 3 Rev 6 §6.7. Older issue uses a different key label. |
+| Protec 6500 | Pending | Pending | Pending | Tests log filter is not a walk test. |
 | Ziton ZP3, SMS SenTRI ONE, Fike Duonet V3 | Pending separately | Pending | Pending | Exact available level operations and exit path. |
 | Fike original TWINFLEXpro V2.00 | Normal, User, Supervisor; Engineer recognition only | Not applicable: conventional zones | Supervisor Silent Test; 1.START / 2.END for selected zone | 26-1028 pp.17, 19–21; no Audible/System or bulk tests. |
 | Kentec Sigma CP-A KA11080M2 | Level 1 general, Level 2 test and Level 3 recognition | Not applicable: conventional zones | AL2 Mode t → Select → Enter, then reverse | Exact Man-1138 Issue 08 §17.12; output controls not simulated. |

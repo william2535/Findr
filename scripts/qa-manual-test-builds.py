@@ -558,6 +558,24 @@ def smoke(browser, root, models, width, offline):
                     page.keyboard.press(key)
                 expect(display.locator('[aria-current="true"]')).to_have_text("Event 002")
                 expect(player.locator("[data-cursor-label]")).to_contain_text("Address 004")
+                role=page.get_by_label('Practice access mode')
+                role.select_option('al1')
+                expect(p61key('demo-menu')).to_be_hidden()
+                role.select_option('al2')
+                for key in ['right']*4+['enter','down','down','right','demo-protec61-detector']:
+                    p61key(key).click()
+                expect(display.locator('[aria-current="true"]')).to_contain_text('on')
+                expect(front.locator('[data-p61-lamp="General Test"]')).to_have_attribute('data-active','true')
+                expect(front.locator('[data-p61-lamp="Zone 1"]')).to_have_attribute('data-color','yellow')
+                p61key('left').click()
+                expect(front.locator('[data-p61-lamp="General Test"]')).to_have_attribute('data-active','false')
+                role.select_option('al3')
+                for key in ['right']*11+['enter','down','right','enter','enter','enter']+['right']*11+['enter']:
+                    p61key(key).click()
+                expect(display).to_contain_text('Snum A005F0')
+                for key in ['down','left','enter','enter','enter']+['right']*11+['enter']:
+                    p61key(key).click()
+                expect(display).to_contain_text('Snum 000000')
                 if not offline and width in (320,1440):
                     front.screenshot(path=f"/tmp/p61-{width}.png")
             if model["id"] == "morley-dimension-dx":
@@ -628,6 +646,22 @@ def smoke(browser, root, models, width, offline):
                 assert reading.evaluate("el=>el.scrollWidth <= el.clientWidth + 1"), width
                 if not offline and width in (320,1440):
                     front.screenshot(path=f"/tmp/p63-{width}.png")
+                role=page.get_by_label('Practice access mode')
+                role.select_option('normal')
+                p63key('menu').click()
+                expect(display).to_contain_text('Normal display')
+                role.select_option('high')
+                expect(display).to_contain_text('EXCHANGE DEVICES')
+                role.select_option('user')
+                for key in ['previous','previous','select','previous','previous','select','next','select']:
+                    p63key(key).click()
+                expect(display.locator('[aria-current="true"]')).to_have_text('WALK TEST: ZONE 01')
+                expect(front.locator('[data-p63-lamp="Test"]')).to_have_attribute('data-active','true')
+                p63key('demo-protec63-detector').click()
+                for key in ['menu','select','previous','select']:
+                    p63key(key).click()
+                expect(front.locator('[data-p63-lamp="Test"]')).to_have_attribute('data-active','false')
+                expect(display).to_contain_text('Advanced options')
             if model["id"] == "notifier-id2000":
                 def id2key(value):
                     return player.locator(f'[data-key="{value}"]')

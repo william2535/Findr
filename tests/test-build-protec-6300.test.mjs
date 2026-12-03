@@ -62,3 +62,20 @@ test('6300 analogue and text views move the selected field in documented order',
   assert.equal(trainer.view(text).current,'Address 02');
   assert.equal(trainer.view(text).lines[1],'Demo office');
 });
+
+test('6300 exposes Walk Test only in the configured User exercise and clears explicitly on OFF',()=>{
+  const use=(s,...keys)=>keys.reduce(trainer.press,s);
+  const initial=trainer.initialState();
+  const path=['menu','previous','previous','select','previous','previous'];
+  assert.equal(trainer.view(use(initial,...path)).current,'Walk Test?');
+  const unconfigured=use(initial,'demo-protec63-setup',...path);
+  assert.equal(trainer.view(unconfigured).current,'Lamp Test?');
+  assert.equal(trainer.view(use(initial,'practice-role:high','menu')).title,'High security');
+  const on=use(initial,...path,'select','next','select','demo-protec63-detector','menu','select');
+  assert.equal(on.walkZone,1);
+  assert.equal(on.walkTested,true);
+  const off=use(on,'previous','select');
+  assert.equal(off.walkZone,0);
+  assert.equal(off.walkTested,false);
+  assert.equal(trainer.view(off).indicators.find(x=>x.label==='Test').active,false);
+});

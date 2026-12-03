@@ -1,0 +1,21 @@
+{
+  "version": "0.43.90",
+  "previousCommit": "a066cd8d63570c6718f5514ec9919b7dc523ba66",
+  "backupBranch": "backup/web-0.43.89-before-protec-practice",
+  "scope": "Protec 6100 and 6300 fictional access and one-zone walk-test practice; 6100 fictional prelogged spare",
+  "sha256": {
+    "docs/manual-emulator-audit/capability-audit.md": "e5e533154a2ca7d6f0e3cada9e72c7870ff9e4d7df7d7c79898e34e1053b6064",
+    "public/app-release.json": "125c4bfc282bb36d223eaeb7ca14194de68205abb87c2db38c5e7afd235cabfc",
+    "public/app/app.mjs": "768dadd766dfae018f14ab3e38656d27b91bde0a2d948a1ee1db8e5c60c405d6",
+    "public/app/index.html": "d6d4a1cadb7635ae7d6d2505bfee81c09a6c810b255e7ac5516c7648de3d4142",
+    "public/app/test-builds/index.html": "80c61ce0234299acae4935b09834d832333cbc4d951bc7d382d430389242a51b",
+    "public/app/test-builds/protec-6100.mjs": "a45bb75e9c218534872373e20070bb9f02b8d80f06e71d040d257a9a3abb062a",
+    "public/app/test-builds/protec-6300.mjs": "9c74880f7dc2a1ae92125c611b73f1c726ba51e14a6f5ecc4796bc2486b197c5",
+    "public/app/test-builds/registry.mjs": "8d0ff9512485a5d1dec1197c59181c68dc5ff5c6bf2d4048cc95d2f5c1668ef0",
+    "public/app/test-builds/test-builds.mjs": "7c3992a62e194c0d34c4a8494cab647e96586380b8767ecf5ab82f3f5335fb94",
+    "public/app/version.mjs": "d189fc4399bccf0cbd7917aa47fde038d45c6014ee31d5dffdf991b5123b392c",
+    "scripts/qa-manual-test-builds.py": "09fd53affbb701481815be515ab280265f135223aefd13b39684a6080ce8e7f7",
+    "tests/test-build-protec-6100.test.mjs": "1faa162f186257b9644f483afc914921e93b9c8bb80bc62d88e296a71b40d04f",
+    "tests/test-build-protec-6300.test.mjs": "47b3d3970d71d335fc0f3cb9c41d892f86f4dcc7e2871fa1515a5b643ec786d6"
+  }
+}
