@@ -2535,3 +2535,20 @@ button.iq145-tab{cursor:pointer;touch-action:manipulation}
 .far155-keypad{display:grid;grid-template-columns:repeat(4,1fr);gap:2px}
 .far155-lock{position:absolute;right:2.7%;top:53%;width:7px;height:7px;border:1px solid #292e2c;border-radius:50%;background:#aeb5ac}
 .far155-model{display:block;text-align:right;color:#ddd;font:800 clamp(.6rem,1.5vw,.86rem)/1 system-ui;letter-spacing:.1em}
+
+/* Detection Systems split ivory LCD remote, paired with Abacus 72. */
+.aba156-case{width:min(100%,32rem);margin:auto;box-sizing:border-box;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:2px;border:2px solid #edece2;border-right-color:#9e9f90;border-bottom-color:#9b9c8e;border-radius:10px;background:linear-gradient(146deg,#ebeadc,#c3c3b2);box-shadow:0 8px 25px #0009;padding:clamp(.42rem,3vw,1.15rem)}
+.aba156-case .leds[hidden]{display:none}
+.aba156-left{text-align:center;border-right:1px solid #94988e;display:grid;align-content:center;gap:.3rem;min-width:0;padding:.4em}
+.aba156-stripe{height:3px;min-width:0;border-top:1px solid #9da090;border-bottom:1px solid #f2f1e5}
+.aba156-bezel{border:3px inset #d8dac8;background:#454e3f;padding:2px;margin:.08rem 0 .1rem}
+.aba156-bezel .lcd{margin:0;padding:.3em .24em;border:1px solid #839175;border-radius:0;color:#ddebca;background:linear-gradient(#455941,#334832);box-shadow:inset 0 0 4px #263827;text-shadow:none;min-height:2.6em;text-align:left;font:700 clamp(7px,1.44vw,13px)/1.12 monospace;white-space:pre}
+.aba156-bezel .lcd [aria-current=true]{color:#fbffdf}
+.aba156-markers{display:flex;gap:5px;justify-content:center;border-top:1px solid #a1a392;margin-top:.28rem;padding-top:.25rem}
+.aba156-markers span{width:1.35em;border-radius:45%;background:#969b90;color:#383d35;font:800 .73em system-ui}
+.aba156-keys{box-sizing:border-box;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;padding:.3em;background:repeating-linear-gradient(180deg,#d1d0c2 0 15%,#e8e6d8 22%,#c2c2b3 25%);border-radius:8px}
+.aba156-keys :is(button,span){min-width:0;box-sizing:border-box;display:grid;place-content:center;justify-items:center;min-height:2em;padding:.13em;border:1px solid #a2a497;border-radius:45%;color:#383b33;background:linear-gradient(#efede2,#c6c7b8);font:800 clamp(.63rem,2vw,1rem)/1 system-ui}
+.aba156-keys button{touch-action:manipulation;cursor:pointer}
+.aba156-keys button[aria-disabled=true]{opacity:.62;cursor:default}
+.aba156-keys button:focus-visible{outline:2px solid #395832;outline-offset:1px}
+.aba156-keys small{font-size:.62em}

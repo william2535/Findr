@@ -93,6 +93,7 @@ const sequence={
  'paxton10-video-playback':['seek-motion'],
  'cdvi-atrium-a22-events':['events','detailed-view','filter-access','event-104','inspect'],
  'faraday-mpc6000-history':['m4','m4','m4','m2'],
+ 'abacus-72-lcd-log':['3','1'],
  'tynetec-advent-xt2-manager':['event-log','demo-flat-a','refresh'],
  'risco-lightsys-air':['comms-trouble'],
  'c-tec-cast-zfp':['demo-fault','faults','down','fault-detail'],
@@ -349,6 +350,19 @@ def smoke(browser, root, models, width, offline):
                 cfkey("restore").click()
                 expect(display.locator(".cf3-rows li")).to_have_count(1)
                 expect(display.locator(".cf3-detail")).to_contain_text("Fault restored")
+            if model["id"] == "abacus-72-lcd-log":
+                front=player.locator(".aba156-case")
+                expect(display).to_contain_text("04 Nite")
+                front.get_by_role("button",name="YES / PART",exact=True).click()
+                expect(display).to_contain_text("02 Day")
+                front.get_by_role("button",name="NO",exact=True).click()
+                expect(display).to_contain_text("04 Nite")
+                front.get_by_role("button",name="1",exact=True).click()
+                expect(display).to_contain_text("SAMPLE LOBBY")
+                expect(display).to_contain_text("04 Nite",timeout=3700)
+                front.get_by_role("button",name="0 / ESC",exact=True).click()
+                expect(display).to_contain_text("1=View")
+                assert display.evaluate("(el) => el.scrollWidth <= el.clientWidth")
             if model["id"] == "faraday-mpc6000-history":
                 front=player.locator(".far155-cabinet")
                 expect(display.locator('[aria-current="true"]')).to_contain_text("TRB · RESTORED")

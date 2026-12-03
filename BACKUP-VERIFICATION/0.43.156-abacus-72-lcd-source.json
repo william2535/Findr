@@ -1,0 +1,21 @@
+{
+  "version": "0.43.156",
+  "previousCommit": "3985c11694eec64a65a5d9516991d3b9b1f39c85",
+  "backupBranch": "backup/web-0.43.155-before-abacus-72-lcd",
+  "scope": "Add DS Abacus 72 LCD remote with fictional read-only event log. Original trainers unchanged.",
+  "sha256": {
+    "docs/manual-emulator-audit/abacus-72-lcd-evidence.md": "d16234b5baf200f902b38a5e1e2d22d6476535fccc21fdf1852c66d82a4010fe",
+    "public/app-release.json": "25a17a81d7544b6ef45424e6e65524482fb2a4894c8ccbda344f78a17ddb75a0",
+    "public/app/app.mjs": "19d43fb65049d6c3f3b61cd44691b7fc0d7a8c57a4ab4cb955b122bc69835c3b",
+    "public/app/index.html": "baaa85332b9c407bf3525df53f826f002ddce05fa4b960f3d5a7fae6aee4a11f",
+    "public/app/panels/abacus-lcd-training.svg": "d809fbeb2da5b70d7e3530c3f847da010e35f5b131901d8f905477728932ab7d",
+    "public/app/test-builds/abacus-72-lcd-log.mjs": "ddd402c1ad4c01757e505b9cde297730f7492b250ba60f49f8edeacd349c8e15",
+    "public/app/test-builds/index.html": "118b2a8bff687e7203b064ea3b39202d6a3bdd07abbf0b8108c1b78c55ab17d3",
+    "public/app/test-builds/registry.mjs": "f4ab8d575708edbde028c8747ad1d3e0c193d4ba003e3e9cd58b2b4e682cebee",
+    "public/app/test-builds/test-builds.css": "0a7fd54ed0044a721225c18f447a69e16cbc430f2e412f032e54f27b7e954abb",
+    "public/app/test-builds/test-builds.mjs": "0782b1cd5e4cf97c1e31d3f088c1b6c23e56026ac93163b3ec07a8efeb825e2f",
+    "public/app/version.mjs": "f50e9b73debcaf86d3c73b209237cb386165164f36a9501de19b5008076e42ee",
+    "scripts/qa-manual-test-builds.py": "e752d4bf7e9ddb94711cfd6d3367fbf0162f7bdb4cad103a94ec7bef6b7dcd44",
+    "tests/test-build-abacus-72-lcd.test.mjs": "2f124f88b0b0bb04d1dd8c710c4b8c69ca2f9ea6a1e0847eb3944fb7f7585e1d"
+  }
+}
