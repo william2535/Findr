@@ -1,0 +1,21 @@
+{
+  "version": "0.43.139",
+  "previousCommit": "cce0f0aabc89520d8206e0ff15970c9319381336",
+  "backupBranch": "backup/web-0.43.138-before-esser-iq8control-m",
+  "scope": "Add ESSER IQ8Control M read-only current Overview with no live controls. Preserve original trainers and packs.",
+  "sha256": {
+    "docs/manual-emulator-audit/esser-iq8control-m-evidence.md": "14a50c60b99cdbb9e3a83aedb9f08993c95949822ab398dd9bb6d3bd8d7475e1",
+    "public/app-release.json": "2fc23465ba2b21a493544763e3c57b85631aa0d8cbc5227bc02c6430b86ea741",
+    "public/app/app.mjs": "bddb87308b3cfdf61db18366f20ebf20aca6323856bbef3b41b652d68520008a",
+    "public/app/index.html": "f8df8d976ad2f8b302bebc167a7a8ea3491fa774ce73fdbc4cbccf08d529423a",
+    "public/app/panels/esser-iq8control-m-training.svg": "49244d7e5e68dbeb6ecc22cc5f1584e005b35c8c60f6608a9a5a4b80976d2817",
+    "public/app/test-builds/esser-iq8control-m.mjs": "5c892914592e09d6e74186ceeb646578e82ff47123779f5b19827a2e9e26a39d",
+    "public/app/test-builds/index.html": "f031de6ae0b9273133de3493cf48636197f6fbcdce3c636c8485f0b4451abc2a",
+    "public/app/test-builds/registry.mjs": "2a40780c7612544449e4e140d06cec5f5525576dcd3562b1b51c740bdf843515",
+    "public/app/test-builds/test-builds.css": "e3c5459a2fb21f2378a7dc8c1a46dfefbc810c0ee47467226bfbe19d73a4ee3f",
+    "public/app/test-builds/test-builds.mjs": "7257a95f6983e457d2ae81f9e185c3098ee70f39690140787df52815b50e549a",
+    "public/app/version.mjs": "064daa3230e9e1f423c5386f6aadf8e3c0f578cb6f10dc095d9aeb1b108e2dd4",
+    "scripts/qa-manual-test-builds.py": "dd46d42f857544a609702ff1209870daf74c8a000c7d6b78d90d23bb889edc66",
+    "tests/test-build-esser-iq8control-m.test.mjs": "beab7807da7e2f0ebf04b62bbc2acb8438ec66fae8b55cecee8d1db2ff2dcb5f"
+  }
+}

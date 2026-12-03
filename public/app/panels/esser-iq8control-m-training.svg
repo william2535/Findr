@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="360" viewBox="0 0 420 360">
+<title>ESSER IQ8Control M enclosure with C/M operating front</title>
+<defs><linearGradient id="metal" x2="1" y2="1"><stop stop-color="#c7ced1"/><stop offset="1" stop-color="#8d9ba3"/></linearGradient></defs>
+<rect x="100" y="17" width="221" height="326" rx="8" fill="url(#metal)" stroke="#667985" stroke-width="2"/>
+<rect x="114" y="37" width="194" height="159" rx="4" fill="#263747" stroke="#556875" stroke-width="2"/>
+<rect x="126" y="52" width="44" height="127" rx="3" fill="#4d5e6b"/>
+<path d="M128 63h39m-39 8h39m-39 8h39m-39 8h39m-39 8h39m-39 8h39m-39 8h39m-39 8h39m-39 8h39m-39 8h39" stroke="#89979f"/>
+<rect x="178" y="52" width="27" height="18" fill="#9c5854"/><rect x="207" y="52" width="27" height="18" fill="#aa7461"/><rect x="236" y="52" width="27" height="18" fill="#cabab1"/><rect x="265" y="52" width="27" height="18" fill="#b8c9ce"/>
+<rect x="182" y="78" width="106" height="38" rx="3" fill="#b6d4bb"/>
+<text x="235" y="100" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#213a30">Overview</text>
+<path d="M186 124h16m11 0h16m11 0h16m11 0h16M235 136v20m-10-10h20" stroke="#8ab4c8" stroke-width="5" stroke-linecap="round"/>
+<g fill="#9ab5c4"><circle cx="222" cy="165" r="4"/><circle cx="234" cy="165" r="4"/><circle cx="246" cy="165" r="4"/><circle cx="222" cy="177" r="4"/><circle cx="234" cy="177" r="4"/><circle cx="246" cy="177" r="4"/></g>
+<rect x="112" y="205" width="196" height="121" rx="4" fill="#a3afb5" stroke="#87959d"/>
+<path d="M120 230h179m-179 8h179m-179 8h179m-179 8h179m-179 8h179m-179 8h179m-179 8h179m-179 8h179m-179 8h179m-179 8h179" stroke="#8c9ca5"/>
+<text x="210" y="218" text-anchor="middle" font-family="sans-serif" font-size="9" font-weight="700" fill="#334c59">ESSER · IQ8Control M</text>
+</svg>

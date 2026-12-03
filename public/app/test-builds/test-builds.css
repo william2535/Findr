@@ -1965,3 +1965,33 @@ button.cfp-key:focus-visible{outline:2px solid #fff1ab;outline-offset:1px}
 .hkc138-name small{color:#e7f6ff;font-size:7px}
 .hkc138-browse{display:flex;justify-content:center;gap:4px;margin-top:6px}.hkc138-browse[hidden]{display:none}
 .hkc138-browse button{min-height:44px;padding:3px 8px;border:1px solid #496e8a;color:#e6f5ff;background:#233648;border-radius:6px;font:600 11px system-ui}
+
+/* IQ8Control M cabinet and featured read-only display only. */
+.ess139-player .board{display:block}
+.ess139-case{max-width:550px;margin:auto;min-width:0;padding:9px;border:1px solid #78848a;border-radius:6px;background:#adb8bc;box-shadow:inset 0 0 0 2px #c4cbcd,0 6px 21px #0007}
+.ess139-framing{display:grid;grid-template-columns:minmax(18px,.28fr) minmax(0,1.6fr);gap:4px;padding:5px;background:#263440;border:1px solid #576974;border-radius:3px}
+.ess139-matrix{display:grid;gap:2px;align-content:start}.ess139-matrix i{background:#89959c;border-top:1px solid #b9c3c8;min-height:3px}
+.ess139-console{min-width:0}
+.ess139-lamps,.ess139-tabs,.ess139-soft,.ess139-nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px}
+.ess139-lamps span{padding:3px 1px;text-align:center;color:#f2f3f5;background:#43515b;border-radius:2px;font:600 7px/1.2 system-ui;overflow-wrap:anywhere}.ess139-lamps .fire{background:#834244}.ess139-lamps .trouble{background:#9d6b16;color:#fcf3c7}
+.ess139-bezel{background:#151e25;border:1px solid #455867;border-radius:4px;padding:3px;margin:4px 0}
+.ess139-bezel .lcd{min-width:0;min-height:0;overflow:hidden;padding:0;background:#c0d9be;color:#172d24;font:600 clamp(9px,2.45vw,12px)/1.15 system-ui;border:0;border-radius:2px;text-align:left}
+.ess139-lcd header,.ess139-lcd li{display:flex;justify-content:space-between;align-items:center;gap:3px}.ess139-lcd header{padding:4px 3px;color:#142b23}
+.ess139-lcd ul{padding:0 3px;margin:0 0 2px;list-style:none}.ess139-lcd li{padding:3px}
+.ess139-lcd li[aria-current="true"]{background:#355d50;color:#f2fff7;border-radius:2px}
+.ess139-detail{display:grid;gap:4px;padding:4px 3px;min-height:39px}
+.ess139-tabs{padding:3px;align-items:stretch}.ess139-tabs span{display:grid;place-content:center;min-width:0;padding:2px 1px;text-align:center;background:#a4c2ad;border:1px solid #759688;overflow-wrap:anywhere;font-size:clamp(7px,2vw,9px)}.ess139-tabs .active{background:#75a997;border-color:#3c7166;color:#12271f}
+.ess139-soft button,.ess139-soft>span,.ess139-nav button,.ess139-nav>span{display:grid;place-content:center;min-width:0;min-height:36px;padding:0 2px;color:#152733;background:#82b0c9;border:1px solid #13232e;border-radius:2px 2px 12px 12px;font:700 10px system-ui}
+.ess139-soft>span,.ess139-nav>span{background:#63859b;color:#142831}
+.ess139-nav{max-width:173px;margin:4px auto}.ess139-nav button{border-radius:4px}
+.ess139-console button[aria-disabled="true"]{opacity:.56}
+.ess139-console button:focus-visible{outline:2px solid #ffdd8a;outline-offset:-3px}
+.ess139-numbers{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;margin:5px auto;width:min(100%,130px)}
+.ess139-numbers i{display:grid;place-content:center;background:#608498;color:#e0eff7;border-radius:12px;min-height:12px;font:650 7px system-ui}
+.ess139-lower{height:62px;margin-top:5px;border:1px solid #89989f;border-radius:3px;background:repeating-linear-gradient(#adb8bc 0 3px,#a2afb6 3px 4px);padding:6px}
+.ess139-lower span{display:inline-block;padding:2px 5px;background:#435765;border-radius:3px;color:#f1f6f8;font:600 9px system-ui}
+.ess139-lower small{color:#f1f6f8}
+.ess139-nav{grid-template-columns:repeat(3,minmax(0,1fr));max-width:116px}
+.ess139-nav [data-key="up"],.ess139-nav [data-key="down"]{grid-column:2}
+.ess139-nav>span:first-of-type{grid-column:1}.ess139-nav>span:last-of-type{grid-column:3}
+.ess139-lamps span:last-child{font-size:clamp(6px,1.7vw,7px);white-space:nowrap}

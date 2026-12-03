@@ -76,6 +76,7 @@ const sequence={
  'potter-pfc-6006':['enter','one','left'],
  'came-bpt-xts-7ip':['calls'],
  'hkc-securewave-10270-touch':['yes','older'],
+ 'esser-iq8control-m':['down','f1'],
  'tynetec-advent-xt2-manager':['event-log','demo-flat-a','refresh'],
  'risco-lightsys-air':['comms-trouble'],
  'c-tec-cast-zfp':['demo-fault','faults','down','fault-detail'],
@@ -332,6 +333,18 @@ def smoke(browser, root, models, width, offline):
                 cfkey("restore").click()
                 expect(display.locator(".cf3-rows li")).to_have_count(1)
                 expect(display.locator(".cf3-detail")).to_contain_text("Fault restored")
+            if model["id"] == "esser-iq8control-m":
+                front=player.locator(".ess139-case")
+                expect(display).to_contain_text("Sample intake lobby")
+                expect(front.get_by_role("button",name="F4 Info",exact=True)).to_have_attribute("aria-disabled","false")
+                front.get_by_role("button",name="F4 Info",exact=True).click()
+                expect(display).to_contain_text("Fictional supply supervision report")
+                front.get_by_role("button",name="F1 Overview",exact=True).click()
+                expect(display.locator('[aria-current="true"]')).to_contain_text("Trouble")
+                if not offline and width in (320,1440):
+                    front.screenshot(path=f"/tmp/esser139-{width}.png")
+                expect(front.get_by_role("button",name="F4 Alarm counter (reference only)",exact=True)).to_have_attribute("aria-disabled","true")
+                assert front.evaluate("(el) => el.scrollWidth <= el.clientWidth")
             if model["id"] == "hkc-securewave-10270-touch":
                 front=player.locator(".hkc138-case")
                 expect(display).to_contain_text("Demo supply fault")
