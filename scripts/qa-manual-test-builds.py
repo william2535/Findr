@@ -65,6 +65,7 @@ const sequence={
  'fermax-duox-veo-xs-9448':['demo','menu','brightness','plus'],
  'siemens-fc361-za':['menu','right','right','right','down'],
  'nittan-evolution-1':['log','down','down'],
+ 'honeywell-hrde4x4':['search','down','sel','sel','sel'],
  'tynetec-advent-xt2-manager':['event-log','demo-flat-a','refresh'],
  'risco-lightsys-air':['comms-trouble'],
  'c-tec-cast-zfp':['demo-fault','faults','down','fault-detail'],
@@ -310,6 +311,24 @@ def smoke(browser, root, models, width, offline):
                 cfkey("restore").click()
                 expect(display.locator(".cf3-rows li")).to_have_count(1)
                 expect(display.locator(".cf3-detail")).to_contain_text("Fault restored")
+            if model["id"] == "honeywell-hrde4x4":
+                front=player.locator(".hrde127-case")
+                expect(display.locator('[aria-current="true"]')).to_have_text("09:00")
+                expect(display.locator('[data-recorded="true"]')).to_have_count(2)
+                front.locator('[data-key="down"]').click()
+                expect(display).to_contain_text("Channel 1")
+                expect(display.locator('[data-recorded="true"]')).to_have_count(1)
+                assert display.evaluate("(el) => el.scrollWidth <= el.clientWidth")
+                if not offline and width in (320,1440):
+                    front.screenshot(path=f"/tmp/hrde127-{width}.png")
+                front.locator('[data-key="sel"]').click()
+                expect(display).to_contain_text("Sample Playback")
+                expect(display.get_by_role("img",name="Generated test image")).to_be_visible()
+                front.locator('[data-key="esc"]').click()
+                for _ in range(2):
+                    front.locator('[data-key="right"]').click()
+                front.locator('[data-key="sel"]').click()
+                expect(display).to_contain_text("No sample clip")
             if model["id"] == "nittan-evolution-1":
                 front=player.locator(".nittan126-case")
                 expect(display.locator('[aria-current="true"]')).to_contain_text("historical test record")

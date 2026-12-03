@@ -1,0 +1,20 @@
+{
+  "version": "0.43.127",
+  "previousCommit": "033cacf06cc90d59656e21ab7fb3e4573a059473",
+  "backupBranch": "backup/web-0.43.126-before-honeywell-hrde4x4",
+  "scope": "Add Honeywell HRDE4X4 offline synthetic Timeline Search.",
+  "sha256": {
+    "docs/manual-emulator-audit/honeywell-hrde4x4-evidence.md": "03d3f1f649778c5ba33d0453621d226dc7ea36b07b4127e32e125b677da9284b",
+    "public/app-release.json": "e38088930edec7c2ea9f579264db614a24a6eced23ccb12ff8058fe5ef6e0f40",
+    "public/app/app.mjs": "83ac24fae87b23cb6c91ffef5e06f44ab1bf2fef406a986d7a5b9152550ead75",
+    "public/app/index.html": "55e9b971f098a154051b93ac8999c2aa2aa891d795f509638a5702e1df9a8f44",
+    "public/app/test-builds/honeywell-hrde4x4.mjs": "8a7eadb0215df190245734eebc2b8772a19e9c432c48c43184ef50cf7b969ae0",
+    "public/app/test-builds/index.html": "2385cbf9df6248a07f25f52dd0ce4a7bb7ed04b948f5e9a59e19189af5095410",
+    "public/app/test-builds/registry.mjs": "469c0c9face8e0b6bad2ce69912c68fed8ddcd24887f36fff55416ad1b686d2f",
+    "public/app/test-builds/test-builds.css": "78b307e3c3973f3edf69a93d2879767bc5090cf959b4e276ed1abed06d7c45f4",
+    "public/app/test-builds/test-builds.mjs": "1c148ad1ce34a2a0d37974452d9d07e6d010002406650cec9452d9d97bcba015",
+    "public/app/version.mjs": "adf8a83da31329c52cbb58d16009f8e9f0558f03ea2990e462379155f2a6fd12",
+    "scripts/qa-manual-test-builds.py": "283c21e34d28a2bf760a6fc8b3fdfc0b699f5c2cd232ba21005f359161b425d6",
+    "tests/test-build-honeywell-hrde4x4.test.mjs": "7a6bdd107f3a4d5599e1d0738239e58298cdee13730fc2bcf6189d4933c118e1"
+  }
+}
