@@ -62,3 +62,6 @@ Choose **Show demo mains fault → Restore demo mains → Open read-only log exe
 
 ### Texecom Veritas R8 Plus LED
 Choose **Open read-only Basic Log menu → 4 → 1**. Zone 6 has the ring for the first recorded zone; zones 2 and 8 are steady. **RESET → 4 → 7** displays the oldest fictional example. RESET twice returns to overview. The training message is separate from the physical LED remote, which has no LCD.
+
+### Pyronix / Castle EURO mini (legacy green LCD)
+Start **Open authorised log exercise → YES → YES**. **B/D** browse the fictional history, **C** shows area and user context, and **NO** twice leaves the exercise. Use **Show information waiting** and **Show sample mains fault** to compare the flashing-marker Alert lamp with the steady Fault lamp.

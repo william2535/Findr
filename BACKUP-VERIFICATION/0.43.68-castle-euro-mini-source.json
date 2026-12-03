@@ -1,0 +1,22 @@
+{
+  "version": "0.43.68",
+  "previousCommit": "71bf3248ba8f1fcfc9038455a666dc14139c502c",
+  "backupBranch": "backup/web-0.43.67-before-castle-euro-mini",
+  "scope": "Castle EURO mini green LCD remote, fictional read-only training",
+  "evidence": "docs/manual-emulator-audit/castle-euro-mini-evidence.md",
+  "sha256": {
+    "docs/manual-emulator-audit/castle-euro-mini-evidence.md": "b984d23e9b470745d4788a21ab3ebde3cfda3c88e96d38cfe7c8121a50cf3c34",
+    "docs/manual-emulator-audit/tester-guide.md": "817e36e48f55038b44dd2cc5358512315171697c7cba82c7452206b357f5fb0c",
+    "public/app-release.json": "ec15330ad5bd02c12d9c175f707a89d8dfda71b6a4446b82af606f265ecd025e",
+    "public/app/app.mjs": "ea724101388e898a4b47c13396d4a9b5447ec9a0f7a942863f24603f10d9ef53",
+    "public/app/index.html": "bdb8800d908c721e283e5272e32d1666fe895a7cc2bd373984999e2bfca0c243",
+    "public/app/test-builds/index.html": "90bd0dd9ea6ff22f95e2d2d49ffd400c307a80d96afd1eab2528cc26b441d5ab",
+    "public/app/test-builds/pyronix-euro-mini.mjs": "31f588d6d801bee1739acbe7e65566f0d10a670f0a8779614616a40a08adcfab",
+    "public/app/test-builds/registry.mjs": "b99586b3a4983fa01e451fd3a4ecf3687349f60a80e6ee8496066c615d278855",
+    "public/app/test-builds/test-builds.css": "018ec8ce28dd5a4335b156482df18ba1865644574adba97ede1d01d48dab5a0a",
+    "public/app/test-builds/test-builds.mjs": "24f0ff4882d8200ac492b579c5c63aadd182b0d836b9e5a64e18de4b6707595b",
+    "public/app/version.mjs": "e51e17ac1ff65faebc2e376248315a5ad9df53cb83baf785e6313989bb9d6967",
+    "scripts/qa-manual-test-builds.py": "4293e9568212dc4c4f65cc8af52aac307c0a458f5646ce33dbbdddb59f6d5938",
+    "tests/test-build-pyronix-euro-mini.test.mjs": "7f8ff11214db5222e1b6a87643c177d1524da66e59ef6ff94c7cfdc1239c6e9f"
+  }
+}

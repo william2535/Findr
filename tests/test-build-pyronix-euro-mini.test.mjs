@@ -33,3 +33,19 @@ test('EURO mini log uses its documented YES, B, C, D and NO roles in a fictional
   assert.equal(trainer.press(events,'1'),events);
   assert.ok(trainer.workflows.some(item=>item.pdfPage===31));
 });
+
+test('Castle cover gates keys and alert versus fault distinguishes visible lamp styles',()=>{
+  const {initialState,press,view}=trainer, idle=initialState();
+  const alert=view(press(idle,'alert')).indicators.find(lamp=>lamp.active);
+  const fault=view(press(idle,'fault')).indicators.find(lamp=>lamp.active);
+  const alarm=view(press(idle,'alarm-info')).indicators.find(lamp=>lamp.active);
+  assert.deepEqual([alert.color,alert.pattern],['amber','flashing']);
+  assert.deepEqual([fault.color,fault.pattern],['amber',undefined]);
+  assert.deepEqual([alarm.color,alarm.pattern],['red','flashing']);
+  const review=press(idle,'start-log');
+  const closed=press(review,'cover');
+  assert.equal(closed.coverOpen,false);
+  assert.equal(press(closed,'yes'),closed);
+  assert.deepEqual(press(closed,'cover'),review);
+  assert.equal(press(review,'inert-1'),review);
+});

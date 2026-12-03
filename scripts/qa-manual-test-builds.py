@@ -50,7 +50,7 @@ console.log(JSON.stringify(trainers.map(t=>{
  if (!differs(state)) throw Error('Exercise does not change the visible trainer: '+t.id);
  const end=t.view(state);
  const lamps=(end.indicators || []).filter(i=>i.color || i.pattern === 'flashing');
- return {id:t.id,title:t.title,category:t.category,keys,initial:t.fascia==="id2000"?start.lines[0]:start.title,result:t.fascia==="id2000"?end.lines[0]:end.title,lamps};
+ return {id:t.id,title:t.title,category:t.category,keys,initial:t.fascia==="id2000"?start.lines[0]:start.title,result:t.fascia==="id2000"?end.lines[0]:t.fascia==="castle-euro-mini-lcd"?end.display[0]:end.title,lamps};
 })));
 """
 
@@ -116,6 +116,31 @@ def smoke(browser, root, models, width, offline):
                     expect(marker).to_have_attribute("data-color", lamp["color"])
                 if flashing:
                     expect(marker).to_have_attribute("data-flashing", "true")
+            if model["id"] == "pyronix-euro-mini":
+                def ek(value):
+                    return player.locator(f'[data-key="{value}"]')
+                front=player.locator(".emin-shell")
+                expect(front.locator(".emin-keys button")).to_have_count(16)
+                expect(ek("inert-a")).to_have_attribute("aria-disabled","true")
+                ek("c").click()
+                expect(display.locator('[aria-current="true"]')).to_contain_text("Area:")
+                expect(player.locator("[data-cursor-label]")).to_contain_text("User:")
+                if not offline and width in (320,1440):
+                    front.screenshot(path=f"/tmp/emin-{width}.png")
+                ek("cover").click()
+                expect(ek("cover")).to_have_attribute("aria-expanded","false")
+                expect(ek("yes")).to_be_hidden()
+                ek("cover").click()
+                expect(ek("yes")).to_be_visible()
+                front.focus()
+                for key in ["Escape","Escape"]:
+                    page.keyboard.press(key)
+                expect(display).to_contain_text("EURO mini")
+                ek("alert").click()
+                expect(front.locator('[data-emin-lamp="Alert"]')).to_have_attribute("data-flashing","true")
+                ek("fault").click()
+                expect(front.locator('[data-emin-lamp="Fault"]')).to_have_attribute("data-active","true")
+                expect(front.locator('[data-emin-lamp="Fault"]')).to_have_attribute("data-flashing","false")
             if model["id"] == "veritas-r8-plus":
                 def rpkey(value):
                     return player.locator(f'[data-key="{value}"]')
