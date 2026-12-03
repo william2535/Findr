@@ -2052,3 +2052,29 @@ button.cfp-key:focus-visible{outline:2px solid #fff1ab;outline-offset:1px}
 .mir141-brand{margin-top:12px;font-size:12px;letter-spacing:.04em;font-weight:900}.mir141-brand small{font-size:9px;margin-left:4px}
 .mir141-latch{position:absolute;bottom:10px;right:12px;width:9px;height:9px;border:1px solid #2c2323;border-radius:50%;background:#484d4e}
 .mir141-case .leds[hidden]{display:none}
+
+/* Honeywell ADE 8EP417A LCD RKP, with cover open. */
+.ade142-case{box-sizing:border-box;width:min(100%,31rem);margin:auto;border:2px solid #bbb7ab;border-radius:9px 9px 4px 4px;background:linear-gradient(135deg,#fbfaf6,#ddd9ce);padding:clamp(7px,2vw,16px);color:#303736;box-shadow:0 7px 23px #0007,inset 0 0 0 2px #fff8}
+.ade142-head{display:grid;grid-template-columns:minmax(0,2.4fr) minmax(0,1fr);align-items:center;gap:8px;background:#c1c1b5;padding:clamp(5px,1.7vw,12px);border-radius:5px;border:1px solid #9a9c91}
+.ade142-bezel{container-type:inline-size}
+.ade142-player .ade142-bezel .lcd{padding:2px;min-height:0;border-radius:2px;border:2px solid #58624a;background:#a4bf7b;color:#193618;text-shadow:none;box-shadow:inset 0 1px 5px #536e38}
+.ade142-lcd{font:750 clamp(9px,8.9cqi,22px)/1.28 ui-monospace,monospace;white-space:pre;letter-spacing:0}
+.ade142-lcd div{min-height:1.28em;padding-inline:2px}
+.ade142-lcd [aria-current=true]{background:#2e4a23;color:#ecffd3}
+.ade142-lamps{display:flex;justify-content:space-around;gap:1px;font-size:clamp(6px,1.55vw,11px);font-weight:800}
+.ade142-lamps span{text-align:center;min-width:0}
+.ade142-lamps span::before{content:'';display:block;width:6px;height:6px;border-radius:50%;background:#575b54;margin:0 auto 2px}
+.ade142-lamps .power::before,.ade142-case[data-day=true] .ade142-lamps .day::before{background:#277644;box-shadow:0 0 4px #5ac575}
+.ade142-lower{display:grid;grid-template-columns:minmax(0,2.15fr) minmax(0,1fr);align-items:center;padding:7px 0}
+.ade142-keys{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));justify-items:center;gap:4px 2px}
+.ade142-keys button{font-weight:750;color:#293535;background:linear-gradient(#d0d7d4,#9ca9a5);border:1px solid #778481;border-radius:99px;display:grid;place-items:center;box-sizing:border-box;width:100%;padding:0;min-height:31px;touch-action:manipulation;cursor:pointer}
+.ade142-keys button.digit{font-size:clamp(12px,3vw,20px);width:min(100%,39px)}
+.ade142-keys button.command{font-size:clamp(7px,2.1vw,12px)}
+.ade142-keys button[aria-disabled=true]{opacity:.66;cursor:default}
+.ade142-keys button:focus-visible{outline:2px solid #204518;outline-offset:1px}
+.ade142-pa{justify-self:center;text-align:center;font-size:8px;color:#3e4441}
+.ade142-pa div{display:flex;gap:4px;border-top:1px solid #858580;margin-top:2px;padding-top:3px}
+.ade142-pa i{display:block;width:14px;height:9px;border:1px solid #99a29e;background:#aab4b1;border-radius:10px}
+.ade142-hinge{height:6px;background:#a9a79e;border-radius:2px}
+.ade142-cover{height:clamp(16px,6vw,33px);border:1px solid #b9b4a9;border-radius:0 0 6px 6px;background:linear-gradient(#d7d4c9,#f4f2eb);transform-origin:top}
+.ade142-case .leds[hidden]{display:none}

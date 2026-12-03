@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 244" role="img" aria-label="White Accenta 8EP417A remote LCD keypad with its cover open">
+ <defs><linearGradient id="shell" x2="1" y2="1"><stop stop-color="#fffef8"/><stop offset="1" stop-color="#d3d1c7"/></linearGradient><linearGradient id="key" x2="0" y2="1"><stop stop-color="#d3ddd9"/><stop offset="1" stop-color="#98aaa5"/></linearGradient><circle id="r" r="11" fill="url(#key)" stroke="#7a8d85"/><rect id="q" width="26" height="17" rx="8" fill="url(#key)" stroke="#7a8d85"/></defs>
+ <rect x="19" y="10" width="282" height="171" rx="9" fill="url(#shell)" stroke="#b8b7ac" stroke-width="2"/>
+ <path d="M33 24h251v49h-49l-44-7H33Z" fill="#c4c4ba" stroke="#9fa498"/>
+ <rect x="46" y="31" width="133" height="29" rx="2" fill="#94ae62" stroke="#45583c" stroke-width="2"/>
+ <g font-family="monospace" font-size="8" font-weight="bold" fill="#273b24"><text x="53" y="42">ACCENTA GEN4</text><text x="53" y="53">DAY MODE</text></g>
+ <circle cx="218" cy="39" r="3" fill="#307f49"/><circle cx="255" cy="39" r="3" fill="#307f49"/>
+ <g font-family="sans-serif" font-size="6.5" fill="#333b38" text-anchor="middle"><text x="218" y="51">Power</text><text x="255" y="51">Day</text></g>
+ <g>
+  <use href="#r" x="61" y="85"/><use href="#r" x="91" y="85"/><use href="#r" x="121" y="85"/><use href="#q" x="138" y="77"/>
+  <use href="#r" x="61" y="110"/><use href="#r" x="91" y="110"/><use href="#r" x="121" y="110"/><use href="#q" x="138" y="102"/>
+  <use href="#r" x="61" y="135"/><use href="#r" x="91" y="135"/><use href="#r" x="121" y="135"/><use href="#q" x="138" y="127"/>
+  <use href="#q" x="48" y="151"/><use href="#r" x="91" y="159"/><use href="#q" x="109" y="151"/><use href="#q" x="138" y="151"/>
+  <use href="#q" x="219" y="128"/><use href="#q" x="250" y="128"/>
+ </g>
+ <g fill="#25332f" font-family="sans-serif" text-anchor="middle" font-size="9" font-weight="bold">
+  <text x="61" y="88">1</text><text x="91" y="88">2</text><text x="121" y="88">3</text>
+  <text x="61" y="113">4</text><text x="91" y="113">5</text><text x="121" y="113">6</text>
+  <text x="61" y="138">7</text><text x="91" y="138">8</text><text x="121" y="138">9</text><text x="91" y="162">0</text>
+ </g>
+ <g fill="#25332f" font-family="sans-serif" text-anchor="middle" font-size="5.5"><text x="151" y="88">CHIME</text><text x="151" y="113">OMIT</text><text x="151" y="138">PROG</text><text x="121" y="162">RESET</text><text x="151" y="162">SET</text><text x="247" y="124">PA</text></g>
+ <path d="M56 163h10l-5-7Z" fill="#33443d"/>
+ <path d="M22 174h276v39h-56l-52 19H22Z" fill="url(#shell)" stroke="#a9aa9e" stroke-width="2"/>
+ <path d="M23 179h274" stroke="#9fa094" stroke-width="3"/>
+ <text x="245" y="204" font-family="sans-serif" font-size="7" fill="#5d6259">8EP417A</text>
+</svg>
