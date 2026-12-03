@@ -1,0 +1,22 @@
+{
+  "version": "0.43.77",
+  "previousCommit": "0b0ca9cb12ac9f162ad4beeddab3917f88de91dd",
+  "backupBranch": "backup/web-0.43.76-before-paxton-net2-nano",
+  "scope": "FINDR Test Lab: Paxton Net2 Nano 654-772; original emulators unchanged",
+  "evidence": "docs/manual-emulator-audit/paxton-net2-nano-evidence.md",
+  "sha256": {
+    "docs/manual-emulator-audit/paxton-net2-nano-evidence.md": "9b1c53e9b8edcd5255bce63b03b8eaac5df18e602b4e6d21890f50c4e893aedc",
+    "docs/manual-emulator-audit/tester-guide.md": "8b3f40a69f27f43f057e0b004f7bdcba56794d037dcbfb7b0bcc680fa70bb99c",
+    "public/app-release.json": "82c697d894680de84bfc8a32605409b12fd1c2791e8171a53855196c1a03a420",
+    "public/app/app.mjs": "74a3b600752119e66cec3da75e57efc86f8fad3909b4c47321d18f601eb8fa23",
+    "public/app/index.html": "b24d8b44758cde41cf17d739174714ccc0cb9ccaa1e331667882a7664dbd2ef6",
+    "public/app/test-builds/index.html": "9740a185fbdde7485364fa2cdc611cc6e801cba7b0cba1a0658bcd8f0b619247",
+    "public/app/test-builds/paxton-net2-nano.mjs": "44a4f4146538a94cb659a2904922a4bb86bbc572184b4038833c5196c213af24",
+    "public/app/test-builds/registry.mjs": "7d74b0ee554f16c2cc49a94401c668cbc2b642b9112253eb5528e5b1b21f87aa",
+    "public/app/test-builds/test-builds.css": "3e836c761bd5bbedc15bd2664bd6a8d8d01bf06f65cbe854e1ab164b1e3e2ee9",
+    "public/app/test-builds/test-builds.mjs": "f55465dded7b85a2aceb971d51dbe4e598dec794496aa642a10ffa25e07b5709",
+    "public/app/version.mjs": "93a87ae8ff124e5d4761dc67edf30872a59ad126f971831b154e02ff02034d08",
+    "scripts/qa-manual-test-builds.py": "96126bc43c245bf3375bd1e46c3dc64af7a1149d67ca7332c723171127950625",
+    "tests/test-build-paxton-net2-nano.test.mjs": "5b5732b8af81460c032d3c5a72e6ff104728aa1d113977b798da14b7e37e9ca4"
+  }
+}

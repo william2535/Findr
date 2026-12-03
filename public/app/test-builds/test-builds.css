@@ -1152,3 +1152,26 @@ button.cfp-key:focus-visible{outline:2px solid #fff1ab;outline-offset:1px}
 .pax-results :is(th,td){padding:.22rem;border:1px solid #afc0cf;text-align:left}.pax-results th{background:#d7e3ee}.pax-results button{white-space:nowrap}
 .pax-results tr[aria-current=true]{background:#b7d9fb;color:#17314c}.pax-selected{font-weight:800}
 .pax-results :is(th,td){white-space:nowrap}
+
+/* UK 654-772 enclosure and wireless Nano controller (no wiring shown). */
+.pax-nano-shell{text-align:center;margin:0 auto .85rem}
+.pax-nano{position:relative;width:min(100%,275px);aspect-ratio:236/300;container-type:inline-size;box-sizing:border-box;margin:0 auto .45rem;border:4px solid #c7cbcc;border-radius:.25rem;color:#2d301c;background:#e7e9e5;box-shadow:inset 0 0 6px #989d9a,0 8px 16px #0007}
+.nano-internal,.nano-cover{position:absolute;inset:0}
+.nano-internal[hidden],.nano-cover[hidden]{display:none}
+.nano-board{position:absolute;left:13%;top:16%;width:51%;height:44%;border-radius:5px;background:linear-gradient(130deg,#ffe92d,#e5cc24);border:1px solid #937818;box-shadow:0 0 0 2px #558258,0 4px 8px #9996}
+.nano-term{position:absolute;width:12%;display:flex;flex-direction:column;justify-content:space-around;align-items:center;border:1px solid #4a6c37;background:#69a654;border-radius:2px}
+.nano-term-left{left:-8%;top:9%;height:46%}.nano-term-right{right:-8%;top:9%;height:81%}
+.nano-term i{width:5px;aspect-ratio:1;border-radius:50%;background:linear-gradient(45deg,#b4cbb8,#546655 45%,#d2dcd6)}
+.nano-id{position:absolute;left:31%;top:16%;background:#fffbed;border:1px solid #96946c;border-radius:2px;padding:5%;font:750 clamp(.42rem,3cqi,.59rem)/1.05 ui-monospace,monospace}
+.nano-board strong{position:absolute;bottom:9%;left:6%;right:6%;font:800 clamp(.38rem,2.9cqi,.64rem)/1 system-ui}
+.nano-lamp{position:absolute;display:grid;justify-items:center;gap:2px;font:800 clamp(.38rem,2.9cqi,.59rem)/1 system-ui}
+.nano-lamp i{width:clamp(7px,4.2cqi,12px);aspect-ratio:1;border-radius:50%;background:#5b5d3f;border:1px solid #474b2f;box-sizing:border-box}
+.nano-power{right:12%;top:5%}.nano-ok{left:34%;bottom:26%}.nano-air{right:17%;bottom:26%}
+.nano-lamp i[data-active=true][data-color=green]{background:#65e276;box-shadow:0 0 5px #168c3c}
+.nano-lamp i[data-active=true][data-color=blue]{background:#53aff7;box-shadow:0 0 7px #1974cc}
+.nano-lamp i[data-flashing=true]{outline:2px dotted #263b2b;outline-offset:1px}
+.nano-psu{position:absolute;right:2%;top:13%;width:24%;height:43%;display:grid;align-content:start;gap:5%;padding:4% 3%;box-sizing:border-box;border:1px solid #aeb3af;border-radius:2px;background:linear-gradient(100deg,#faf8ed,#adb6ba);box-shadow:0 4px 7px #59646a66}
+.nano-psu i{height:4px;background:#51585b;border-radius:2px}
+.nano-bay{position:absolute;inset:66% 9% 6%;border:1px solid #bdc1bd;border-radius:4px;background:linear-gradient(#d5d8d3 0 25%,#4d5455 25% 33%,#eaebe5 33%)}
+.nano-cover{display:flex;gap:.35rem;align-items:flex-start;justify-content:flex-end;padding:6%;background:linear-gradient(138deg,#fff,#e6eae4);color:#364b45;font:740 .8rem/1.15 system-ui}
+.nano-cover b{color:#458942}.nano-toggle{background:#d5e1ee;color:#172e46;border:1px solid #6e8ca9;border-radius:5px;padding:.35rem .55rem}

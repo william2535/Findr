@@ -89,3 +89,6 @@ In **System → Device Log**, set **Main Type: Exception**, **Sub Type: Video lo
 
 ### Paxton Net2 Plus (682-493 yellow board)
 Set **Server connected · 10 Mbit/s**, then **Open sample Net2 Events**. Search **Workshop**, select **10:18**, and check the row highlight. **Clear** restores the newest **10:24** Reception record. Choose **Reception** in the Door filter for two sample rows. The amber Server Link stays visible during the exercise.
+
+### Paxton Net2 Nano (654-772 plastic cabinet)
+Choose **Show: Net2Air activity shown**. The light beside **Net2Air** is blue while the green **OK** heartbeat has a ring. Open **Sample Net2 Events**, select **Workshop** from Door, then select the **10:14** row. Switch to **Show cabinet exterior** and back: the selected sample should remain highlighted.

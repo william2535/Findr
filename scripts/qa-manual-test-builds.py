@@ -39,6 +39,7 @@ const sequence={
  'orisec-wcp40k':['open-log','down','right'],
  'comelit-ipnvr125a':['device-log'],
  'paxton-net2-plus':['server-100'],
+ 'paxton-net2-nano':['wireless'],
  'tynetec-advent-xt2-manager':['event-log','demo-flat-a','refresh'],
  'risco-lightsys-air':['comms-trouble'],
  'c-tec-cast-zfp':['demo-fault','faults','down','fault-detail'],
@@ -172,6 +173,31 @@ def smoke(browser, root, models, width, offline):
                 ek("fault").click()
                 expect(front.locator('[data-emin-lamp="Fault"]')).to_have_attribute("data-active","true")
                 expect(front.locator('[data-emin-lamp="Fault"]')).to_have_attribute("data-flashing","false")
+            if model["id"] == "paxton-net2-nano":
+                front=player.locator(".pax-nano")
+                def nanokey(value):
+                    return player.locator(f'[data-key="{value}"]')
+                expect(front.locator("[data-nano-lamp]")).to_have_count(3)
+                expect(front.locator('[data-nano-lamp="2"]')).to_have_attribute("data-active","true")
+                expect(front.locator('[data-nano-lamp="2"]')).to_have_attribute("data-color","blue")
+                nanokey("events-open").click()
+                display.get_by_label("Door",exact=True).select_option("workshop")
+                expect(display.locator("tbody tr")).to_have_count(3)
+                display.get_by_role("button",name="Select Workshop event at 10:14").click()
+                expect(display.locator(".pax-selected")).to_contain_text("Workshop")
+                expect(display.locator('tr[aria-current="true"]')).to_have_count(1)
+                if not offline and width in (320,1440):
+                    player.screenshot(path=f"/tmp/n2nano-{width}.png")
+                nanokey("cover-view").click()
+                expect(front.locator(".nano-cover")).to_be_visible()
+                expect(front.locator(".nano-internal")).to_be_hidden()
+                expect(display.locator('tr[aria-current="true"]')).to_have_count(1)
+                nanokey("cover-view").click()
+                expect(front.locator(".nano-internal")).to_be_visible()
+                nanokey("events-back").click()
+                expect(front.locator('[data-nano-lamp="2"]')).to_have_attribute("data-active","true")
+                nanokey("no-power").click()
+                expect(front.locator('[data-nano-lamp="0"]')).to_have_attribute("data-active","false")
             if model["id"] == "paxton-net2-plus":
                 front=player.locator(".pax-plus")
                 def paxkey(value):

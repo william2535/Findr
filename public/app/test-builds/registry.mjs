@@ -31,7 +31,7 @@ import {trainer as comelit125} from './comelit-ipnvr125a.mjs?findr_release=0.43.
 import {trainer as lightsysAir} from './risco-lightsys-air.mjs?findr_release=0.43.74';
 import {trainer as adventXt2} from './tynetec-advent-xt2-manager.mjs?findr_release=0.43.64';
 import {trainer as castZfp} from './c-tec-cast-zfp.mjs?findr_release=0.43.54';
-import {trainer as net2Nano} from './paxton-net2-nano.mjs';
+import {trainer as net2Nano} from './paxton-net2-nano.mjs?findr_release=0.43.77';
 import {trainer as zitonZp3} from './ziton-zp3.mjs?findr_release=0.43.47';
 
 import {trainer as castXfp} from './c-tec-cast-xfp.mjs?findr_release=0.43.55';

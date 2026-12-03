@@ -14,7 +14,7 @@ test('the exact Net2 Nano board, pack and Paxton page are attached', async () =>
   assert.equal(trainer.category, 'Access control');
   assert.equal(new URL(trainer.source.url).hostname, 'www.paxton-access.com');
   assert.match(trainer.source.title, /ins-30075/);
-  assert.deepEqual(trainer.workflows.map(workflow => workflow.pdfPage), [2, 2, 2]);
+  assert.deepEqual(trainer.workflows.map(workflow => workflow.pdfPage), [4, 2, 2, 2]);
   await access(new URL(`panels/${trainer.image}`, app));
 });
 
@@ -42,4 +42,21 @@ test('all interactions are fictional snapshots and unknown buttons are inert', (
   for (const key of ['relay', 'unlock', 'pair', 'constructor', '', null]) {
     assert.equal(trainer.press(state, key), state);
   }
+});
+
+
+const run=(state,...keys)=>keys.reduce((s,k)=>trainer.press(Object.freeze(s),k),state);
+test('Nano cabinet view and wireless indicator are independent of desktop Events',()=>{
+  const initial=trainer.initialState();
+  assert.equal(trainer.fascia,'paxton-net2-nano-cabinet');
+  const wireless=run(initial,'wireless');
+  const events=run(wireless,'events-open','event-door=workshop');
+  assert.equal(trainer.view(events).events.rows.length,3);
+  const selected=run(events,'event-row=3','cover-view');
+  assert.equal(selected.coverClosed,true);
+  assert.match(trainer.view(selected).events.current,/10:14.*Workshop/);
+  assert.deepEqual(trainer.view(wireless).indicators,trainer.view(selected).indicators);
+  const leave=run(selected,'events-back','cover-view');
+  assert.deepEqual(leave,wireless);
+  assert.equal(run(events,'unlock','enrol','reset','pair'),events);
 });
