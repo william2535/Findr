@@ -2078,3 +2078,33 @@ button.cfp-key:focus-visible{outline:2px solid #fff1ab;outline-offset:1px}
 .ade142-hinge{height:6px;background:#a9a79e;border-radius:2px}
 .ade142-cover{height:clamp(16px,6vw,33px);border:1px solid #b9b4a9;border-radius:0 0 6px 6px;background:linear-gradient(#d7d4c9,#f4f2eb);transform-origin:top}
 .ade142-case .leds[hidden]{display:none}
+
+/* Gamewell-FCI 7100 main cabinet with two-line LCD, not the remote annunciator. */
+.gw143-case{box-sizing:border-box;position:relative;width:min(100%,40rem);margin:auto;border:2px solid #7a2224;padding:clamp(8px,3vw,20px) clamp(8px,3vw,22px) 38px;border-radius:4px;color:#efeded;background:linear-gradient(135deg,#c03030,#941c24 67%,#a22627);box-shadow:inset 0 0 0 2px #f16e6444,0 6px 22px #0009}
+.gw143-front{width:min(100%,33rem);margin:auto}
+.gw143-bezel{container-type:inline-size}
+.gw143-player .gw143-bezel .lcd{padding:2px;min-height:0;background:#acd861;color:#244510;text-shadow:none;border:3px solid #111b15;border-radius:2px;box-shadow:inset 0 0 7px #497b2b}
+.gw143-lcd{font:750 clamp(7.5px,3.85cqi,18px)/1.35 ui-monospace,monospace;letter-spacing:0;white-space:pre}
+.gw143-lcd div{padding-inline:2px;min-height:1.35em}
+.gw143-lcd .path{background:#264c16;color:#f0ffd7;padding:0 1px}
+.gw143-panel{margin-top:4px;display:grid;grid-template-columns:minmax(0,1.42fr) minmax(0,.65fr) minmax(0,1fr);gap:4px;background:#647773;border:3px solid #151a17;padding:clamp(3px,1.1vw,11px);align-items:center}
+.gw143-lamps,.gw143-fn{display:flex;justify-content:flex-start;gap:2px;align-items:center}
+.gw143-lamps span{font-size:clamp(5px,1.18vw,10px);line-height:1;text-align:center}
+.gw143-lamps span::before{content:'';display:block;width:4px;height:4px;background:#303838;border-radius:50%;margin:0 auto 1px}
+.gw143-lamps span.on::before{background:#a4e560;box-shadow:0 0 5px #8be367;}
+.gw143-fn span,.gw143-nav :is(button,span),.gw143-digits :is(button,span){color:#203630;background:linear-gradient(#e6ebe9,#b5c7c1);border:1px solid #dbe9e5;border-radius:50%;font-weight:850;min-width:0;min-height:19px;display:grid;align-content:center;text-align:center;padding:1px;font-size:clamp(5px,1.3vw,11px);line-height:1}
+.gw143-fn span{flex:1}
+.gw143-fn i{flex:none;width:13px;height:13px;border-radius:50%;background:#141d1b;border:1px solid #47504f}
+.gw143-nav{display:grid;gap:3px}
+.gw143-digits{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px}
+.gw143-digits small{font-size:clamp(4px,1vw,7px);min-height:1em}
+.gw143-digits :is(button,span){font-size:clamp(9px,2vw,15px)}
+.gw143-case button{min-height:28px;cursor:pointer;touch-action:manipulation}
+.gw143-case button[aria-disabled=true]{cursor:default;opacity:.7}
+.gw143-case button:focus-visible{outline:2px solid #ffe56a;outline-offset:1px}
+.gw143-brand{position:absolute;bottom:7px;left:9px;font-size:10px;font-weight:850;letter-spacing:.04em}
+.gw143-brand small{font-size:8px;margin-left:4px}
+.gw143-lock{position:absolute;right:12px;bottom:13px;width:10px;height:10px;background:#36383b;border:1px solid #cca990;border-radius:50%}
+.gw143-case .leds[hidden],.gw143-sample[hidden]{display:none}
+.gw143-sample{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px;padding-top:9px;font-size:12px}
+.gw143-sample button{cursor:pointer;touch-action:manipulation}

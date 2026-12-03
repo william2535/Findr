@@ -1,0 +1,21 @@
+{
+  "version": "0.43.143",
+  "previousCommit": "fd132e2d4d91f261019cf299ccd23d5ed8211c98",
+  "backupBranch": "backup/web-0.43.142-before-gamewell-fci-7100",
+  "scope": "Add Gamewell-FCI 7100 fictional log and Info trainer. Original trainers unchanged.",
+  "sha256": {
+    "docs/manual-emulator-audit/gamewell-fci-7100-log-evidence.md": "327256768c0d05436fa7af32f1d35bedf3d0d6102d1b67752a05b87c588e6b7a",
+    "public/app-release.json": "ce18ca625d20037d30488d161945eb6e693fdeb381bfe965ef00fb45f3903e01",
+    "public/app/app.mjs": "075cad955c7f2fea30044ce45e8067c7e0895eb184f909b0966d6bb1571406e2",
+    "public/app/index.html": "2a7319471c8c01ab382ba4887ed38070d62cb475c52b727d7db4e6b4aa3190c7",
+    "public/app/panels/gamewell-fci-7100-log-training.svg": "c92d41dfcd6ca1a76c95a3567f4d747a4646ac4ac8d9660f0702be1af1b892c3",
+    "public/app/test-builds/gamewell-fci-7100-log.mjs": "2f9f8d150c1f877fa58e09e1bc26c367408c93a442a7230a96912de0ec5ad8ff",
+    "public/app/test-builds/index.html": "9f14a005ac3bd412e21b7417ecab52c7f3dea3a65725959831c186fc61c820ce",
+    "public/app/test-builds/registry.mjs": "738b3abd691b96299efc56c61f9d61dd628b83478abd67b49b53e31698a27881",
+    "public/app/test-builds/test-builds.css": "91547a13b52fc6d4cfa21a5eea1fe537aee819bb88ea364749babe3f80e85b85",
+    "public/app/test-builds/test-builds.mjs": "2e9b18c1a861f73000b3913f470017b9b9486bfc3b44deaafcae724af8b76aa5",
+    "public/app/version.mjs": "e4a6dc57895384ecead42ba8ba2ffb2c6438642a89fcf5f08fd4defcd4ce084d",
+    "scripts/qa-manual-test-builds.py": "913440c8c0161f25b8f5a049297ca06ba38b91c43872c7ed91c793b522b7b7ac",
+    "tests/test-build-gamewell-fci-7100-log.test.mjs": "11a1f4d090ed66c0298a415e94094db9640f62b6a6f012125757d04965c4b6dc"
+  }
+}

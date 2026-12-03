@@ -112,5 +112,7 @@ import {trainer as mir141} from './mircom-fx-2000-ds.mjs?findr_release=0.43.141'
 
 import {trainer as ade142} from './ade-accenta-gen4-lcd.mjs?findr_release=0.43.142';
 
-export const trainers = Object.freeze([ade142,mir141,sk140,es139,hk138,xt137,po136,vp135,be134,aj133,sv132,ax130,vi129,ty128,hw127,ni126,si124,fm123,kf122,es121,fl120,cy119,ds118,bo117,ai116,ap115,zt114,dh113,fc112,ems111,junior110,spc109,hoch108,hik107,axis106,simplex105,careAssist,cf3000,mxpro,id3000,veritas,menvier,euroMini,id2000,i9851,mxpro4,kentec,fike,cfpAlarmSense,ts690,pearl,veritasPlus,esprit,exgo,morleyDxc,protec6100,protec6300,agility4,axisEn,sterling10,duonet,sentriOne,orisecWcp40k,net2Plus,morleyDimension,protec6500,comelit125,lightsysAir,adventXt2,castZfp,castXfp,net2Nano,zitonZp3].sort((a,b) =>
+import {trainer as gw143} from './gamewell-fci-7100-log.mjs?findr_release=0.43.143';
+
+export const trainers = Object.freeze([gw143,ade142,mir141,sk140,es139,hk138,xt137,po136,vp135,be134,aj133,sv132,ax130,vi129,ty128,hw127,ni126,si124,fm123,kf122,es121,fl120,cy119,ds118,bo117,ai116,ap115,zt114,dh113,fc112,ems111,junior110,spc109,hoch108,hik107,axis106,simplex105,careAssist,cf3000,mxpro,id3000,veritas,menvier,euroMini,id2000,i9851,mxpro4,kentec,fike,cfpAlarmSense,ts690,pearl,veritasPlus,esprit,exgo,morleyDxc,protec6100,protec6300,agility4,axisEn,sterling10,duonet,sentriOne,orisecWcp40k,net2Plus,morleyDimension,protec6500,comelit125,lightsysAir,adventXt2,castZfp,castXfp,net2Nano,zitonZp3].sort((a,b) =>
   b.workflows.length-a.workflows.length || a.title.localeCompare(b.title,'en-GB')));

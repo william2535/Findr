@@ -80,6 +80,7 @@ const sequence={
  'silent-knight-6808-legacy':['enter','3'],
  'mircom-fx-2000-ds':['trouble-queue'],
  'ade-accenta-gen4-lcd':['prog','chime','1'],
+ 'gamewell-fci-7100-log':['menu','6','1'],
  'tynetec-advent-xt2-manager':['event-log','demo-flat-a','refresh'],
  'risco-lightsys-air':['comms-trouble'],
  'c-tec-cast-zfp':['demo-fault','faults','down','fault-detail'],
@@ -95,7 +96,7 @@ console.log(JSON.stringify(trainers.map(t=>{
  if (!differs(state)) throw Error('Exercise does not change the visible trainer: '+t.id);
  const end=t.view(state);
  const lamps=(end.indicators || []).filter(i=>i.color || i.pattern === 'flashing');
- return {id:t.id,title:t.title,category:t.category,illustration:t.illustration||null,keys,initial:t.fascia==="id2000"?start.lines[0]:start.title,result:t.fascia==="id2000"?end.lines[0]:t.fascia==="castle-euro-mini-lcd"?end.display[0]:t.fascia==="mircom-fx-2000-ds-trouble"?end.lines[2]:t.fascia==="ade-accenta-gen4-lcd-log"?end.lines[0]:end.title,lamps};
+ return {id:t.id,title:t.title,category:t.category,illustration:t.illustration||null,keys,initial:t.fascia==="id2000"?start.lines[0]:start.title,result:t.fascia==="id2000"?end.lines[0]:t.fascia==="castle-euro-mini-lcd"?end.display[0]:t.fascia==="mircom-fx-2000-ds-trouble"?end.lines[2]:t.fascia==="ade-accenta-gen4-lcd-log"?end.lines[0]:t.fascia==="gamewell-fci-7100-log"?"TROUBLE RESTORED":end.title,lamps};
 })));
 """
 
@@ -336,6 +337,25 @@ def smoke(browser, root, models, width, offline):
                 cfkey("restore").click()
                 expect(display.locator(".cf3-rows li")).to_have_count(1)
                 expect(display.locator(".cf3-detail")).to_contain_text("Fault restored")
+            if model["id"] == "gamewell-fci-7100-log":
+                front=player.locator(".gw143-case")
+                more=player.locator(".gw143-sample")
+                expect(more).to_be_visible()
+                more.get_by_role("button",name="Older",exact=True).click()
+                expect(display).to_contain_text("10:47")
+                more.get_by_role("button",name="Newer",exact=True).click()
+                expect(display).to_contain_text("10:52")
+                menu=front.get_by_role("button",name="Menu / Back",exact=True)
+                menu.click()
+                expect(display.locator('[aria-current="true"]')).to_contain_text("1:Display Log")
+                expect(more).to_be_hidden()
+                menu.click()
+                front.get_by_role("button",name="7 · Info",exact=True).click()
+                expect(display).to_contain_text("DEMO-1")
+                assert front.locator(".gw143-lcd").evaluate("(el) => el.scrollWidth <= el.clientWidth")
+                assert front.get_by_role("button",name="Acknowledge").count() == 0
+                if not offline and width in (320,1440):
+                    front.screenshot(path=f"/tmp/gw143-{width}.png")
             if model["id"] == "ade-accenta-gen4-lcd":
                 front=player.locator(".ade142-case")
                 def akey(id):
