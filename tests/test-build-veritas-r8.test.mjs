@@ -11,8 +11,8 @@ test('the manual and exact catalogue model are attached to the limited trainer',
   assert.equal(trainer.packId, 'texecom-security');
   assert.match(trainer.source.title, /INS036-5/);
   assert.equal(new URL(trainer.source.url).protocol, 'https:');
-  assert.deepEqual(trainer.workflows.map(workflow => workflow.pdfPage), [6, 3, 3, 7]);
-  assert.equal(trainer.controls.filter(control => control.demo).length, 10);
+  assert.deepEqual(trainer.workflows.map(workflow => workflow.pdfPage), [7, 6, 3, 3, 7]);
+  assert.equal(trainer.controls.filter(control => control.demo).length, 19);
   assert.equal(trainer.fascia, 'veritas-r8-led');
   await access(new URL(`../public/app/panels/${trainer.image}`, import.meta.url));
 });
@@ -74,4 +74,19 @@ test('the closed cover blocks keypad input, and history preserves the zone exerc
   const returned=run(closed,'cover','digit-2','reset-view','reset-view');
   assert.deepEqual(activeZones(returned),['Zone 8']);
   assert.equal(run(closed,'inert-prog','inert-omit','inert-full'),closed);
+});
+
+test('Veritas wired LED walk test highlights the fictional zone and requires both Reset steps',()=>{
+  const start=trainer.initialState();
+  const go=(...keys)=>keys.reduce(trainer.press,start);
+  assert.equal(go('practice-role:engineer','walk-ready').phase,'overview');
+  const active=go('walk-ready','prog-test','digit-0','digit-6','walk-zone-4');
+  assert.equal(active.phase,'walk');
+  assert.deepEqual(trainer.view(active).indicators.filter(i=>i.active).map(i=>i.label),['Zone 4']);
+  const menu=trainer.press(active,'reset-view');
+  assert.equal(menu.phase,'testEnd');
+  assert.equal(trainer.view(menu).indicators.filter(i=>i.active).length,8);
+  const done=trainer.press(menu,'reset-view');
+  assert.equal(done.phase,'overview');
+  assert.equal(trainer.view(done).indicators.filter(i=>i.active).length,0);
 });

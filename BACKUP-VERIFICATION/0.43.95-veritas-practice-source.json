@@ -1,0 +1,21 @@
+{
+  "version": "0.43.95",
+  "previousCommit": "eb29edbe4eb83601c865c6cf5395b241608ec466",
+  "backupBranch": "backup/web-0.43.94-before-veritas-practice",
+  "scope": "Exact R8 and R8 Plus offline LED walk tests, physical keypad controls and roles.",
+  "sha256": {
+    "docs/manual-emulator-audit/capability-audit.md": "a8e4f3dc957129239b7db92c9dfe2a4c97eeae2bb4c1f10f3b5c218c36018f3a",
+    "public/app-release.json": "98c66419a0936e1fa6b32b499ad184398940b1d6b917b397a499b8796d7dbbe9",
+    "public/app/app.mjs": "8fd67283356563ddf4f7695f7a96e36da82e6998690c024eb4d7d30ab30738a2",
+    "public/app/index.html": "e393b70673ff2e3607c8ab66691ba19bc927976a006d46ab8e55fdc0d83ef51b",
+    "public/app/test-builds/index.html": "d8fee0b93a6bbb36d5e53a2bf66814e4952f40e96d5ce77848a8d679c04e995f",
+    "public/app/test-builds/registry.mjs": "9b1add48bb36c6c3e07d874fe347bcf0c4f4e0bd6f4ad9d652dc6871ad34a6bd",
+    "public/app/test-builds/test-builds.mjs": "854474137786c04abbd9558351d0b18b6d2c07efb19dcb13bab3fed2b4094ebb",
+    "public/app/test-builds/veritas-r8-plus.mjs": "af619bee67cdbd16c59a8b6102a38570f1a3c4f3c355c5c59197ba5459a6116d",
+    "public/app/test-builds/veritas-r8.mjs": "436eedff409930d2e2447cf7548a04bca6bd76fc3a05eee72e8e68d6b92ecabb",
+    "public/app/version.mjs": "751bb1f81f8eb14fb8bd4799bbf4559813d9d18f95e9e2e0948c118b78c2b554",
+    "scripts/qa-manual-test-builds.py": "464f5736f53d89581b0fefad87d524bf85ce02027a1f12d49f8767987f3e8729",
+    "tests/test-build-veritas-r8-plus.test.mjs": "99e0a980fac372c3b73fe0c23fc941db81262306a6fb040dbf27f11199032368",
+    "tests/test-build-veritas-r8.test.mjs": "fa922d380eb5ce3f81967b9875681f170a239fe4203c1480abc376755d13db72"
+  }
+}

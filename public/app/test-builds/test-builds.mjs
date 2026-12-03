@@ -1,4 +1,4 @@
-import {trainers} from './registry.mjs?findr_release=0.43.94';
+import {trainers} from './registry.mjs?findr_release=0.43.95';
 
 const content = document.querySelector('#content');
 const labRelease = new URL(import.meta.url).searchParams.get('findr_release') || 'unversioned';
@@ -941,7 +941,7 @@ function scantronic9930Screen(screen){
 
 function veritasR8PlusFascia(standard=false){
   const key=(id,label,off=false,name=label)=>`<button type="button" data-key="${id}" aria-label="${name}"${off?' aria-disabled="true" tabindex="-1"':''}>${label}</button>`;
-  const digit=n=>key(n>=1&&n<=7?'digit-'+n:'inert-'+n,String(n),n===0||n>7);
+  const digit=n=>key(n<=7?'digit-'+n:'inert-'+n,String(n),n>7);
   return `<div class="r8p-shell" tabindex="0" aria-label="Interactive Texecom Veritas R8${standard?'':' Plus'} LED remote">
     <div class="r8p-face">
       <div class="r8p-top"><b class="r8p-brand">Veritas</b>
@@ -957,7 +957,7 @@ function veritasR8PlusFascia(standard=false){
           ${digit(7)}${digit(8)}${digit(9)}${digit(0)}
         </div>
         <div class="r8p-actions" role="group" aria-label="LED remote function keys">
-          ${key('inert-full','FULL',true)}${key('inert-part','PART',true)}${key('inert-prog','PROG',true)}${key('reset-view','RESET',false,'Reset, leave the demo view')}
+          ${key('inert-full','FULL',true)}${key('inert-part','PART',true)}${key('prog-test','PROG',false,'Program, open fictional walk-test mode')}${key('reset-view','RESET',false,'Reset, leave the demo view')}
         </div>
       </div>
     </div>
@@ -1311,6 +1311,10 @@ function renderTrainer(t) {
         <li><b>Supervisor demo:</b> 5 → Enter opens View Logs. The four documented filters use fictional records. No operational controls are enabled.</li>
         <li><a href="https://www.youtube.com/watch?v=JyPfNotKBsU" target="_blank" rel="noopener noreferrer">Original pro demonstration (two-zone example)</a> supports the fascia family only. The eight-zone layout and menu flow use the original V2.00 manual.</li>
       </ul></details>` : ''}
+      ${r8p || vr8 ? `<details class="mx-map" open><summary>Fictional LED walk test</summary><ul class="mx-tree">
+        <li>Choose Authorised User and open the practice exercise. Press PROG and 06. Test a fictional zone and match its numbered LED.</li>
+        <li>Press RESET once to leave testing, then again to return to Unset. This wired exercise does not add or remove devices.</li>
+        </ul></details>` : ''}
       ${axis ? `<details class="mx-map" open><summary>Axis EN source and menu map</summary><ul class="mx-tree">
         <li>View Menu 2 → PANEL → LOCAL-HARDWARE or SOFTWARE. Read-only fictional data.</li>
         <li>View Menu 2 → LOG → All Events, Fire Events Only or Alarm Counter. Down shows older records; the number pad finds a fictional record.</li>
@@ -1502,7 +1506,9 @@ function renderTrainer(t) {
         lamp.dataset.active=String(Boolean(item?.active));
         lamp.dataset.flashing=String(Boolean(item?.active&&(item.pattern==='flashing'||item.label.endsWith('(flash)'))));
       }
-      content.querySelector('[data-r8p-status="unset"]').dataset.active=String(state.phase==='overview');
+      const unsetLamp=content.querySelector('[data-r8p-status="unset"]');
+      unsetLamp.dataset.active=String(state.phase==='overview'||state.phase==='testReady');
+      unsetLamp.dataset.flashing=String(state.phase==='testReady');
     }
     if(vr8){
       const cover=content.querySelector('.r8p-cover button');
@@ -1733,7 +1739,7 @@ function renderTrainer(t) {
   });
   if(r8p||vr8)content.querySelector('.r8p-shell').addEventListener('keydown',event=>{
     if(event.altKey||event.ctrlKey||event.metaKey)return;
-    const key=/^[1-7]$/.test(event.key)?'digit-'+event.key:event.key==='Escape'?'reset-view':'';
+    const key=/^[0-7]$/.test(event.key)?'digit-'+event.key:event.key==='Escape'?'reset-view':event.key.toLowerCase()==='p'?'prog-test':'';
     if(key){event.preventDefault();state=t.press(state,key);paint();}
   });
   if(s98)content.querySelector('.s98-shell').addEventListener('keydown',event=>{

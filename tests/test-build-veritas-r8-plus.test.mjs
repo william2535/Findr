@@ -10,7 +10,7 @@ test('the exact R8 Plus catalogue entry and guide are distinct from Veritas R8',
   assert.equal(trainer.image, 'texecom-veritas-r8-plus.webp');
   assert.match(trainer.source.title, /INS046-8/);
   assert.equal(new URL(trainer.source.url).protocol, 'https:');
-  assert.deepEqual(trainer.workflows.map(w => w.pdfPage), [6, 6, 7]);
+  assert.deepEqual(trainer.workflows.map(w => w.pdfPage), [7, 6, 6, 7]);
   assert.ok(trainer.controls.some(control=>control.id==='demo-menu'&&control.demo));
   const app = new URL('../public/app/', import.meta.url);
   const panels = JSON.parse(await readFile(new URL('data/panels.json', app)));
@@ -58,4 +58,19 @@ test('Veritas R8 Plus gate permits only the basic history selection and simulate
   assert.match(trainer.view(event).current,/Event 7 · First zone 7/);
   assert.equal(apply(event,'digit-1'),event);
   assert.deepEqual(apply(event,'reset-view','reset-view'),idle);
+});
+
+test('Veritas wired LED walk test highlights the fictional zone and requires both Reset steps',()=>{
+  const start=trainer.initialState();
+  const go=(...keys)=>keys.reduce(trainer.press,start);
+  assert.equal(go('practice-role:engineer','walk-ready').phase,'overview');
+  const active=go('walk-ready','prog-test','digit-0','digit-6','walk-zone-4');
+  assert.equal(active.phase,'walk');
+  assert.deepEqual(trainer.view(active).indicators.filter(i=>i.active).map(i=>i.label),['Zone 4']);
+  const menu=trainer.press(active,'reset-view');
+  assert.equal(menu.phase,'testEnd');
+  assert.equal(trainer.view(menu).indicators.filter(i=>i.active).length,8);
+  const done=trainer.press(menu,'reset-view');
+  assert.equal(done.phase,'overview');
+  assert.equal(trainer.view(done).indicators.filter(i=>i.active).length,0);
 });

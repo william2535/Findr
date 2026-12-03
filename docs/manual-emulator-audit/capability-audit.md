@@ -29,7 +29,8 @@ Status meanings: **functional** is a tested, offline fictional workflow; **refer
 | Menvier TS690 | Open, Standard, Master and Engineer recognition | Not applicable to the wired circuit-walk exercise; installer mapping not implemented | User Menu 1 → 2; ESC ends, ENT browses circuit review | Issue 02 pp.15–16, 25 and 28; Master-only log; legacy LCD only. |
 | Menvier TS510 | Unset, User 1, User 2 and Engineer recognition | Not applicable to the integrated wired zone-walk exercise | User 1 → 2; zone LEDs, 0/End returns to Unset | 496525 Issue A p.9; separate display-free unit, not TS500 or remote. |
 | Scantronic 9851/9930 | Pending | Pending | Pending | Model and remote keypad must match. |
-| Texecom Veritas R8 and R8 Plus | Pending separately | No wireless/device pairing in these exercises | Pending | Distinct variants and menu levels despite similar LED remote. |
+| Texecom Veritas R8 | Unset, Authorised User, Engineer recognition | Not applicable to wired exercise | PROG → 06, RESET twice ends | Exact standard R8 INS036-5 p.7; LED remote and fold cover. |
+| Texecom Veritas R8 Plus | Unset, Authorised User, Engineer recognition | Not applicable to wired exercise | PROG → 06, RESET twice ends | Exact R8 Plus INS046-8 pp.2, 7; Basic Log retained, not LCD. |
 | Castle EURO mini and Pyronix Sterling 10 LCD | Pending separately | Pending | Pending | Green LCD / older LCD only; no ICON or blue-keypad assumptions. |
 | RISCO Agility 4 and LightSYS Air | Pending separately | Pending | Pending | Different enclosures, Panda variants and device setup. |
 | Tynetec Advent XT2 Manager | Pending | Pending; different device class | Fire/intruder walk test not applicable | Manager display functions not engineer commissioning. |

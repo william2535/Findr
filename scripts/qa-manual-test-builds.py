@@ -21,6 +21,7 @@ const sequence={
  'pyronix-euro-mini':['start-log','yes','yes','b'],
  'pyronix-sterling-10':['open-log','up'],
  'veritas-r8':['zone-8','demo-log','digit-1'],
+ 'veritas-r8-plus':['demo-menu'],
  'notifier-pearl':['open-view','one','select'],
  'menvier-ts690':['open-log','c','b'],
  'menvier-ts510':['demo-history','digit-8'],
@@ -441,6 +442,24 @@ def smoke(browser, root, models, width, offline):
                 vkey("reset-view").click()
                 expect(front.locator('[data-r8p-zone="8"]')).to_have_attribute("data-active","true")
                 expect(front.locator('[data-r8p-status="unset"]')).to_have_attribute("data-active","true")
+                role=page.get_by_label("Practice access mode")
+                role.select_option("engineer")
+                expect(vkey("walk-ready")).to_be_hidden()
+                role.select_option("user")
+                vkey("walk-ready").click()
+                expect(front.locator('[data-r8p-status="unset"]')).to_have_attribute("data-flashing","true")
+                vkey("prog-test").click()
+                front.focus()
+                page.keyboard.press("0")
+                page.keyboard.press("6")
+                vkey("walk-zone-4").click()
+                expect(front.locator('[data-r8p-zone="4"]')).to_have_attribute("data-active","true")
+                expect(front.locator('[data-r8p-zone="3"]')).to_have_attribute("data-active","false")
+                vkey("reset-view").click()
+                expect(front.locator('[data-r8p-zone="3"]')).to_have_attribute("data-active","true")
+                vkey("reset-view").click()
+                expect(front.locator('[data-r8p-zone="4"]')).to_have_attribute("data-active","false")
+                expect(front.locator('[data-r8p-status="unset"]')).to_have_attribute("data-active","true")
             if model["id"] == "veritas-r8-plus":
                 def rpkey(value):
                     return player.locator(f'[data-key="{value}"]')
@@ -465,6 +484,24 @@ def smoke(browser, root, models, width, offline):
                     front.screenshot(path=f"/tmp/r8p-{width}.png")
                 for _ in range(2):
                     rpkey("reset-view").click()
+                expect(front.locator('[data-r8p-status="unset"]')).to_have_attribute("data-active","true")
+                role=page.get_by_label("Practice access mode")
+                role.select_option("engineer")
+                expect(rpkey("walk-ready")).to_be_hidden()
+                role.select_option("user")
+                rpkey("walk-ready").click()
+                expect(front.locator('[data-r8p-status="unset"]')).to_have_attribute("data-flashing","true")
+                rpkey("prog-test").click()
+                front.focus()
+                page.keyboard.press("0")
+                page.keyboard.press("6")
+                rpkey("walk-zone-4").click()
+                expect(front.locator('[data-r8p-zone="4"]')).to_have_attribute("data-active","true")
+                expect(front.locator('[data-r8p-zone="3"]')).to_have_attribute("data-active","false")
+                rpkey("reset-view").click()
+                expect(front.locator('[data-r8p-zone="3"]')).to_have_attribute("data-active","true")
+                rpkey("reset-view").click()
+                expect(front.locator('[data-r8p-zone="4"]')).to_have_attribute("data-active","false")
                 expect(front.locator('[data-r8p-status="unset"]')).to_have_attribute("data-active","true")
             if model["id"] == "scantronic-9851":
                 def s98key(value):
