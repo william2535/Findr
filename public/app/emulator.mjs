@@ -1,5 +1,6 @@
 import {helpBar} from './onsite.mjs';
 import {RELEASE_BASE_URL} from './deployment-config.mjs';
+import {APP_VERSION} from './version.mjs';
 import {
   buildEmulatorModel, createEmulatorState, pressEmulatorKey, openEmulatorNode,
   setEmulatorZone, setEmulatorRoot, restoreEmulatorState, emulatorView,
@@ -19,7 +20,7 @@ const plain = value => Array.isArray(value) ? value.map(plain).join(' · ') : va
 const shortTitle = profile => ({'galaxy-dimension':'Galaxy Dimension','texecom-premier-elite':'Texecom Premier Elite','scantronic-ion':'Scantronic i-on','orisec-cp':'Orisec CP','menvier-mseries':'Menvier M750 / M800','pyronix-enforcer':'Pyronix Enforcer V11','ade-accenta-optima':'Accenta / Optima G4','risco-lightsys2':'Risco LightSYS2','hkc-quantum70':'HKC Quantum 70'}[profile.id] || profile.title);
 const button = (action, label, cls = 'secondary', attrs = '') => `<button type="button" class="${cls}" data-emulator-action="${action}" ${attrs}>${label}</button>`;
 const icons = {
-  arrow:'M5 12h14m-6-6 6 6-6 6', search:'m21 21-5-5M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0',
+  arrow:'M5 12h14m-6-6 6 6-6 6', chevronDown:'m6 9 6 6 6-6', search:'m21 21-5-5M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0',
   keypad:'M5 2h14v20H5zM8 6h8v4H8zM8 14h1m3 0h1m3 0h1M8 18h1m3 0h1m3 0h1',
   check:'m5 12 4 4L19 6', reset:'M3 10a9 9 0 1 1 2 8M3 4v6h6',
   book:'M3 4h7l2 2 2-2h7v16h-7l-2 1-2-1H3zM12 6v15',
@@ -39,6 +40,63 @@ function shortcut(route, title) {
   return `<a class="emulator-shortcut" data-emulator-shortcut href="${esc(url.href)}" ${outside?'target="_blank" rel="noopener"':''} aria-label="${label}" title="${label}">${icon('shortcut')}</a>`;
 }
 const distinct = values => [...new Set(values.filter(Boolean))];
+
+const experimentalLab = './test-builds/index.html';
+let experimentalCatalogue;
+function getExperimentalCatalogue() {
+  if (!experimentalCatalogue) {
+    const registry = new URL('./test-builds/registry.mjs', import.meta.url);
+    registry.searchParams.set('findr_release', APP_VERSION);
+    experimentalCatalogue = import(registry.href).then(({trainers}) => trainers).catch(error => {
+      experimentalCatalogue = undefined;
+      throw error;
+    });
+  }
+  return experimentalCatalogue;
+}
+
+function experimentalDivider() {
+  return `<details class="emulator-experimental" data-experimental-emulators>
+    <summary class="emulator-experimental-divider" aria-controls="emulator-experimental-list">
+      <span class="emulator-experimental-toggle"><span class="emulator-experimental-show">Show experimental emulators</span><span class="emulator-experimental-hide">Hide experimental emulators</span>${icon('chevronDown')}</span>
+    </summary>
+    <section class="emulator-experimental-content" id="emulator-experimental-list" aria-label="Experimental emulators">
+      <p data-experimental-status role="status"></p>
+      <div data-experimental-cards></div>
+    </section>
+  </details>`;
+}
+
+function attachExperimentalDivider(root) {
+  const details = root.querySelector('[data-experimental-emulators]');
+  if (!details) return;
+  const status = details.querySelector('[data-experimental-status]');
+  const cards = details.querySelector('[data-experimental-cards]');
+  let loading = false, loaded = false;
+  const load = async () => {
+    if (!details.open || loading || loaded) return;
+    loading = true;
+    status.textContent = 'Loading experimental emulators…';
+    try {
+      const trainers = await getExperimentalCatalogue();
+      if (!details.isConnected) return;
+      status.textContent = trainers.length + ' experimental emulators · Test builds in progress';
+      cards.innerHTML = `<ul class="emulator-experimental-grid" role="list">${trainers.map(trainer =>
+        `<li><a class="emulator-experimental-card" href="${experimentalLab}#build/${encodeURIComponent(trainer.id)}">
+          <img src="./panels/${encodeURIComponent(trainer.image)}" alt="" loading="lazy" decoding="async" width="58" height="44">
+          <span><span class="emulator-experimental-category">${esc(trainer.category)}</span><strong>${esc(trainer.title)}</strong></span>${icon('arrow')}
+        </a></li>`).join('')}</ul>`;
+      loaded = true;
+    } catch {
+      if (details.isConnected) status.innerHTML = `Could not load the list here. <a href="${experimentalLab}">Open the Test Lab</a>.`;
+    } finally {
+      loading = false;
+    }
+  };
+  details.addEventListener('toggle', load);
+  if (details.open) void load();
+}
+
 
 // The visual face is shared with lessons. Its event namespace is separate:
 // pressing an emulator key cannot also advance a guided-practice session.
@@ -298,11 +356,13 @@ export function createEmulatorController({app, profiles, db, toast}) {
       <div class="emulator-library-toolbar"><span>${firePanels.length + profiles.length} panel &amp; keypad families</span><div class="emulator-layout-switch" role="group" aria-label="Emulator library layout">${['grid','list'].map(value=>button('layout',icon(value)+(value==='grid'?'Grid':'List'),'emulator-layout-choice',`data-emulator-layout-choice="${value}" aria-pressed="${landingLayout===value}"`)).join('')}</div></div>
       <section class="emulator-family-section" aria-labelledby="emulator-fire-heading"><div class="emulator-choice-heading"><h2 id="emulator-fire-heading">Fire panels</h2><span>${firePanels.length} panel emulators · Guided lessons &amp; help</span></div><div class="practice-profiles emulator-fire-profiles">${firePanels.map(firePanelCard).join('')}</div></section>
       <section class="emulator-family-section" aria-labelledby="emulator-intruder-heading"><div class="emulator-choice-heading"><h2 id="emulator-intruder-heading">Intruder keypads</h2><span>${profiles.length} panel families · UK focus</span></div><div class="practice-profiles">${profiles.map(profileCard).join('')}</div></section>
+      ${experimentalDivider()}
       <div class="emulator-guide-row"><section><span>01</span><h3>Choose your panel</h3><p>Check the model and use the practice access shown in its trainer. Each panel has its own menus and controls.</p></section><section><span>02</span><h3>Use the controls</h3><p>Follow SHOW HINTS for the next button or explore without guidance. Read each selection before you confirm or cancel it.</p></section><section><span>03</span><h3>Check the behaviour</h3><p>The current screen shows its source and any unresolved detail. Reference-only entries remain labelled; physical-panel verification is pending.</p></section></div>
       <div class="emulator-other-tools"><div><h2>Want a task to follow?</h2><p>${profiles.reduce((count,profile)=>count+profile.tasks.length,0)} guided intruder exercises are available. Open a fire panel above for its lessons and help.</p></div><div><a class="secondary" href="#practice">Intruder exercises ${icon('arrow')}</a><a class="secondary" href="#menus">Menu reference ${icon('book')}</a></div></div>
       <p class="emulator-footer-note">All readings, events and configuration values are fictional. FINDR does not connect to a panel. The exact model, software and fitted devices can change a real panel’s available menus.</p>
       <a class="secondary" href="./test-builds/index.html">Manual-based test builds →</a>
     </section>`;
+    attachExperimentalDivider(app);
     void loadLayout();
   }
 

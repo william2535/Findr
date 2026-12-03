@@ -118,3 +118,29 @@
 /* Home Screen shortcuts belong to the spacious List view. */
 .emulator-landing[data-emulator-layout="grid"] .emulator-shortcut,
 .emulator-landing[data-emulator-layout="grid"] .emulator-shortcut-hint {display:none}
+
+/* The experimental trainers sit in the original separator, independently of the main picker. */
+.emulator-experimental{margin:24px 0 0}
+.emulator-experimental-divider{display:flex;align-items:center;gap:10px;min-height:44px;list-style:none;cursor:pointer}
+.emulator-experimental-divider::-webkit-details-marker{display:none}
+.emulator-experimental-divider::marker{content:''}
+.emulator-experimental-divider::before,.emulator-experimental-divider::after{content:'';flex:1 1 18px;min-width:13px;border-top:1px solid var(--line)}
+.emulator-experimental-toggle{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:36px;padding:6px 11px;border:1px solid var(--line);border-radius:999px;color:var(--text);font-size:.8125rem;font-weight:600;line-height:1.3;text-align:center}
+.emulator-experimental-divider:hover .emulator-experimental-toggle,.emulator-experimental-divider:focus-visible .emulator-experimental-toggle{border-color:var(--accent)}
+.emulator-experimental-divider:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:5px}
+.emulator-experimental-toggle svg{width:15px;height:15px;flex:none;color:var(--accent)}
+.emulator-experimental[open] .emulator-experimental-toggle svg{transform:rotate(180deg)}
+.emulator-experimental-hide,.emulator-experimental[open] .emulator-experimental-show{display:none}
+.emulator-experimental[open] .emulator-experimental-hide{display:inline}
+.emulator-experimental-content{margin:11px 0 5px}
+.emulator-experimental-content>p{font-size:.8125rem;margin:0 0 13px;color:var(--muted)}
+.emulator-experimental-content>p a{text-decoration:underline;text-underline-offset:3px}
+.emulator-experimental-grid{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.emulator-experimental-card{display:grid;grid-template-columns:58px minmax(0,1fr) 16px;align-items:center;gap:10px;height:100%;min-height:64px;border:1px solid var(--line);border-radius:9px;padding:7px 9px;color:var(--text);background:transparent}
+.emulator-experimental-card:hover,.emulator-experimental-card:focus-visible{border-color:var(--accent)}
+.emulator-experimental-card img{width:100%;height:44px;object-fit:contain}
+.emulator-experimental-card svg{width:15px;height:15px;color:var(--accent)}
+.emulator-experimental-card strong{display:block;font-size:.875rem;line-height:1.3;overflow-wrap:anywhere}
+.emulator-experimental-category{display:block;font-size:.6875rem;color:var(--muted);margin-bottom:2px}
+.emulator-experimental + .emulator-guide-row{border-top:0;padding-top:0;margin-top:22px}
+@media(max-width:650px){.emulator-experimental-grid{grid-template-columns:1fr}.emulator-experimental-divider{gap:7px}.emulator-experimental-toggle{padding-inline:8px}}

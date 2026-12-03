@@ -1,0 +1,17 @@
+{
+  "version": "0.43.97",
+  "previousCommit": "154c1d379dbcdb79f4c3a78eb6bba7e50144ac4a",
+  "backupBranch": "backup/web-0.43.96-before-experimental-divider",
+  "scope": "Centered experimental emulator expander integrated into the existing divider, using the complete Test Lab registry.",
+  "sha256": {
+    "public/app-release.json": "b5c1c48ad43a23253472333ad7ed6a0a0e6a2bca9be99dd485c2339cffcba001",
+    "public/app/app.mjs": "21a949127e320db5877c10ee165a03fc7d11cc09b4a83d5a495d9231b4a8005b",
+    "public/app/emulator.css": "3e23a3b7c21a640d8dd239ba9a1145fb959d001ca1abfc1c9189a849bb4384ed",
+    "public/app/emulator.mjs": "9a040ae8c92875ae497751fdd1eb3cf169ccd91f4c6b775e77f223bebcb7a9fc",
+    "public/app/index.html": "cfee745666eb89010e0503f98966c842c258d1815d175c27245038c591d5f38a",
+    "public/app/test-builds/index.html": "f9b3305e6c2c14afdbe798197a54a3981d16c0913de25edcdff8943afcd7f923",
+    "public/app/test-builds/test-builds.mjs": "329677ee67394d7339bf7396aff59677aba0d13bf084442d0a70811e2124f38f",
+    "public/app/version.mjs": "70624cdeaa8fae31bf9acae5813ac285061bf8c88ec4c8d6ab5806cf8234716c",
+    "scripts/qa-manual-test-builds.py": "46efdbc14a4bc0284751678b6c0ffa742bbf02101089bf8dbcfec073eb32a68d"
+  }
+}

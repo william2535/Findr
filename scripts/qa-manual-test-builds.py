@@ -79,6 +79,40 @@ def smoke(browser, root, models, width, offline):
             page.get_by_role("link", name="Open Galaxy Dimension emulator", exact=True).click()
             expect(page.locator('[data-emulator-profile="galaxy-dimension"]')).to_be_visible()
             page.goto(root + "#emulator", wait_until="domcontentloaded")
+        disclosure=page.locator('[data-experimental-emulators]')
+        toggle=disclosure.locator('summary')
+        expect(toggle).to_have_text('Show experimental emulatorsHide experimental emulators')
+        expect(toggle.locator('.emulator-experimental-show')).to_be_visible()
+        assert not disclosure.evaluate("el => el.open")
+        assert disclosure.evaluate("el => el.previousElementSibling.matches('.emulator-family-section') && el.nextElementSibling.matches('.emulator-guide-row')")
+        assert toggle.evaluate("""el => {
+          const a=el.getBoundingClientRect(), b=el.querySelector('.emulator-experimental-toggle').getBoundingClientRect();
+          return Math.abs((a.left+a.right)/2-(b.left+b.right)/2)<1 &&
+            getComputedStyle(el,'::before').borderTopWidth==='1px' &&
+            getComputedStyle(el,'::after').borderTopWidth==='1px';
+        }""")
+        expect(disclosure.locator('[data-experimental-cards]')).to_be_hidden()
+        if not offline and width == 390:
+            toggle.screenshot(path='/tmp/findr-experimental-divider-390.png')
+        toggle.press('Enter')
+        assert disclosure.evaluate("el => el.open")
+        expect(toggle.locator('.emulator-experimental-hide')).to_be_visible()
+        links=disclosure.locator('.emulator-experimental-card')
+        expect(links).to_have_count(len(models))
+        assert set(links.evaluate_all("items=>items.map(a=>a.hash.slice(7))")) == {m['id'] for m in models}
+        assert disclosure.evaluate("el => el.scrollWidth<=el.clientWidth")
+        expect(page.locator(".emulator-profile-card")).to_have_count(16)
+        if not offline and width == 390:
+            disclosure.locator('.emulator-experimental-card').first.screenshot(path='/tmp/findr-experimental-card-390.png')
+        toggle.click()
+        expect(links.first).to_be_hidden()
+        toggle.click()
+        expect(links.first).to_be_visible()
+        original=links.first
+        expected=original.locator('strong').inner_text()
+        original.click()
+        expect(page.get_by_role('heading', name=expected, exact=True)).to_be_visible()
+        page.goto(root + "#emulator", wait_until="domcontentloaded")
         page.get_by_role("link", name="Manual-based test builds").click()
         expect(page.locator(".grid .card")).to_have_count(len(models))
         search = page.get_by_role("searchbox", name="Find a trainer")

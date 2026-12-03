@@ -1,4 +1,4 @@
-import {trainers} from './registry.mjs?findr_release=0.43.96';
+import {trainers} from './registry.mjs?findr_release=0.43.97';
 
 const content = document.querySelector('#content');
 const labRelease = new URL(import.meta.url).searchParams.get('findr_release') || 'unversioned';
