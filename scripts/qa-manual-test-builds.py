@@ -85,6 +85,7 @@ const sequence={
  'qolsys-iq-panel-2-plus-messages':['open-center','alerts'],
  'entrotec-apex-type23':['2','7','call'],
  'dmp-xr550int-7872-events':['carousel-down','events','select','frst'],
+ 'comelit-ultra-ut9270-directory':['letter-R','letter-O','visitor-0'],
  'tynetec-advent-xt2-manager':['event-log','demo-flat-a','refresh'],
  'risco-lightsys-air':['comms-trouble'],
  'c-tec-cast-zfp':['demo-fault','faults','down','fault-detail'],
@@ -341,6 +342,15 @@ def smoke(browser, root, models, width, offline):
                 cfkey("restore").click()
                 expect(display.locator(".cf3-rows li")).to_have_count(1)
                 expect(display.locator(".cf3-detail")).to_contain_text("Fault restored")
+            if model["id"] == "comelit-ultra-ut9270-directory":
+                front=player.locator(".ultra148-case")
+                expect(display.locator('[aria-current="true"]')).to_contain_text("Calling")
+                expect(display).to_contain_text("Rowan Alder")
+                expect(display).to_contain_text("Sample call only")
+                front.get_by_role("button",name="Cancel sample call",exact=True).click()
+                expect(display.get_by_role("button",name="Call Robin Beck",exact=True)).to_be_visible()
+                assert front.locator(".lcd").evaluate("(el) => el.scrollWidth <= el.clientWidth")
+                assert front.get_by_role("button",name="Open Door",exact=False).count() == 0
             if model["id"] == "dmp-xr550int-7872-events":
                 front=player.locator(".dmp147-case")
                 expect(display.locator('[aria-current="true"]')).to_contain_text("SYSTEM TROUBLE")

@@ -2240,3 +2240,28 @@ button.iq145-tab{cursor:pointer;touch-action:manipulation}
 .dmp147-display [aria-current=true]{color:#c6ebff}
 .dmp147-carousel button[data-key=events]{border-color:#8ed6ff;color:#e2f5ff}
 .dmp147-ui [aria-disabled=true]{opacity:.55;cursor:default}
+
+/* Comelit Ultra UT9270 black glass module, Name Search layout. */
+.ultra148-case{position:relative;width:min(100%,17rem);min-width:0;margin:auto;box-sizing:border-box;padding:11% 5% 0;padding:min(9%,1.3rem) clamp(.46rem,3vw,1.05rem) 0;background:linear-gradient(148deg,#25282c,#101215 48%,#17191b);border:2px solid #454a4c;border-right-color:#696d70;border-bottom-color:#0f1215;border-radius:4px;box-shadow:0 10px 25px #000b,inset 1px 1px #ffffff30}
+.ultra148-case .leds[hidden]{display:none}
+.ultra148-glass{border:1px solid #313c36;background:#101415}
+.ultra148-case .lcd{border:0;border-radius:0;background:#171b1d;color:#fff;min-height:0;padding:0;text-shadow:none;box-shadow:none;font:600 clamp(10px,2.9vw,14px)/1.25 system-ui,sans-serif}
+.ultra148-reader{display:grid;place-items:center;color:#a1a4a6;font-size:1rem;min-height:2.8em}
+.ultra148-search{display:grid;grid-template-rows:auto auto minmax(6.8em,1fr) auto;min-height:17em;gap:.35em;padding:.4em}
+.ultra148-banner{font-size:.78em;padding:.55em;background:#173b2c;color:#a6e9c1;text-align:center}
+.ultra148-query{padding:.45em .55em;border:1px solid #5f8a70;background:#161e19;text-align:left;word-break:break-word}
+.ultra148-query span{color:#adf9c9}
+.ultra148-results{display:grid;align-content:start;gap:.25em;overflow:auto;max-height:10em}
+.ultra148-results p{margin:.5em;color:#bfc8c0}
+.ultra148-results button,.ultra148-keyboard button,.ultra148-calling button{border:1px solid #556560;color:#fff;border-radius:3px;font:inherit;cursor:pointer;touch-action:manipulation}
+.ultra148-results button{display:flex;justify-content:space-between;align-items:center;text-align:left;width:100%;background:#29302e;padding:.25em .5em;min-height:2.4em}
+.ultra148-results i{display:grid;place-items:center;width:1.7em;height:1.7em;border:1px solid #40996c;border-radius:50%}
+.ultra148-results svg,.ultra148-ring svg{width:1em;height:1em}
+.ultra148-keyboard{display:grid;gap:3px}
+.ultra148-keyboard>div{display:flex;justify-content:center;gap:2px}
+.ultra148-keyboard button{flex:0 0 calc(10% - 2px);min-width:0;min-height:2.3em;padding:0;background:#303a36}
+.ultra148-calling{display:grid;justify-items:center;align-content:center;gap:.7em;min-height:17em;color:#acffd3}
+.ultra148-ring{width:8em;aspect-ratio:1;display:grid;place-content:center;justify-items:center;text-align:center;gap:.26em;border:1px solid #59eb9c;border-radius:50%;box-shadow:0 0 0 4px #2b8458,0 0 0 7px #1f5039;padding:.3em}
+.ultra148-ring span{color:#f2fff7;font-size:.78em}
+.ultra148-calling button{width:50%;background:#3e2328;color:#ff9eaa;min-height:2.3em}
+.ultra148-case button:focus-visible{outline:2px solid #9affc3;outline-offset:0;z-index:1}

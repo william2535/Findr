@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 474" role="img" aria-labelledby="t"><title id="t">Comelit Ultra UT9270 training touchscreen in black</title>
+<defs><linearGradient id="case"><stop stop-color="#272a2c"/><stop offset=".52" stop-color="#141618"/><stop offset="1" stop-color="#080a0a"/></linearGradient></defs>
+<rect x="19" y="7" width="264" height="459" rx="9" fill="url(#case)" stroke="#5d6267" stroke-width="3"/>
+<rect x="50" y="57" width="197" height="322" rx="4" fill="#181d1c" stroke="#323c37"/>
+<rect x="59" y="68" width="179" height="32" rx="3" fill="#1b5339"/>
+<rect x="59" y="107" width="179" height="31" rx="3" fill="#26312a"/>
+<text x="71" y="128" fill="#e1f8e9" font-family="system-ui,sans-serif" font-size="14">⌕  Search name</text>
+<g fill="#2d3532"><rect x="59" y="146" width="179" height="48" rx="3"/><rect x="59" y="202" width="179" height="48" rx="3"/></g>
+<g fill="#e5f7ed" font-family="system-ui,sans-serif" font-size="14"><text x="70" y="175">Rowan Alder</text><text x="70" y="231">Robin Beck</text></g>
+<g fill="none" stroke="#73c894"><circle cx="212" cy="170" r="12"/><circle cx="212" cy="227" r="12"/><path d="M208 172h8l-2-3v-3h-4v3zM208 229h8l-2-3v-3h-4v3z"/></g>
+<g fill="#c3e2ce" font-family="monospace" font-size="11"><text x="66" y="292">Q W E R T Y U I O P</text><text x="74" y="320">A S D F G H J K L</text><text x="87" y="348">Z X C V B N M</text></g>
+<path d="M131 420c8-8 18-8 25 0m-21 3c5-5 11-6 17 0m-13 3c3-3 6-3 9 0" fill="none" stroke="#84888d" stroke-width="2" stroke-linecap="round"/>
+</svg>

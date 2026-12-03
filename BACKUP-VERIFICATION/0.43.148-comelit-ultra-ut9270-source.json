@@ -1,0 +1,21 @@
+{
+  "version": "0.43.148",
+  "previousCommit": "6ac66b157ef4fea7a8ef1af0d4062fb8f83432ae",
+  "backupBranch": "backup/web-0.43.147-before-comelit-ultra-ut9270",
+  "scope": "Add Comelit Ultra UT9270 touchscreen with fictional name search and call preview. Original trainers unchanged.",
+  "sha256": {
+    "docs/manual-emulator-audit/comelit-ultra-ut9270-evidence.md": "8a4bdd375ce69db1e3d85d782030d0fba359e4bb04cde7fe6067920768369482",
+    "public/app-release.json": "4961dee660403bbcc8d08661c659ebec3b60661683d7498522e3d4f07db129db",
+    "public/app/app.mjs": "3f55e7c2851d2b7d725bee2589145bacbf52f3b2c0249e7d953acaace5aee68d",
+    "public/app/index.html": "1da570f9990e0ee4c08a6f9354085b8436e9d4fbd8ce0b6fc38e73acc259f0de",
+    "public/app/panels/comelit-ut9270-training.svg": "e52eaf25988bfc2847c07984d1c789c1dbd4fb6314578b3aa1f37c50d80104bc",
+    "public/app/test-builds/comelit-ultra-ut9270-directory.mjs": "1fa280503c5630c8ca3c877d20714c807f12a1c5a7f5050815a0093518d0f913",
+    "public/app/test-builds/index.html": "30636fc0575ba33ec4686d225211e19474b75650222c16013457720a70bf2f77",
+    "public/app/test-builds/registry.mjs": "d15cd2b91334083e69f69ab96ef3a736b9e0dac46236f5c86b72efd42b045e2c",
+    "public/app/test-builds/test-builds.css": "a6c6b731f647cc53209d34afdd6e6df5223e7b59789e756220d507395d834fa9",
+    "public/app/test-builds/test-builds.mjs": "3ea64dbcaac7d6dff49c6e3bb91057f416f4619e3e9977bf5828695fdfe31f52",
+    "public/app/version.mjs": "a5009074920e77a0d78db8dcf447bbcc6d696e87f7cb4027358b9badfc04460a",
+    "scripts/qa-manual-test-builds.py": "41ce22d946e4602c888dda10d431adb6ce5c46f962a243ead8edd7f760ad4f64",
+    "tests/test-build-comelit-ultra-ut9270.test.mjs": "3c376dd1838c705b3cbb15f068223a6783df2e238dda10f30070b2e5aa2189f9"
+  }
+}
