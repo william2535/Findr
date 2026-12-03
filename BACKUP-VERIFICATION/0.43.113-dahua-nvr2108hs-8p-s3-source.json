@@ -1,0 +1,20 @@
+{
+  "version": "0.43.113",
+  "previousCommit": "c20deea1eab5aa091f8fabbde07bc09b2c594521",
+  "backupBranch": "backup/web-0.43.112-before-dahua-nvr2108hs",
+  "scope": "Add read-only Dahua NVR2108HS-8P-S3 fictional recorder log trainer.",
+  "sha256": {
+    "docs/manual-emulator-audit/dahua-nvr2108hs-8p-s3-evidence.md": "32769337a15e676f1b86f7afbffb93d8bc9287a04388d37b038992bd37bcf811",
+    "public/app-release.json": "9b14bcf22f93540868116e9a5938e09cfa43039c805508da26501a15c649f0e6",
+    "public/app/app.mjs": "9a6c7cf34d967e65e7a30a5eff2167e60d7629cbb0619d03fbcd631e9f9c94fd",
+    "public/app/index.html": "53fe9651189c2673c622915f10819ac13733a499eae721286b1f02c26d850f85",
+    "public/app/test-builds/dahua-nvr2108hs-8p-s3.mjs": "5b64f37f0620dfcc40d17999277eaaff59c95891ee8b5aeccb7a19e032d65555",
+    "public/app/test-builds/index.html": "d85a7bcebd9c2345125864d410b02ef18ecba72d5525faf5867bafaa5f9d9990",
+    "public/app/test-builds/registry.mjs": "ea4b2e7f096f9c9d30633364f4b9fbe258db95e3185794fc20a269d1bb8fee7f",
+    "public/app/test-builds/test-builds.css": "809e8a5e8e8d6e9537c53741d4e2e39a2b5356b4dce64d1cd8b2047a2a9f4496",
+    "public/app/test-builds/test-builds.mjs": "b103fedc71673fb67b46a29fc79986239c54f2aed585ba048a1e9eb2f7293e8d",
+    "public/app/version.mjs": "463a0710dda8950ad761dae3e745ec7601fcf0779760c01d04a94e7d9c5c29eb",
+    "scripts/qa-manual-test-builds.py": "87868b3db3aff0ef37f815a4eb29c848ff71e84b1f9036dc58a7c1a90d726ed3",
+    "tests/test-build-dahua-nvr2108hs-8p-s3.test.mjs": "6d758de99cb294afbac6a621f64651870380d08a4b984119ba284d80c01b9228"
+  }
+}

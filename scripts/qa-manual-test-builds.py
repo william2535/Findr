@@ -52,6 +52,7 @@ const sequence={
  'global-fire-junior-v4':['demo-trouble'],
  'ems-smartcell-control-panel':['demo-faults','two','three'],
  'fireclass-fc501':['key-3','key-5','right'],
+ 'dahua-nvr2108hs-8p-s3':['maintenance','log','search'],
  'tynetec-advent-xt2-manager':['event-log','demo-flat-a','refresh'],
  'risco-lightsys-air':['comms-trouble'],
  'c-tec-cast-zfp':['demo-fault','faults','down','fault-detail'],
@@ -270,6 +271,26 @@ def smoke(browser, root, models, width, offline):
                 cfkey("restore").click()
                 expect(display.locator(".cf3-rows li")).to_have_count(1)
                 expect(display.locator(".cf3-detail")).to_contain_text("Fault restored")
+            if model["id"] == "dahua-nvr2108hs-8p-s3":
+                rows=display.get_by_role("group",name="Log results").get_by_role("button")
+                expect(rows).to_have_count(4)
+                display.get_by_label("Type",exact=True).select_option("system")
+                expect(rows).to_have_count(4)
+                display.get_by_role("button",name="Search",exact=True).click()
+                expect(rows).to_have_count(2)
+                rows.first.click()
+                expect(rows.first).to_have_attribute("aria-current","true")
+                display.get_by_role("button",name="Details",exact=True).click()
+                expect(display).to_contain_text("Demo unit status report")
+                display.get_by_role("button",name="Next",exact=True).click()
+                expect(display).to_contain_text("Demo unit startup complete")
+                expect(rows.last).to_have_attribute("aria-current","true")
+                expect(display.get_by_role("button",name="Clear",exact=True)).to_have_count(0)
+                assert display.evaluate("(el) => el.scrollWidth <= el.clientWidth")
+                if not offline and width in (320,1440):
+                    front=player.locator(".dahua113-case")
+                    assert front.evaluate("(el) => {const r=el.getBoundingClientRect(); return r.left >= 0 && r.right <= innerWidth && el.scrollWidth <= el.clientWidth}")
+                    front.screenshot(path=f"/tmp/dahua113-{width}.png")
             if model["id"] == "fireclass-fc501":
                 front=player.locator(".fc112-case")
                 def fc112k(k):
