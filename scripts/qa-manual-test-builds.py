@@ -50,7 +50,7 @@ console.log(JSON.stringify(trainers.map(t=>{
  if (!differs(state)) throw Error('Exercise does not change the visible trainer: '+t.id);
  const end=t.view(state);
  const lamps=(end.indicators || []).filter(i=>i.color || i.pattern === 'flashing');
- return {id:t.id,title:t.title,category:t.category,keys,initial:start.title,result:end.title,lamps};
+ return {id:t.id,title:t.title,category:t.category,keys,initial:t.fascia==="id2000"?start.lines[0]:start.title,result:t.fascia==="id2000"?end.lines[0]:end.title,lamps};
 })));
 """
 
@@ -116,6 +116,31 @@ def smoke(browser, root, models, width, offline):
                     expect(marker).to_have_attribute("data-color", lamp["color"])
                 if flashing:
                     expect(marker).to_have_attribute("data-flashing", "true")
+            if model["id"] == "notifier-id2000":
+                def id2key(value):
+                    return player.locator(f'[data-key="{value}"]')
+                front=player.locator(".id2-case")
+                expect(front.locator(".id2-zone-numbers [data-id2-lamp]")).to_have_count(32)
+                expect(id2key("recognition-2")).to_have_attribute("aria-disabled","true")
+                case=front.bounding_box()
+                assert case["x"]+case["width"]<=width, case
+                id2key("open-menu").click()
+                expect(display.locator('[aria-current="true"]')).to_have_text("2=Log/Display")
+                id2key("digit-2").click()
+                id2key("digit-1").click()
+                id2key("select").click()
+                expect(display.locator('[aria-current="true"]')).to_have_text("20-Nov")
+                id2key("select").click()
+                expect(display.locator('[aria-current="true"]')).to_have_text("12:00")
+                id2key("demo-fault").click()
+                expect(front.locator('[data-id2-lamp="Zone 4 fault / disable / test"]')).to_have_attribute("data-active","true")
+                front.focus()
+                for key in ["2","0","0","0","2","Enter","ArrowUp","Enter","Enter"]:
+                    page.keyboard.press(key)
+                expect(display.locator('[aria-current="true"]')).to_contain_text("31%")
+                expect(player.locator("[data-cursor-label]")).to_contain_text("31%")
+                if not offline and width in (320,1440):
+                    front.screenshot(path=f"/tmp/id2-{width}.png")
             if model["id"] == "fike-twinflexpro":
                 def tfkey(value):
                     return player.locator(f'[data-key="{value}"]')

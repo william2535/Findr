@@ -38,3 +38,6 @@ After each test, try the back link. On mobile check for any clipped controls or 
 If you find a difference, use **Copy test note** and keep the automatically included build number and add your phone/browser, sequence used, expected display, actual display, and the exact manual edition or page. Only use fictional examples; do not include codes, customer names, or system details.
 
 All 86 packs are listed in **Manual pack coverage**. That is the review queue, not a claim that there are 86 playable builds.
+
+### NOTIFIER ID2000 (UK Issue 4)
+From the normal display, press **2 → 1 → ✓**. The date highlights first; press **✓** again and the time highlights instead. Press **×** to cancel the search. For the fictional Zone 2 sensor reading, reset the demo and press **2 → 0 → 0 → 0 → 2 → ✓ → ▲ → ✓ → ✓**. The reading is 31%. The separately loaded sample fault lights the amber Zone 4 row. Number 5 shows the sample alarm count; the greyed physical controls are recognition-only.

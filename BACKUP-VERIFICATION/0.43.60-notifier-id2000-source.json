@@ -1,0 +1,22 @@
+{
+  "version": "0.43.60",
+  "previousCommit": "7bf3834fb49e8736eced99b36fbe3f549626a5b1",
+  "backupBranch": "backup/web-0.43.59-before-id2000",
+  "scope": "UK NOTIFIER ID2000 read-only simulator only, separate from existing emulators",
+  "evidence": "docs/manual-emulator-audit/notifier-id2000-evidence.md",
+  "sha256": {
+    "docs/manual-emulator-audit/notifier-id2000-evidence.md": "5a3a3cfccbc0b422db4c48d480c2c369849ba6734fbecb91e4bae6baf3bbe052",
+    "docs/manual-emulator-audit/tester-guide.md": "950fd81ed3aff077e7224a3911cff85e872a5f2bd36fe478949f69ec7b2ebc87",
+    "public/app-release.json": "e97b56b6ec38fd9cd9960d1f6ad2905fa69836c778555912820b6eea050c7abd",
+    "public/app/app.mjs": "a77420e7f0f670a02c74855f8609bd77b5a93df05980a67d2d60bc0f153294da",
+    "public/app/index.html": "0b06966fa18568cdc6120a94857654a1af8194963de5a7de9223d10dbd034382",
+    "public/app/test-builds/index.html": "df1f574a1dbf5527bafe700db96041a7bf02dd675ba8634206d60ee1c885ecf0",
+    "public/app/test-builds/notifier-id2000.mjs": "13d97458046111302248309602add7c08788cf97c306846ebbb8a9485295e6c0",
+    "public/app/test-builds/registry.mjs": "6e8e15ff9b2f23be017f60361a8d2fcff6039c51db5e3b4560f751ed8d971aa3",
+    "public/app/test-builds/test-builds.css": "389d91fdb1001b0f1ca45f3752685c8ee5c82594dccd3e894b4323ed8bc9849d",
+    "public/app/test-builds/test-builds.mjs": "e51cd6e9bbe1ffee1350b183ce0dbf50653b2644063537de49faeb4e83676177",
+    "public/app/version.mjs": "3c35093a63bf59d9bad4f568c969d010a33c21fbf343324c7beba5f1c272d012",
+    "scripts/qa-manual-test-builds.py": "76b0787cde39b432f3ab56a7f1de5c710c8a0b6941a7a420a62bdb9275f848f0",
+    "tests/test-build-notifier-id2000.test.mjs": "4b1df72f27bc300029ac0642a238fd774767ddf8fdf1d587c836d14d32d107a1"
+  }
+}
