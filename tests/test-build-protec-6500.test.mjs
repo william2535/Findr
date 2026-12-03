@@ -38,3 +38,23 @@ test('6500 history splits fictional fire and non-fire events with no mutations',
   assert.equal(trainer.view(history).title, 'History');
   assert.equal(trainer.press(faults, 'demo-return').screen, 'status');
 });
+
+test('6500 view by type filters from Today or the chosen date and preserves the selected row',()=>{
+  const run=(...keys)=>keys.reduce(trainer.press,trainer.initialState());
+  const types=run('history','types','type-2','today');
+  assert.equal(trainer.view(types).current,'3 Faults');
+  const results=trainer.press(types,'accept');
+  assert.equal(trainer.view(results).lines.length,1);
+  assert.match(trainer.view(results).lines[0],/Auxiliary supply fault/);
+  const returned=trainer.press(results,'exit');
+  assert.equal(trainer.view(returned).selectedRow,2);
+  const earlier=trainer.press(trainer.press(returned,'from:2026-12-03T00:00'),'accept');
+  assert.equal(trainer.view(earlier).lines.length,2);
+});
+
+test('6500 historic count popup is read-only and OK restores its selected history button',()=>{
+  const count=['history','count'].reduce(trainer.press,trainer.initialState());
+  assert.equal(trainer.view(count).modal,true);
+  assert.equal(trainer.press(count,'reset'),count);
+  assert.equal(trainer.view(trainer.press(count,'ok')).current,'Historic Alarm Count');
+});

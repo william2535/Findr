@@ -1,4 +1,4 @@
-import {trainers} from './registry.mjs?findr_release=0.43.56';
+import {trainers} from './registry.mjs?findr_release=0.43.57';
 
 const content = document.querySelector('#content');
 const labRelease = new URL(import.meta.url).searchParams.get('findr_release') || 'unversioned';
@@ -599,9 +599,35 @@ function pearlScreen(screen){
     `<p${screen.selectedRow===i?' aria-current="true" class="pearl-chosen"':''}>${esc(row.replace(/^▶ /,''))}</p>`).join('')}</div>
     <div class="pearl-screen-foot"><span>MENU</span><span>FICTITIOUS PANEL</span></div>`;
 }
+function protec6500Fascia(){
+  const lamps=['Power','Alarms Disabled','Power Fault','Outputs Delayed','Alarm Routing Operated','Alarm Routing Disabled','Alarm Routing Fault',
+    'System Fault','Alarm Fault','Aux Supply Fault','Network Fault','Fire Protection Operated','Fire Protection Disabled','Fire Protection Fault'];
+  return `<div class="pr65-case" aria-label="Interactive Protec Algo-Tec 6500 cabinet">
+    <div class="pr65-face">
+      <div class="pr65-lamps" aria-hidden="true">${lamps.map(x=>`<span data-pr65-lamp="${x}"><i></i>${x}</span>`).join('')}</div>
+      <div class="lcd pr65-lcd" aria-label="Protec 6500 touchscreen"></div>
+    </div><div class="pr65-door"><span>Algo-tec™ 6500</span></div><i class="pr65-lock" aria-hidden="true"></i>
+  </div><ul class="leds" role="list" aria-label="Simulated indicator states"></ul>`;
+}
+function protec6500Screen(screen){
+  const key=(id,label,chosen=false)=>`<button type="button" data-key="${id}"${chosen?' class="pr65-chosen" aria-current="true"':''}>${esc(label)}</button>`;
+  const fault=screen.indicators.some(item=>item.active);
+  const logMenu=screen.menu?`<div class="pr65-menu"${screen.modal?' inert':''}>${screen.menu.map(([id,label])=>key(id,label,id===screen.selected)).join('')}</div>`:'';
+  const main=screen.modal?`${logMenu}<div class="pr65-pop" role="group" aria-label="Historic alarm count"><b>Historic Alarm Count</b><p>${esc(screen.lines[0])}</p>${key('ok','OK')}</div>`
+    :logMenu||(screen.title==='Select log type'?`<div class="pr65-types"><div>${screen.lines.map((label,i)=>key('type-'+i,label,i===screen.selectedRow)).join('')}</div>
+      <div class="pr65-filters">${key('up','↑')}${key('today','Today')}${key('down','↓')}</div>
+      <label>Date <input type="datetime-local" data-pr65-date value="${esc(screen.from||'')}" aria-label="Filter from date and time"></label></div>`
+      :`<div class="pr65-lines">${screen.lines.map(line=>`<p>${esc(line)}</p>`).join('')}</div>`);
+  return `<div class="pr65-status"><span>Status: ${fault?'Fault':'Normal'}</span><span>06/12/26 · Demo</span></div>
+    <div class="pr65-tabs" aria-label="System event indicators"><span>0 Fires</span>${fault?key('fault-summary','1 Fault'): '<span>0 Faults</span>'}
+      <span>0 Disabled</span><span>0 Tests</span><span>0 Other</span></div>
+    <div class="pr65-body"><strong tabindex="-1" role="status" aria-live="polite">${esc(screen.title)}</strong>${main}</div>
+    <div class="pr65-nav"><span>Sound Alarms</span><span>Silence</span><span>Reset</span>${key('exit','Exit')}
+      ${screen.title==='Select log type'?key('accept','Accept'):'<span>Accept</span>'}</div>`;
+}
 function renderTrainer(t) {
   let state = t.initialState(), lampTimeout;
-  const pearl = t.fascia === 'pearl-2loop', xfp = t.fascia === 'cast-xfp', cast = t.fascia === 'cast-zfp', haes = t.fascia === 'haes-esprit-apollo', cfp = t.fascia === 'cfp704', cpa = t.fascia === 'kentec-sigma-cpa', duo = t.fascia === 'fike-duonet', mx4 = t.fascia === 'mxpro4', mx = t.fascia === 'mxpro5', id3 = t.fascia === 'id3000', dx = t.fascia === 'morley-dxc1', zp = t.fascia === 'ziton-zp3', st = t.fascia === 'gent-sentri-one';
+  const pr65 = t.fascia === 'protec-6500', pearl = t.fascia === 'pearl-2loop', xfp = t.fascia === 'cast-xfp', cast = t.fascia === 'cast-zfp', haes = t.fascia === 'haes-esprit-apollo', cfp = t.fascia === 'cfp704', cpa = t.fascia === 'kentec-sigma-cpa', duo = t.fascia === 'fike-duonet', mx4 = t.fascia === 'mxpro4', mx = t.fascia === 'mxpro5', id3 = t.fascia === 'id3000', dx = t.fascia === 'morley-dxc1', zp = t.fascia === 'ziton-zp3', st = t.fascia === 'gent-sentri-one';
   const workflowLink = w => {
     // Digital copies with numbered HTML pages can link directly to the manual page.
     const source = new URL(t.source.url);
@@ -621,17 +647,17 @@ function renderTrainer(t) {
   content.innerHTML = `<div class="nav"><a class="button" href="#builds">← All test builds</a><a class="button" href="${packPath(t.packId)}">Open manual pack</a></div>
     <p class="eyebrow">OFFLINE TRAINING · ${esc(t.category.toUpperCase())}</p><h1>${esc(t.title)}</h1>
     <p class="intro">${esc(t.scope)}</p>
-    <div class="player${mx?' mx-player':id3?' id3-player':dx?' dx-player':zp?' zp3-player':st?' sentri-player':mx4?' mx4-player':duo?' duo-player':cpa?' cpa-player':cfp?' cfp-player':haes?' haes-player':cast?' cast-zfp-player':xfp?' xfp-player':pearl?' pearl-player':''}"><section class="board${mx?' mx-board':''}" aria-label="Practice panel">
-      ${mx ? mxproFascia() : id3 ? id3000Fascia() : dx ? morleyFascia() : zp ? zp3Fascia() : st ? sentriFascia() : mx4 ? mx4Fascia() : duo ? duonetFascia() : cpa ? cpaFascia() : cfp ? cfpFascia() : haes ? haesFascia() : cast ? castZfpFascia() : xfp ? castXfpFascia() : pearl ? pearlFascia() : `${modelPhoto(t).replace('<img','<img class="fascia"')}
+    <div class="player${mx?' mx-player':id3?' id3-player':dx?' dx-player':zp?' zp3-player':st?' sentri-player':mx4?' mx4-player':duo?' duo-player':cpa?' cpa-player':cfp?' cfp-player':haes?' haes-player':cast?' cast-zfp-player':xfp?' xfp-player':pearl?' pearl-player':pr65?' pr65-player':''}"><section class="board${mx?' mx-board':''}" aria-label="Practice panel">
+      ${mx ? mxproFascia() : id3 ? id3000Fascia() : dx ? morleyFascia() : zp ? zp3Fascia() : st ? sentriFascia() : mx4 ? mx4Fascia() : duo ? duonetFascia() : cpa ? cpaFascia() : cfp ? cfpFascia() : haes ? haesFascia() : cast ? castZfpFascia() : xfp ? castXfpFascia() : pearl ? pearlFascia() : pr65 ? protec6500Fascia() : `${modelPhoto(t).replace('<img','<img class="fascia"')}
       <div class="lcd" role="status" aria-live="polite" aria-atomic="true"></div>
       <ul class="leds" role="list" aria-label="Simulated indicators"></ul>
       ${buttons(false)?`<p class="eyebrow">SUPPORTED PANEL KEYS</p><div class="keys">${buttons(false)}</div>`:''}
       ${buttons(true)?`<p class="eyebrow">FINDR SCENARIO CONTROLS</p><div class="demo">${buttons(true)}</div>`:''}`}
-      ${mx || id3 || dx || zp || st || mx4 || duo || cpa || haes || cast || xfp || pearl ? '<p class="mx-cursor-label" data-cursor-label aria-hidden="true"></p>' : ''}
+      ${mx || id3 || dx || zp || st || mx4 || duo || cpa || haes || cast || xfp || pearl || pr65 ? '<p class="mx-cursor-label" data-cursor-label aria-hidden="true"></p>' : ''}
       ${haes ? `<div class="haes-touch" role="group" aria-label="Larger Apollo navigation buttons">
         ${t.controls.filter(k=>!k.demo).map(k=>`<button type="button" data-haes-key="${esc(k.id)}">${esc(k.label)}</button>`).join('')}
       </div>` : ''}
-      ${id3 || dx || zp || st || duo || cpa || cfp || haes || cast || xfp || pearl ? `<p class="eyebrow">FINDR SCENARIO CONTROLS</p><div class="demo">${buttons(true)}</div>` : ''}
+      ${id3 || dx || zp || st || duo || cpa || cfp || haes || cast || xfp || pearl || pr65 ? `<p class="eyebrow">FINDR SCENARIO CONTROLS</p><div class="demo">${buttons(true)}</div>` : ''}
       <p class="note" data-screen-note></p><button type="button" data-reset>Reset demo</button>
     </section><div><section class="scope"><h2>What you can try</h2>
       <p><a href="${esc(t.source.url)}" target="_blank" rel="noopener noreferrer">${esc(t.source.title)}</a></p>
@@ -640,6 +666,13 @@ function renderTrainer(t) {
       ${mx4 ? mx4Map(t) : ''}
       ${duo ? duonetMap() : ''}
       ${cast ? castZfpAudit(t) : ''}
+      ${pr65 ? `<details class="mx-map" open><summary>Protec 6500 evidence and menu map</summary><ul class="mx-tree">
+        <li><b>History:</b> all fires, all non-fires, View By Type and Historic Alarm Count. The visible type choices were corroborated from the 6500-only issue; additional types were not guessed.</li>
+        <li><b>Faults:</b> use the sample Fault count to open auxiliary-supply detail. No acknowledge, printing, configuration or output control is simulated.</li>
+        <li><a href="https://www.protec.co.uk/wp-content/uploads/2025/09/6500-Brochure.pdf#page=10" target="_blank" rel="noopener noreferrer">Protec 6500 cabinet brochure</a>,
+          <a href="https://www.dhpolska.pl/sites/default/files/6500_-_instrukcja_uzytkownika.pdf#page=49" target="_blank" rel="noopener noreferrer">6500-specific menu screenshots</a> and
+          <a href="https://www.youtube.com/watch?v=t-OW190GYVQ" target="_blank" rel="noopener noreferrer">6500 system-test video</a>. The video is visual corroboration only.</li>
+      </ul></details>` : ''}
       ${pearl ? `<details class="mx-map" open><summary>Pearl View Status menu and sources</summary><ul class="mx-tree">
         <li><b>1 Historic Log:</b> newest first highlighted; use arrows and ✓ to review a record.</li>
         <li><b>2 Device Status:</b> loop → sensor/module → sample address. Try 2, 1, 20; or 1, 2, 52 for CLIP. * refreshes fictional readings and × steps out.</li>
@@ -694,17 +727,17 @@ function renderTrainer(t) {
     }).join('');
     const matrix = mx && screen.matrix ? `<div class="mx-menu" style="--mx-columns:${screen.matrix[0].length}">${screen.matrix.flatMap((row,r)=>row.map((label,c)=>
       `<span${r===screen.selected[0]&&c===screen.selected[1]?' class="mx-selected" aria-current="true"':''}>${esc(label || '')}</span>`)).join('')}</div>` : textRows;
-    const focusedCastKey=cast&&lcd.contains(document.activeElement)?document.activeElement.dataset.key:null;
-    lcd.innerHTML = pearl ? pearlScreen(screen) : xfp ? castXfpScreen(screen) : cast ? castZfpScreen(screen) : id3 ? id3000Screen(screen) : zp ? zp3Screen(screen) : st ? sentriScreen(screen) : mx4 ? mx4Display(screen) : duo ? duonetScreen(screen) : haes ? haesScreen(screen) : `<strong>${esc(screen.title)}</strong>${dx?morleyRows(screen):cpa?screen.lines.map((line,i)=>`<p${i===0&&screen.current?' aria-current="true"':''}>${esc(line)}</p>`).join(''):matrix}`;
+    const focusedCastKey=(cast||pr65)&&lcd.contains(document.activeElement)?document.activeElement.dataset.key:null;
+    lcd.innerHTML = pr65 ? protec6500Screen(screen) : pearl ? pearlScreen(screen) : xfp ? castXfpScreen(screen) : cast ? castZfpScreen(screen) : id3 ? id3000Screen(screen) : zp ? zp3Screen(screen) : st ? sentriScreen(screen) : mx4 ? mx4Display(screen) : duo ? duonetScreen(screen) : haes ? haesScreen(screen) : `<strong>${esc(screen.title)}</strong>${dx?morleyRows(screen):cpa?screen.lines.map((line,i)=>`<p${i===0&&screen.current?' aria-current="true"':''}>${esc(line)}</p>`).join(''):matrix}`;
     if(focusedCastKey){
       (Array.from(lcd.querySelectorAll('[data-key]')).find(el=>el.dataset.key===focusedCastKey)||
-        lcd.querySelector('.cast-zfp-title')).focus({preventScroll:true});
+        lcd.querySelector('.cast-zfp-title, .pr65-body > strong')).focus({preventScroll:true});
     }
     if (id3) cursorLabel = screen.fields ? screen.fieldLabel + ' ' + screen.fields[screen.selectedField]
       : screen.rows?.[screen.selectedRow] || '';
     if (dx) cursorLabel=screen.matrix ? screen.matrix[screen.selected[0]][screen.selected[1]]
       : screen.rows?.[screen.selectedRow] || screen.current || '';
-    if (zp || st || mx4 || duo || cpa || haes || cast || xfp || pearl) cursorLabel=screen.current || '';
+    if (zp || st || mx4 || duo || cpa || haes || cast || xfp || pearl || pr65) cursorLabel=screen.current || '';
     if (st) {
       for (const [key,label] of [['menu-select',screen.legend[0]],['quit',screen.legend[1]]]) {
         const btn=content.querySelector(`[data-key="${key}"]`);
@@ -712,9 +745,16 @@ function renderTrainer(t) {
         btn.setAttribute('aria-disabled',String(!label));
       }
     }
-    if (mx || id3 || dx || zp || st || mx4 || duo || cpa || haes || cast || xfp || pearl) content.querySelector('[data-cursor-label]').textContent = cursorLabel
+    if (mx || id3 || dx || zp || st || mx4 || duo || cpa || haes || cast || xfp || pearl || pr65) content.querySelector('[data-cursor-label]').textContent = cursorLabel
       ? 'Highlighted: ' + cursorLabel : 'Screen: ' + screen.title;
     const indicators=screen.indicators || [];
+    if(pr65){
+      for(const lamp of content.querySelectorAll('[data-pr65-lamp]')){
+        const item=indicators.find(x=>x.label===lamp.dataset.pr65Lamp);
+        lamp.dataset.active=String(lamp.dataset.pr65Lamp==='Power'||Boolean(item?.active));
+        lamp.dataset.flashing=String(Boolean(item?.active&&item?.pattern==='flashing'));
+      }
+    }
     if(pearl){
       const bank=new Map(indicators.map(item=>[item.label,item]));
       for(const lamp of content.querySelectorAll('[data-pearl-lamp]')){
@@ -816,6 +856,12 @@ function renderTrainer(t) {
     }
     else if (haes && key?.dataset.haesKey) { state=t.press(state,key.dataset.haesKey);paint(); }
     else if (key?.hasAttribute('data-reset')) { state=t.initialState();paint(); }
+  });
+  if(pr65)lcd.addEventListener('change',event=>{
+    if(event.target.matches('[data-pr65-date]')){
+      const next=t.press(state,'from:'+event.target.value);
+      if(next!==state){state=next;paint();}
+    }
   });
   if (mx || mx4) content.querySelector(mx4?'.mx4-cabinet':'.mx-enclosure').addEventListener('keydown',event=>{
     if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey || (event.key==='Enter' && event.target.closest('button'))) return;

@@ -1,0 +1,22 @@
+{
+  "webVersion": "0.43.57",
+  "target": "GitHub Pages",
+  "previousSourceRevision": "2c9f39478972d93eaefee008874b47013e175868",
+  "preservedBranch": "backup/web-0.43.56-before-protec-6500",
+  "changedSourceSha256": {
+    "docs/manual-emulator-audit/protec-6500-evidence.md": "b3ac558040fabf9ce95c9c95a35716b77fc0beac024e0e5bead0dfb0299fba09",
+    "docs/manual-emulator-audit/tester-guide.md": "d8c6db32cccc0cbf8bef7f7b1e5ac52933bf854d3901b07d35f8f9f186a11c58",
+    "public/app-release.json": "8629c85b537971d9ed61b6e5a35cfa78be8e34234e405e62737248a9d6eadd84",
+    "public/app/app.mjs": "fe5d3d3b4ffbe025fc9240120517d066907e868a848da740d79d35d481206874",
+    "public/app/index.html": "9e26ba22d3ea3ec93370795694e80d7d24c2f0306d183e3bfb5dc67419346f5d",
+    "public/app/test-builds/index.html": "09b51139443736a4f17ec77108b156f356ab5bef3ff97950a30c1fbef5434fb3",
+    "public/app/test-builds/protec-6500.mjs": "bddd0601c43dd52d3e971a515203bfcb0dc57beb9464745c203efcc87474e281",
+    "public/app/test-builds/registry.mjs": "b3ce97aba6cf78de345947b2df601c86c67ebf353f4aedb9e4d893fc55981f9b",
+    "public/app/test-builds/test-builds.css": "96d6661d34c0bb85f06c2ff6d5499d21c533ce58e6a4a1eb6ae0f0345bbdccc6",
+    "public/app/test-builds/test-builds.mjs": "45d5170cee51b3a8bd6cdbd118ecd459ca278303f195db1562121bd09232cabe",
+    "public/app/version.mjs": "eed65e5ede77516660de8b8442f5f23b4bc20aee2dfcf6783c416dca1b35f24c",
+    "scripts/qa-manual-test-builds.py": "44c55c1b2a079550412b4594f3ee433cd54b682cefc7c107595e15f0ce66a9c5",
+    "tests/test-build-protec-6500.test.mjs": "d7613c9a4922cee372d7593e9ef2fe7a32c66de86a5d6dc8ceb8d0faab45f3bd"
+  },
+  "evidence": "Exact 6500 manufacturer brochure and product photo, 6500-only RDM0001/2 screenshots and shared RDM0001/3_2 menu text, system-test video sampled solely as visual corroboration. Fictional and read-only."
+}

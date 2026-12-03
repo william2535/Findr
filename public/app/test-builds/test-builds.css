@@ -564,3 +564,37 @@ button.cfp-key:focus-visible{outline:2px solid #fff1ab;outline-offset:1px}
 .pearl-badge{margin:5% auto 0;width:max-content;background:#f4f5f5;color:#182126;padding:3px 7px;font-size:clamp(7px,2.3cqw,13px);font-weight:800}
 .pearl-badge small{color:inherit}
 @container(max-width:350px){.pearl-zone-band{grid-template-columns:repeat(16,minmax(0,1fr))}.pearl-face{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr) minmax(0,.6fr)}}
+
+/* Protec Algo-Tec 6500 dark standard cabinet, brochure p.10 / RDM0001. */
+.pr65-case{container-type:inline-size;position:relative;width:min(100%,40rem);margin:0 auto 1rem;padding:10% 7% 12%;border:1px solid #6c6d60;
+  border-radius:8px;background:linear-gradient(148deg,#575953,#2d302e);box-shadow:inset 3px 3px #787972,inset -4px -4px #181b18,0 8px 18px #000b}
+.pr65-face{display:grid;grid-template-columns:minmax(0,.31fr) minmax(0,.69fr);gap:3px;align-items:start;border:2px solid #4a4c43;border-bottom:0;
+  padding:5% 3% 12%;background:#0a0c0b;border-radius:7% 7% 0 0 / 4% 4% 0 0}
+.pr65-lock{position:absolute;right:2%;top:51%;width:4%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#171b16 24%,#a8a9a4 30%,#494b49 62%,#c9ccbd 73%)}
+.pr65-door{text-align:right;color:#b6b7ad;background:#090b09;padding:5%;border:2px solid #4a4c43;font:700 clamp(7px,2.1cqw,13px)/1.2 system-ui}
+.pr65-lamps{color:#cdd0c7;display:grid;grid-template-rows:repeat(7,auto);grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-flow:column;gap:3px;
+  font:600 clamp(4px,1.35cqw,8px)/1.05 system-ui}
+.pr65-lamps span{min-width:0;display:flex;gap:2px;align-items:center;overflow-wrap:anywhere}
+.pr65-lamps i{width:clamp(3px,1.2cqw,7px);flex:none;aspect-ratio:1;border-radius:50%;background:#666c64}
+.pr65-lamps [data-active=true] i{background:#ffe65b;box-shadow:0 0 3px #ffd448}.pr65-lamps [data-pr65-lamp=Power] i{background:#52ef66;box-shadow:0 0 3px #70fa7c}
+.pr65-lamps [data-flashing=true] i{outline:1px solid white;outline-offset:1px}
+.pr65-lcd.lcd{margin:0;min-height:0;padding:0;border:2px solid #59635d;border-radius:2px;background:linear-gradient(146deg,#228bce,#17348b);
+  color:#fff;font:700 clamp(7px,2.15cqw,12px)/1.1 system-ui}
+.pr65-status,.pr65-tabs,.pr65-nav{display:flex;justify-content:space-between;gap:2px;padding:2px}
+.pr65-status{background:#3268bc;font-size:.9em}
+.pr65-tabs span,.pr65-tabs button,.pr65-nav button,.pr65-nav span,.pr65-lcd button{min-width:0;min-height:23px;padding:3px 2px;border:1px solid #6aafce;border-radius:2px;
+  color:#fff;background:linear-gradient(#4183ab,#235d87);font:inherit;text-align:center;overflow-wrap:anywhere}
+.pr65-tabs *,.pr65-nav *{flex:1}.pr65-nav span,.pr65-tabs span{opacity:.8}
+.pr65-body{min-height:6em;margin:2px 3px;padding:2px;position:relative;background:linear-gradient(142deg,#b0d9ed,#c3ddf0);color:#102b42}
+.pr65-body>strong{display:block;text-align:center;background:#38728d;color:#fff;padding:3px;margin-bottom:3px}
+.pr65-menu{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;padding:4px}
+.pr65-menu button{border-radius:1rem;min-height:26px}
+.pr65-screen-foot,.pr65-lines{padding:3px}
+.pr65-types{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px}
+.pr65-types>div{display:grid;gap:2px}.pr65-types>div:first-child>button{text-align:left;justify-content:start}
+.pr65-types>label{grid-column:1/-1;min-width:0}
+.pr65-types input{min-height:25px;background:#d3e7f3;color:#142e41;padding:2px;font:inherit;color-scheme:light}
+.pr65-lcd .pr65-chosen{background:#153c58;color:#fff;outline:2px solid #fff;outline-offset:-2px;text-decoration:underline}
+.pr65-pop{position:absolute;inset:auto 10% 10%;display:grid;gap:4px;padding:4px;background:#c1dfef;color:#102b42;border:2px solid #428fbe;text-align:center}
+@container(max-width:345px){.pr65-face{grid-template-columns:minmax(0,.18fr) minmax(0,.82fr)}.pr65-lamps{grid-template-columns:minmax(0,1fr);grid-template-rows:auto}.pr65-lamps span:not([data-pr65-lamp="Power"]):not([data-pr65-lamp="Aux Supply Fault"]){display:none}}
+@container(max-width:345px){.pr65-lamps{grid-auto-flow:row;row-gap:5px}.pr65-tabs,.pr65-nav{font-size:clamp(6px,2cqw,8px)}}

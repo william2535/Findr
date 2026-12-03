@@ -96,6 +96,8 @@ def smoke(browser, root, models, width, offline):
             if model["id"] == "protec-6500":
                 source_page = page.locator(".source-list").get_by_role("link", name="Manual p. 27")
                 expect(source_page).to_have_attribute("href", re.compile(r"^https://www\.manualslib\.com/"))
+                expect(page.locator(".pr65-case")).to_be_visible()
+
             player = page.locator(".board")
             display = player.locator(".lcd")
             state_parts = player.locator(".lcd, .leds, [data-screen-note]")
@@ -114,6 +116,33 @@ def smoke(browser, root, models, width, offline):
                     expect(marker).to_have_attribute("data-color", lamp["color"])
                 if flashing:
                     expect(marker).to_have_attribute("data-flashing", "true")
+            if model["id"] == "protec-6500":
+                def prkey(value):
+                    return player.locator(f'[data-key="{value}"]')
+                prkey("demo-auxiliary").click()
+                expect(player.locator('[data-pr65-lamp="Aux Supply Fault"]')).to_have_attribute("data-flashing","true")
+                prkey("fault-summary").click()
+                expect(display).to_contain_text("Fault detail")
+                for key in ("history","types","type-2","today","accept"):
+                    prkey(key).click()
+                expect(display).to_contain_text("Auxiliary supply fault")
+                expect(display).not_to_contain_text("Prior equipment fault")
+                prkey("exit").click()
+                selected=display.locator("[aria-current=true]")
+                expect(selected).to_have_text("3 Faults")
+                expect(selected).to_have_css("background-color","rgb(21, 60, 88)")
+                display.locator("[data-pr65-date]").fill("2026-12-03T00:00")
+                prkey("accept").click()
+                expect(display).to_contain_text("Prior equipment fault")
+                prkey("history").click()
+                prkey("count").click()
+                expect(display.locator(".pr65-pop")).to_contain_text("Historic alarm count = 3")
+                prkey("ok").click()
+                expect(selected).to_have_text("Historic Alarm Count")
+                front=player.locator(".pr65-case")
+                assert front.evaluate("(el) => el.scrollWidth <= el.clientWidth")
+                if not offline and width in (320,1440):
+                    front.screenshot(path=f"/tmp/pr65-{width}.png")
             if model["id"] == "notifier-pearl":
                 def pkey(value):
                     return player.locator(f'[data-key="{value}"]')
