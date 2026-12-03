@@ -1,0 +1,21 @@
+{
+  "version": "0.43.136",
+  "previousCommit": "a3c70958f0d7abf8009845ddedae8fb7aacac311",
+  "backupBranch": "backup/web-0.43.135-before-potter-pfc-6006",
+  "scope": "Add PFC-6006 read-only sample history only. Preserve original trainers and packs.",
+  "sha256": {
+    "docs/manual-emulator-audit/potter-pfc-6006-evidence.md": "329390ea3338b058c614c56eaae51565486614889514af54916310e0b90029f4",
+    "public/app-release.json": "d3f69fd7d0d0eba567621720a3873e157d3906e721a54104669a9e16c7c9c04d",
+    "public/app/app.mjs": "940c45d6c3740daa8276a35e17fe830a3e33cc12d4309df8e3eb2f42986a36bc",
+    "public/app/index.html": "e66dd7a2b4e7e8d5bf98132c418e6c4db42d5dd4b4371ee21564f86ceee33088",
+    "public/app/panels/potter-pfc-6006-training.svg": "36ef8bc3c8080d7b40b9cccf9645bd20caf6b92b6d853b7597753d60ab3fdafa",
+    "public/app/test-builds/index.html": "fe430b8770e8dffa5d8d2fd1b7acf5099a40c50216c3b2f0f1a5cd20bda1b4d3",
+    "public/app/test-builds/potter-pfc-6006.mjs": "94ace00cd53eced7a8ef468d45456a3113107e56020dff8c283b2586798b51ed",
+    "public/app/test-builds/registry.mjs": "78456a2121957d629015c867af98ded779eb24adda7d7d343f5adc536227e375",
+    "public/app/test-builds/test-builds.css": "0f02cda796cba0dd52c42e382993868582b9aeb44fc64f5644bee5d208724707",
+    "public/app/test-builds/test-builds.mjs": "3f04248b1b891e0bfa08020059e7387e250396229cf0c6a748541de952b3ac4d",
+    "public/app/version.mjs": "bdf8273267731d3aacf152089c23eee8ca050a0ad947fc2f637a261a864de3e0",
+    "scripts/qa-manual-test-builds.py": "f3b4a5b977aa98eb5255a4d696ddfa164d4e08fa126c856ca52862c063a2b0e3",
+    "tests/test-build-potter-pfc-6006.test.mjs": "e9fdd97c4d75b31bb014709d47dcbf3c28b34c3fa4282684abfe447602f777cd"
+  }
+}

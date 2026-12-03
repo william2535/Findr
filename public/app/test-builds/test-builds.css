@@ -1896,3 +1896,32 @@ button.cfp-key:focus-visible{outline:2px solid #fff1ab;outline-offset:1px}
 .vis135-scenarios button{min-height:44px;padding:2px 8px;background:#252d39;color:#f4f6fa;border:1px solid #566578;border-radius:5px;font:600 11px system-ui}
 .vis135-scenarios button[aria-pressed="true"]{border-color:#ebc46d;color:#fff3d1}
 .vis135-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* PFC-6006 event history, scoped to this conventional front panel only. */
+.pot136-player .board{display:block}
+.pot136-case{max-width:460px;margin:auto;min-width:0}
+.pot136-cabinet{position:relative;padding:12px 12px 9px;border:2px solid #8c332e;border-left-width:5px;border-radius:6px;background:linear-gradient(155deg,#a72529,#6e161c);box-shadow:inset 0 0 0 1px #c8483d,0 7px 21px #0007}
+.pot136-core{margin-right:11px;border:1px solid #626264;background:#3a3e45;padding:4px;border-radius:5px;min-width:0}
+.pot136-top,.pot136-bottom{display:grid;grid-template-columns:minmax(0,1fr) minmax(76px,.69fr);gap:3px;align-items:center}
+.pot136-top{padding:3px;border:1px solid #9eabb5;border-radius:6px;margin-bottom:4px}
+.pot136-bezel{padding:3px;background:#262a2f;border:1px solid #788796;border-radius:4px}
+.pot136-bezel .lcd{min-height:47px;min-width:0;padding:3px;display:grid;align-content:center;gap:3px;background:#96c48e;color:#142c1f;border:1px solid #416b46;border-radius:2px;text-align:center;font:700 clamp(8px,2.5vw,12px)/1.2 monospace}
+.pot136-bezel .lcd strong,.pot136-bezel .lcd small{font:inherit;color:#15271d;overflow-wrap:anywhere}
+.pot136-bezel .lcd [aria-current=true]{background:#bfdfb0;border-radius:2px}
+.pot136-arrows,.pot136-pad{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px}
+.pot136-arrows [data-key=up],.pot136-arrows [data-key=down]{grid-column:2}.pot136-arrows [data-key=left]{grid-column:1}.pot136-arrows [data-key=right]{grid-column:3}
+.pot136-core button,.pot136-pad span,.pot136-hardware span{display:grid;place-items:center;text-align:center;min-width:0;padding:0 1px;color:#f5f6f7;background:#484f59;border:1px solid #78848f;border-radius:3px;font:700 9px/1.08 system-ui}
+.pot136-arrows button{min-height:34px;font-size:15px}.pot136-pad button{min-height:35px;font-size:8px}
+.pot136-pad span{min-height:23px;background:#424a51;color:#d5dce0}
+.pot136-core button:focus-visible{outline:2px solid #ffc85b;outline-offset:-3px}
+.pot136-side ul{display:grid;grid-template-columns:1fr 1fr;gap:2px;padding:0;margin:0 0 5px;list-style:none}
+.pot136-side li{display:flex;align-items:center;gap:2px;color:#ebf1f3;font:600 7px/1.05 system-ui;min-width:0}
+.pot136-side li i{display:inline-block;width:5px;height:5px;flex:0 0 5px;border-radius:2px;background:#89929b}
+.pot136-side li .on{background:#7cce6f;box-shadow:0 0 4px #a0e28a}
+.pot136-hardware{display:grid;grid-template-columns:1fr 1fr;gap:2px}
+.pot136-hardware span{min-height:32px;color:#d5dde2;font-size:7px;overflow-wrap:anywhere}
+.pot136-lock{position:absolute;right:7px;top:45%;height:10px;width:10px;border:2px solid #bcbcc0;border-radius:50%;background:#30363d}
+.pot136-cabinet footer{margin-top:7px;background:#e6e6e8;color:#3d2929;padding:3px 6px;font:800 11px system-ui;display:flex;justify-content:space-between}
+.pot136-cabinet footer span{font-weight:500}
+.pot136-sr{position:absolute;width:1px;height:1px;clip-path:inset(50%);white-space:nowrap;overflow:hidden}
+.pot136-pad [data-key="enter"]{white-space:nowrap;font-size:7px;letter-spacing:-.03em}

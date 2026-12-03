@@ -73,6 +73,7 @@ const sequence={
  'ajax-hub-2-jeweller':['devices','hub'],
  'bell-system-bellagio':['digit-2','digit-7','bell'],
  'visonic-powermax-pro':['demo-trouble','info','info'],
+ 'potter-pfc-6006':['enter','one','left'],
  'tynetec-advent-xt2-manager':['event-log','demo-flat-a','refresh'],
  'risco-lightsys-air':['comms-trouble'],
  'c-tec-cast-zfp':['demo-fault','faults','down','fault-detail'],
@@ -329,6 +330,18 @@ def smoke(browser, root, models, width, offline):
                 cfkey("restore").click()
                 expect(display.locator(".cf3-rows li")).to_have_count(1)
                 expect(display.locator(".cf3-detail")).to_contain_text("Fault restored")
+            if model["id"] == "potter-pfc-6006":
+                front=player.locator(".pot136-case")
+                expect(display.locator('[aria-current="true"]')).to_have_text("AC TROUBLE")
+                front.get_by_role("button",name="Down",exact=True).click()
+                expect(display).to_contain_text("History List")
+                front.get_by_role("button",name="Down",exact=True).click()
+                expect(display.locator('[aria-current="true"]')).to_have_text("SUPV RESTORED")
+                if not offline and width in (320,1440):
+                    front.screenshot(path=f"/tmp/pot136-{width}.png")
+                front.get_by_role("button",name="Escape",exact=True).click()
+                expect(display).to_contain_text("PFC-6006")
+                assert front.evaluate("(el) => el.scrollWidth <= el.clientWidth")
             if model["id"] == "visonic-powermax-pro":
                 front=player.locator(".vis135-case")
                 expect(display.locator('[aria-current="true"]')).to_have_text("Z09 LOW BATT")
