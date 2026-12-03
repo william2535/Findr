@@ -38,6 +38,7 @@ const sequence={
  'morley-dimension-dx':['demo-fault','right','right'],
  'orisec-wcp40k':['open-log','down','right'],
  'comelit-ipnvr125a':['device-log'],
+ 'paxton-net2-plus':['server-100'],
  'tynetec-advent-xt2-manager':['event-log','demo-flat-a','refresh'],
  'risco-lightsys-air':['comms-trouble'],
  'c-tec-cast-zfp':['demo-fault','faults','down','fault-detail'],
@@ -171,6 +172,33 @@ def smoke(browser, root, models, width, offline):
                 ek("fault").click()
                 expect(front.locator('[data-emin-lamp="Fault"]')).to_have_attribute("data-active","true")
                 expect(front.locator('[data-emin-lamp="Fault"]')).to_have_attribute("data-flashing","false")
+            if model["id"] == "paxton-net2-plus":
+                front=player.locator(".pax-plus")
+                def paxkey(value):
+                    return player.locator(f'[data-key="{value}"]')
+                expect(front.locator("[data-pax-lamp]")).to_have_count(6)
+                expect(front.locator("button")).to_have_count(0)
+                paxkey("boot").click()
+                expect(front.locator('[data-pax-lamp="1"]')).to_have_attribute("data-rate","rapid")
+                paxkey("server-10").click()
+                expect(front.locator('[data-pax-lamp="3"]')).to_have_attribute("data-color","amber")
+                paxkey("events-open").click()
+                expect(display.locator("tbody tr").first).to_contain_text("10:24")
+                kw=display.get_by_label("Search events")
+                kw.fill("Workshop")
+                kw.press("Enter")
+                expect(display.locator("tbody tr")).to_have_count(3)
+                display.get_by_role("button",name="Select Workshop event at 10:18").click()
+                expect(display.locator('tr[aria-current="true"]')).to_have_count(1)
+                expect(display.locator(".pax-selected")).to_contain_text("Workshop")
+                if not offline and width in (320,1440):
+                    player.screenshot(path=f"/tmp/paxplus-{width}.png")
+                paxkey("events-clear").click()
+                expect(display.locator("tbody tr").first).to_contain_text("10:24")
+                display.get_by_label("Door",exact=True).select_option("reception")
+                expect(display.locator("tbody tr")).to_have_count(2)
+                paxkey("events-back").click()
+                expect(front.locator('[data-pax-lamp="3"]')).to_have_attribute("data-color","amber")
             if model["id"] == "comelit-ipnvr125a":
                 rack=player.locator(".co125-rack")
                 expect(rack).to_have_attribute("aria-label",re.compile("IPNVR125A"))

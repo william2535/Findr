@@ -1,3 +1,4 @@
+import {eventInitial,pressNet2Events,viewNet2Events} from './shared/paxton-net2-events.mjs?findr_release=0.43.76';
 // Paxton Net2 Plus instructions INS-30080, PDF p. 3.
 // These are passive indicator snapshots only. No controls interact with an ACU.
 const scenarios = Object.freeze({
@@ -8,21 +9,27 @@ const scenarios = Object.freeze({
   receive: {label: 'Receiving data', line: 'The Rx light represents incoming data. This snapshot shows reception without a reply.', rx: true},
   response: {label: 'Responding to data', line: 'The Tx light represents a response by this controller. The image freezes a transmit moment, not the whole exchange.', tx: true},
 });
-const controls = Object.freeze(Object.entries(scenarios).map(([key, scene]) =>
-  Object.freeze({id: key, label: scene.label, demo: true})));
+const controls = Object.freeze([
+  Object.freeze({id:'events-open',label:'Open sample Net2 Events',demo:true}),
+  ...Object.entries(scenarios).map(([key,scene])=>Object.freeze({id:key,label:scene.label,demo:true})),
+]);
 
-const initialState = () => ({scene: 'standby'});
+const initialState = () => ({scene:'standby',...eventInitial()});
 
 function press(state, key) {
-  return typeof key === 'string' && Object.hasOwn(scenarios, key) && key !== state.scene
-    ? {scene: key} : state;
+  const events=pressNet2Events(state,key);
+  if(events!==state)return events;
+  return typeof key==='string'&&Object.hasOwn(scenarios,key)&&key!==state.scene
+    ? {...state,scene:key} : state;
 }
 
 function view(state) {
   const scene = scenarios[state.scene];
   const speed = scene.speed;
   return {
-    title: scene.label,
+    title:state.eventOpen?'Net2 Events':scene.label,
+    ...(state.eventOpen?{events:viewNet2Events(state)}:{}),
+    rate:state.scene==='boot'?'rapid':'slow',
     lines: [scene.line],
     indicators: [
       {label: '12/24V power', active: true, color: 'green'},
@@ -32,7 +39,7 @@ function view(state) {
       {label: 'Rx · receive', active: Boolean(scene.rx), color: 'red', ...(scene.rx ? {pattern: 'flashing'} : {})},
       {label: 'Tx · response', active: Boolean(scene.tx), color: 'green', ...(scene.tx ? {pattern: 'flashing'} : {})},
     ],
-    note: 'Static FINDR snapshots show the documented indicator patterns as labels. Nothing is connected to a real controller. The image is the yellow-labelled Net2 Plus board, not Net2 Classic.',
+    note: 'FINDR uses rings to mark indicator flashes. The Net2 Events view contains fictional records only. No controller or door is connected.',
   };
 }
 
@@ -40,7 +47,8 @@ export const trainer = Object.freeze({
   id: 'paxton-net2-plus',
   title: 'Paxton Net2 Plus',
   category: 'Access control',
-  scope: 'Recognise the one-door Net2 Plus controller’s OK heartbeat, server connection, link-speed indicator and receive/respond activity. No door operation or hardware configuration.',
+  fascia:'paxton-net2-plus-yellow',
+  scope: 'Recognise the yellow Net2 Plus 682-493 board and its indicators. Open the separate desktop-style Net2 Events exercise to search fictional records by keyword or door.',
   image: 'paxton-net2-plus.webp',
   packId: 'paxton-access-control',
   source: Object.freeze({
@@ -49,6 +57,12 @@ export const trainer = Object.freeze({
   }),
   controls,
   workflows: Object.freeze([
+    Object.freeze({label:'Search the fictional desktop event list',
+      description:'Open sample Net2 Events and search Workshop. Select a row, then use Clear to restore the newest-first list.',
+      pdfPage:3,sourceUrl:'https://www.paxton-access.com/wp-content/uploads/2019/03/AN1058.pdf#page=3'}),
+    Object.freeze({label:'View a single demo door',
+      description:'Select Workshop or Reception from the Door filter. No door operation is available.',
+      pdfPage:4,sourceUrl:'https://www.paxton-access.com/wp-content/uploads/2019/03/AN1058.pdf#page=4'}),
     Object.freeze({
       label: 'Compare self-check and heartbeat',
       description: 'Switch between the two demo snapshots and compare the fast and slow OK indications.',

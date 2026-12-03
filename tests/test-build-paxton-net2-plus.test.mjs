@@ -11,8 +11,8 @@ test('the scoped source and pictured board match Net2 Plus rather than Classic',
   assert.equal(trainer.category, 'Access control');
   assert.match(trainer.source.title, /INS-30080/);
   assert.equal(new URL(trainer.source.url).hostname, 'www.paxton-access.com');
-  assert.deepEqual(trainer.workflows.map(workflow => workflow.pdfPage), [3, 3, 3, 3]);
-  assert.equal(trainer.controls.length, 6);
+  assert.deepEqual(trainer.workflows.map(workflow => workflow.pdfPage), [3, 4, 3, 3, 3, 3]);
+  assert.equal(trainer.controls.length, 7);
   assert.ok(trainer.controls.every(control => control.demo));
   const app = new URL('../public/app/', import.meta.url);
   const panels = JSON.parse(await readFile(new URL('data/panels.json', app)));
@@ -57,4 +57,28 @@ test('receiving and responding are distinct static moments and unknown inputs do
   for (const key of ['unlock', 'relay', 'constructor', '', null]) {
     assert.equal(trainer.press(Object.freeze(response), key), response);
   }
+});
+
+
+const run=(state,...keys)=>keys.reduce((s,k)=>trainer.press(Object.freeze(s),k),state);
+test('Net2 Plus keeps board state independent of keyword and door filtering',()=>{
+  const ten=see('server-10');
+  const events=run(ten,'events-open');
+  assert.equal(trainer.view(events).events.rows[0].time,'10:24');
+  const typed=run(events,'event-keyword=WorkShop');
+  assert.equal(trainer.view(typed).events.rows.length,5);
+  const searched=run(typed,'events-search');
+  assert.deepEqual(trainer.view(searched).events.rows.map(x=>x.time),['10:18','10:14','09:56']);
+  assert.equal(run(searched,'event-row=5'),searched);
+  assert.match(trainer.view(run(searched,'event-row=4')).events.current,/Workshop/);
+  assert.equal(trainer.view(run(searched,'event-door=reception')).events.rows.length,0);
+  assert.deepEqual(trainer.view(run(searched,'events-clear')).events.rows,trainer.view(events).events.rows);
+  assert.equal(pick(searched,'Server Link').color,'amber');
+  assert.deepEqual(run(searched,'events-back'),ten);
+});
+
+test('Net2 Events rejects unsupported filters and cannot perform any access operation',()=>{
+  const events=run(see('standby'),'events-open');
+  assert.equal(run(events,'unlock','bypass','event-door=invalid','event-row=unknown'),events);
+  assert.equal(trainer.view(run(events,'event-door=reception')).events.rows.length,2);
 });

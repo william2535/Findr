@@ -86,3 +86,6 @@ Select **Simulate communication trouble**, then **Open read-only LightSYS Air me
 
 ### Comelit IPNVR125A (IP100 recorder)
 In **System → Device Log**, set **Main Type: Exception**, **Sub Type: Video lost** and **From: 12 September 2026, 14:20**. Press **Search**, then select the remaining **14:32** row. It should highlight and show **Channel 2**. An end time before the start time should show an error. The monitor has read-only Stream Info and HDD status views too.
+
+### Paxton Net2 Plus (682-493 yellow board)
+Set **Server connected · 10 Mbit/s**, then **Open sample Net2 Events**. Search **Workshop**, select **10:18**, and check the row highlight. **Clear** restores the newest **10:24** Reception record. Choose **Reception** in the Door filter for two sample rows. The amber Server Link stays visible during the exercise.

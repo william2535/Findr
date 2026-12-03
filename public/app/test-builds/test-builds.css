@@ -1117,3 +1117,38 @@ button.cfp-key:focus-visible{outline:2px solid #fff1ab;outline-offset:1px}
 .co125-results td button{padding:.22rem;border:0;border-radius:2px;background:#35404e;white-space:nowrap}
 .co125-grid :focus-visible{outline:2px solid #a8cbff;outline-offset:1px}
 @media(max-width:540px){.co125-grid{grid-template-columns:minmax(0,1fr)}.co125-grid nav{display:flex;flex-wrap:wrap}.co125-grid nav button{flex:1}.co125-fields{grid-template-columns:minmax(0,1fr)}}
+
+/* Paxton 682-493 silhouette and the shared desktop-style Events exercise. */
+.pax-player .board,.pax-desktop{min-width:0}
+.pax-plus{position:relative;box-sizing:border-box;width:min(100%,340px);aspect-ratio:1.08;margin:0 auto .8rem;container-type:inline-size}
+.pax-plate{position:absolute;inset:8% 7%;background:linear-gradient(135deg,#ffdf38,#ecd026 67%,#ffe66e);color:#282713;border:1px solid #796d23;border-radius:10% 7% 8% 11%;box-shadow:0 0 0 5px #346b4c,0 8px 15px #0008}
+.pax-term{position:absolute;display:flex;justify-content:space-evenly;align-items:center;background:linear-gradient(#72b563,#407c3f);z-index:1;border:1px solid #314b28;border-radius:3px}
+.pax-term i{width:7px;height:7px;max-width:50%;max-height:50%;border-radius:50%;background:linear-gradient(45deg,#aac4a5,#3d543c 46%,#c9dbc9 55%,#7e9f77);border:1px solid #314630}
+.pax-top{top:0;left:42%;width:28%;height:10%}.pax-bottom{bottom:0;left:55%;width:27%;height:10%}
+.pax-left,.pax-right{top:16%;height:66%;width:9%;flex-direction:column}.pax-left{left:0}.pax-right{right:0}
+.pax-plate strong{position:absolute;top:20%;left:23%;font:800 clamp(.64rem,5.4cqi,1.13rem)/1.1 system-ui}
+.pax-plate strong i{display:inline-block;width:.55em;height:.55em;background:#449751;clip-path:polygon(0 0,100% 0,50% 100%)}
+.pax-plate strong b{font-weight:650}
+.pax-card{position:absolute;top:33%;left:34%;min-width:34%;padding:4%;text-align:center;background:#fff9e7;border:1px solid #b19841;border-radius:4px;font:750 clamp(.44rem,3.2cqi,.66rem)/1.25 ui-monospace,monospace}
+.pax-lamp-tag{position:absolute;display:flex;align-items:center;gap:2px;font:800 clamp(.39rem,2.8cqi,.62rem)/1.08 system-ui}
+.pax-lamp-tag i{display:inline-block;box-sizing:border-box;flex:0 0 auto;width:clamp(8px,4.6cqi,14px);aspect-ratio:1;border-radius:50%;border:1px solid #655b31;background:#9d8b50;box-shadow:inset 1px 1px 2px #fff9}
+.pax-lamp-tag i[data-active=true][data-color=green]{background:#66d66b;box-shadow:0 0 5px #169640}
+.pax-lamp-tag i[data-active=true][data-color=amber]{background:#f49b38;box-shadow:0 0 5px #ec7e11}
+.pax-lamp-tag i[data-active=true][data-color=red]{background:#e74a3f;box-shadow:0 0 5px #b53021}
+.pax-lamp-tag i[data-rate=rapid]{outline:2px dashed #3d3825;outline-offset:1px}.pax-lamp-tag i[data-rate=slow]{outline:2px dotted #3d3825;outline-offset:1px}
+.pax-lamp-0{right:6%;top:7%}.pax-lamp-1{left:46%;top:56%}.pax-lamp-2{left:22%;top:76%}.pax-lamp-3{left:22%;top:85%}.pax-lamp-4{left:78%;top:80%}.pax-lamp-5{left:64%;top:80%}
+.pax-port{position:absolute;bottom:-6%;left:31%;width:16%;height:14%;border:2px solid #a4a9a5;border-radius:2px;background:#343b37}
+.pax-bolt{position:absolute;left:8%;top:8%;width:4%;aspect-ratio:1;border:1px solid #8a7c47;border-radius:50%;background:linear-gradient(35deg,#ded8ab 43%,#605e43 46%,#aca574 55%)}
+.pax-bolt-lower{top:auto;bottom:5%;right:6%;left:auto}
+.pax-desktop.lcd{margin:0;padding:0;border:1px solid #536e85;background:#f2f6f9;color:#142e45;box-shadow:0 6px 14px #0005;border-radius:5px;font:650 .79rem/1.25 system-ui}
+.pax-bar{display:flex;gap:.5rem;align-items:center;padding:.42rem .5rem;background:#314c69;color:#fff}
+.pax-bar span{margin-left:auto;color:#e0ecfa}.pax-status{padding:.55rem}.pax-status p,.pax-desktop p{color:inherit;margin:.25rem .45rem}
+.pax-filters{display:flex;align-items:end;gap:.3rem;flex-wrap:wrap;padding:.4rem;border-bottom:1px solid #aabaca}
+.pax-filters label{display:grid;gap:.14rem;flex:1 1 110px;min-width:0}
+.pax-filters :is(input,select){box-sizing:border-box;width:100%;min-width:0;min-height:31px;background:#fff;color:#172d42;border:1px solid #768fa7;border-radius:3px;padding:.28rem;font:inherit}
+.pax-desktop button{color:#fff;background:#304e6f;border:1px solid #446684;border-radius:4px;padding:.4rem;font:inherit}
+.pax-bar button{background:#24425f}.pax-desktop :focus-visible{outline:2px solid #528bee;outline-offset:1px}
+.pax-results{overflow:auto}.pax-results table{width:100%;min-width:385px;border-collapse:collapse;font:650 .72rem/1.25 system-ui}
+.pax-results :is(th,td){padding:.22rem;border:1px solid #afc0cf;text-align:left}.pax-results th{background:#d7e3ee}.pax-results button{white-space:nowrap}
+.pax-results tr[aria-current=true]{background:#b7d9fb;color:#17314c}.pax-selected{font-weight:800}
+.pax-results :is(th,td){white-space:nowrap}

@@ -1,0 +1,23 @@
+{
+  "version": "0.43.76",
+  "previousCommit": "3b50c66645ef89bf1a43a12b96ea0b8213780b88",
+  "backupBranch": "backup/web-0.43.75-before-paxton-net2-plus",
+  "scope": "FINDR Test Lab: Paxton 682-493 yellow board and read-only Events; original emulators unchanged",
+  "evidence": "docs/manual-emulator-audit/paxton-net2-plus-evidence.md",
+  "sha256": {
+    "docs/manual-emulator-audit/paxton-net2-plus-evidence.md": "01e79daf4ba582d19b944d796fa1d9ca189f5bf490c077927d6954cec48d7e86",
+    "docs/manual-emulator-audit/tester-guide.md": "147dd071d97d8b1e0fb41b655cd210d050e9ef4afc8728c5c2cd14175868b1f5",
+    "public/app-release.json": "2f777e46a1a85ac72d38f8cbd31f6c516a999ff35d94b242a25eb0aaaf9aa27f",
+    "public/app/app.mjs": "017e88264131ae513b40402fa08547d892020a66f4ad9d0a70c6e85c96fb53f1",
+    "public/app/index.html": "748dd13383660ad24986a223d1039d67c4fd55ce3232c797fe1dcc89596324d7",
+    "public/app/test-builds/index.html": "b39236d15c82c8867d159d1bb7e1d5085f77b63fc6fd7d63ffc28a05a2b4f595",
+    "public/app/test-builds/paxton-net2-plus.mjs": "7c942f00ca633a8d76f6d55975d8e3d6190707f1b2f7be7e093da666675fd6f3",
+    "public/app/test-builds/registry.mjs": "fbdfb567a2956621e8480a733702d3602fa156a19f6e2b6007a604b703589d69",
+    "public/app/test-builds/shared/paxton-net2-events.mjs": "9532733228807d3e20e5295d6a29f021e01759edc44667367ab141fb6b949de1",
+    "public/app/test-builds/test-builds.css": "5f98bb2dbfdb4c51778ee6c6c9abd803ddc871324e987208943fb0ac7c1b26d0",
+    "public/app/test-builds/test-builds.mjs": "a5c4474d9997ca5b239138c6075706584ffc1111be3f42eef1a82986ca7fb34b",
+    "public/app/version.mjs": "6c1f03820a68b0d4064494369d7489d62b56ff46c3f353ce2d5a9b7ecb218fb5",
+    "scripts/qa-manual-test-builds.py": "d3b43f6d90bd665646d26516a4676280b38b943b5715d2ca5fba8465a982a473",
+    "tests/test-build-paxton-net2-plus.test.mjs": "801b36d032171901f83d99b0df28fe76ad132e282e2c06f01e542b0045e42284"
+  }
+}
