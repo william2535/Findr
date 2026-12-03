@@ -51,6 +51,7 @@ const sequence={
  'acre-vanderbilt-spc-comfort-keypad':['demo-status'],
  'global-fire-junior-v4':['demo-trouble'],
  'ems-smartcell-control-panel':['demo-faults','two','three'],
+ 'fireclass-fc501':['key-3','key-5','right'],
  'tynetec-advent-xt2-manager':['event-log','demo-flat-a','refresh'],
  'risco-lightsys-air':['comms-trouble'],
  'c-tec-cast-zfp':['demo-fault','faults','down','fault-detail'],
@@ -269,6 +270,22 @@ def smoke(browser, root, models, width, offline):
                 cfkey("restore").click()
                 expect(display.locator(".cf3-rows li")).to_have_count(1)
                 expect(display.locator(".cf3-detail")).to_contain_text("Fault restored")
+            if model["id"] == "fireclass-fc501":
+                front=player.locator(".fc112-case")
+                def fc112k(k):
+                    return front.locator('[data-key="'+k+'"]')
+                expect(display).to_contain_text("FAULT · 1/2")
+                expect(display.locator('[aria-current="true"]')).to_have_text("Demo lobby detector")
+                fc112k("down").click()
+                expect(display).to_contain_text("FAULT · 2/2")
+                expect(display.locator('[aria-current="true"]')).to_have_text("Demo panel · Zone 5")
+                assert display.evaluate("(el) => el.scrollWidth <= el.clientWidth")
+                if not offline and width in (320,1440):
+                    front.screenshot(path=f"/tmp/fireclass-fc501-{width}.png")
+                fc112k("escape").click()
+                expect(display).to_contain_text("FC501 · Main screen")
+                page.get_by_role("button",name="Show fictional fault").click()
+                expect(front.locator("[data-fc112-fault]")).to_have_attribute("data-active","true")
             if model["id"] == "ems-smartcell-control-panel":
                 front=player.locator(".ems111-case")
                 role=page.get_by_label("Practice access mode")

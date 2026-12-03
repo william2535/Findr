@@ -1,0 +1,20 @@
+{
+  "version": "0.43.112",
+  "previousCommit": "aefba2ce45a6365107d1202eb40df705777b14c6",
+  "backupBranch": "backup/web-0.43.111-before-fireclass-fc501",
+  "scope": "Add FireClass FC501 read-only Level 1 historical Event Log trainer.",
+  "sha256": {
+    "docs/manual-emulator-audit/fc501-evidence.md": "72d678926086670f6d6cc4ba6dc4618a56acc417430b43898a7e772c569e96b6",
+    "public/app-release.json": "dbecea4262cba81ad8027ccbe3127188178d5134525f3f4ddab0b80d3ff73b33",
+    "public/app/app.mjs": "67fa2c15121d6f1ed7ccd3aaf0293abf5ba6fb0dec1586e636b746e8f3fdddff",
+    "public/app/index.html": "59d4ecb2ca3cd5893950b36ac9c35a4df60044f3ed1afdc72162ef6f21e7a1d7",
+    "public/app/test-builds/fireclass-fc501.mjs": "3df16d5f9dd797d04a6d5eb904adf8f5d93c93f421807cd817409c6ec23a48b3",
+    "public/app/test-builds/index.html": "a9199b684b1e61698b8a3fe2f52306eb777e61f8ac57c95f9152e3f869877138",
+    "public/app/test-builds/registry.mjs": "908dc44e01fc46007c34e9e732450b003f649ebafcda4f41c0dfc8146022bd77",
+    "public/app/test-builds/test-builds.css": "49644c42717bdccaa3045f27c2e3ed7615b5b13ba404d96457f2e5057dd244f0",
+    "public/app/test-builds/test-builds.mjs": "4a32d37e880d846df3e028d0c55fef9d02769452b5ca18dfdcf2e3d6c149354c",
+    "public/app/version.mjs": "6f81ee69175ab95e6cb336ab2ba162f9861b6e80c9eb15c55dcaf7ae38e66fee",
+    "scripts/qa-manual-test-builds.py": "4ebd5bdda81c9a925f3910b62de2c5721b8768c38bc04581945d863d1afe10ec",
+    "tests/test-build-fireclass-fc501.test.mjs": "43f23ca0ae8b5a0e58ab0911c8a8f17742ad653a58ecd1fbff988aeaa7539b9e"
+  }
+}

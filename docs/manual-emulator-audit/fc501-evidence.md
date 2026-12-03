@@ -1,0 +1,5 @@
+# FireClass FC501
+
+- The catalogue photograph is taken from the [FireClass FC501 installation manual cover](https://trinityfireandsecurity.com/wp-content/uploads/2025/09/FireClass-FC501-Addressable-Fire-Control-Panel-Installation-Manual.pdf#page=1). The cream cabinet, yellow-green LCD and blue keypad are visual anchors.
+- [FireClass FC501 user manual 120.615.011_FC-FC501-P-U revision 9.0, p.22](https://www.acornfiresecurity.com/index.php?filename=Fireclass%2FFC501+User+Guide_compressed.pdf&route=extension%2Fmodule%2Fdocument%2Fdownload#page=22) describes the Level 1 log shortcut, number-key filters, Up/Down event navigation, Left/Right information blocks and Escape. This describes the common documented FC501-L/H/HK user interface, not the FC600 or other panels.
+- The exercise shows fictional historical events only. A filter labelled Walk Test shows only historical results, never a test mode. Credentials, log deletion, reset, disablements, configuration, live signalling and device control are absent.
