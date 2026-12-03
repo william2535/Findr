@@ -1,0 +1,22 @@
+{
+  "webVersion": "0.43.58",
+  "target": "GitHub Pages",
+  "previousSourceRevision": "c896cf82042564a41579d1591a94a2e8877dfc52",
+  "preservedBranch": "backup/web-0.43.57-before-axis-en",
+  "changedSourceSha256": {
+    "docs/manual-emulator-audit/advanced-axis-en-evidence.md": "5b4861a98d9ee76d75f4076b8975cdc91deebff1ccd550b5c6686b0199e43e79",
+    "docs/manual-emulator-audit/tester-guide.md": "5ab1712da6cf25fe3914ca10dcb24a97d6c92b32c9e2bd93d52376b7160c2407",
+    "public/app-release.json": "1dc65227394efadb6781d986e4f89cf3336f747a759d45eabafdb0a7b6568bed",
+    "public/app/app.mjs": "39dd1f0413812f0b46c823de1d161cf885f74466a051fc052518b72384300504",
+    "public/app/index.html": "34cf17d3eeb15e71d849171462850591294c5017afa9ca99d0079efa4b8c882a",
+    "public/app/test-builds/advanced-axis-en.mjs": "bebed97519b5002c3a30a08952ac59ae2413bc38db786ce0979224fdbbeb5567",
+    "public/app/test-builds/index.html": "624072795565513a08b20cc17c2a41ef1f69131aedc42ed77b6a5d53098799c0",
+    "public/app/test-builds/registry.mjs": "7ced7d19965ca7045e4d6d70c996ac1b058d2c4e4e3072758d98f16ad00ffeef",
+    "public/app/test-builds/test-builds.css": "32c12207f2c8d8ee3cdc36488113fd5d2bb7e07680b65b788436ce64ff7dc0ae",
+    "public/app/test-builds/test-builds.mjs": "2acab7fd943a73f3902aec0e8422487861a8e8a3147baa2fe29b9037a6c3246b",
+    "public/app/version.mjs": "dccadb99cb2ce7af97f56a7da0c906dea26dad2274d81365d371982f1a37231d",
+    "scripts/qa-manual-test-builds.py": "9200feec863646a436c728bc27b05155c7ab61533ab0f5d4f25deeb5bebd9c01",
+    "tests/test-build-advanced-axis-en.test.mjs": "e9f3750c96ae15e9f05b93c0f76f375b66ed8a6032d209e78a4c325264cc35c1"
+  },
+  "evidence": "680-166 Rev 04 UK-layout diagram and exact menu screens; historical family catalogue, training showcase and next-generation launch media checked. Behavior tied to Rev 04, not inferred from the launch footage."
+}

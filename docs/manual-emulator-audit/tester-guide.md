@@ -27,6 +27,8 @@ Pick a panel you know and check one route. Note any difference in the fascia, la
 
 - [Protec Algo-Tec 6500](https://william2535.github.io/Findr/app/test-builds/index.html#build/protec-6500): open History → View By Type → Faults → Today → Accept. Exit should restore the highlighted filter. Historic Alarm Count is a separate read-only popup.
 
+- [Advanced Axis EN 5200V](https://william2535.github.io/Findr/app/test-builds/index.html#build/advanced-axis-en): Menu → View → Next Menu → Log. Use Down to highlight Fire Events Only and ✓ to open it. Type 0074 and ✓ to read that sample entry. Escape returns with Log highlighted.
+
 Other playable trainers remain available, including the Veritas R8 and Menvier TS510 recognition scenarios.
 
 After each test, try the back link. On mobile check for any clipped controls or unreadable text. Once the main app reports ready offline, test opening the lab from Emulators without a connection. The linked PDFs themselves may still need internet access.

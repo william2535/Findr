@@ -1,4 +1,4 @@
-import {trainers} from './registry.mjs?findr_release=0.43.57';
+import {trainers} from './registry.mjs?findr_release=0.43.58';
 
 const content = document.querySelector('#content');
 const labRelease = new URL(import.meta.url).searchParams.get('findr_release') || 'unversioned';
@@ -625,9 +625,40 @@ function protec6500Screen(screen){
     <div class="pr65-nav"><span>Sound Alarms</span><span>Silence</span><span>Reset</span>${key('exit','Exit')}
       ${screen.title==='Select log type'?key('accept','Accept'):'<span>Accept</span>'}</div>`;
 }
+function axisEnFascia(){
+  const lamp=name=>`<span data-axis-lamp="${name}"><i></i>${name.toUpperCase()}</span>`;
+  const key=(id,label,name)=>`<button type="button" data-key="${id}" aria-label="${name||label}">${label}</button>`;
+  return `<div class="axis-en-case" aria-label="Interactive Advanced Axis EN UK-layout training fascia">
+    <div class="axis-en-face">
+      <div class="axis-en-main">
+        <div class="lcd axis-en-lcd" role="status" aria-live="polite"></div>
+        <div class="axis-en-status" aria-hidden="true"><div>${['Fire','Fault','Disable','Test','Power'].map(lamp).join('')}</div>
+          <span>MORE ALARMS<br>↔</span><div>${['MUTE','SILENCE','RESET','LED TEST'].map(x=>`<span>${x}</span>`).join('')}</div>
+        </div>
+        <div class="axis-en-aux" aria-hidden="true">${['Fire Routing Activated','Fire Routing Fault','Fire Routing Disabled','Pre-alarm','Delayed',
+          'Fire Protection Activated','Sounder Silenced','Sounder Fault','Sounder Disabled','System Fault'].map(lamp).join('')}</div>
+      </div>
+      <div class="axis-en-keys">
+        <div class="axis-en-nav" role="group" aria-label="Direction and select keys">
+          ${key('up','↑','Up')}${key('left','‹','Left')}${key('enter','✓','Enter')}${key('right','›','Right')}${key('down','↓','Down')}
+        </div>
+        <div class="axis-en-digits" role="group" aria-label="Record number keypad">${Array.from({length:9},(_,i)=>key('digit-'+(i+1),i+1,String(i+1))).join('')}
+          ${key('esc','ESC','Escape')}${key('digit-0','0')}${key('menu','MENU','Menu')}
+        </div>
+      </div>
+      <div class="axis-en-optional" aria-label="Optional zone indicators for appearance only">${Array.from({length:10},()=>'<i></i>').join('')}</div>
+    </div><b class="axis-en-badge">Advanced · Axis EN</b>
+  </div><ul class="leds" role="list" aria-label="Simulated indicator states"></ul>`;
+}
+function axisEnScreen(screen){
+  const rows=screen.grid?`<div class="axis-en-grid">${screen.grid.flatMap((row,r)=>Array.from({length:3},(_,c)=>
+    `<span${r===screen.row&&c===screen.col?' class="axis-en-pick" aria-current="true"':''}>${esc(row[c]||'')}</span>`)).join('')}</div>`
+    :screen.lines.map((line,i)=>`<p${screen.selectedRow===i?' class="axis-en-pick" aria-current="true"':''}>${esc(line.replace(/^\[(VIEW)\]$/,'$1'))}</p>`).join('');
+  return `<strong>${esc(screen.title)}</strong><div class="axis-en-rows">${rows}</div>`;
+}
 function renderTrainer(t) {
   let state = t.initialState(), lampTimeout;
-  const pr65 = t.fascia === 'protec-6500', pearl = t.fascia === 'pearl-2loop', xfp = t.fascia === 'cast-xfp', cast = t.fascia === 'cast-zfp', haes = t.fascia === 'haes-esprit-apollo', cfp = t.fascia === 'cfp704', cpa = t.fascia === 'kentec-sigma-cpa', duo = t.fascia === 'fike-duonet', mx4 = t.fascia === 'mxpro4', mx = t.fascia === 'mxpro5', id3 = t.fascia === 'id3000', dx = t.fascia === 'morley-dxc1', zp = t.fascia === 'ziton-zp3', st = t.fascia === 'gent-sentri-one';
+  const axis = t.fascia === 'axis-en-5000v', pr65 = t.fascia === 'protec-6500', pearl = t.fascia === 'pearl-2loop', xfp = t.fascia === 'cast-xfp', cast = t.fascia === 'cast-zfp', haes = t.fascia === 'haes-esprit-apollo', cfp = t.fascia === 'cfp704', cpa = t.fascia === 'kentec-sigma-cpa', duo = t.fascia === 'fike-duonet', mx4 = t.fascia === 'mxpro4', mx = t.fascia === 'mxpro5', id3 = t.fascia === 'id3000', dx = t.fascia === 'morley-dxc1', zp = t.fascia === 'ziton-zp3', st = t.fascia === 'gent-sentri-one';
   const workflowLink = w => {
     // Digital copies with numbered HTML pages can link directly to the manual page.
     const source = new URL(t.source.url);
@@ -647,13 +678,13 @@ function renderTrainer(t) {
   content.innerHTML = `<div class="nav"><a class="button" href="#builds">← All test builds</a><a class="button" href="${packPath(t.packId)}">Open manual pack</a></div>
     <p class="eyebrow">OFFLINE TRAINING · ${esc(t.category.toUpperCase())}</p><h1>${esc(t.title)}</h1>
     <p class="intro">${esc(t.scope)}</p>
-    <div class="player${mx?' mx-player':id3?' id3-player':dx?' dx-player':zp?' zp3-player':st?' sentri-player':mx4?' mx4-player':duo?' duo-player':cpa?' cpa-player':cfp?' cfp-player':haes?' haes-player':cast?' cast-zfp-player':xfp?' xfp-player':pearl?' pearl-player':pr65?' pr65-player':''}"><section class="board${mx?' mx-board':''}" aria-label="Practice panel">
-      ${mx ? mxproFascia() : id3 ? id3000Fascia() : dx ? morleyFascia() : zp ? zp3Fascia() : st ? sentriFascia() : mx4 ? mx4Fascia() : duo ? duonetFascia() : cpa ? cpaFascia() : cfp ? cfpFascia() : haes ? haesFascia() : cast ? castZfpFascia() : xfp ? castXfpFascia() : pearl ? pearlFascia() : pr65 ? protec6500Fascia() : `${modelPhoto(t).replace('<img','<img class="fascia"')}
+    <div class="player${mx?' mx-player':id3?' id3-player':dx?' dx-player':zp?' zp3-player':st?' sentri-player':mx4?' mx4-player':duo?' duo-player':cpa?' cpa-player':cfp?' cfp-player':haes?' haes-player':cast?' cast-zfp-player':xfp?' xfp-player':pearl?' pearl-player':pr65?' pr65-player':axis?' axis-en-player':''}"><section class="board${mx?' mx-board':''}" aria-label="Practice panel">
+      ${mx ? mxproFascia() : id3 ? id3000Fascia() : dx ? morleyFascia() : zp ? zp3Fascia() : st ? sentriFascia() : mx4 ? mx4Fascia() : duo ? duonetFascia() : cpa ? cpaFascia() : cfp ? cfpFascia() : haes ? haesFascia() : cast ? castZfpFascia() : xfp ? castXfpFascia() : pearl ? pearlFascia() : pr65 ? protec6500Fascia() : axis ? axisEnFascia() : `${modelPhoto(t).replace('<img','<img class="fascia"')}
       <div class="lcd" role="status" aria-live="polite" aria-atomic="true"></div>
       <ul class="leds" role="list" aria-label="Simulated indicators"></ul>
       ${buttons(false)?`<p class="eyebrow">SUPPORTED PANEL KEYS</p><div class="keys">${buttons(false)}</div>`:''}
       ${buttons(true)?`<p class="eyebrow">FINDR SCENARIO CONTROLS</p><div class="demo">${buttons(true)}</div>`:''}`}
-      ${mx || id3 || dx || zp || st || mx4 || duo || cpa || haes || cast || xfp || pearl || pr65 ? '<p class="mx-cursor-label" data-cursor-label aria-hidden="true"></p>' : ''}
+      ${mx || id3 || dx || zp || st || mx4 || duo || cpa || haes || cast || xfp || pearl || pr65 || axis ? '<p class="mx-cursor-label" data-cursor-label aria-hidden="true"></p>' : ''}
       ${haes ? `<div class="haes-touch" role="group" aria-label="Larger Apollo navigation buttons">
         ${t.controls.filter(k=>!k.demo).map(k=>`<button type="button" data-haes-key="${esc(k.id)}">${esc(k.label)}</button>`).join('')}
       </div>` : ''}
@@ -666,6 +697,11 @@ function renderTrainer(t) {
       ${mx4 ? mx4Map(t) : ''}
       ${duo ? duonetMap() : ''}
       ${cast ? castZfpAudit(t) : ''}
+      ${axis ? `<details class="mx-map" open><summary>Axis EN source and menu map</summary><ul class="mx-tree">
+        <li>View Menu 2 → PANEL → LOCAL-HARDWARE or SOFTWARE. Read-only fictional data.</li>
+        <li>View Menu 2 → LOG → All Events, Fire Events Only or Alarm Counter. Down shows older records; the number pad finds a fictional record.</li>
+        <li>680-166 Rev 04 shows the exact UK-layout controls; region labels can differ. <a href="https://newagefireprotection.com/wp-content/uploads/2024/05/Advanced-Electronics-Presentation.pdf#page=10" target="_blank" rel="noopener noreferrer">Earlier Axis EN family showcase</a> is cabinet context, not proof of firmware.</li>
+      </ul></details>` : ''}
       ${pr65 ? `<details class="mx-map" open><summary>Protec 6500 evidence and menu map</summary><ul class="mx-tree">
         <li><b>History:</b> all fires, all non-fires, View By Type and Historic Alarm Count. The visible type choices were corroborated from the 6500-only issue; additional types were not guessed.</li>
         <li><b>Faults:</b> use the sample Fault count to open auxiliary-supply detail. No acknowledge, printing, configuration or output control is simulated.</li>
@@ -728,7 +764,7 @@ function renderTrainer(t) {
     const matrix = mx && screen.matrix ? `<div class="mx-menu" style="--mx-columns:${screen.matrix[0].length}">${screen.matrix.flatMap((row,r)=>row.map((label,c)=>
       `<span${r===screen.selected[0]&&c===screen.selected[1]?' class="mx-selected" aria-current="true"':''}>${esc(label || '')}</span>`)).join('')}</div>` : textRows;
     const focusedCastKey=(cast||pr65)&&lcd.contains(document.activeElement)?document.activeElement.dataset.key:null;
-    lcd.innerHTML = pr65 ? protec6500Screen(screen) : pearl ? pearlScreen(screen) : xfp ? castXfpScreen(screen) : cast ? castZfpScreen(screen) : id3 ? id3000Screen(screen) : zp ? zp3Screen(screen) : st ? sentriScreen(screen) : mx4 ? mx4Display(screen) : duo ? duonetScreen(screen) : haes ? haesScreen(screen) : `<strong>${esc(screen.title)}</strong>${dx?morleyRows(screen):cpa?screen.lines.map((line,i)=>`<p${i===0&&screen.current?' aria-current="true"':''}>${esc(line)}</p>`).join(''):matrix}`;
+    lcd.innerHTML = axis ? axisEnScreen(screen) : pr65 ? protec6500Screen(screen) : pearl ? pearlScreen(screen) : xfp ? castXfpScreen(screen) : cast ? castZfpScreen(screen) : id3 ? id3000Screen(screen) : zp ? zp3Screen(screen) : st ? sentriScreen(screen) : mx4 ? mx4Display(screen) : duo ? duonetScreen(screen) : haes ? haesScreen(screen) : `<strong>${esc(screen.title)}</strong>${dx?morleyRows(screen):cpa?screen.lines.map((line,i)=>`<p${i===0&&screen.current?' aria-current="true"':''}>${esc(line)}</p>`).join(''):matrix}`;
     if(focusedCastKey){
       (Array.from(lcd.querySelectorAll('[data-key]')).find(el=>el.dataset.key===focusedCastKey)||
         lcd.querySelector('.cast-zfp-title, .pr65-body > strong')).focus({preventScroll:true});
@@ -737,7 +773,7 @@ function renderTrainer(t) {
       : screen.rows?.[screen.selectedRow] || '';
     if (dx) cursorLabel=screen.matrix ? screen.matrix[screen.selected[0]][screen.selected[1]]
       : screen.rows?.[screen.selectedRow] || screen.current || '';
-    if (zp || st || mx4 || duo || cpa || haes || cast || xfp || pearl || pr65) cursorLabel=screen.current || '';
+    if (zp || st || mx4 || duo || cpa || haes || cast || xfp || pearl || pr65 || axis) cursorLabel=screen.current || '';
     if (st) {
       for (const [key,label] of [['menu-select',screen.legend[0]],['quit',screen.legend[1]]]) {
         const btn=content.querySelector(`[data-key="${key}"]`);
@@ -745,9 +781,15 @@ function renderTrainer(t) {
         btn.setAttribute('aria-disabled',String(!label));
       }
     }
-    if (mx || id3 || dx || zp || st || mx4 || duo || cpa || haes || cast || xfp || pearl || pr65) content.querySelector('[data-cursor-label]').textContent = cursorLabel
+    if (mx || id3 || dx || zp || st || mx4 || duo || cpa || haes || cast || xfp || pearl || pr65 || axis) content.querySelector('[data-cursor-label]').textContent = cursorLabel
       ? 'Highlighted: ' + cursorLabel : 'Screen: ' + screen.title;
     const indicators=screen.indicators || [];
+    if(axis){
+      for(const lamp of content.querySelectorAll('[data-axis-lamp]')){
+        const item=indicators.find(x=>x.label===lamp.dataset.axisLamp);
+        lamp.dataset.active=String(Boolean(item?.active));
+      }
+    }
     if(pr65){
       for(const lamp of content.querySelectorAll('[data-pr65-lamp]')){
         const item=indicators.find(x=>x.label===lamp.dataset.pr65Lamp);
@@ -897,6 +939,12 @@ function renderTrainer(t) {
     if(event.altKey||event.ctrlKey||event.metaKey||(event.key==='Enter'&&event.target.closest('button')))return;
     const key={ArrowUp:'up',ArrowDown:'down',ArrowLeft:'left',ArrowRight:'right',Escape:'back',Enter:'select','*':'refresh',
       c:'clear',1:'one',2:'two',3:'three'}[event.key]||(/^\d$/.test(event.key)?'digit-'+event.key:'');
+    if(key){event.preventDefault();state=t.press(state,key);paint();}
+  });
+  if(axis)content.querySelector('.axis-en-case').addEventListener('keydown',event=>{
+    if(event.altKey||event.ctrlKey||event.metaKey||(event.key==='Enter'&&event.target.closest('button')))return;
+    const key={ArrowUp:'up',ArrowDown:'down',ArrowLeft:'left',ArrowRight:'right',Escape:'esc',Enter:'enter',m:'menu'}[event.key]
+      ||(/^\d$/.test(event.key)?'digit-'+event.key:'');
     if(key){event.preventDefault();state=t.press(state,key);paint();}
   });
   const input = content.querySelector('[data-feedback]'), copied=content.querySelector('[data-copy-status]');

@@ -116,6 +116,30 @@ def smoke(browser, root, models, width, offline):
                     expect(marker).to_have_attribute("data-color", lamp["color"])
                 if flashing:
                     expect(marker).to_have_attribute("data-flashing", "true")
+            if model["id"] == "advanced-axis-en":
+                def akey(value):
+                    return player.locator(f'[data-key="{value}"]')
+                front=player.locator(".axis-en-case")
+                expect(front).to_be_visible()
+                expect(display).to_contain_text("Panel Circuits")
+                for key in ("esc","down","right","enter"):
+                    akey(key).click()
+                choice=display.locator("[aria-current=true]")
+                expect(choice).to_have_text("ALL EVENTS")
+                akey("down").click()
+                expect(choice).to_have_text("FIRE EVENTS ONLY")
+                expect(choice).to_have_css("background-color","rgb(37, 58, 48)")
+                akey("enter").click()
+                expect(display).to_contain_text("Entry 0076")
+                for key in ("digit-0","digit-0","digit-7","digit-4","enter"):
+                    akey(key).click()
+                expect(display).to_contain_text("Entry 0074")
+                akey("esc").click()
+                expect(choice).to_have_text("LOG")
+                expect(player.locator("[data-cursor-label]")).to_have_text("Highlighted: LOG")
+                assert front.evaluate("(el) => el.scrollWidth <= el.clientWidth")
+                if not offline and width in (320,1440):
+                    front.screenshot(path=f"/tmp/axis-{width}.png")
             if model["id"] == "protec-6500":
                 def prkey(value):
                     return player.locator(f'[data-key="{value}"]')

@@ -42,3 +42,25 @@ test('Axis EN leaves network, programming, and output options outside the traine
   for (const key of ['silence','reset','disable','commission','test','0']) assert.equal(trainer.press(local,key),local);
   assert.match(trainer.source.title,/Axis EN.*680-166.*5000V/);
 });
+
+const enterLog=['menu','enter','down','down','enter','down','right','enter'];
+test('Axis EN log follows the documented filter and returns to highlighted LOG',()=>{
+  const choose=interact(...enterLog);
+  assert.deepEqual(trainer.view(choose).lines,['ALL EVENTS','FIRE EVENTS ONLY','ALARM COUNTER']);
+  assert.equal(trainer.view(choose).current,'ALL EVENTS');
+  const all=trainer.press(choose,'enter');
+  assert.equal(trainer.view(all).current,'Entry 0076');
+  assert.match(trainer.view(trainer.press(all,'down')).lines.join(' '),/POINT FAULT/);
+  assert.equal(trainer.view(trainer.press(all,'esc')).current,'LOG');
+});
+test('Axis EN fire-only records are searchable by number; counter is read-only',()=>{
+  const fire=interact(...enterLog,'down','enter');
+  assert.match(trainer.view(trainer.press(fire,'down')).lines.join(' '),/Entry 0074.*FIRE ALARM/);
+  const found=['digit-7','digit-4','enter'].reduce(trainer.press,fire);
+  assert.equal(trainer.view(found).current,'Entry 0074');
+  const miss=['digit-7','digit-5','enter'].reduce(trainer.press,fire);
+  assert.match(trainer.view(miss).note,/No matching entry/);
+  const count=interact(...enterLog,'down','down','enter');
+  assert.equal(trainer.view(count).title,'View Alarm Counter');
+  assert.equal(trainer.press(count,'reset'),count);
+});
