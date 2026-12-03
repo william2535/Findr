@@ -1,0 +1,22 @@
+{
+  "version": "0.43.100",
+  "previousCommit": "919ce30c5210400b7d867fa356a542dd1f1ef345",
+  "backupBranch": "backup/web-0.43.99-before-net2-practice",
+  "scope": "Paxton Plus wired and Nano virtual bridge enrollment with documented role boundaries and sample-only record removal.",
+  "sha256": {
+    "docs/manual-emulator-audit/capability-audit.md": "bc1f9002a3dd417fe4f6c49cbdb69118ab99267a38a57010b4619396dbcff296",
+    "public/app-release.json": "0e201010cb8f7cfc79446f793630edbeac6948aa5c1c15c1dac92c481cf6af63",
+    "public/app/app.mjs": "6071b6f305b18b078a795bdbb71846b1bf29a7ecc543a888005883462de57392",
+    "public/app/index.html": "bdbb3fd19e59928d5628be11c6f276ed093e8f8890a0d4f69ac55b5764e4046d",
+    "public/app/test-builds/index.html": "8d1b36ce9f6eeda9d6754b931aed88cf160664a234d25652516cae90719b5200",
+    "public/app/test-builds/paxton-net2-nano.mjs": "4b6e01fa109e568e85cf53d892ef410949417ae410ba0421ef4b4f15db9660f5",
+    "public/app/test-builds/paxton-net2-plus.mjs": "2304e6cb3983015cfafff651791dd42acbe3489a15b4d7f6c054b3b04fde06a5",
+    "public/app/test-builds/registry.mjs": "b20e7c6e0c8a698b4228f240a54d95e9914170ebed93e7e7205dca05aaaf4db1",
+    "public/app/test-builds/shared/paxton-net2-registration.mjs": "ec4d97d98c38a03585c33683253ce662c6c41ca111926e813de3a88f2e02b3e5",
+    "public/app/test-builds/test-builds.mjs": "ea77f4dc387d73ba82b3f7ac8b2cfc588d4de311efb4672de875e77fed0caa5e",
+    "public/app/version.mjs": "13b87673d1e037d45e11cf1260dbc54b3343afe85f51e2dbcd9ea4c1ca8f1760",
+    "scripts/qa-manual-test-builds.py": "6f457b8e1bfd0c2c523075e607ea67b5582d71dd0084859473e6912349989c2c",
+    "tests/test-build-paxton-net2-nano.test.mjs": "dcce7daedd4ade2a13e193392629d5c7cada2478b1b31065b8e086703c285016",
+    "tests/test-build-paxton-net2-plus.test.mjs": "1ee84cac87499254fcf2659bc41469e647e288d399b81b163e2f91cca4522e0a"
+  }
+}

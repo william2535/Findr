@@ -37,7 +37,8 @@ Status meanings: **functional** is a tested, offline fictional workflow; **refer
 | RISCO Agility 4 (Panda) | Pending | Pending | Start route sourced; exact finish pending | 5IN2864 UK p.32, not LightSYS Air. |
 | Tynetec Advent XT2 Manager | Pending | Pending; different device class | Fire/intruder walk test not applicable | Manager display functions not engineer commissioning. |
 | Comelit IPNVR125A | Different CCTV roles, pending | Camera registration is a distinct exercise | Not applicable | Do not equate logs with walk test; 125A only. |
-| Paxton Net2 Plus and Nano | Different software roles, pending | Controller registration is distinct | Not applicable | Wired / wireless variants; keep local fictional log. |
+| Paxton Net2 Plus | Events Only, Supervisor, System Engineer | Virtual wired Detect; System Engineer removes sample record | Not applicable: access control | Paxton AN1037 plus AN1073; no live controller or door. |
+| Paxton Net2 Nano | Events Only, Supervisor, System Engineer | Virtual token binding; sample-record removal leaves bridge binding | Not applicable: access control | INS-30075 p.5 and AN1073; no Nano Detect or hardware reset. |
 | Advanced ExGo EX-3001 | Read-only status and fault history only | Not applicable to this exercise | Recognition only; no suppression testing | Life-safety control; no release, inhibit, disablement or output simulation. |
 
 Update this audit after model-specific review and testing. Do not generalise the first implementation to other models based on appearance alone.

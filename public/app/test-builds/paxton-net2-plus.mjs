@@ -1,3 +1,4 @@
+import {net2PracticeRoles,registrationInitial,supportsDoors,pressRegistration,viewRegistration} from './shared/paxton-net2-registration.mjs?findr_release=0.43.100';
 import {eventInitial,pressNet2Events,viewNet2Events} from './shared/paxton-net2-events.mjs?findr_release=0.43.76';
 // Paxton Net2 Plus instructions INS-30080, PDF p. 3.
 // These are passive indicator snapshots only. No controls interact with an ACU.
@@ -11,12 +12,15 @@ const scenarios = Object.freeze({
 });
 const controls = Object.freeze([
   Object.freeze({id:'events-open',label:'Open sample Net2 Events',demo:true}),
+  Object.freeze({id:'doors-open',label:'Open sample Net2 Doors',demo:true}),
   ...Object.entries(scenarios).map(([key,scene])=>Object.freeze({id:key,label:scene.label,demo:true})),
 ]);
 
-const initialState = () => ({scene:'standby',...eventInitial()});
+const initialState = () => ({scene:'standby',...eventInitial(),...registrationInitial()});
 
 function press(state, key) {
+  const doors=pressRegistration(state,key,false);
+  if(doors!==state)return doors;
   const events=pressNet2Events(state,key);
   if(events!==state)return events;
   return typeof key==='string'&&Object.hasOwn(scenarios,key)&&key!==state.scene
@@ -26,8 +30,10 @@ function press(state, key) {
 function view(state) {
   const scene = scenarios[state.scene];
   const speed = scene.speed;
+  const registration=viewRegistration(state,false);
   return {
-    title:state.eventOpen?'Net2 Events':scene.label,
+    ...(registration?{registration}:{}),
+    title:registration?'Net2 Doors':state.eventOpen?'Net2 Events':scene.label,
     ...(state.eventOpen?{events:viewNet2Events(state)}:{}),
     rate:state.scene==='boot'?'rapid':'slow',
     lines: [scene.line],
@@ -48,15 +54,16 @@ export const trainer = Object.freeze({
   title: 'Paxton Net2 Plus',
   category: 'Access control',
   fascia:'paxton-net2-plus-yellow',
-  scope: 'Recognise the yellow Net2 Plus 682-493 board and its indicators. Open the separate desktop-style Net2 Events exercise to search fictional records by keyword or door.',
+  scope: 'Recognise the yellow Net2 Plus 682-493 board and its indicators. Open the sample Net2 Events or discover a virtual wired controller in Net2 Doors.',
   image: 'paxton-net2-plus.webp',
   packId: 'paxton-access-control',
   source: Object.freeze({
     title: 'Paxton Net2 plus installation instructions (INS-30080)',
     url: 'https://www.paxton-access.com/wp-content/uploads/2019/03/ins-30080.pdf',
   }),
-  controls,
+  roles:net2PracticeRoles,controlAvailable:supportsDoors,controls,
   workflows: Object.freeze([
+    Object.freeze({label:'Detect a fictional wired controller',description:'In sample Net2 Doors, use Detect to add the wired demonstration unit. The System Engineer alone can remove its sample desktop record.',pdfPage:1,sourceUrl:'https://www.paxton-access.com/wp-content/uploads/2019/03/AN1037.pdf#page=1'}),
     Object.freeze({label:'Search the fictional desktop event list',
       description:'Open sample Net2 Events and search Workshop. Select a row, then use Clear to restore the newest-first list.',
       pdfPage:3,sourceUrl:'https://www.paxton-access.com/wp-content/uploads/2019/03/AN1058.pdf#page=3'}),

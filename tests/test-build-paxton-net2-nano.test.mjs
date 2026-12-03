@@ -14,7 +14,7 @@ test('the exact Net2 Nano board, pack and Paxton page are attached', async () =>
   assert.equal(trainer.category, 'Access control');
   assert.equal(new URL(trainer.source.url).hostname, 'www.paxton-access.com');
   assert.match(trainer.source.title, /ins-30075/);
-  assert.deepEqual(trainer.workflows.map(workflow => workflow.pdfPage), [4, 2, 2, 2]);
+  assert.deepEqual(trainer.workflows.map(workflow => workflow.pdfPage), [5, 4, 2, 2, 2]);
   await access(new URL(`panels/${trainer.image}`, app));
 });
 
@@ -59,4 +59,15 @@ test('Nano cabinet view and wireless indicator are independent of desktop Events
   const leave=run(selected,'events-back','cover-view');
   assert.deepEqual(leave,wireless);
   assert.equal(run(events,'unlock','enrol','reset','pair'),events);
+});
+
+test('Nano only binds a virtual token, and removing a sample record is not an unbind',()=>{
+  const go=(...keys)=>keys.reduce(trainer.press,trainer.initialState());
+  assert.equal(go('practice-role:engineer','sample-detect').registered,false);
+  const issued=go('practice-role:supervisor','sample-present-token');
+  assert.equal(trainer.view(issued).registration.bound,true);
+  const gone=['practice-role:engineer','select-demo-controller','remove-request','remove-yes'].reduce(trainer.press,issued);
+  assert.equal(trainer.view(gone).registration.registered,false);
+  assert.equal(trainer.view(gone).registration.bound,true);
+  assert.equal(trainer.press(gone,'sample-present-token'),gone);
 });

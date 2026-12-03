@@ -24,14 +24,14 @@ import {trainer as sterling10} from './pyronix-sterling-10.mjs?findr_release=0.4
 import {trainer as duonet} from './fike-duonet.mjs?findr_release=0.43.50';
 import {trainer as sentriOne} from './gent-sentri-one.mjs?findr_release=0.43.92';
 import {trainer as orisecWcp40k} from './orisec-wcp40k.mjs?findr_release=0.43.84';
-import {trainer as net2Plus} from './paxton-net2-plus.mjs?findr_release=0.43.76';
+import {trainer as net2Plus} from './paxton-net2-plus.mjs?findr_release=0.43.100';
 import {trainer as morleyDimension} from './morley-dimension-dx.mjs?findr_release=0.43.91';
 import {trainer as protec6500} from './protec-6500.mjs?findr_release=0.43.57';
 import {trainer as comelit125} from './comelit-ipnvr125a.mjs?findr_release=0.43.75';
 import {trainer as lightsysAir} from './risco-lightsys-air.mjs?findr_release=0.43.99';
 import {trainer as adventXt2} from './tynetec-advent-xt2-manager.mjs?findr_release=0.43.64';
 import {trainer as castZfp} from './c-tec-cast-zfp.mjs?findr_release=0.43.84';
-import {trainer as net2Nano} from './paxton-net2-nano.mjs?findr_release=0.43.77';
+import {trainer as net2Nano} from './paxton-net2-nano.mjs?findr_release=0.43.100';
 import {trainer as zitonZp3} from './ziton-zp3.mjs?findr_release=0.43.47';
 
 import {trainer as castXfp} from './c-tec-cast-xfp.mjs?findr_release=0.43.84';

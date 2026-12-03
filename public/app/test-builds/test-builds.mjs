@@ -1,4 +1,4 @@
-import {trainers} from './registry.mjs?findr_release=0.43.99';
+import {trainers} from './registry.mjs?findr_release=0.43.100';
 
 const content = document.querySelector('#content');
 const labRelease = new URL(import.meta.url).searchParams.get('findr_release') || 'unversioned';
@@ -1003,7 +1003,7 @@ function net2PlusFascia(){
       <span class="pax-port"></span><span class="pax-bolt"></span><span class="pax-bolt pax-bolt-lower"></span>
     </div>
   </div>
-  <div class="lcd pax-desktop" aria-label="Net2 read-only exercise"></div>
+  <div class="lcd pax-desktop" aria-label="Net2 training exercise"></div>
   <ul class="leds" role="list" aria-label="Simulated controller indicators"></ul>`;
 }
 
@@ -1023,11 +1023,23 @@ function net2NanoFascia(){
     </div>
     <button type="button" class="nano-toggle" data-key="cover-view" aria-controls="nano-board-view" aria-expanded="true">Show cabinet exterior</button>
   </div>
-  <div class="lcd pax-desktop" aria-label="Net2 read-only exercise"></div>
+  <div class="lcd pax-desktop" aria-label="Net2 training exercise"></div>
   <ul class="leds" role="list" aria-label="Simulated Nano indicators"></ul>`;
 }
 
 function net2EventsScreen(state,screen){
+  if(screen.registration){
+    const r=screen.registration, type=r.nano?'Net2 Nano':'Net2 Plus';
+    return `<div class="pax-bar"><strong>Doors</strong><span>Fictional training</span><button type="button" data-key="doors-back">Back</button></div>
+    <div class="pax-filters">${r.nano?`<button type="button" data-key="sample-present-token"${r.bound?' disabled':''}>Present demo token</button>`:
+      `<button type="button" data-key="sample-detect"${r.registered?' disabled':''}>Detect</button>`}</div>
+    <p class="pax-count" role="status">${esc(r.description)}</p>
+    <div class="pax-results" role="region" aria-label="Net2 sample controllers" tabindex="0"><table><thead><tr><th scope="col">Name</th><th scope="col">Type</th><th scope="col">Status</th></tr></thead>
+      <tbody>${r.registered?`<tr${r.selected?' aria-current="true"':''}><td><button type="button" data-key="select-demo-controller">Training door</button></td><td>${type}</td><td>${r.nano?'Bound · Fictional':'Detected · Fictional'}</td></tr>`:
+        '<tr><td colspan="3">No sample controller registered</td></tr>'}</tbody></table></div>
+    ${r.confirm?`<p class="pax-selected">Remove only the sample record? No real device or door changes.</p><div class="pax-filters"><button type="button" data-key="remove-no">Cancel</button><button type="button" data-key="remove-yes">Confirm sample removal</button></div>`:
+      r.canDelete?`<div class="pax-filters"><button type="button" data-key="remove-request">Remove sample controller</button></div>`:''}`;
+  }
   if(!screen.events)return `<div class="pax-status"><strong>${esc(screen.title)}</strong>${screen.lines.map(line=>`<p>${esc(line)}</p>`).join('')}</div>`;
   const {rows,doors,count,current}=screen.events;
   return `<div class="pax-bar"><strong>Events</strong><span>Read-only sample</span><button type="button" data-key="events-back">Back</button></div>
@@ -1321,6 +1333,10 @@ function renderTrainer(t) {
         <li>Choose Authorised User and open the practice exercise. Press PROG and 06. Test a fictional zone and match its numbered LED.</li>
         <li>Press RESET once to leave testing, then again to return to Unset. This wired exercise does not add or remove devices.</li>
         </ul></details>` : ''}
+      ${pplus || pnano ? `<details class="mx-map" open><summary>Net2 Doors and operator roles</summary><ul class="mx-tree">
+        <li>${pnano?'The virtual Nano binds using the demonstration token and training bridge; there is no Nano Detect button.':'The offline Doors screen uses Detect for a single virtual wired Net2 Plus.'}</li>
+        <li>Events Only cannot open Doors. Supervisor and System Engineer can use the fictional Doors exercise; only System Engineer can remove its sample record. <a href="https://www.paxton-access.com/wp-content/uploads/2019/03/AN1073.pdf" target="_blank" rel="noopener noreferrer">Paxton Net2 operator privileges</a>.</li>
+        <li>No physical door operation, access permissions, reset, credentials, network connection or fire/intruder walk test.</li></ul></details>` : ''}
       ${air ? `<details class="mx-map" open><summary>LightSYS Air Panda practice menus</summary><ul class="mx-tree">
         <li><b>Grand Master → Maintenance → Walk Test:</b> Full shows triggered zones and their type; Quick shows untriggered zones. Press a mapped Panda key to end. Source: June 2024 User Manual 5IN3047 B p.80.</li>
         <li><b>Installer → Install → Wireless Devices → Allocation → By RF → Zone:</b> allocate one fictional spare only. No actual device serials, signal or receiver. <a href="https://www.security-systems.nl/wp-content/uploads/downloads/5in3046_e_lightsys_air_full_installer_manual_en_web.pdf#page=43" target="_blank" rel="noopener noreferrer">RISCO 5IN3046 E pp.43, 150</a>.</li>

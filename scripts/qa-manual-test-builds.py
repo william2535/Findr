@@ -278,6 +278,21 @@ def smoke(browser, root, models, width, offline):
                 expect(front.locator('[data-nano-lamp="2"]')).to_have_attribute("data-active","true")
                 nanokey("no-power").click()
                 expect(front.locator('[data-nano-lamp="0"]')).to_have_attribute("data-active","false")
+                role=page.get_by_label("Practice access mode")
+                expect(nanokey("doors-open")).to_be_hidden()
+                role.select_option("supervisor")
+                expect(display).to_contain_text("Nano binds")
+                expect(nanokey("sample-detect")).to_have_count(0)
+                nanokey("sample-present-token").click()
+                expect(display).to_contain_text("Bound · Fictional")
+                nanokey("select-demo-controller").click()
+                expect(nanokey("remove-request")).to_have_count(0)
+                role.select_option("engineer")
+                for key in ("select-demo-controller","remove-request","remove-yes"):
+                    nanokey(key).click()
+                expect(display).to_contain_text("No sample controller registered")
+                expect(display).to_contain_text("remains associated")
+                expect(nanokey("sample-present-token")).to_be_disabled()
             if model["id"] == "paxton-net2-plus":
                 front=player.locator(".pax-plus")
                 def paxkey(value):
@@ -305,6 +320,21 @@ def smoke(browser, root, models, width, offline):
                 expect(display.locator("tbody tr")).to_have_count(2)
                 paxkey("events-back").click()
                 expect(front.locator('[data-pax-lamp="3"]')).to_have_attribute("data-color","amber")
+                role=page.get_by_label("Practice access mode")
+                expect(paxkey("doors-open")).to_be_hidden()
+                role.select_option("supervisor")
+                paxkey("sample-detect").click()
+                expect(display).to_contain_text("Detected · Fictional")
+                paxkey("select-demo-controller").click()
+                expect(paxkey("remove-request")).to_have_count(0)
+                role.select_option("engineer")
+                for key in ("select-demo-controller","remove-request","remove-no"):
+                    paxkey(key).click()
+                expect(display).to_contain_text("Detected · Fictional")
+                for key in ("remove-request","remove-yes"):
+                    paxkey(key).click()
+                expect(display).to_contain_text("No sample controller registered")
+                expect(paxkey("sample-detect")).to_be_enabled()
             if model["id"] == "comelit-ipnvr125a":
                 rack=player.locator(".co125-rack")
                 expect(rack).to_have_attribute("aria-label",re.compile("IPNVR125A"))

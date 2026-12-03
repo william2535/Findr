@@ -11,8 +11,8 @@ test('the scoped source and pictured board match Net2 Plus rather than Classic',
   assert.equal(trainer.category, 'Access control');
   assert.match(trainer.source.title, /INS-30080/);
   assert.equal(new URL(trainer.source.url).hostname, 'www.paxton-access.com');
-  assert.deepEqual(trainer.workflows.map(workflow => workflow.pdfPage), [3, 4, 3, 3, 3, 3]);
-  assert.equal(trainer.controls.length, 7);
+  assert.deepEqual(trainer.workflows.map(workflow => workflow.pdfPage), [1, 3, 4, 3, 3, 3, 3]);
+  assert.equal(trainer.controls.length, 8);
   assert.ok(trainer.controls.every(control => control.demo));
   const app = new URL('../public/app/', import.meta.url);
   const panels = JSON.parse(await readFile(new URL('data/panels.json', app)));
@@ -81,4 +81,15 @@ test('Net2 Events rejects unsupported filters and cannot perform any access oper
   const events=run(see('standby'),'events-open');
   assert.equal(run(events,'unlock','bypass','event-door=invalid','event-row=unknown'),events);
   assert.equal(trainer.view(run(events,'event-door=reception')).events.rows.length,2);
+});
+
+test('Plus Detect is fictional, role-checked and removable by System Engineer only',()=>{
+  const use=(state,...keys)=>keys.reduce(trainer.press,state);
+  const start=trainer.initialState();
+  assert.equal(use(start,'doors-open','sample-detect'),start);
+  const listed=use(start,'practice-role:supervisor','sample-detect','select-demo-controller');
+  assert.equal(trainer.view(listed).registration.registered,true);
+  assert.equal(use(listed,'remove-request','remove-yes'),listed);
+  const gone=use(listed,'practice-role:engineer','select-demo-controller','remove-request','remove-yes');
+  assert.equal(trainer.view(gone).registration.registered,false);
 });
