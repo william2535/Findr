@@ -1,0 +1,5 @@
+# Siemens FC360 FC361-ZA evidence
+
+- [Manufacturer technical manual A6V10421795_en--_k p.61](https://sgnltechsvcprg01stg01.blob.core.windows.net/container01/Branddetectie/Siemens/Cerberus%20Fit%20FC360/Technische_handleiding_FC361_en_FC362_A6V10951489.pdf#page=61) shows the graphical display, arrow cluster, Menu and numeric keypad. The chart on p.24 identifies the FC361-ZA cabinet variant. The pack image is labeled as family recognition, not a claim of matching every installed fascia option.
+- [Manual pp.81–82](https://sgnltechsvcprg01stg01.blob.core.windows.net/container01/Branddetectie/Siemens/Cerberus%20Fit%20FC360/Technische_handleiding_FC361_en_FC362_A6V10951489.pdf#page=81) describes Level 2 Menu → Event memory → Event log → Show log; Right confirms and Up/Down scrolls. The practice dropdown changes access within the simulator without showing or accepting credentials.
+- Records are invented and read only. No configuring equipment, operating alarm outputs, transferring logs, or viewing real logs. No verified operating video or physical unit comparison.

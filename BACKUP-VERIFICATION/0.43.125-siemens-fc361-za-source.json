@@ -1,0 +1,20 @@
+{
+  "version": "0.43.125",
+  "previousCommit": "1f1bdfd35ac8b26b166770bfb469889bad111e87",
+  "backupBranch": "backup/web-0.43.124-before-siemens-fc361-za",
+  "scope": "Add local Siemens FC360 FC361-ZA Level 2 practice Event memory. Preserve the experimental drawer guide and originals.",
+  "sha256": {
+    "docs/manual-emulator-audit/siemens-fc361-za-evidence.md": "3e4631ad5f684ea25a175d1d38826c61bcfba47dd7b5a8184c005723e8c3f0d4",
+    "public/app-release.json": "f505bf5d7269262f7ed261d9881f2898e1755b49b4b0998a0f635f19f50c6f4d",
+    "public/app/app.mjs": "a932f41779699086d42bbe9a91116fd1867ffd7766ed68a702d1689f6d58c91a",
+    "public/app/index.html": "361565818526f978de2a1100f3698c4903c77e32237f1b9ae1ba5684a8f24617",
+    "public/app/test-builds/index.html": "49b72756a301bac4725f942d34df57d3691e3789a048a927a9bdc880f22fb05a",
+    "public/app/test-builds/registry.mjs": "876210146d35b6ceba786135bf2caec27ae53385d64ec4a1660cbc4dc262218d",
+    "public/app/test-builds/siemens-fc361-za.mjs": "032941427e83e32e84f0d8b6bf548e95cfb28520b59e3cecdd33a9c2da7e7885",
+    "public/app/test-builds/test-builds.css": "7f4826af4ccab918ee5c6c0da987cd58bfd633f6c9fc937479fa23672ef39c69",
+    "public/app/test-builds/test-builds.mjs": "943de4a0cabf689b94c2f6431da6492475be15b47e04c1b851436c1728cea519",
+    "public/app/version.mjs": "e35446f19308ceed8f90aac3792b5e71026d461c7a8b92c4f3bbf852c9fbaaaf",
+    "scripts/qa-manual-test-builds.py": "5192e3cc395b6b0274bdf244b06ec71ab87c60c85f0e545f1d735316c06337a4",
+    "tests/test-build-siemens-fc361-za.test.mjs": "11d86092af4fcb4aa9456fe58ac4849e181a22fd79c0949d5f07fbad3d5c3401"
+  }
+}

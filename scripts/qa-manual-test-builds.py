@@ -63,6 +63,7 @@ const sequence={
  'edwards-est3-3-lcd':['next','details'],
  'kilsen-kfp-af2':['f1','down','down','press'],
  'fermax-duox-veo-xs-9448':['demo','menu','brightness','plus'],
+ 'siemens-fc361-za':['menu','right','right','right','down'],
  'tynetec-advent-xt2-manager':['event-log','demo-flat-a','refresh'],
  'risco-lightsys-air':['comms-trouble'],
  'c-tec-cast-zfp':['demo-fault','faults','down','fault-detail'],
@@ -74,7 +75,7 @@ console.log(JSON.stringify(trainers.map(t=>{
  const key=t.controls.find(k=>differs(t.press(initial,k.id)))?.id;
  const keys=sequence[t.id] || [key];
  if (keys.some(id=>!t.controls.some(k=>k.id===id))) throw Error('Bad exercise sequence '+t.id);
- const state=keys.reduce((s,k)=>t.press(s,k),t.id==='zeta-smartconnect-smart10-64'?t.press(initial,'practice-role:user'):initial);
+ const state=keys.reduce((s,k)=>t.press(s,k),t.id==='zeta-smartconnect-smart10-64'?t.press(initial,'practice-role:user'):t.id==='siemens-fc361-za'?t.press(initial,'practice-role:l2'):initial);
  if (!differs(state)) throw Error('Exercise does not change the visible trainer: '+t.id);
  const end=t.view(state);
  const lamps=(end.indicators || []).filter(i=>i.color || i.pattern === 'flashing');
@@ -188,6 +189,10 @@ def smoke(browser, root, models, width, offline):
             before = state_parts.all_text_contents()
             if model["id"] == "zeta-smartconnect-smart10-64":
                 page.locator("[data-lab-role]").select_option("user")
+            if model["id"] == "siemens-fc361-za":
+                player.locator('[data-key="menu"]').click()
+                expect(display).not_to_contain_text("Main menu")
+                page.locator("[data-lab-role]").select_option("l2")
             for key in model["keys"]:
                 player.locator('[data-key="' + key + '"]').click()
             expect(display).to_contain_text(model["result"])
@@ -304,6 +309,18 @@ def smoke(browser, root, models, width, offline):
                 cfkey("restore").click()
                 expect(display.locator(".cf3-rows li")).to_have_count(1)
                 expect(display.locator(".cf3-detail")).to_contain_text("Fault restored")
+            if model["id"] == "siemens-fc361-za":
+                front=player.locator(".siemens124-case")
+                expect(display.locator('[aria-current="true"]')).to_have_text("− Sample trouble cleared")
+                front.locator('[data-key="up"]').click()
+                expect(display.locator('[aria-current="true"]')).to_have_text("+ Sample trouble")
+                expect(display).to_contain_text("L2 practice")
+                assert display.evaluate("(el) => el.scrollWidth <= el.clientWidth")
+                if not offline and width in (320,1440):
+                    front.screenshot(path=f"/tmp/siemens124-{width}.png")
+                page.locator("[data-lab-role]").select_option("observer")
+                front.locator('[data-key="menu"]').click()
+                expect(display).to_contain_text("Select Level 2 practice")
             if model["id"] == "fermax-duox-veo-xs-9448":
                 front=player.locator(".fermax123-case")
                 sample=display.get_by_role("img",name="Generated foyer test image")
