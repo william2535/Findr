@@ -1,4 +1,4 @@
-// Duonet original control panel only. No hardware control, configuration or access simulation.
+// Duonet original control panel only. No hardware control, configuration or credential simulation.
 const url='https://my.fike.com/_fike_docs/Fire_Detection/Control_Panels/EN_Panels_FST/Duonet_and_Quadnet/Manuals/DN_UserGuide_V2V3_26-0810-5.pdf';
 const sceneKeys=new Set(['normal','zone-fire','loop-fault','mains-fault','battery-fault','event-log']);
 const events=[
@@ -8,36 +8,46 @@ const events=[
 ];
 const lamps=[['FIRE','red'],['FAULT','yellow'],['POWER','green'],['Zone 7','red'],['LOOP','yellow'],['POWER FAULT','yellow']];
 // Issue 5, pp. 9, 14–15: V3 Supervisor menu; no simulation of gaining access.
+const roles=[{id:'normal',label:'Level 1 Normal'},{id:'user',label:'Level 2A User'},
+  {id:'supervisor',label:'Level 2B Supervisor'},{id:'engineer',label:'Level 3 Engineer reference'}];
 const menus={
+  user:['Delay Override','Test Display'],
+  engineer:['View Logs','Test Display','Disable / Enable','Set Time & Date','Test Modes','Day / Night Mode','Engineer Controls'],
+  'supervisor-tests':['Silent Test','Local Audible Test','System Test'],
+  'engineer-tests':['Silent Test','Local Audible Test','System Test'],
   supervisor:['Delay On / Off','Test Display','View Logs','Disable / Enable','Set Time & Date','Test Modes','Day / Night Mode','Find Device'],
   logs:['Current Warnings','Current Faults','Current Disablements','Current Tests','Event Logs'],
   filters:['All Events','By Event Type','By Device Type','By Loop No – Device No','By Date','Network Events'],
   types:['User Action','Panel Event','Fire Event','Fault Event'],
 };
-const parents={logs:['supervisor',2],filters:['logs',4],types:['filters',1],active:['logs',1],
+const parents={'supervisor-tests':['supervisor',5],'engineer-tests':['engineer',4],
+  'silent-supervisor':['supervisor-tests',0],'silent-engineer':['engineer-tests',0],logs:['supervisor',2],filters:['logs',4],types:['filters',1],active:['logs',1],
   all:['filters',0],fires:['types',2],faults:['types',3]};
 const activeFaults={
   'loop-fault':[['Loop 1','Training device fault']],
   'mains-fault':[['Panel 01','Mains supply failed']],
   'battery-fault':[['Panel 01','Standby supply fault']],
 };
-const initialState=()=>({scene:'normal',cursor:0,screen:null,feedback:''});
+const initialState=()=>({role:'normal',scene:'normal',cursor:0,screen:null,feedback:''});
 const records=state=>state.screen==='active'?(activeFaults[state.scene]||[]):state.screen==='fires'?[events[1]]:
   state.screen==='faults'?[events[0],events[2]]:events;
 function press(state,key){
-  if(sceneKeys.has(key))return {scene:key,cursor:0,screen:null,feedback:''};
-  if(key==='supervisor-demo')return {...state,scene:state.scene==='event-log'?'normal':state.scene,screen:'supervisor',cursor:0,feedback:''};
+  const role=roles.find(r=>key==='practice-role:'+r.id);
+  if(role)return {...state,role:role.id,cursor:0,screen:role.id==='normal'?null:role.id,feedback:''};
+  if(sceneKeys.has(key))return {...initialState(),scene:key};
+  if(key==='supervisor-demo')return {...state,scene:state.scene==='event-log'?'normal':state.scene,role:'supervisor',screen:'supervisor',cursor:0,feedback:''};
   const screen=state.screen, menu=menus[screen];
   if(key==='esc'&&(screen||state.scene==='event-log')){
     const [parent,cursor]=parents[screen]||[null,0];
-    return {...state,screen:parent,cursor,scene:state.scene==='event-log'?'normal':state.scene,feedback:''};
+    return {...state,role:parent?state.role:'normal',screen:parent,cursor,scene:state.scene==='event-log'?'normal':state.scene,feedback:''};
   }
+  if(screen?.startsWith('silent-'))return state;
   if(menu){
     const digit=/^digit-([1-9])$/.exec(key);
     if(digit && +digit[1]<=menu.length)return {...state,cursor:+digit[1]-1,feedback:''};
     if(key==='enter'){
       const destinations={
-        supervisor:{2:'logs'}, logs:{1:'active',4:'filters'},
+        supervisor:{2:'logs',5:'supervisor-tests'}, engineer:{4:'engineer-tests'}, 'supervisor-tests':{0:'silent-supervisor'}, 'engineer-tests':{0:'silent-engineer'}, logs:{1:'active',4:'filters'},
         filters:{0:'all',1:'types'}, types:{2:'fires',3:'faults'},
       };
       const next=destinations[screen]?.[state.cursor];
@@ -78,17 +88,20 @@ function scenario(state){
 function view(state){
   const base=scenario(state), menu=menus[state.screen];
   if(!state.screen) return base;
-  const indicators=[...(base.indicators||[]),{label:'CONTROLS ENABLED',active:true,color:'yellow',pattern:'flashing'}];
-  const titles={supervisor:'Supervisor menu',logs:'View Logs',filters:'Event Logs',types:'By Event Type',
+  const indicators=[...(base.indicators||[]),{label:'CONTROLS ENABLED',active:true,color:'yellow',...(state.role==='user'?{}:{pattern:'flashing'})}];
+  const accessLabel={user:'USER',supervisor:'SUPR',engineer:'ENG'}[state.role]||'NORM';
+  const titles={user:'User menu',engineer:'Engineer menu reference','supervisor-tests':'Test Modes','engineer-tests':'Test Modes',supervisor:'Supervisor menu',logs:'View Logs',filters:'Event Logs',types:'By Event Type',
     active:'Current Faults',all:'All Events',fires:'Fire Event',faults:'Fault Event'};
+  if(state.screen.startsWith('silent-'))return {title:'Silent Test reference',lines:['Detection-zone walk test','Zone picker and finish not verified'],
+    indicators,accessLabel,note:'Menu recognition only. No test starts and no change to the panel is simulated.'};
   if(menu){
     return {title:titles[state.screen],lines:menu.map((label,i)=>(i+1)+'. '+label),selectedRow:state.cursor,
-      current:menu[state.cursor],indicators,supervisor:true,note:state.feedback||
+      current:menu[state.cursor],indicators,accessLabel,note:state.feedback||
         'Use ↑ / ↓ or the option number to highlight a choice, then Enter. Esc returns.'};
   }
   const entries=records(state);
   return {title:titles[state.screen],lines:entries.length?['Entry '+(state.cursor+1)+' of '+entries.length,...entries[state.cursor]]:
-    ['No current faults in this sample.'],indicators,supervisor:true,
+    ['No current faults in this sample.'],indicators,accessLabel,
     note:'Use ↑ / ↓ to browse fictional records. Esc returns to the selected menu option.'};
 }
 export const trainer={
@@ -109,6 +122,7 @@ export const trainer={
     {id:'event-log',label:'Open sample event log',demo:true},
   ],
   workflows:[
+    {label:'Recognise the Silent Test menu',description:'Switch between Supervisor and Engineer and find Test Modes → Silent Test. The zone-selection and finish screens are not yet verified, so this does not start a test.',pdfPage:16},
     {label:'Identify the Duonet front panel',description:'Find the display, general and numbered zone indications, and direction controls on the Duonet fascia.',pdfPage:8},
     {label:'Read a sample zone fire indication',description:'Compare the steady general fire lamp and the flashing numbered red zone lamp.',pdfPage:19},
     {label:'Recognise a sample loop or device fault',description:'Find the blinking loop indicator alongside general fault.',pdfPage:19},
@@ -116,5 +130,5 @@ export const trainer={
         {label:'View Current Faults',description:'Load a sample fault, open Supervisor demo, then choose View Logs → Current Faults.',pdfPage:15},
     {label:'Browse and filter Event Logs',description:'Open Supervisor demo → View Logs → Event Logs. Choose All Events or filter by Fire Event or Fault Event; browse with ↑ / ↓.',pdfPage:14},
   ],
-  initialState,press,view,
+  roles,initialState,press,view,
 };

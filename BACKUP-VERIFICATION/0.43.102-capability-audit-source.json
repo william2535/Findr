@@ -1,0 +1,23 @@
+{
+  "version": "0.43.102",
+  "previousCommit": "34148c63080629b05b4341f454ee752b88143678",
+  "backupBranch": "backup/web-0.43.101-before-capability-audit",
+  "scope": "35-model audit results, Agility 4 start walkthrough, Duonet and ZP3 role-gated references only.",
+  "sha256": {
+    "docs/manual-emulator-audit/capability-audit.md": "d7ab2dbb5c463bc65944d5c6de475a3c7895e5dee159bab556977f33c215ec57",
+    "public/app-release.json": "b956945834e1b3948c74234e47bbce2e736ca98b52a6dbe378b25c97c072da78",
+    "public/app/app.mjs": "1de0afb77f8b658134c356475baf7ffa4490320c98eb408b9321c693f43eee03",
+    "public/app/index.html": "8d3a323c3dc750d54ec18855ff355abe56f1f46d899d38dba728b7ae09e7d733",
+    "public/app/test-builds/fike-duonet.mjs": "043785bb74da3c8c03fa7bae3ecf00448782fc4af93c896e0fb922a54b91ed5f",
+    "public/app/test-builds/index.html": "2c2042aaf68602a1b1bfff5cf8cc7c74671a8953096a7323dd1e77098bfd30b6",
+    "public/app/test-builds/registry.mjs": "6700f19e88383ef9243393513bb638d452be4fa8db660cfefb4692f3d5c32a18",
+    "public/app/test-builds/risco-agility-4.mjs": "6152575a5d1df87c7571ad813c4641df57698a5e89d154968434883dde0ef8cb",
+    "public/app/test-builds/test-builds.mjs": "43909417a5e886e1b7c2c530a619ac42d8d1e86b7e9b8518089237304a84de70",
+    "public/app/test-builds/ziton-zp3.mjs": "127a30bc71589291211ef3b0ef05c78bead26c2a16c3ef8b4ab4a19ab7ec8444",
+    "public/app/version.mjs": "5a801e97d76064c2a35aa03b61275c39401747aac3ecf79a7a9cf6f1c9b11ca8",
+    "scripts/qa-manual-test-builds.py": "021c6e5755a69bb02cc6964a36819d008e56604bbf0ff9a8b4125561fc908f1c",
+    "tests/test-build-fike-duonet.test.mjs": "d67e8eb675a34e72c556c88b478b1b0aacd422095a9ed6208bd3013afb7d18a7",
+    "tests/test-build-risco-agility-4.test.mjs": "4c815b0cd662591301311f36fbe34a7ab12377a8468a0a98d257907d473cdca4",
+    "tests/test-build-ziton-zp3.test.mjs": "b45e3ebf7ecfd77cc21167ed84d883650e7ed1427bcba4e546d7a36d550a5eaf"
+  }
+}

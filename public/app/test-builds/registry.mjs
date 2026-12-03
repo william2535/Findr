@@ -18,10 +18,10 @@ import {trainer as exgo} from './advanced-exgo.mjs?findr_release=0.43.78';
 import {trainer as morleyDxc} from './morley-dx-connexion.mjs?findr_release=0.43.87';
 import {trainer as protec6100} from './protec-6100.mjs?findr_release=0.43.90';
 import {trainer as protec6300} from './protec-6300.mjs?findr_release=0.43.90';
-import {trainer as agility4} from './risco-agility-4.mjs?findr_release=0.43.73';
+import {trainer as agility4} from './risco-agility-4.mjs?findr_release=0.43.102';
 import {trainer as axisEn} from './advanced-axis-en.mjs?findr_release=0.43.93';
 import {trainer as sterling10} from './pyronix-sterling-10.mjs?findr_release=0.43.96';
-import {trainer as duonet} from './fike-duonet.mjs?findr_release=0.43.50';
+import {trainer as duonet} from './fike-duonet.mjs?findr_release=0.43.102';
 import {trainer as sentriOne} from './gent-sentri-one.mjs?findr_release=0.43.92';
 import {trainer as orisecWcp40k} from './orisec-wcp40k.mjs?findr_release=0.43.84';
 import {trainer as net2Plus} from './paxton-net2-plus.mjs?findr_release=0.43.100';
@@ -32,7 +32,7 @@ import {trainer as lightsysAir} from './risco-lightsys-air.mjs?findr_release=0.4
 import {trainer as adventXt2} from './tynetec-advent-xt2-manager.mjs?findr_release=0.43.101';
 import {trainer as castZfp} from './c-tec-cast-zfp.mjs?findr_release=0.43.84';
 import {trainer as net2Nano} from './paxton-net2-nano.mjs?findr_release=0.43.100';
-import {trainer as zitonZp3} from './ziton-zp3.mjs?findr_release=0.43.47';
+import {trainer as zitonZp3} from './ziton-zp3.mjs?findr_release=0.43.102';
 
 import {trainer as castXfp} from './c-tec-cast-xfp.mjs?findr_release=0.43.84';
 

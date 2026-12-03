@@ -11,7 +11,7 @@ test('Duonet exact manufacturer source and fascia identify the standalone panel'
   assert.equal(trainer.image,'fike-duonet.webp');
   assert.ok(existsSync(new URL('../public/app/panels/'+trainer.image,import.meta.url)));
   assert.match(trainer.source.title,/26-0810 Issue 5/);
-  assert.deepEqual([...new Set(trainer.workflows.map(w=>w.pdfPage))],[8,19,15,14]);
+  assert.deepEqual([...new Set(trainer.workflows.map(w=>w.pdfPage))],[16,8,19,15,14]);
   assert.deepEqual(show('normal').indicators.filter(x=>x.active).map(x=>x.label),['POWER']);
 });
 test('fictional Duonet lamp states distinguish real documented colour and flash patterns',()=>{
@@ -60,4 +60,16 @@ test('Duonet log filters keep only fictional events of the selected type',()=>{
   assert.match(trainer.view(seq(faults,'down')).lines.join(' '),/Entry 2 of 2.*Power fault/);
   assert.equal(trainer.view(seq(faults,'esc')).current,'Fault Event');
   assert.equal(trainer.press(start(),'digit-3').screen,null);
+});
+
+test('separate Supervisor and Engineer test paths end at reference, never start a walk test',()=>{
+  const sequence=(...keys)=>keys.reduce(trainer.press,start());
+  for(const [role,option] of [['supervisor','digit-6'],['engineer','digit-5']]){
+    const s=sequence('practice-role:'+role,option,'enter','digit-1','enter');
+    assert.equal(trainer.view(s).title,'Silent Test reference');
+    assert.equal(trainer.press(s,'enter'),s);
+    assert.equal(trainer.view(trainer.press(s,'esc')).title,'Test Modes');
+  }
+  const ordinary=sequence('practice-role:user','digit-6','enter');
+  assert.equal(trainer.view(ordinary).title,'User menu');
 });

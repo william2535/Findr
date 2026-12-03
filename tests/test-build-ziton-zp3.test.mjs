@@ -54,3 +54,13 @@ test('Home preserves the report underlying the menu and unsupported actions do n
   assert.equal(trainer.view(blocked).title,'MAIN MENU');
   assert.match(trainer.view(blocked).note,/recognition only/);
 });
+
+test('Maintenance is a role-gated reference and does not mutate the sample fault display',()=>{
+  const operator=run('demo-faults','menu','digit-2');
+  assert.equal(trainer.view(operator).title,'MAIN MENU');
+  const ref=run('demo-faults','practice-role:maintenance','menu','digit-2');
+  assert.match(trainer.view(ref).title,/MAINTENANCE · REFERENCE/);
+  assert.equal(trainer.press(ref,'enter'),ref);
+  const back=trainer.press(ref,'practice-role:operator');
+  assert.equal(trainer.view(back).title,'Fault alarms by zone');
+});

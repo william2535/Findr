@@ -27,7 +27,7 @@ test('AC and battery faults distinguish documented Power flash patterns without 
   assert.equal(led(state,'Power').pattern,undefined);
   assert.match(view(ac).note,/without flashing/);
   assert.deepEqual(trainer.press(battery,'ready'),state);
-  assert.ok(trainer.workflows.slice(2).every(w=>w.pdfPage===9));
+  assert.ok(trainer.workflows.slice(3).every(w=>w.pdfPage===9));
 });
 
 
@@ -46,4 +46,19 @@ test('Panda browses the sample log and remembers selection without changing the 
   assert.equal(view(run(faults,'back')).current,'Current Faults');
   assert.deepEqual(run(ac,'digit-1','inert-lock','enter'),ac);
   assert.deepEqual(run(faults,'back','back').scenario,ac.scenario);
+});
+
+test('Agility 4 walks through documented start without implying a physical stop key',()=>{
+  const key=(s,...keys)=>keys.reduce(trainer.press,s);
+  const initial=trainer.initialState();
+  const locked=key(initial,'practice-role:unset');
+  assert.equal(trainer.controlAvailable(locked,'demo-ag4-activity'),false);
+  assert.equal(key(locked,'demo-ag4-activity'),locked);
+  const start=key(initial,'demo-ag4-activity','enter');
+  assert.equal(trainer.view(start).current,'Start Walk Test');
+  const active=key(start,'enter');
+  assert.equal(key(active,'back'),active);
+  assert.equal(trainer.view(key(active,'demo-ag4-trigger')).current,'Workshop detected');
+  const ended=key(active,'demo-ag4-stop');
+  assert.deepEqual(ended,initial);
 });

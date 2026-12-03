@@ -1,4 +1,4 @@
-import {trainers} from './registry.mjs?findr_release=0.43.101';
+import {trainers} from './registry.mjs?findr_release=0.43.102';
 
 const content = document.querySelector('#content');
 const labRelease = new URL(import.meta.url).searchParams.get('findr_release') || 'unversioned';
@@ -358,7 +358,7 @@ function duonetFascia(){
 }
 function duonetScreen(screen){
   const menu=Number.isInteger(screen.selectedRow);
-  return `<div class="duo-lcd-top"><span>V3.00 · PANEL 01</span><span>${screen.supervisor?'SUPR':'NORM'}</span></div>
+  return `<div class="duo-lcd-top"><span>V3.00 · PANEL 01</span><span>${esc(screen.accessLabel||'NORM')}</span></div>
     <strong>${esc(screen.title)}</strong><div class="duo-lcd-rows">
     ${screen.lines.map((line,i)=>`<p${menu&&i===screen.selectedRow?' class="duo-selected" aria-current="true"':''}>${esc(line)}</p>`).join('')}</div>`;
 }
@@ -367,7 +367,7 @@ function duonetMap(){
     <li>Open the fictional <b>Supervisor demo</b>. Choose <b>3. View Logs → 2. Current Faults</b> after loading a fault sample.</li>
     <li><b>3. View Logs → 5. Event Logs</b> shows the log filters. All Events, Fire Event and Fault Event are playable.</li>
     <li>Arrows move the highlight. Number keys highlight the numbered choice; Enter opens it. Esc returns.</li>
-    <li>The training button opens a read-only view. It does not model access, alarm operations, or live equipment.</li>
+    <li>The role selector changes the read-only menus. Silent Test is a reference only; its zone picker and finish are not simulated.</li>
   </ul></details>`;
 }
 function cpaFascia(){

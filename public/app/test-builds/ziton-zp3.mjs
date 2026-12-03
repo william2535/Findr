@@ -5,9 +5,10 @@ const faults = [
   {zone:'007',place:'Demo meeting rooms',address:'1026',device:'optical',point:'Demo room 3 ceiling',time:'10:08'},
   {zone:'009',place:'Demo east lobby',address:'1041',device:'optical',point:'Demo east lobby entry',time:'10:12'},
 ];
+const roles=[{id:'operator',label:'Operator'},{id:'maintenance',label:'Level 2 Maintenance reference'}];
 const ordinal = value => String(value+1).padStart(2,'0');
 function initialState() {
-  return {hasFaults:false,screen:'normal',offset:null};
+  return {role:'operator',hasFaults:false,screen:'normal',offset:null};
 }
 // The guide shows number-key selection, not an arrow-driven menu cursor.
 const screens = {
@@ -18,19 +19,22 @@ const screens = {
 };
 const resume = state => ({...state,menu:null,reference:false,picked:null});
 function press(state,key) {
-  if (key==='demo-normal') return initialState();
-  if (key==='demo-faults') return {hasFaults:true,screen:'zones',offset:null};
+  const role=roles.find(r=>key==='practice-role:'+r.id);
+  if(role)return resume({...state,role:role.id});
+  if (key==='demo-normal') return {...initialState(),role:state.role};
+  if (key==='demo-faults') return {...initialState(),role:state.role,hasFaults:true,screen:'zones'};
   if (key==='menu') return {...state,menu:'main',picked:null,reference:false};
   if (key==='home') return state.menu ? resume(state) : state;
   if (state.menu) {
     const menu=state.menu,n=/^digit-[1-9]$/.test(key)?+key.slice(-1):0;
     if (key==='back') {
-      const parent={peripherals:'version',version:'reports',reports:'operator',operator:'main'}[menu];
-      const picked={version:2,reports:2,operator:1}[menu]||null;
+      const parent={peripherals:'version',version:'reports',reports:'operator',operator:'main',maintenance:'main'}[menu];
+      const picked={version:2,reports:2,operator:1,maintenance:2}[menu]||null;
       return parent?{...state,menu:parent,picked,reference:false}:resume(state);
     }
     if (menu==='version'&&key==='f1') return {...state,menu:'peripherals'};
     if (menu==='main'&&n===1) return {...state,menu:'operator',picked:null,reference:false};
+    if (menu==='main'&&n===2&&state.role==='maintenance') return {...state,menu:'maintenance',picked:null,reference:true};
     if (menu==='operator'&&n===2) return {...state,menu:'reports',picked:null,reference:false};
     if (menu==='reports'&&n===2) return {...state,menu:'version',picked:null,reference:false};
     if (screens[menu]&&n&&n<=screens[menu].rows.length) return {...state,reference:true,
@@ -63,6 +67,9 @@ function view(state) {
       'Press a number on the keypad. The highlighted read-only practice choice is a FINDR guide, not a physical arrow cursor.'),
       selectedRow:index,twoColumns,current:(state.picked?'Last choice: ':'Try ') + rows[index]};
   }
+  if (state.menu==='maintenance') return {...screen('MAINTENANCE · REFERENCE',[
+    'Test → Walk Test','Menu path confirmed','Start / finish keys not verified',
+  ],'This is a FINDR reference card, not a reconstructed LCD sequence. Escape returns to Main Menu.'),selectedRow:0,current:'Walk Test reference'};
   if (state.menu==='version') return {...screen('SOFTWARE VERSION',['Main panel: 3.12','F1: Peripheral software'],
     'The guide models software 3.12. F1 opens the peripheral version display; no live hardware is queried.'),
     selectedRow:0,current:'Main panel software 3.12'};
@@ -96,6 +103,7 @@ export const trainer = {
     title:'Ziton ZP3 Fire Panel User Guide 503-1160ZE-U-12, Rev 12.0',
     url:'https://rfsystems.co.za/wp-content/uploads/2024/07/ZP3-V3.12-User-Guide.pdf',
   },
+  roles,
   controls:[
     {id:'fault',label:'FAULT'},{id:'view-points',label:'VIEW POINTS'},{id:'up',label:'↑'},{id:'down',label:'↓'},
     {id:'menu',label:'Menu'},{id:'back',label:'Escape'},{id:'home',label:'Home'},{id:'f1',label:'F1'},
@@ -103,6 +111,7 @@ export const trainer = {
     {id:'demo-normal',label:'Normal sample',demo:true},{id:'demo-faults',label:'Three-zone fault sample',demo:true},
   ],
   workflows:[
+    {label:'Find the Maintenance walk-test reference',description:'In Level 2 Maintenance practice mode, open Menu and select Maintenance. The reference shows the documented Test menu path without guessing the row number or start and finish buttons.',pdfPage:36},
     {label:'Open the numbered operator menus',description:'Press Menu, then the numbers shown beside Operator and Reports to display. Escape goes back; Home leaves the menu.',pdfPage:36},
     {label:'Read the software version',description:'Select Software version to see main-panel software, or use F1 to open the peripheral version view. No hardware is queried.',pdfPage:38},
     {label:'Read first and latest faults by zone',description:'Start the three-zone sample. Identify the two default rows and follow the More indicator to the additional fault.',pdfPage:26},

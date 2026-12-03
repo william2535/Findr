@@ -440,6 +440,18 @@ def smoke(browser, root, models, width, offline):
                 expect(display.locator('[aria-current="true"]')).to_have_text("Low battery")
                 agkey("back").click()
                 expect(display.locator('[aria-current="true"]')).to_have_text("Current Faults")
+                access=page.get_by_label("Practice access mode")
+                access.select_option("unset")
+                expect(agkey("demo-ag4-activity")).to_be_hidden()
+                access.select_option("user")
+                for key in ("demo-ag4-activity","enter","enter","demo-ag4-trigger"):
+                    agkey(key).click()
+                expect(display.locator('[aria-current="true"]')).to_have_text("Workshop detected")
+                agkey("back").click()
+                expect(display).to_contain_text("Walk Test")
+                agkey("demo-ag4-stop").click()
+                expect(agkey("demo-ag4-stop")).to_be_hidden()
+                expect(display).to_contain_text("Fault indication")
             if model["id"] == "orisec-wcp40k":
                 front=player.locator(".o40-cabinet")
                 def o40key(value):
@@ -1364,6 +1376,13 @@ def smoke(browser, root, models, width, offline):
                     dkey(key).click()
                 expect(display).to_contain_text("Fire event · Zone 7")
                 assert display.evaluate("(el) => el.scrollWidth <= el.clientWidth")
+                access=page.get_by_label("Practice access mode")
+                access.select_option("engineer")
+                for key in ("digit-5","enter","digit-1","enter"):
+                    dkey(key).click()
+                expect(display).to_contain_text("Zone picker and finish not verified")
+                access.select_option("user")
+                expect(display).not_to_contain_text("Silent Test")
             if model["id"] == "mxpro4":
                 def mx4key(value):
                     return player.locator(f'[data-key="{value}"]')
@@ -1478,6 +1497,16 @@ def smoke(browser, root, models, width, offline):
                 expect(selected).to_have_text("2. Software version")
                 expect(player.locator("[data-cursor-label]")).to_contain_text("Last choice")
                 zkey("home").click()
+                expect(selected).to_contain_text("1026")
+                access=page.get_by_label("Practice access mode")
+                for key in ("menu","digit-2"):
+                    zkey(key).click()
+                expect(display).not_to_contain_text("Start / finish keys not verified")
+                access.select_option("maintenance")
+                for key in ("menu","digit-2"):
+                    zkey(key).click()
+                expect(display).to_contain_text("Start / finish keys not verified")
+                access.select_option("operator")
                 expect(selected).to_contain_text("1026")
             if model["id"] == "morley-dx-connexion":
                 expect(player.locator(".dx-enclosure")).to_be_visible()
