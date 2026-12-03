@@ -1,0 +1,21 @@
+{
+  "version": "0.43.121",
+  "previousCommit": "666c38576b4789809d3888987c070263cef32991",
+  "backupBranch": "backup/web-0.43.120-before-edwards-est3-3lcd",
+  "scope": "Add standard Edwards EST3 3-LCD local read-only sample Trouble queue.",
+  "sha256": {
+    "docs/manual-emulator-audit/edwards-est3-3-lcd-evidence.md": "e69369914549c4f8262d6ce9f0341b11fdb15140e699740633e2cc4722ef5c47",
+    "public/app-release.json": "99e114963b3c83b9fc1445e76b2c86bf448fb2f565d39835a300be14d21cec8b",
+    "public/app/app.mjs": "425310fc6cd0c327877c4ad093ea0eb188d6e1c186b65d31cbbd10b0ca3af2ae",
+    "public/app/index.html": "5f38f33715e20308f7f68149fe44e5b51f38c7f6942b6bd572e606f84130f8e4",
+    "public/app/panels/edwards-est3-3-lcd-training.svg": "8e57c01541f105c2cea53f8f3374c60f58de8a25b741e54fa3ad92d9499e984b",
+    "public/app/test-builds/edwards-est3-3-lcd.mjs": "e1e5f3fcf9471003be9f71392fe2edc024602f563550a88ea262fe8725040b14",
+    "public/app/test-builds/index.html": "0ed7f796f935133e79f3769b93573a6b2a636eafdb7f169ed8e39ce6f9f6ad39",
+    "public/app/test-builds/registry.mjs": "6a21501a099cb3c42f0af0f1cdd87d4b8019f365a0c4f0939718029419121ac9",
+    "public/app/test-builds/test-builds.css": "a6ffc2a0b55c5d32cbfe9ae6fc440363b86a96fd85e102ff1a738184ebeff91a",
+    "public/app/test-builds/test-builds.mjs": "0121956487785715d3802413fd9d9b9b4f5a946b29610095ac8e989ef2c41869",
+    "public/app/version.mjs": "6a32536d240c1a1c70824a92a79c43e8f28410584a29e98424e45955095185a5",
+    "scripts/qa-manual-test-builds.py": "d4a056e915a0451ea6fd46fb81f174abcefc3df21739c55456cf6e6cccd7ad92",
+    "tests/test-build-edwards-est3-3-lcd.test.mjs": "255802fcb5374418695e999f3f59b0722bc385153a55e183cf7703fb66c42467"
+  }
+}

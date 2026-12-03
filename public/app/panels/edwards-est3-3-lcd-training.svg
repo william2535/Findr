@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 330" width="180" height="330">
+<title>Training illustration of the standard Edwards EST3 3-LCD module</title>
+<rect x="31" y="9" width="118" height="311" rx="3" fill="#d4d8d7" stroke="#647174" stroke-width="2"/>
+<rect x="40" y="29" width="101" height="270" rx="2" fill="#f2f3ef" stroke="#899491"/>
+<path d="M48 46h84" stroke="#667773" stroke-width="4" stroke-dasharray="8 9"/>
+<path d="M48 66h84m-84 13h84" stroke="#bac4bf" stroke-width="8" stroke-dasharray="16 5"/>
+<rect x="59" y="111" width="66" height="48" fill="#8fb979" stroke="#526b4d"/>
+<path d="M65 121h46m-46 8h41m-41 8h37m-37 8h35" stroke="#395747" stroke-width="2"/>
+<path d="M48 176h84m-84 12h84" stroke="#b8c2be" stroke-width="8" stroke-dasharray="16 5"/>
+<path d="M51 209h41m-41 13h41m-41 13h41m-41 13h41" stroke="#a5afaa" stroke-width="9" stroke-dasharray="9 4"/>
+<path d="M102 214h33m-33 18h33m-33 18h33" stroke="#a2aeaa" stroke-width="10"/>
+</svg>

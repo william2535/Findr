@@ -60,6 +60,7 @@ const sequence={
  'dedicated-micros-digital-sprite-2':['play','play'],
  'cygnus-smartnet-sn-cie20-a':['tab-faults'],
  'fire-lite-es-200x':['mode','digit-1','digit-1','digit-1','digit-0','digit-4','digit-1'],
+ 'edwards-est3-3-lcd':['next','details'],
  'tynetec-advent-xt2-manager':['event-log','demo-flat-a','refresh'],
  'risco-lightsys-air':['comms-trouble'],
  'c-tec-cast-zfp':['demo-fault','faults','down','fault-detail'],
@@ -290,6 +291,17 @@ def smoke(browser, root, models, width, offline):
                 cfkey("restore").click()
                 expect(display.locator(".cf3-rows li")).to_have_count(1)
                 expect(display.locator(".cf3-detail")).to_contain_text("Fault restored")
+            if model["id"] == "edwards-est3-3-lcd":
+                front=player.locator(".est121-case")
+                expect(display.locator('[aria-current="true"]')).to_have_text("Sample detector trouble")
+                expect(display).to_contain_text("Sample detector unavailable")
+                assert display.evaluate("(el) => el.scrollWidth <= el.clientWidth")
+                if not offline and width in (320,1440):
+                    front.screenshot(path=f"/tmp/est121-{width}.png")
+                front.locator('[data-key="back"]').click()
+                front.locator('[data-key="previous"]').click()
+                expect(display.locator('[aria-current="true"]')).to_have_text("Sample common trouble")
+                expect(front.locator('[data-key="acknowledge"]')).to_have_count(0)
             if model["id"] == "fire-lite-es-200x":
                 front=player.locator(".firelite120-case")
                 expect(display.locator('[aria-current="true"]')).to_have_text("NORMAL SMOKE(PHOTO)")

@@ -1568,3 +1568,23 @@ button.cfp-key:focus-visible{outline:2px solid #fff1ab;outline-offset:1px}
 .firelite120-lock{position:absolute;right:.16rem;top:48%;width:.35rem;height:.35rem;border-radius:50%;background:#ece0c1}
 .firelite120-photo{display:grid;justify-items:center}
 .firelite120-photo img{max-width:100%;height:6rem;object-fit:contain}
+
+/* Edwards EST3 standard 3-LCD, not the wider 3-LCDXL1 module. */
+.est121-case{display:grid;grid-template-columns:minmax(0,1fr);gap:.45rem;max-width:24rem;margin-inline:auto;background:linear-gradient(130deg,#e0e4e0,#b2bbb7);border:2px solid #788782;border-radius:.35rem;padding:clamp(.45rem,2vw,1rem);color:#273933}
+.est121-brand,.est121-status{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.25rem;font:750 .68rem/1.2 system-ui}
+.est121-status i{display:inline-block;height:.35rem;width:.35rem;background:#548e64;border-radius:50%;margin-right:.16rem}
+.est121-frame{background:#6a796e;padding:.3rem;border-radius:.25rem;min-width:0}
+.est121-player .est121-lcd{min-width:0;margin:0;padding:.34rem;min-height:6.1rem;border-radius:.15rem;background:#b0d194;color:#203c2d;border:1px solid #526d4d;font:700 .7rem/1.3 ui-monospace,monospace}
+.est121-lcd [aria-current=true]{background:#335743;color:#e8f8d4}
+.est121-queues{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.2rem;text-align:center;font:700 .66rem/1.2 system-ui}
+.est121-queues span{border:1px solid #8c9993;padding:.24rem;background:#e1e6e1}
+.est121-queues .est121-queue-active{background:#ffedba;border-color:#746325}
+.est121-panel{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr);gap:.3rem;align-items:start}
+.est121-keypad{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.12rem}
+.est121-keypad span{background:#e0e4e1;border:1px solid #8f9d96;padding:.19rem 0;text-align:center;border-radius:.13rem;font:650 .67rem/1.2 system-ui}
+.est121-nav{display:grid;grid-template-columns:minmax(0,1fr);gap:.2rem}
+.est121-nav button{min-height:44px;padding:.22rem .3rem;touch-action:manipulation;border-radius:.23rem;border:1px solid #73847a;background:#eef3ee;color:#243a2f;font:700 .69rem/1.2 system-ui}
+.est121-nav button:focus-visible{outline:2px solid #154372;outline-offset:1px}
+.est121-case small{color:#2e4b3d;text-align:center}
+.est121-photo{display:grid;justify-items:center}
+.est121-photo img{height:6rem;max-width:100%;object-fit:contain}
