@@ -50,3 +50,18 @@ test('MxPro 4 does not activate reference-only menus or undocumented inputs', ()
   for (const key of ['disable','configure','mute','reset','2']) assert.equal(trainer.press(view,key),view);
   assert.match(trainer.source.title, /680-015-10A/);
 });
+
+test('Mx-4200 Level 2 cursor matches the manual and keeps unsupported options inert', () => {
+  const menu=trainer.press(trainer.initialState(),'menu');
+  assert.deepEqual(trainer.view(menu).matrix, [
+    ['VIEW','DISABLE','ENABLE'], ['TEST','PRINT','COMMISSION'], [null,'STATUS',null],
+  ]);
+  assert.equal(trainer.view(menu).current,'VIEW');
+  const print=sequence(menu,'right','down','enter');
+  assert.equal(trainer.view(print).current,'PRINT');
+  assert.match(trainer.view(print).note,/reference only/i);
+  const log=startLog();
+  assert.equal(trainer.view(log).current,'ALL EVENTS');
+  assert.equal(trainer.view(trainer.press(log,'down')).current,'FIRE EVENTS ONLY');
+  assert.equal(trainer.view(trainer.press(log,'esc')).current,'LOG');
+});

@@ -10,6 +10,8 @@ Pick a panel you know and check one route. Note any difference in the fascia, la
 - [Ziton ZP3](https://william2535.github.io/Findr/app/test-builds/index.html#build/ziton-zp3): use Menu → 1 Operator → 2 Reports to display → 2 Software version. The example main panel reports 3.12.
 - [SMS SenTRI ONE](https://william2535.github.io/Findr/app/test-builds/index.html#build/gent-sentri-one): use Menu → Logs, press the circular arrow to highlight Historic, then choose View. The plus and minus keys browse the records, not the menu.
 
+- [Advanced MxPro 4 MX4200](https://william2535.github.io/Findr/app/test-builds/index.html#build/mxpro4): open Menu → VIEW → LOG, use ↓ to highlight FIRE EVENTS ONLY, and select. Check Esc returns with LOG highlighted.
+
 Other playable trainers remain available, including the Veritas R8 and Menvier TS510 recognition scenarios.
 
 After each test, try the back link. On mobile check for any clipped controls or unreadable text. Once the main app reports ready offline, test opening the lab from Emulators without a connection. The linked PDFs themselves may still need internet access.

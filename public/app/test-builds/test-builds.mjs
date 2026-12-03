@@ -1,4 +1,4 @@
-import {trainers} from './registry.mjs?findr_release=0.43.48';
+import {trainers} from './registry.mjs?findr_release=0.43.49';
 
 const content = document.querySelector('#content');
 document.querySelector('.skip').addEventListener('click',event=>{
@@ -276,9 +276,52 @@ function sentriMap(t){
     <li>Training only. No site codes, printer connection, alarm operations or changes to a system.</li>
   </ul></details>`;
 }
+function mx4Fascia(){
+  const key=(id,symbol,label)=>`<button type="button" data-key="${id}" aria-label="${label}">${symbol}</button>`;
+  const inert=caption=>`<span title="${caption} (not simulated)">${caption}</span>`;
+  return `<div class="mx4-cabinet" aria-label="Interactive Advanced Mx-4200 front">
+    <div class="mx4-bezel">
+      <div class="mx4-plate" aria-hidden="true"><b>Advanced</b><span>FIRE ALARM CONTROL PANEL</span><small>MxPro 4 · Mx-4200</small></div>
+      <div class="lcd mx4-lcd" role="status" aria-live="polite" aria-atomic="true"></div>
+      <div class="mx4-indicators">
+        <ul class="leds mx4-leds" role="list" aria-label="Simulated panel lamps"></ul>
+        <div class="mx4-operations" aria-label="Recognition only">${['Reset','Mute','Silence / Resound','Evacuate'].map(inert).join('')}</div>
+      </div>
+      <div class="mx4-keys">
+        <div class="mx4-arrows" role="group" aria-label="Navigation keys">
+          ${key('up','↑','Up')}${key('left','←','Left')}${key('enter','✓','Select')}${key('right','→','Right')}${key('down','↓','Down')}
+        </div>
+        <div class="mx4-numberpad" role="group" aria-label="Keypad; numbers for recognition only">
+          ${Array.from({length:9},(_,i)=>inert(String(i+1))).join('')}${key('esc','Esc','Escape')}${inert('0')}${key('menu','▤','Menu')}
+        </div>
+      </div>
+    </div>
+    <span class="mx4-lock" aria-hidden="true"></span>
+  </div>`;
+}
+function mx4Display(screen){
+  const selection=' class="mx4-highlight" aria-current="true"';
+  const rows=screen.matrix
+    ? `<div class="mx4-matrix" style="--mx4-cols:${screen.matrix[0].length}">${screen.matrix.flatMap((row,r)=>row.map((cell,c)=>
+        `<span${r===screen.selected[0]&&c===screen.selected[1]?selection:''}>${esc(cell||'')}</span>`)).join('')}</div>`
+    : screen.lines.map(line=>{
+      const selected=line.startsWith('[')&&line.endsWith(']');
+      return `<p${selected?selection:''}>${esc(selected?line.slice(1,-1):line)}</p>`;
+    }).join('');
+  return `<div class="mx4-lcd-heading"><strong>${esc(screen.title)}</strong>${screen.meta?`<span>${esc(screen.meta)}</span>`:''}</div>${rows}`;
+}
+function mx4Map(t){
+  return `<p><a href="${esc(t.video.url)}" target="_blank" rel="noopener noreferrer">${esc(t.video.title)}</a><br>
+    <small>The panel shown in the video preview is the fascia reference. The manual defines the menu routes.</small></p>
+    <details class="mx-map" open><summary>Mx-4200 menu map</summary><ul class="mx-tree">
+      <li><b>Menu → VIEW → FAULTS</b> opens the zone list; press → for inputs and again for point details.</li>
+      <li><b>Menu → VIEW → LOG</b> opens the all-events, fire-only and alarm-counter choices. Press Esc to return to LOG in View Menu.</li>
+      <li>Other choices and the inactive keys are shown for recognition only. All sample events and equipment labels are fictional.</li>
+    </ul></details>`;
+}
 function renderTrainer(t) {
   let state = t.initialState();
-  const mx = t.fascia === 'mxpro5', id3 = t.fascia === 'id3000', dx = t.fascia === 'morley-dxc1', zp = t.fascia === 'ziton-zp3', st = t.fascia === 'gent-sentri-one';
+  const mx4 = t.fascia === 'mxpro4', mx = t.fascia === 'mxpro5', id3 = t.fascia === 'id3000', dx = t.fascia === 'morley-dxc1', zp = t.fascia === 'ziton-zp3', st = t.fascia === 'gent-sentri-one';
   const workflowLink = w => {
     // Digital copies with numbered HTML pages can link directly to the manual page.
     const source = new URL(t.source.url);
@@ -298,19 +341,20 @@ function renderTrainer(t) {
   content.innerHTML = `<div class="nav"><a class="button" href="#builds">← All test builds</a><a class="button" href="${packPath(t.packId)}">Open manual pack</a></div>
     <p class="eyebrow">OFFLINE TRAINING · ${esc(t.category.toUpperCase())}</p><h1>${esc(t.title)}</h1>
     <p class="intro">${esc(t.scope)}</p>
-    <div class="player${mx?' mx-player':id3?' id3-player':dx?' dx-player':zp?' zp3-player':st?' sentri-player':''}"><section class="board${mx?' mx-board':''}" aria-label="Practice panel">
-      ${mx ? mxproFascia() : id3 ? id3000Fascia() : dx ? morleyFascia() : zp ? zp3Fascia() : st ? sentriFascia() : `${modelPhoto(t).replace('<img','<img class="fascia"')}
+    <div class="player${mx?' mx-player':id3?' id3-player':dx?' dx-player':zp?' zp3-player':st?' sentri-player':mx4?' mx4-player':''}"><section class="board${mx?' mx-board':''}" aria-label="Practice panel">
+      ${mx ? mxproFascia() : id3 ? id3000Fascia() : dx ? morleyFascia() : zp ? zp3Fascia() : st ? sentriFascia() : mx4 ? mx4Fascia() : `${modelPhoto(t).replace('<img','<img class="fascia"')}
       <div class="lcd" role="status" aria-live="polite" aria-atomic="true"></div>
       <ul class="leds" role="list" aria-label="Simulated indicators"></ul>
       ${buttons(false)?`<p class="eyebrow">SUPPORTED PANEL KEYS</p><div class="keys">${buttons(false)}</div>`:''}
       ${buttons(true)?`<p class="eyebrow">FINDR SCENARIO CONTROLS</p><div class="demo">${buttons(true)}</div>`:''}`}
-      ${mx || id3 || dx || zp || st ? '<p class="mx-cursor-label" data-cursor-label aria-hidden="true"></p>' : ''}
+      ${mx || id3 || dx || zp || st || mx4 ? '<p class="mx-cursor-label" data-cursor-label aria-hidden="true"></p>' : ''}
       ${id3 || dx || zp || st ? `<p class="eyebrow">FINDR SCENARIO CONTROLS</p><div class="demo">${buttons(true)}</div>` : ''}
       <p class="note" data-screen-note></p><button type="button" data-reset>Reset demo</button>
     </section><div><section class="scope"><h2>What you can try</h2>
       <p><a href="${esc(t.source.url)}" target="_blank" rel="noopener noreferrer">${esc(t.source.title)}</a></p>
       <ol class="source-list">${t.workflows.map(w=>`<li><strong>${esc(w.label)}</strong><p>${esc(w.description)}</p>${workflowLink(w)}</li>`).join('')}</ol>
       ${mx ? mxproMap() : ''}
+      ${mx4 ? mx4Map(t) : ''}
       ${dx ? morleyMenuMap(t) : ''}
       ${zp ? zp3Map(t) : ''}
       ${st ? sentriMap(t) : ''}
@@ -340,12 +384,12 @@ function renderTrainer(t) {
     }).join('');
     const matrix = mx && screen.matrix ? `<div class="mx-menu" style="--mx-columns:${screen.matrix[0].length}">${screen.matrix.flatMap((row,r)=>row.map((label,c)=>
       `<span${r===screen.selected[0]&&c===screen.selected[1]?' class="mx-selected" aria-current="true"':''}>${esc(label || '')}</span>`)).join('')}</div>` : textRows;
-    lcd.innerHTML = id3 ? id3000Screen(screen) : zp ? zp3Screen(screen) : st ? sentriScreen(screen) : `<strong>${esc(screen.title)}</strong>${dx?morleyRows(screen):matrix}`;
+    lcd.innerHTML = id3 ? id3000Screen(screen) : zp ? zp3Screen(screen) : st ? sentriScreen(screen) : mx4 ? mx4Display(screen) : `<strong>${esc(screen.title)}</strong>${dx?morleyRows(screen):matrix}`;
     if (id3) cursorLabel = screen.fields ? screen.fieldLabel + ' ' + screen.fields[screen.selectedField]
       : screen.rows?.[screen.selectedRow] || '';
     if (dx) cursorLabel=screen.matrix ? screen.matrix[screen.selected[0]][screen.selected[1]]
       : screen.rows?.[screen.selectedRow] || screen.current || '';
-    if (zp || st) cursorLabel=screen.current || '';
+    if (zp || st || mx4) cursorLabel=screen.current || '';
     if (st) {
       for (const [key,label] of [['menu-select',screen.legend[0]],['quit',screen.legend[1]]]) {
         const btn=content.querySelector(`[data-key="${key}"]`);
@@ -353,7 +397,7 @@ function renderTrainer(t) {
         btn.setAttribute('aria-disabled',String(!label));
       }
     }
-    if (mx || id3 || dx || zp || st) content.querySelector('[data-cursor-label]').textContent = cursorLabel
+    if (mx || id3 || dx || zp || st || mx4) content.querySelector('[data-cursor-label]').textContent = cursorLabel
       ? 'Highlighted: ' + cursorLabel : 'Screen: ' + screen.title;
     const indicators=screen.indicators || [];
     leds.innerHTML = (st?[indicators[1],indicators[0],indicators[2]]:indicators).map(indicatorMarker).join('');
@@ -367,7 +411,7 @@ function renderTrainer(t) {
     if (key?.dataset.key && key.getAttribute('aria-disabled')!=='true') { state=t.press(state,zp&&key.dataset.key.startsWith('keypad-')?key.dataset.key.slice(7):key.dataset.key);paint(); }
     else if (key?.hasAttribute('data-reset')) { state=t.initialState();paint(); }
   });
-  if (mx) content.querySelector('.mx-enclosure').addEventListener('keydown',event=>{
+  if (mx || mx4) content.querySelector(mx4?'.mx4-cabinet':'.mx-enclosure').addEventListener('keydown',event=>{
     if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey || (event.key==='Enter' && event.target.closest('button'))) return;
     const physical = {ArrowUp:'up',ArrowDown:'down',ArrowLeft:'left',ArrowRight:'right',Escape:'esc',Enter:'enter',m:'menu'}[event.key]
       || (/^[0-9]$/.test(event.key) ? 'digit-' + event.key : '');

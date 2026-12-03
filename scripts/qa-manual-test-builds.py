@@ -111,6 +111,29 @@ def smoke(browser, root, models, width, offline):
                     expect(marker).to_have_attribute("data-color", lamp["color"])
                 if flashing:
                     expect(marker).to_have_attribute("data-flashing", "true")
+            if model["id"] == "mxpro4":
+                def mx4key(value):
+                    return player.locator(f'[data-key="{value}"]')
+                expect(player.locator(".mx4-cabinet")).to_be_visible()
+                expect(player.locator(".mx4-numberpad span")).to_have_count(10)
+                expect(display.locator("[aria-current='true']")).to_have_text("0008 TRAINING ANNEX")
+                mx4key("esc").click()
+                selected=display.locator("[aria-current='true']")
+                expect(selected).to_have_text("FAULTS")
+                expect(selected).to_have_css("background-color","rgb(23, 36, 8)")
+                for _ in range(3):
+                    mx4key("right").click()
+                expect(selected).to_have_text("LOG")
+                assert display.evaluate("(el) => el.scrollWidth <= el.clientWidth")
+                mx4key("enter").click()
+                expect(selected).to_have_text("ALL EVENTS")
+                mx4key("down").click()
+                expect(selected).to_have_text("FIRE EVENTS ONLY")
+                expect(player.locator("[data-cursor-label]")).to_have_text("Highlighted: FIRE EVENTS ONLY")
+                mx4key("enter").click()
+                expect(display).to_contain_text("ENTRY 0042")
+                mx4key("esc").click()
+                expect(selected).to_have_text("LOG")
             if model["id"] == "gent-sentri-one":
                 def skey(value):
                     return player.locator(f'[data-key="{value}"]')

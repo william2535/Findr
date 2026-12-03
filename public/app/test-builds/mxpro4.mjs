@@ -14,6 +14,8 @@ const history = [
 ];
 
 const menus = {
+  // Level 2 panel screen, manual pp. 17–18. Non-training branches are recognition only.
+  main: [['VIEW','DISABLE','ENABLE'],['TEST','PRINT','COMMISSION'],[null,'STATUS',null]],
   // The MxPro 4's entire VIEW menu fits on one two-row screen (PDF p. 19).
   viewMenu: [['FIRES','FAULTS','ALARMS','DISABLED','LOG'],['INPUTS','OUTPUTS','PANEL','NETWORK','LOGIC']],
   logOptions: [['ALL EVENTS'],['FIRE EVENTS ONLY'],['ALARM COUNTER']],
@@ -60,11 +62,11 @@ function press(previous, key) {
     if (key === 'right') return {...state,screen:'faultZones',faultReturn:'home',faultIndex:0};
     return state;
   }
-  if (screen === 'main') return key === 'enter' ? selectMenu(state,'viewMenu') : state;
   const menu = menus[screen];
   if (menu) {
     if (key !== 'enter') return movePointer(menu,state,key);
     const selected = menu[state.row][state.column];
+    if (selected === 'VIEW') return selectMenu(state,'viewMenu');
     if (selected === 'FAULTS') return {...state,screen:'faultZones',faultReturn:'viewMenu',faultIndex:0};
     if (selected === 'LOG') return selectMenu(state,'logOptions');
     if (selected === 'ALARM COUNTER') return {...state,screen:'counter'};
@@ -85,8 +87,9 @@ function press(previous, key) {
 }
 
 const indicators = [
-  {label:'Fire',active:false}, {label:'Fault',active:true}, {label:'Disable',active:false},
-  {label:'Test',active:false}, {label:'Power',active:true},
+  {label:'Fire',active:false,color:'red'}, {label:'Fault',active:true,color:'amber',pattern:'flashing'}, {label:'Disable',active:false,color:'amber'},
+  {label:'Test',active:false,color:'amber'}, {label:'Power',active:true,color:'green'},
+  ...['Sounder silenced','Sounder fault','Sounder disabled','System fault','Delayed'].map(label=>({label,active:false,color:'amber'})),
 ];
 const cursor = (flag,label) => flag ? `[${label}]` : label;
 
@@ -94,27 +97,27 @@ function view(state) {
   const {screen} = state;
   const output = (title,lines,note) => ({title,lines,indicators,note:state.feedback || note});
   const fault = fixtures[state.faultIndex];
-  if (screen === 'home') return output('Level 2 · Training display', [
+  if (screen === 'home') return {...output('Level 2 · Training display', [
     `ZONE ${fixtures[0].zone}   ${fixtures[0].fault}`,
     fixtures[0].location, fixtures[0].device.toUpperCase(),
-    `${fixtures.length} Zones in Fault   More >`,
-  ], 'This fictional panel starts at authorised training access. Press Menu or use → for the faults summary.');
-  if (screen === 'main') return output('Level 2 Menu', ['[VIEW]'],
-    'This read-only build implements the VIEW route only. Use ✓ to open it.');
+    `[${fixtures.length} Zones in Fault   More >]`,
+  ], 'This fictional panel starts at authorised training access. Press Menu or use → for the faults summary.'),current:fixtures.length+' zones in fault · More'};
   if (menus[screen]) {
-    const names = {viewMenu:'View Menu',logOptions:'View Log'};
+    const names = {main:'Level 2 Menu',viewMenu:'View Menu',logOptions:'View Log'};
     const lines = menus[screen].map((row,r) => row.map((label,c) =>
       label ? cursor(r === state.row && c === state.column,label) : '').join('   ').trim());
     const note = screen === 'logOptions' ? 'Choose a log or the counter with ↑ or ↓, then ✓.'
-      : 'Use arrows to move the brackets and ✓ to select. FAULTS and LOG are playable; other choices are reference only.';
-    return output(names[screen], lines, note);
+      : screen === 'main' ? 'Use the arrows to highlight a choice and ✓ to open VIEW. Other main menu labels are for recognition only.'
+      : 'Use the arrows to move the highlight and ✓ to select. FAULTS and LOG are playable; other choices are reference only.';
+    return {...output(names[screen],lines,note),matrix:menus[screen],selected:[state.row,state.column],
+      current:menus[screen][state.row][state.column],meta:screen==='logOptions'?'':'User 1 Node 1'};
   }
-  if (screen === 'faultZones') return output('Zones in Fault', [
+  if (screen === 'faultZones') return {...output('Zones in Fault', [
     'ZONE   LOCATION', ...fixtures.map((item,index)=>cursor(index===state.faultIndex,`${item.zone}   ${item.location}`)),
-  ], 'Use ↑ or ↓ to highlight a zone, then → to see its point.');
-  if (screen === 'faultInputs') return output(`Faults in Zone ${fault.zone}`, [
-    'LP   ADRS   STATE', `${fault.loop}   ${fault.address}.0   ${fault.fault}`, 'More >',
-  ], 'Press → for point details or ESC to return to the zones list.');
+  ], 'Use ↑ or ↓ to highlight a zone, then → to see its point.'), current:'Zone '+fault.zone};
+  if (screen === 'faultInputs') return {...output(`Faults in Zone ${fault.zone}`, [
+    'LP   ADRS   STATE', `[${fault.loop}   ${fault.address}.0   ${fault.fault}]`, 'More >',
+  ], 'Press → for point details or ESC to return to the zones list.'),current:'Loop '+fault.loop+' · address '+fault.address};
   if (screen === 'faultDetail') return output(`Point detail · Zone ${fault.zone}`, [
     fault.fault, fault.device, fault.type, `LOOP ${fault.loop}   ADDRESS ${fault.address}   NODE 1`,
   ], 'All point labels and readings are simulated. ESC returns to the previous screen.');
@@ -131,7 +134,9 @@ function view(state) {
 
 export const trainer = {
   id:'mxpro4', title:'Advanced MxPro 4 · Mx-4200', category:'Fire', packId:'advanced-fire',
-  scope:'UK MxPro 4 Mx-4200 read-only operator training, software Mx4200-023 onward per the manual. Family photograph and illustrative LCD; this is not an exact cabinet or firmware facsimile.',
+  scope:'Interactive Mx-4200 front, matched to the demo panel and manual 680-015-10A (Mx4200-023 onward). Read-only fault and history training. No system controls, codes or live equipment.',
+  fascia:'mxpro4',
+  video:{title:'MX4200 panel overview by FireSafetyTech17',url:'https://www.youtube.com/watch?v=HQ_GsZN_ByQ&t=16s'},
   image:'advanced-mxpro-4.webp',
   source:{
     title:'Advanced Electronics MxPro 4 user manual 680-015-10A',
@@ -142,6 +147,7 @@ export const trainer = {
     {id:'left',label:'←'}, {id:'right',label:'→'}, {id:'enter',label:'✓'}, {id:'esc',label:'ESC'},
   ],
   workflows:[
+    {label:'Find your way round the panel',description:'Open Menu and use the navigation arrows. The highlighted choice is shown on the display and named below it.',pdfPage:18},
     {label:'View current faults',description:'Open VIEW, choose FAULTS and advance from the zone list to a fictional point.',pdfPage:19},
     {label:'View all events',description:'Open LOG on the single View Menu and scroll from the newest record to earlier records.',pdfPage:22},
     {label:'View fire events only',description:'Use the fire-only filter on the same fictional event history.',pdfPage:22},
