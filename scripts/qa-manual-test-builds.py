@@ -23,6 +23,7 @@ const sequence={
  'veritas-r8':['zone-8','demo-log','digit-1'],
  'notifier-pearl':['open-view','one','select'],
  'menvier-ts690':['open-log','c','b'],
+ 'menvier-ts510':['demo-history','digit-8'],
  'haes-esprit':['faults','down'],
  'morley-dx-connexion':['open-view','two','down'],
  'ziton-zp3':['demo-faults','view-points','down'],
@@ -170,6 +171,27 @@ def smoke(browser, root, models, width, offline):
                 ek("fault").click()
                 expect(front.locator('[data-emin-lamp="Fault"]')).to_have_attribute("data-active","true")
                 expect(front.locator('[data-emin-lamp="Fault"]')).to_have_attribute("data-flashing","false")
+            if model["id"] == "menvier-ts510":
+                front=player.locator(".t5-cabinet")
+                def t5key(value):
+                    return player.locator(f'[data-key="{value}"]')
+                expect(front.locator(".lcd")).to_have_count(0)
+                expect(front.locator("[data-t5-lamp]")).to_have_count(10)
+                expect(front.locator('[data-t5-lamp="Zone 3"]')).to_have_attribute("data-active","true")
+                expect(display.locator('[aria-current="true"]')).to_contain_text("Recent zone 3")
+                expect(player.locator("[data-cursor-label]")).to_contain_text("Record 8")
+                if not offline and width in (320,1440):
+                    front.screenshot(path=f"/tmp/t5-{width}.png")
+                front.focus()
+                page.keyboard.press("1")
+                expect(display).to_contain_text("oldest")
+                expect(front.locator('[data-t5-lamp="Zone 2"]')).to_have_attribute("data-active","true")
+                t5key("digit-0").click()
+                t5key("line-trouble").click()
+                expect(front.locator('[data-t5-lamp="CALL ENGR"]')).to_have_attribute("data-flashing","true")
+                t5key("zone-tamper").click()
+                expect(front.locator('[data-t5-lamp="Zone 3"]')).to_have_attribute("data-flashing","true")
+                expect(front.locator('[data-t5-lamp="TAMPER"]')).to_have_attribute("data-active","true")
             if model["id"] == "veritas-r8":
                 front=player.locator(".r8p-shell")
                 def vkey(value):

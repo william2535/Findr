@@ -71,3 +71,6 @@ Select **Open read-only event log exercise → ▲**. The highlighted row become
 
 ### Texecom Veritas R8 (standard, LED)
 Toggle demo zone 8, then choose **Open sample alarm history → 1**. Zone 3 has the first-zone ring and zones 5 and 7 stay steady. Press **RESET → 7** for the oldest sample, or **RESET** twice to return to the open-zone exercise with zone 8 still lit. The standard R8 has its own manual and build, separate from the R8 Plus.
+
+### Menvier TS510 (integrated LED keypad)
+Choose **Open sample event history → 8** for the newest sample and check that zone 3 is lit. **1** moves to the oldest sample, and **0** returns to the prior status. Try **Simulate monitored line problem** for a flashing ring around CALL ENGR. The green LCD TS690 is separate.

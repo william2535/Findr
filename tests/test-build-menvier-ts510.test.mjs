@@ -23,6 +23,24 @@ test('fictional fault choices replace indications and never operate keypad keys'
   assert.deepEqual(trainer.press(tamper, 'normal'), original);
   assert.strictEqual(trainer.press(tamper, '1'), tamper);
   assert.strictEqual(trainer.press(tamper, 'constructor'), tamper);
-  assert.ok(trainer.controls.every(key => key.demo === true));
-  assert.ok(trainer.workflows.slice(1).every(workflow => workflow.pdfPage === 10));
+  assert.equal(trainer.fascia,'menvier-ts510-led');
+  assert.ok(trainer.controls.filter(key=>!key.demo).every(key=>/^digit-[0-8]$/.test(key.id)));
+  assert.ok(trainer.workflows.slice(2).every(workflow => workflow.pdfPage === 10));
+  assert.equal(trainer.view(line).indicators.find(i=>i.label==='CALL ENGR').pattern,'flashing');
+});
+
+test('eight fictional records follow the manual’s oldest-to-newest numbering', () => {
+  const initial=trainer.initialState();
+  assert.equal(trainer.press(initial,'digit-8'),initial);
+  const fault=trainer.press(initial,'mains-loss');
+  const opened=trainer.press(fault,'demo-history');
+  assert.equal(trainer.view(opened).current,'1–8: Select sample record');
+  const first=trainer.press(opened,'digit-1');
+  const last=trainer.press(first,'digit-8');
+  assert.match(trainer.view(first).title,/oldest/);
+  assert.match(trainer.view(last).title,/newest/);
+  assert.deepEqual(active(trainer.view(first)),['Zone 2','POWER']);
+  assert.deepEqual(active(trainer.view(last)),['Zone 3','POWER']);
+  for(const key of ['9','digit-9','program','inert-fn',null])assert.equal(trainer.press(last,key),last);
+  assert.deepEqual(trainer.press(last,'digit-0'),fault);
 });

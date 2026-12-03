@@ -1,0 +1,22 @@
+{
+  "version": "0.43.71",
+  "previousCommit": "38859a11f883d3db5b0693ca4dd3efb782376eb4",
+  "backupBranch": "backup/web-0.43.70-before-menvier-ts510",
+  "scope": "FINDR Test Lab: Menvier TS510 integrated LED panel alone; original emulators unchanged",
+  "evidence": "docs/manual-emulator-audit/menvier-ts510-evidence.md",
+  "sha256": {
+    "docs/manual-emulator-audit/menvier-ts510-evidence.md": "7021cdce3e077765998e96d832d02c6953c55006ebeac4c7aa799e59e181bf67",
+    "docs/manual-emulator-audit/tester-guide.md": "e97e6b517c128880b691839fb63d7474c9622d6ecb6a2d0fbe0210c6d6428308",
+    "public/app-release.json": "30e897a64df075dc756bc44855245e16b58cfd835132440fc8ec7dee3a5f7389",
+    "public/app/app.mjs": "424e700d8a71b0d6f7c1dd925668649b0ae0f4587e7d145a0a2687970bac3e8b",
+    "public/app/index.html": "3510d8b87c9fa74370d938d696e8e0324cba2c3d5b6a24a0ff01ae1b2eb6454f",
+    "public/app/test-builds/index.html": "9667f75ac3c3091ea73b5aa90353004e58ebb7b538b208dc6ffea694b1ab7323",
+    "public/app/test-builds/menvier-ts510.mjs": "961bff1cc0731e6821153a480ef0d1144c04dab81a87f5cd5705719b1e03ac78",
+    "public/app/test-builds/registry.mjs": "8ca6b9634831f5f655ad379be723dd877ceeacb3eecef4c67c33b921b6f27bd7",
+    "public/app/test-builds/test-builds.css": "e3b9e8846c6fc925835b103be1361aa5c701c6accbd0dc8bcfe329f223db8a6f",
+    "public/app/test-builds/test-builds.mjs": "7fa053383ea62bc20f16cf1672a3bd3c7d1871f52557b7008e9dc70ce5fcab8d",
+    "public/app/version.mjs": "0f6d9d39fb6efaf377c2ce314fddf2d4ff2292a94514e3ba68f06f815c3c8d58",
+    "scripts/qa-manual-test-builds.py": "04047629f2c382d0793ee5bc4ab618675cafc00a8f430ba636426879886222cc",
+    "tests/test-build-menvier-ts510.test.mjs": "c7fdf5d7898d1b269ae44a37553c4f4beeb59d52b8b2849107411194608de055"
+  }
+}
