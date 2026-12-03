@@ -19,6 +19,7 @@ const sequence={
  'notifier-id3000':['open-log','older'],
  'scantronic-9851':['demo-mains-fail','demo-open-log','timestamp'],
  'pyronix-euro-mini':['start-log','yes','yes','b'],
+ 'pyronix-sterling-10':['open-log','up'],
  'notifier-pearl':['open-view','one','select'],
  'menvier-ts690':['open-log','c','b'],
  'haes-esprit':['faults','down'],
@@ -116,6 +117,33 @@ def smoke(browser, root, models, width, offline):
                     expect(marker).to_have_attribute("data-color", lamp["color"])
                 if flashing:
                     expect(marker).to_have_attribute("data-flashing", "true")
+            if model["id"] == "pyronix-sterling-10":
+                front = player.locator(".sl10-shell")
+                def slkey(value):
+                    return player.locator(f'[data-key="{value}"]')
+                expect(front.locator(".sl10-keys button")).to_have_count(16)
+                expect(slkey("inert-set")).to_have_attribute("aria-disabled", "true")
+                expect(display.locator('[aria-current="true"]')).to_have_text("INTRUDER ALARM")
+                expect(player.locator("[data-cursor-label]")).to_contain_text("Entry 2 of 3")
+                slkey("up").click()
+                slkey("up").click()
+                expect(display.locator('[aria-current="true"]')).to_have_text("TAMPER ALARM")
+                slkey("cover").click()
+                expect(front.locator(".sl10-keys")).to_be_hidden()
+                front.focus()
+                page.keyboard.press("ArrowDown")
+                expect(display.locator('[aria-current="true"]')).to_have_text("TAMPER ALARM")
+                slkey("cover").click()
+                front.focus()
+                page.keyboard.press("ArrowDown")
+                expect(display.locator('[aria-current="true"]')).to_have_text("INTRUDER ALARM")
+                if not offline and width in (320,1440):
+                    front.screenshot(path=f"/tmp/sl10-{width}.png")
+                slkey("func").click()
+                slkey("show-mains").click()
+                expect(display.locator('[aria-current="true"]')).to_have_text("Power Fail")
+                slkey("view-fault").click()
+                expect(display).to_contain_text("MAINS (AC)")
             if model["id"] == "pyronix-euro-mini":
                 def ek(value):
                     return player.locator(f'[data-key="{value}"]')

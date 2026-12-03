@@ -65,3 +65,6 @@ Choose **Open read-only Basic Log menu → 4 → 1**. Zone 6 has the ring for th
 
 ### Pyronix / Castle EURO mini (legacy green LCD)
 Start **Open authorised log exercise → YES → YES**. **B/D** browse the fictional history, **C** shows area and user context, and **NO** twice leaves the exercise. Use **Show information waiting** and **Show sample mains fault** to compare the flashing-marker Alert lamp with the steady Fault lamp.
+
+### Pyronix Sterling 10 (older LCD, not ICON)
+Select **Open read-only event log exercise → ▲**. The highlighted row becomes **INTRUDER ALARM** and the cursor below shows entry 2 of 3. Use **▼** for the newest record or **FUNC** to leave. After selecting **Demo: Mains (AC) failure**, check that the display says **Power Fail**. The blue legacy keypad cover can be closed and reopened.

@@ -959,3 +959,21 @@ button.cfp-key:focus-visible{outline:2px solid #fff1ab;outline-offset:1px}
 .emin-lid,.emin-front-lid{display:grid;justify-items:center;padding:6px;background:#dce1d6;border:1px solid #adb6a8;border-radius:4px}
 .emin-lid button[data-key]{font-size:clamp(8px,2.6cqi,12px);padding:4px 7px}.emin-front-lid{padding:20% 8px;color:#536359;font:850 clamp(10px,3cqi,17px)/1.1 system-ui}
 @container(max-width:285px){.emin-keys{width:90%;gap:6px}.emin-screen{grid-template-columns:auto minmax(0,1fr) minmax(4px,5%)}}
+
+/* Sterling 10 legacy LCD remote (RINS211-4). */
+.sl10-shell{width:min(100%,26rem);margin-inline:auto;color:#172128;background:linear-gradient(105deg,#d7dbdb,#f1f2ef 30%,#cdd4d6);padding:clamp(.55rem,2vw,.95rem);border:1px solid #8d969b;border-radius:9% 9% 6% 6% / 6% 6% 4% 4%;box-shadow:0 12px 22px #0009,inset 1px 2px 2px #fff}
+.sl10-bezel{background:linear-gradient(145deg,#b1abd1,#7b779f);padding:clamp(.75rem,3vw,1.3rem) clamp(.45rem,3vw,1.5rem) .45rem;border-radius:7% 7% 4% 4%;border:1px solid #726a8e;text-align:right}
+.sl10-bezel b{display:block;font:700 .63rem/1.4 system-ui,sans-serif;letter-spacing:.16em;margin-top:.35rem}
+.sl10-lcd.lcd{display:grid;align-content:center;min-height:3.9rem;margin:0;padding:.27rem .3rem;border:2px inset #8a9477;border-radius:.15rem;background:#acc091;color:#152310;font:700 clamp(.77rem,3.25vw,1.1rem)/1.25 ui-monospace,monospace;text-align:left;letter-spacing:.03em;box-shadow:inset 0 0 8px #293a2959}
+.sl10-lcd.lcd p{padding:.1rem .22rem;margin:0;color:inherit;white-space:pre-wrap}
+.sl10-lcd.lcd p[aria-current=true]{color:#e2efcc;background:#233918;outline:1px solid #233918}
+.sl10-keys{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(.16rem,1vw,.55rem);align-items:start;justify-items:center;margin:.72rem .06rem .55rem}
+.sl10-keys[hidden]{display:none}
+.sl10-keys div{text-align:center;min-width:0}
+.sl10-keys small{display:block;font:600 .47rem/1.25 system-ui,sans-serif;color:#2e4249}
+.sl10-keys button{box-sizing:border-box;display:grid;place-items:center;width:clamp(2.05rem,9.4vw,3rem);height:clamp(2.05rem,9.4vw,3rem);padding:0;color:#152f40;background:radial-gradient(circle at 35% 23%,#a6c1d1,#7599af 62%,#547389);border:1px solid #68869a;border-radius:50%;font:800 clamp(.54rem,1.7vw,.85rem)/1 system-ui,sans-serif;box-shadow:0 2px 2px #495b66,inset 0 1px 2px #f3fdff9c}
+.sl10-keys button:not([aria-disabled=true]):active{transform:translateY(2px);box-shadow:inset 0 2px 4px #173f58}
+.sl10-keys button[aria-disabled=true]{cursor:default}
+.sl10-lid{min-height:3.9rem;display:grid;place-items:center;border:1px solid #a9b0af;border-radius:.35rem .35rem 1.1rem 1.1rem;background:linear-gradient(#bfcacb,#e1e7e4 28%,#edf0ec);box-shadow:inset 0 1px 2px #fff}
+.sl10-lid button{color:#25333c;background:#eff3ef;border:1px solid #7b8a94;border-radius:.55rem;padding:.42rem .62rem;font:700 .79rem/1.3 system-ui,sans-serif}
+.sl10-shell :focus-visible,.sl10-shell:focus-visible{outline:3px solid #172f6c;outline-offset:2px}

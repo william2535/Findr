@@ -9,8 +9,8 @@ test('the trainer uses the Sterling 10 LCD cabinet asset and exact archived guid
   assert.equal(trainer.id, 'pyronix-sterling-10');
   assert.match(trainer.source.title, /LCD.*RINS211-4/);
   assert.equal(new URL(trainer.source.url).protocol, 'https:');
-  assert.deepEqual(trainer.workflows.map(workflow => workflow.pdfPage), [2, 2, 2]);
-  assert.ok(trainer.controls.every(control => control.demo));
+  assert.deepEqual(trainer.workflows.map(workflow => workflow.pdfPage), [4, 2, 2, 2]);
+  assert.deepEqual(trainer.controls.filter(control => !control.demo).map(x => x.id), ['up', 'down', 'func', 'cover']);
   const app = new URL('../public/app/', import.meta.url);
   const panels = JSON.parse(await readFile(new URL('data/panels.json', app)));
   assert.equal(panels.find(panel => panel.image === trainer.image).id, 'pyronix-sterling-10');
@@ -43,4 +43,27 @@ test('clearing and replacing scenarios cannot retain an unrelated or stale recor
   assert.equal(trainer.view(run(next, 'view-fault')).lines[0], 'Telephone line failure');
   assert.match(trainer.view(run(next, 'clear', 'view-fault')).lines[0], /No active fault/);
   for (const key of ['1', '2', 'show-unknown', 'show-constructor', null]) assert.equal(run(next, key), next);
+});
+
+test('the snapshot log is bounded, newest first, and FUNC only closes the view', () => {
+  const initial = trainer.initialState();
+  const newest = run(initial, 'open-log');
+  assert.equal(trainer.view(newest).display[0], 'SYSTEM DISARMED');
+  assert.equal(run(newest, 'down'), newest);
+  const older = run(newest, 'up');
+  assert.match(trainer.view(older).current, /^Entry 2 of 3: INTRUDER ALARM/);
+  const oldest = run(older, 'up');
+  assert.match(trainer.view(oldest).current, /Entry 3 of 3: TAMPER ALARM/);
+  assert.equal(run(oldest, 'up'), oldest);
+  assert.deepEqual(run(oldest, 'down'), older);
+  assert.equal(trainer.view(run(oldest, 'func')).title, 'Demo LCD status');
+  assert.deepEqual(run(oldest, 'open-log'), newest);
+});
+
+test('covered and unsupported keys leave the fictional log unchanged', () => {
+  const log = run(trainer.initialState(), 'open-log');
+  const covered = run(log, 'cover');
+  assert.ok(covered.covered);
+  assert.equal(run(covered, 'up', 'down', 'func', 'inert-pa', 'inert-set'), covered);
+  assert.deepEqual(run(covered, 'cover'), log);
 });

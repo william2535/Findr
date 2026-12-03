@@ -1,0 +1,22 @@
+{
+  "version": "0.43.69",
+  "previousCommit": "c9f07aa91b350afd6ed7217fcad86ae3e16401d1",
+  "backupBranch": "backup/web-0.43.68-before-sterling-10",
+  "scope": "FINDR Test Lab: legacy Sterling 10 LCD only; original emulators unchanged",
+  "evidence": "docs/manual-emulator-audit/pyronix-sterling-10-evidence.md",
+  "sha256": {
+    "docs/manual-emulator-audit/pyronix-sterling-10-evidence.md": "630d5536b54dbf3b91e4acace1497fbc4af1b2e7d240ee7b18ede5ff153517fb",
+    "docs/manual-emulator-audit/tester-guide.md": "3e6a3c36e857dfd1208e792ea4caef98346d181584e5b7e44a6d0af23e686e9f",
+    "public/app-release.json": "1bb6da1eace8e3d579b5a3401c335cb3ec4ea40d3467905f7bcd547b4dc97a57",
+    "public/app/app.mjs": "7dc813b9704062ded52050d3328e8fba5f75f05c963a3ec85a0da280d76061ab",
+    "public/app/index.html": "676b303f61c8a1b9da55ee34f994f731eeb234c87d918c851eeb5cb6e06a107d",
+    "public/app/test-builds/index.html": "6cea7c25b213f5d929d6cfbc78ad4631f2798135698bc723c82b985e649756f1",
+    "public/app/test-builds/pyronix-sterling-10.mjs": "4827fee4f390d793397e3002a444d1a3a8b8a09f4d524b0c2f909be1f817202c",
+    "public/app/test-builds/registry.mjs": "f0871fdcc89d8f2dd49d185edf8a181341f89ea649fd645770f493afd6e3b2a8",
+    "public/app/test-builds/test-builds.css": "8aa15a1a19a04ee588f2545ede1fd316c3a0960b26dfeb97bb77b7ae28f95990",
+    "public/app/test-builds/test-builds.mjs": "99447232a855a20f0f499b0a53367a5fb886ab98dd75480f3c1825b31b0c65e0",
+    "public/app/version.mjs": "08dd9653860b46ac539f2acb1119c7f3b8de37ed29ec46dbe5c3afb3c10edbcc",
+    "scripts/qa-manual-test-builds.py": "e9732466bfbc7afac5af2bf2d3cb1b6527119b3e9078a4c04a2aa98355dc3cd3",
+    "tests/test-build-pyronix-sterling-10.test.mjs": "97e5cc1cd4eb37a34f889398132b6b2141b27291230a4958849940b96e5a6627"
+  }
+}
