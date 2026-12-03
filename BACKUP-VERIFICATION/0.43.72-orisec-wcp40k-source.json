@@ -1,0 +1,22 @@
+{
+  "version": "0.43.72",
+  "previousCommit": "eaa94c1ecec92b7eed1fe8fd9a4c92a7a486f44e",
+  "backupBranch": "backup/web-0.43.71-before-orisec-wcp40k",
+  "scope": "FINDR Test Lab: physical-key Orisec W-CP-40K only; original emulators unchanged",
+  "evidence": "docs/manual-emulator-audit/orisec-wcp40k-evidence.md",
+  "sha256": {
+    "docs/manual-emulator-audit/orisec-wcp40k-evidence.md": "13baf916e3a57c5f3b9a0110e0d74c3ca146483903dd628be13f4902cc72180d",
+    "docs/manual-emulator-audit/tester-guide.md": "77022e490ffd057eb88943d05168354ba5cad3af450c3415803ca04d00791a41",
+    "public/app-release.json": "1e549c6bae39df74255ff53ac239f533d55488d0a0efcd92a5ef8e1d996c7f62",
+    "public/app/app.mjs": "a2827e0570296b160032f2f960529445ebfb00ac913df51a90a1f84589914a47",
+    "public/app/index.html": "ab3393439e8a08f2a54b46dfdf190cc114008aa8ae94cb1691922526666ff920",
+    "public/app/test-builds/index.html": "3fb90cb34900ef74603a923bb383e304eca8365ae0c4aa0bc3009fe9ad0bdb8c",
+    "public/app/test-builds/orisec-wcp40k.mjs": "651d9853aaee79b097fa69768592289981972b976558ecedebbe15a47b52b44a",
+    "public/app/test-builds/registry.mjs": "665ad2589ae15f9c41feaa9c2da814c5d9dc110cbf5e472485a33cfb4861b186",
+    "public/app/test-builds/test-builds.css": "5e5a10f4077513dc5cf91350d5f1ff2734fb4f33c3951c5cde96b94c9eb55dcd",
+    "public/app/test-builds/test-builds.mjs": "feab6988521a1144ffada6792559ac552454c922e5451c8035ea51bbca3627fb",
+    "public/app/version.mjs": "42d4c44d41b4861fa54ed8af4ba2ec3da0b01b8fb30063340c98951ae39a69a1",
+    "scripts/qa-manual-test-builds.py": "705c31632a15a785ce91fa4d079981bea775e11233fdff5fffa521fd72d17bd8",
+    "tests/test-build-orisec-wcp40k.test.mjs": "48892b5ec9b634a4dc1c4e61cf7aeb17986badd9c0a17ff7c5b4c63495e85648"
+  }
+}

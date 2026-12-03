@@ -29,3 +29,24 @@ test('W-CP-40K authorised read-only log uses arrows to browse and filter fixture
   assert.deepEqual(press(empty,'back'),idle);
   assert.ok(trainer.workflows.some(x=>x.pdfPage===26));
 });
+
+
+test('read-only System Event Logs menu highlights the selected view and returns to it',()=>{
+  const initial=trainer.initialState();
+  const open=press(initial,'open-menu');
+  assert.equal(trainer.fascia,'orisec-wcp40k-keyed');
+  assert.equal(view(open).current,'View event log');
+  const mandatory=press(open,'down','enter');
+  assert.equal(view(mandatory).title,'Tamper 03 Alarm');
+  assert.equal(view(press(mandatory,'up')).title,'Intruder Alarm 04');
+  const menu=press(mandatory,'back');
+  assert.equal(view(menu).current,'View mandatory log');
+  const chime=press(menu,'down','down','enter');
+  assert.deepEqual(view(chime).display,['','Zone 04','Demo workshop','']);
+  assert.equal(view(chime).number,2);
+  assert.equal(press(chime,'left','right','enter','inert-omit'),chime);
+  assert.equal(view(press(chime,'up')).display[1],'Zone 03');
+  assert.equal(view(press(chime,'back')).current,'View chime log');
+  assert.deepEqual(press(chime,'back','back'),initial);
+  assert.strictEqual(press(initial,'enter','inert-arm'),initial);
+});

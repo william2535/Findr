@@ -171,6 +171,31 @@ def smoke(browser, root, models, width, offline):
                 ek("fault").click()
                 expect(front.locator('[data-emin-lamp="Fault"]')).to_have_attribute("data-active","true")
                 expect(front.locator('[data-emin-lamp="Fault"]')).to_have_attribute("data-flashing","false")
+            if model["id"] == "orisec-wcp40k":
+                front=player.locator(".o40-cabinet")
+                def o40key(value):
+                    return player.locator(f'[data-key="{value}"]')
+                expect(o40key("inert-arm")).to_have_attribute("aria-disabled","true")
+                expect(display.locator('[aria-current="true"]')).to_contain_text("Alarms")
+                o40key("open-menu").click()
+                expect(display.locator('[aria-current="true"]')).to_have_text("View event log")
+                o40key("down").click()
+                expect(player.locator("[data-cursor-label]")).to_contain_text("View mandatory log")
+                o40key("enter").click()
+                expect(display).to_contain_text("Tamper 03 Alarm")
+                o40key("back").click()
+                expect(display.locator('[aria-current="true"]')).to_have_text("View mandatory log")
+                if not offline and width in (320,1440):
+                    front.screenshot(path=f"/tmp/ori40k-{width}.png")
+                front.focus()
+                page.keyboard.press("ArrowDown")
+                page.keyboard.press("Enter")
+                expect(display).to_contain_text("Demo workshop")
+                page.keyboard.press("ArrowUp")
+                expect(display).to_contain_text("Demo corridor")
+                o40key("active").click()
+                expect(front.locator("[data-o40-led]")).to_have_attribute("data-color","yellow")
+                expect(display).to_contain_text("Zone Active")
             if model["id"] == "menvier-ts510":
                 front=player.locator(".t5-cabinet")
                 def t5key(value):

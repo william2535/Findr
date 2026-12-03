@@ -6,30 +6,43 @@ const records=[
   {title:'Tamper 03 Alarm', name:'Demo corridor', date:'Area A · 12 Sep 10:18', type:'Tampers', number:2},
   {title:'Intruder Alarm 04', name:'Demo workshop', date:'Area B · 12 Sep 10:09', type:'Alarms', number:1},
 ];
+const views = ['View event log','View mandatory log','View chime log'];
+const chimes = [
+  {title:'Demo chime 2', name:'Zone 04', date:'Demo workshop', number:2},
+  {title:'Demo chime 1', name:'Zone 03', date:'Demo corridor', number:1},
+];
 const status = {
   normal: {title:'Normal status example', lines:['All zones healthy.'], color:'blue'},
   ready: {title:'User-menu status example', lines:['The authorised user menu is selected and the system is ready.'], color:'green'},
   active: {title:'Active-zone status example', lines:['One or more fictional zones are active.'], color:'yellow'},
 };
-const initialState=()=>({screen:'normal',filter:0,index:0});
-const entries = filter=>filter===0 ? records : records.filter(event=>event.type===filters[filter]);
+const initialState=()=>({screen:'normal',filter:0,index:0,selected:0,fromMenu:false});
+const entries = (filter,screen='log')=>{
+  if(screen==='chime') return chimes;
+  const eligible=screen==='mandatory'?records.filter(event=>event.type==='Alarms'||event.type==='Tampers'):records;
+  return filter===0 ? eligible : eligible.filter(event=>event.type===filters[filter]);
+};
 const limit = (n,max)=>Math.max(0,Math.min(max,n));
 
 export const trainer = {
   id:'orisec-wcp40k', title:'Orisec W-CP-40K', category:'Intruder',
-  scope:'Physical-key W-CP-40K only: recognise status colours and browse an authorised, fictional event log. The catalogue photo shows the K/T/E family; see page 7 for the exact keyed model.',
+  fascia:'orisec-wcp40k-keyed',
+  scope:'Physical-key W-CP-40K. Compare status colours and browse fictional system, mandatory and chime histories. This is not the touchscreen or end-station variant.',
   image:'orisec-w-cp-40k-w-cp-40t-w-cp-40e.webp',packId:'orisec-security',
   source:{title:'Orisec W-CP-40E, W-CP-40K & W-CP-40T User Guide · INS092 (2018, archived copy)',url},
   controls:[
-    {id:'up',label:'↑'},{id:'down',label:'↓'},{id:'left',label:'←'},{id:'right',label:'→'},{id:'back',label:'Back'},
+    {id:'up',label:'↑'},{id:'down',label:'↓'},{id:'left',label:'←'},{id:'right',label:'→'},{id:'back',label:'Back'},{id:'enter',label:'Enter'},
     {id:'normal',label:'Show normal status',demo:true},
     {id:'ready',label:'Show authorised ready example',demo:true},
     {id:'active',label:'Simulate an active-zone indication',demo:true},
-    {id:'open-log',label:'Open authorised event log',demo:true},
+    {id:'open-menu',label:'Open sample System Event Logs menu',demo:true},
+    {id:'open-log',label:'Open sample event log directly',demo:true},
   ],
   workflows:[
     {label:'Recognise the W-CP-40K fascia',description:'Use the manual to identify the LCD, directional keys and single status LED. Do not identify the model by the family photo alone.',pdfPage:7},
     {label:'Distinguish the status colours',description:'Compare blue normal status, green authorised ready status and yellow for an active-zone example.',pdfPage:10},
+    {label:'Choose a fictional log',description:'Open the sample System Event Logs menu. Up and Down highlight a view; Enter opens it and Back returns to the list.',pdfPage:25},
+    {label:'Read the chime history',description:'Open View chime log and compare the zone number and description in the middle two rows.',pdfPage:27},
     {label:'Browse read-only records',description:'Open the authorised demo log and use Up and Down to browse fictional event records.',pdfPage:26},
     {label:'Filter the event display',description:'Use Left and Right to change the filter. Filters with no fictional sample records are shown empty.',pdfPage:26},
   ],
@@ -37,21 +50,44 @@ export const trainer = {
   press(state,key) {
     if (Object.hasOwn(status,key)) return {...initialState(),screen:key};
     if (key==='open-log') return {...initialState(),screen:'log'};
-    if (state.screen!=='log') return state;
-    if (key==='back') return initialState();
+    if (key==='open-menu') return {...initialState(),screen:'menu'};
+    if (state.screen==='menu') {
+      if (key==='back') return initialState();
+      if (key==='up'||key==='down')
+        return {...state,selected:limit(state.selected+(key==='down'?1:-1),views.length-1)};
+      if (key==='enter')
+        return {...state,screen:['log','mandatory','chime'][state.selected],fromMenu:true,filter:0,index:0};
+      return state;
+    }
+    if (!['log','mandatory','chime'].includes(state.screen)) return state;
+    if (key==='back') return state.fromMenu ? {...state,screen:'menu',filter:0,index:0} : initialState();
+    if (state.screen==='chime' && (key==='left'||key==='right')) return state;
     if (key==='left'||key==='right') return {...state,filter:limit(state.filter+(key==='right'?1:-1),filters.length-1),index:0};
-    if (key==='up'||key==='down') return {...state,index:limit(state.index+(key==='up'?1:-1),entries(state.filter).length-1)};
+    if (key==='up'||key==='down') return {...state,index:limit(state.index+(key==='up'?1:-1),entries(state.filter,state.screen).length-1)};
     return state;
   },
   view(state) {
-    if (state.screen==='log') {
-      const name=filters[state.filter], entry=entries(state.filter)[state.index];
+    if (state.screen==='menu') return {
+      title:'System Event Logs', lines:[...views], current:views[state.selected], selected:state.selected,
+      display:['System Event Logs',...views], note:'This is a fictional menu. The real access sequence and Print log are not modelled.',
+    };
+    if (state.screen==='chime') {
+      const entry=chimes[state.index];
+      return {title:entry.title,lines:[entry.name,entry.date],display:['',entry.name,entry.date,''],
+        number:entry.number,current:`Chime ${entry.number}: ${entry.name} · ${entry.date}`,
+        note:'Fictional chime records. Up and Down browse; Back returns to the menu.'};
+    }
+    if (state.screen==='log'||state.screen==='mandatory') {
+      const name=filters[state.filter], entry=entries(state.filter,state.screen)[state.index];
       return {title:entry?.title || 'No sample records',
         lines:entry ? [entry.name,entry.date,`${name} · Event ${entry.number}`] : [name],
+        display:entry?[entry.title,entry.name,entry.date,name]:['No sample records','','',name],
+        number:entry?.number,current:`${name}: ${entry ? 'event '+entry.number+' · '+entry.title : 'no sample records'}`,
         note:'FINDR log fixture. Up moves back, Down forward; Left and Right change the filter. No actions modify the log.'};
     }
     const example = Object.hasOwn(status,state.screen) ? status[state.screen] : status.normal;
-    return {title:example.title,lines:[...example.lines],indicators:[{label:`Status (${example.color})`,active:true,color:example.color}],
+    const summary={normal:'System Ready',ready:'User Menu',active:'Zone Active'}[state.screen] || 'System Ready';
+    return {title:example.title,lines:[...example.lines],display:['24/09       12:14:24','Orisec',summary],indicators:[{label:`Status (${example.color})`,active:true,color:example.color}],
       note:'FINDR teaching overlay. The real model uses a single multi-colour LED; these headings are not keypad messages.'};
   },
 };
