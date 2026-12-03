@@ -1,0 +1,23 @@
+{
+  "version": "0.43.79",
+  "previousCommit": "c12cca79b46ffe805e92f22d125e8669443109b9",
+  "backupBranch": "backup/web-0.43.78-before-practice-access",
+  "scope": "FINDR Test Lab roles and fictional walk test for Orisec W-CP-40K; original emulators unchanged",
+  "evidence": "docs/manual-emulator-audit/capability-audit.md",
+  "sha256": {
+    "docs/manual-emulator-audit/capability-audit.md": "be29d43c9939a8efb8572c4f2208b5cff3692e1898819fb14d80f65afb0a0e7b",
+    "docs/manual-emulator-audit/orisec-wcp40k-evidence.md": "e6d90160c59706fb168218210e246ee727e57bc1fc92d1418fac16d839ad687c",
+    "docs/manual-emulator-audit/tester-guide.md": "f74307f92448cc7288171afd73a20b1065a2b68dce9447fb8426b3915ccf0a20",
+    "public/app-release.json": "d25da3c687e7d689f05843be5f7f8856de1ad07817eb9c3d6aa8cd678c477a2c",
+    "public/app/app.mjs": "19782414c838ff8dc310caa54f5b84296315f35ea66e7f145a976733c7ae2701",
+    "public/app/index.html": "ce6fcfe709428b4b550724c221f06275c3ee286190e158c4e6490c98cca2dd2a",
+    "public/app/test-builds/index.html": "85b95116cd678588a517cee297c1d64ea7fdb78a5febdb67770044fc87cb726e",
+    "public/app/test-builds/orisec-wcp40k.mjs": "a1c0af28fba1a40f6d5f364e5b291c59bbd5a461ff930444a44da3b0f0b1d548",
+    "public/app/test-builds/registry.mjs": "17ce2dcf39a808f4c312dd7be59dfd17ed0d3c342857b57d5c9b6d6bb0a0c373",
+    "public/app/test-builds/test-builds.css": "f611aac200ef54602ed35b6fff57b88b41d14cb293abb1aaf4cbc239ce96ea12",
+    "public/app/test-builds/test-builds.mjs": "6d8cedf172ce5794113ffcce92b863e15aee34407bd4b8abf2f311a9177c6cec",
+    "public/app/version.mjs": "15c69819de2b1ae8e953333bd4622cfb7d7ef066927ead849fc9a600058027d9",
+    "scripts/qa-manual-test-builds.py": "f93fb107edd063b37ef0e52a79fe6b070c745a6f802dfbf7b089478ea130b6b3",
+    "tests/test-build-orisec-wcp40k.test.mjs": "7c17496d824d2ec4e974872d3f5bc6ecec9fdbdf308b9901b6bbe0ddade2ce74"
+  }
+}

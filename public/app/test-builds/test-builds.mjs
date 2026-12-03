@@ -1,4 +1,4 @@
-import {trainers} from './registry.mjs?findr_release=0.43.78';
+import {trainers} from './registry.mjs?findr_release=0.43.79';
 
 const content = document.querySelector('#content');
 const labRelease = new URL(import.meta.url).searchParams.get('findr_release') || 'unversioned';
@@ -1218,6 +1218,9 @@ function renderTrainer(t) {
   content.innerHTML = `<div class="nav"><a class="button" href="#builds">← All test builds</a><a class="button" href="${packPath(t.packId)}">Open manual pack</a></div>
     <p class="eyebrow">OFFLINE TRAINING · ${esc(t.category.toUpperCase())}</p><h1>${esc(t.title)}</h1>
     <p class="intro">${esc(t.scope)}</p>
+    ${t.roles?.length?`<div class="lab-access-bar"><label for="lab-access-role">Practice access mode</label>
+      <select id="lab-access-role" data-lab-role>${t.roles.map(role=>`<option value="${esc(role.id)}"${role.id===state.role?' selected':''}>${esc(role.label)} mode</option>`).join('')}</select>
+      <small>Switches the practice menus and actions. No real access code required.</small></div>`:''}
     <div class="player${mx?' mx-player':id3?' id3-player':dx?' dx-player':zp?' zp3-player':st?' sentri-player':mx4?' mx4-player':duo?' duo-player':cpa?' cpa-player':cfp?' cfp-player':haes?' haes-player':cast?' cast-zfp-player':xfp?' xfp-player':pearl?' pearl-player':pr65?' pr65-player':axis?' axis-en-player':twin?' tf-player':id2?' id2-player':p63?' p63-player':d20?' d20-player':p61?' p61-player':xt2?' xt2-player':m690?' m690-player':s98?' s98-player':vr8?' r8p-player vr8-player':r8p?' r8p-player':emin?' emin-player':sl10?' sl10-player':t5?' t5-player':o40?' o40-player':ag4?' ag4-player':air?' ag4-player air-player':co125?' co125-player':(pplus||pnano)?' pax-player':exg?' exgo-player':''}"><section class="board${mx?' mx-board':''}" aria-label="Practice panel">
       ${mx ? mxproFascia() : id3 ? id3000Fascia() : dx ? morleyFascia() : zp ? zp3Fascia() : st ? sentriFascia() : mx4 ? mx4Fascia() : duo ? duonetFascia() : cpa ? cpaFascia() : cfp ? cfpFascia() : haes ? haesFascia() : cast ? castZfpFascia() : xfp ? castXfpFascia() : pearl ? pearlFascia() : pr65 ? protec6500Fascia() : axis ? axisEnFascia() : twin ? twinflexFascia() : id2 ? id2000Fascia() : p63 ? protec6300Fascia() : d20 ? dimension20Fascia() : p61 ? protec6100Fascia() : xt2 ? xt2ManagerFascia() : m690 ? ts690Fascia() : s98 ? scantronic9930Fascia() : (r8p || vr8) ? veritasR8PlusFascia(vr8) : emin ? euroMiniFascia() : sl10 ? sterlingFascia() : t5 ? ts510Fascia() : o40 ? orisec40kFascia() : (ag4 || air) ? agility4Fascia(air) : co125 ? comelit125Fascia() : pplus ? net2PlusFascia() : pnano ? net2NanoFascia() : exg ? exgoFascia() : `${modelPhoto(t).replace('<img','<img class="fascia"')}
       <div class="lcd" role="status" aria-live="polite" aria-atomic="true"></div>
@@ -1342,9 +1345,17 @@ function renderTrainer(t) {
       <label>What did you expect and what happened?<textarea data-feedback rows="3" maxlength="2000"></textarea></label>
       <div class="actions"><button type="button" data-copy>Copy test note</button></div><p class="note" role="status" data-copy-status></p>
     </section></div></div>`;
+  content.querySelector('[data-lab-role]')?.addEventListener('change',event=>{
+    state=t.press(state,'practice-role:'+event.target.value);
+    paint();
+  });
   const lcd = content.querySelector('.lcd'), leds = content.querySelector('.leds');
   const paint = ()=>{
     const screen = t.view(state);
+    const role = content.querySelector('[data-lab-role]');
+    if(role)role.value=state.role;
+    if(t.controlAvailable)for(const button of content.querySelectorAll('.demo [data-key]'))
+      button.hidden=!t.controlAvailable(state,button.dataset.key);
     let cursorLabel = mx && screen.matrix ? screen.matrix[screen.selected[0]][screen.selected[1]] : '';
     const textRows = screen.lines.map(line=>{
       // The MxPro list views mark exactly one current row in brackets.

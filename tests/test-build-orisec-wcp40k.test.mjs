@@ -50,3 +50,26 @@ test('read-only System Event Logs menu highlights the selected view and returns 
   assert.deepEqual(press(chime,'back','back'),initial);
   assert.strictEqual(press(initial,'enter','inert-arm'),initial);
 });
+
+test('practice roles change the available menu and gate the model-specific walk test',()=>{
+  const start=trainer.initialState();
+  const user=press(start,'practice-role:user');
+  assert.equal(view(user).title,'User menu');
+  assert.deepEqual(view(user).lines,['View status']);
+  assert.equal(press(user,'open-menu','open-log','demo-zone-1'),user);
+  const manager=press(user,'practice-role:manager');
+  assert.deepEqual(view(manager).lines,['System Event Logs','System tests']);
+  const walk=press(manager,'down','enter','enter');
+  assert.equal(view(walk).title,'Walk test zones');
+  assert.equal(view(walk).lines[0],'Tested 0 / 2');
+  const tested=press(walk,'demo-zone-1','demo-zone-1','demo-zone-2');
+  assert.equal(view(tested).lines[0],'Tested 2 / 2');
+  const end=press(tested,'back');
+  assert.equal(view(end).title,'System tests');
+  assert.equal(press(end,'demo-zone-1'),end);
+  assert.equal(view(press(end,'enter')).lines[0],'Tested 0 / 2');
+  const master=press(tested,'practice-role:master');
+  assert.equal(view(master).title,'Master menu');
+  assert.deepEqual(master.tested,[]);
+  assert.equal(press(master,'practice-role:engineer'),master);
+});

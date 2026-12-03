@@ -95,3 +95,6 @@ Choose **Show: Net2Air activity shown**. The light beside **Net2Air** is blue wh
 
 ### Advanced ExGo EX-3001 (status and history only)
 Press **Next sample** twice, then **▼** to highlight the second fictional fault. Choose **Open sample fault history**, press **▲** for an earlier record, then **Return to the sample status**. The second fault should still be highlighted. Only the read-only navigation arrows respond on the illustrated panel.
+
+### W-CP-40K practice modes and walk test
+Switch to **User mode** and check that System tests and the event-log shortcuts are unavailable. Switch to **Manager mode**, scroll to **System tests → Walk test zones**, and simulate each demo detector. **Back** ends the test. Opening it again starts the counter at zero. No engineer enrol/remove sequence is claimed for this variant yet.

@@ -1,0 +1,33 @@
+# Test Lab capability retrofit
+
+Scope: all 35 detailed trainers present at FINDR 0.43.78. The original Emulators section is not part of this change. The top practice-role dropdown must change actual simulated menu availability. No credential entry or real hardware changes.
+
+Status meanings: **functional** is a tested, offline fictional workflow; **reference only** or snapshot does not operate a function; **not applicable** denotes a different hardware class; **pending** requires exact model and role evidence. No lamp test, historical test log, or read-only test preview counts as a working walk test. For each supported walk test verify start, synthetic activity, end, and cleanup. For any supported device editing verify that a fictional record really appears/disappears under the right role. Do not mark unknown family variants complete.
+
+| Model/variant | Access modes | Add/remove demo device | Start/end demo walk test | Main evidence issue |
+| --- | --- | --- | --- | --- |
+| Orisec W-CP-40K | User, Manager, Master implemented | Pending exact engineer variant | Implemented for Manager/Master | Original CP family is a separate variant; don't copy its engineer menu. |
+| MxPro5 MX-5404 | Pending | Pending | Pending; documented 680-166 test zones | Confirm 680-165 commissioning roles separately. |
+| CAST ZFP | Pending | Pending | Existing test-history view only | Must distinguish the two authorised levels and exact CAST engineer guide. |
+| CAST XFP502/CA | Pending | Pending | Pending | Use CAST, not Apollo-compatible XFP. |
+| Advanced MxPro4 MX4200 | Pending | Pending | Pending | Do not attach MxPro5 commissioning behaviour. |
+| Advanced Axis EN | Pending | Pending | Pending | Legacy UK versus current variants. |
+| NOTIFIER ID3000, ID2000 and Pearl | Pending separately | Pending | Pending | Different generations and authorised menus. |
+| Morley DXc1 and Dimension DX1e-20S | Pending separately | Pending | Pending | Distinct platforms; no inherited role behaviours. |
+| Protec 6100, 6300 and 6500 | Pending separately | Pending | Pending | 6500 Tests log filter is not walk test; legacy revision differences. |
+| Ziton ZP3, SMS SenTRI ONE, Fike Duonet V3 | Pending separately | Pending | Pending | Exact available level operations and exit path. |
+| Fike original TWINFLEXpro V2.00 | Pending | Pending | Pending | Conventional zone behaviour and legacy firmware. |
+| Kentec Sigma CP-A | Pending | No individual addressable device enrolment | Preview only | Exact variant and test entry/exit need independent review. |
+| C-TEC CFP704-2 AlarmSense | Pending | No individual addressable device enrolment | Lamp demo only | Do not equate lamp demo with zone test. |
+| Haes Esprit Apollo | Pending | Pending | Pending | Confirm role and protocol variation. |
+| Menvier TS690 and TS510 | Pending separately | Pending | Pending | LCD Networker versus five-zone LED cabinet. |
+| Scantronic 9851/9930 | Pending | Pending | Pending | Model and remote keypad must match. |
+| Texecom Veritas R8 and R8 Plus | Pending separately | No wireless/device pairing in these exercises | Pending | Distinct variants and menu levels despite similar LED remote. |
+| Castle EURO mini and Pyronix Sterling 10 LCD | Pending separately | Pending | Pending | Green LCD / older LCD only; no ICON or blue-keypad assumptions. |
+| RISCO Agility 4 and LightSYS Air | Pending separately | Pending | Pending | Different enclosures, Panda variants and device setup. |
+| Tynetec Advent XT2 Manager | Pending | Pending; different device class | Fire/intruder walk test not applicable | Manager display functions not engineer commissioning. |
+| Comelit IPNVR125A | Different CCTV roles, pending | Camera registration is a distinct exercise | Not applicable | Do not equate logs with walk test; 125A only. |
+| Paxton Net2 Plus and Nano | Different software roles, pending | Controller registration is distinct | Not applicable | Wired / wireless variants; keep local fictional log. |
+| Advanced ExGo EX-3001 | Read-only status and fault history only | Not applicable to this exercise | Recognition only; no suppression testing | Life-safety control; no release, inhibit, disablement or output simulation. |
+
+Update this audit after model-specific review and testing. Do not generalise the first implementation to other models based on appearance alone.

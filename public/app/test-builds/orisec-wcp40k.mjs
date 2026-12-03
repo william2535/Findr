@@ -16,7 +16,14 @@ const status = {
   ready: {title:'User-menu status example', lines:['The authorised user menu is selected and the system is ready.'], color:'green'},
   active: {title:'Active-zone status example', lines:['One or more fictional zones are active.'], color:'yellow'},
 };
-const initialState=()=>({screen:'normal',filter:0,index:0,selected:0,fromMenu:false});
+const roles=Object.freeze([{id:'user',label:'User'},{id:'manager',label:'Manager'},{id:'master',label:'Master'}].map(Object.freeze));
+const privileged=state=>state.role==='manager'||state.role==='master';
+const practiceZones=['Demo corridor','Demo workshop'];
+const initialState=(role='manager')=>({role,screen:'normal',filter:0,index:0,selected:0,fromMenu:false,fromRoot:false,tested:[]});
+const entriesForRole=state=>privileged(state)?['System Event Logs','System tests']:['View status'];
+const simButtons=['open-root','open-menu','open-log','demo-zone-1','demo-zone-2'];
+const controlAvailable=(state,key)=>!simButtons.includes(key)||key==='open-root'||(
+  privileged(state)&&(key==='open-menu'||key==='open-log'||state.screen==='walk-test'));
 const entries = (filter,screen='log')=>{
   if(screen==='chime') return chimes;
   const eligible=screen==='mandatory'?records.filter(event=>event.type==='Alarms'||event.type==='Tampers'):records;
@@ -30,15 +37,22 @@ export const trainer = {
   scope:'Physical-key W-CP-40K. Compare status colours and browse fictional system, mandatory and chime histories. This is not the touchscreen or end-station variant.',
   image:'orisec-w-cp-40k-w-cp-40t-w-cp-40e.webp',packId:'orisec-security',
   source:{title:'Orisec W-CP-40E, W-CP-40K & W-CP-40T User Guide · INS092 (2018, archived copy)',url},
+  roles, controlAvailable,
   controls:[
     {id:'up',label:'↑'},{id:'down',label:'↓'},{id:'left',label:'←'},{id:'right',label:'→'},{id:'back',label:'Back'},{id:'enter',label:'Enter'},
     {id:'normal',label:'Show normal status',demo:true},
     {id:'ready',label:'Show authorised ready example',demo:true},
     {id:'active',label:'Simulate an active-zone indication',demo:true},
+    {id:'open-root',label:'Open selected access menu',demo:true},
+    {id:'demo-zone-1',label:'Simulate corridor detector',demo:true},
+    {id:'demo-zone-2',label:'Simulate workshop detector',demo:true},
     {id:'open-menu',label:'Open sample System Event Logs menu',demo:true},
     {id:'open-log',label:'Open sample event log directly',demo:true},
   ],
   workflows:[
+    {label:'Start and finish a fictional walk test',
+      description:'Choose Manager or Master above the keypad. Open its access menu and select System tests, then Walk test zones. Use the demo detector buttons and press Back to end.',
+      pdfPage:35},
     {label:'Recognise the W-CP-40K fascia',description:'Use the manual to identify the LCD, directional keys and single status LED. Do not identify the model by the family photo alone.',pdfPage:7},
     {label:'Distinguish the status colours',description:'Compare blue normal status, green authorised ready status and yellow for an active-zone example.',pdfPage:10},
     {label:'Choose a fictional log',description:'Open the sample System Event Logs menu. Up and Down highlight a view; Enter opens it and Back returns to the list.',pdfPage:25},
@@ -48,11 +62,35 @@ export const trainer = {
   ],
   initialState,
   press(state,key) {
-    if (Object.hasOwn(status,key)) return {...initialState(),screen:key};
-    if (key==='open-log') return {...initialState(),screen:'log'};
-    if (key==='open-menu') return {...initialState(),screen:'menu'};
+    if (typeof key==='string'&&key.startsWith('practice-role:')) {
+      const role=key.slice(14);
+      return roles.some(item=>item.id===role)&&role!==state.role ? {...initialState(role),screen:'role-menu'} : state;
+    }
+    if (!controlAvailable(state,key)) return state;
+    if (Object.hasOwn(status,key)) return {...initialState(state.role),screen:key};
+    if (key==='open-root') return {...initialState(state.role),screen:'role-menu'};
+    if (key==='open-log') return {...initialState(state.role),screen:'log'};
+    if (key==='open-menu') return {...initialState(state.role),screen:'menu'};
+    if (state.screen==='role-menu') {
+      if (key==='back') return initialState(state.role);
+      if (key==='up'||key==='down') return {...state,selected:limit(state.selected+(key==='down'?1:-1),entriesForRole(state).length-1)};
+      if (key==='enter'||key==='right') return privileged(state)?{...state,screen:state.selected===1?'test-menu':'menu',selected:0,fromRoot:true}:initialState(state.role);
+      return state;
+    }
+    if (state.screen==='test-menu'&&privileged(state)) {
+      if (key==='back') return {...state,screen:'role-menu',selected:1,tested:[]};
+      if (key==='enter'||key==='right') return {...state,screen:'walk-test',selected:0,tested:[]};
+      return state;
+    }
+    if (state.screen==='walk-test'&&privileged(state)) {
+      if (key==='back') return {...state,screen:'test-menu',selected:0,tested:[]};
+      const demo=key==='demo-zone-1'?0:key==='demo-zone-2'?1:-1;
+      if(demo>=0&&!state.tested.includes(demo))return {...state,tested:[...state.tested,demo],selected:demo};
+      if(key==='up'||key==='down')return {...state,selected:limit(state.selected+(key==='down'?1:-1),practiceZones.length-1)};
+      return state;
+    }
     if (state.screen==='menu') {
-      if (key==='back') return initialState();
+      if (key==='back') return state.fromRoot?{...state,screen:'role-menu',selected:0}:initialState(state.role);
       if (key==='up'||key==='down')
         return {...state,selected:limit(state.selected+(key==='down'?1:-1),views.length-1)};
       if (key==='enter')
@@ -60,13 +98,25 @@ export const trainer = {
       return state;
     }
     if (!['log','mandatory','chime'].includes(state.screen)) return state;
-    if (key==='back') return state.fromMenu ? {...state,screen:'menu',filter:0,index:0} : initialState();
+    if (key==='back') return state.fromMenu ? {...state,screen:'menu',filter:0,index:0} : initialState(state.role);
     if (state.screen==='chime' && (key==='left'||key==='right')) return state;
     if (key==='left'||key==='right') return {...state,filter:limit(state.filter+(key==='right'?1:-1),filters.length-1),index:0};
     if (key==='up'||key==='down') return {...state,index:limit(state.index+(key==='up'?1:-1),entries(state.filter,state.screen).length-1)};
     return state;
   },
   view(state) {
+    if(state.screen==='role-menu'||state.screen==='test-menu'){
+      const lines=state.screen==='test-menu'?['Walk test zones']:entriesForRole(state);
+      const title=state.screen==='test-menu'?'System tests':roles.find(r=>r.id===state.role).label+' menu';
+      return {title,lines,current:lines[state.selected],selected:state.selected,display:[title,...lines],
+        note:'FINDR access selector opens a practice menu without a code. Device enrolment and removal are not yet verified for this trainer.'};
+    }
+    if(state.screen==='walk-test'){
+      const status=state.tested.includes(state.selected)?'Tested':'Not yet tested';
+      const title='Walk test zones',count=`Tested ${state.tested.length} / ${practiceZones.length}`;
+      return {title,lines:[count,practiceZones[state.selected],status],display:[title,count,practiceZones[state.selected],status],selected:1,
+        current:`${practiceZones[state.selected]}: ${status}`,note:'Fictional walk test active. Use the demo detector buttons; Back ends the test without touching hardware.'};
+    }
     if (state.screen==='menu') return {
       title:'System Event Logs', lines:[...views], current:views[state.selected], selected:state.selected,
       display:['System Event Logs',...views], note:'This is a fictional menu. The real access sequence and Print log are not modelled.',
