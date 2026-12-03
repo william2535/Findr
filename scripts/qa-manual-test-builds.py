@@ -113,6 +113,36 @@ def smoke(browser, root, models, width, offline):
                     expect(marker).to_have_attribute("data-color", lamp["color"])
                 if flashing:
                     expect(marker).to_have_attribute("data-flashing", "true")
+            if model["id"] == "c-tec-cast-zfp":
+                def zkey(value):
+                    return player.locator(f'[data-key="{value}"]')
+                front=player.locator(".cast-zfp-case")
+                expect(front).to_be_visible()
+                expect(display).to_contain_text("Address 008")
+                zkey("back").click()
+                expect(display.locator(".cast-zfp-content [aria-current=true]")).to_contain_text("Zone 2")
+                expect(zkey("faults")).to_have_css("background-color","rgb(255, 226, 60)")
+                zkey("menu").click()
+                expect(display).to_contain_text("Access Level 1")
+                zkey("lamp-test").click()
+                expect(display).to_contain_text("Firmware versions")
+                expect(front.locator('[data-cast-lamp][data-active="true"]')).to_have_count(11)
+                expect(front.locator('[data-cast-lamp][data-active="true"]')).to_have_count(2, timeout=5000)
+                zkey("back").click()
+                expect(zkey("lamp-test")).to_have_attribute("aria-current","true")
+                zkey("counter").click()
+                expect(display).to_contain_text("Total Alarms: 92")
+                zkey("open-al2").click()
+                zkey("display-log").click()
+                zkey("alarm-log").click()
+                expect(display).to_contain_text("Alarm Log · 1 / 2")
+                zkey("down").click()
+                expect(display).to_contain_text("Alarm Log · 2 / 2")
+                zkey("back").click()
+                expect(zkey("alarm-log")).to_have_attribute("aria-current","true")
+                assert front.evaluate("(el) => el.scrollWidth <= el.clientWidth")
+                if not offline and width in (320,1440):
+                    front.screenshot(path=f"/tmp/cast-zfp-{width}.png")
             if model["id"] == "haes-esprit":
                 def hkey(value):
                     return player.locator(f'[data-key="{value}"]')

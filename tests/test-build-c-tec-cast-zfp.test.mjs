@@ -10,7 +10,7 @@ test('CAST ZFP is linked to the exact CAST manual and catalogue face, not the Ap
   assert.equal(trainer.packId,'c-tec-fire');
   assert.match(trainer.source.title,/DFU5030050 Rev 3/);
   assert.deepEqual(trainer.controls.filter(control=>control.demo).map(control=>control.id),
-    ['demo-fault','demo-normal','open-log']);
+    ['demo-fault','demo-normal','demo-fire','demo-disable','demo-test','open-al2','exit-al2']);
 });
 
 test('CAST ZFP shows the documented Power and Fault indicator colours and pattern',()=>{
@@ -37,7 +37,7 @@ test('CAST ZFP Faults tab is read-only and retains the selected fault on return 
 });
 
 test('CAST ZFP shows newest events first and separates alarm-only history without changing status',()=>{
-  const menu = use(initialState(),'demo-fault','open-log');
+  const menu = use(initialState(),'demo-fault','open-al2','display-log');
   const full = press(menu,'event-log');
   assert.match(view(full).title,/Event Log · 1 \/ 6/);
   assert.match(view(full).lines[0],/11:16 · Fault/);
@@ -48,4 +48,45 @@ test('CAST ZFP shows newest events first and separates alarm-only history withou
   assert.equal(view(filtered).indicators.find(i=>i.label==='Fire').active,false);
   assert.equal(press(filtered,'clear-log'),filtered);
   assert.equal(press(filtered,'print'),filtered);
+});
+
+
+test('General user Lamps Test lights only simulated lamps and shows version placeholders',()=>{
+  const menu=use(initialState(),'menu');
+  assert.deepEqual(view(menu).lines,['Access Level 2','Access Level 3','Lamps Test','View Alarm Counter','Clean the Display']);
+  const test=press(menu,'lamp-test');
+  assert.equal(view(test).title,'Firmware versions');
+  assert.ok(view(test).indicators.every(i=>i.active));
+  const expired=press(test,'lamp-expired');
+  assert.equal(view(expired).title,'Firmware versions');
+  assert.equal(view(expired).indicators.filter(i=>i.active).length,1);
+  assert.equal(view(press(expired,'back')).current,'Lamps Test');
+  const counters=use(expired,'back','counter');
+  assert.match(view(counters).lines[0],/Alarms since/);
+  assert.match(view(counters).lines[1],/Total Alarms/);
+  assert.equal(press(counters,'clear-counter'),counters);
+});
+
+test('each active tab shows the correct indications without changing a real panel setting',()=>{
+  const alarm=use(initialState(),'demo-fire','alarm');
+  assert.match(view(alarm).lines[0],/Zone 1/);
+  assert.match(view(press(alarm,'fire-detail')).lines[1],/Address 017/);
+  assert.equal(view(alarm).indicators.find(i=>i.label==='Fire').pattern,'flashing');
+  for(const [demo,tab,label] of [['demo-disable','disables','Disablement'],['demo-test','tests','Test']]){
+    const s=use(initialState(),demo,tab);
+    assert.ok(view(s).indicators.find(i=>i.label===label).active);
+    assert.equal(press(s,'cancel'),s);
+  }
+});
+
+test('AL2 reference actions are inert, and returning from the log restores the selected filter',()=>{
+  const authorised=use(initialState(),'open-al2');
+  const ref=press(authorised,'reference-disable');
+  assert.equal(view(ref).title,'Access Level 2');
+  assert.match(view(ref).note,/reference only/);
+  assert.equal(press(ref,'disable-zone'),ref);
+  const logs=use(authorised,'display-log','alarm-log','back');
+  assert.equal(view(logs).current,'Show Alarm Log');
+  assert.equal(view(press(logs,'back')).current,'Display Event Log');
+  assert.equal(view(press(logs,'exit-al2')).level,1);
 });

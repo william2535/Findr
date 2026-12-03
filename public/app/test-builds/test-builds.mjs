@@ -1,4 +1,4 @@
-import {trainers} from './registry.mjs?findr_release=0.43.53';
+import {trainers} from './registry.mjs?findr_release=0.43.54';
 
 const content = document.querySelector('#content');
 const labRelease = new URL(import.meta.url).searchParams.get('findr_release') || 'unversioned';
@@ -474,9 +474,68 @@ function haesScreen(screen){
       ${screen.layout==='icons'&&icon[line]?`<svg viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="${icon[line]}"/></svg>`:''}${esc(line)}</div>`).join('')}
   </div>`;
 }
+function castZfpFascia(){
+  const lamp=(label,display=label)=>`<span class="cast-zfp-lamp" data-cast-lamp="${label}"><i></i>${display}</span>`;
+  return `<div class="cast-zfp-case" aria-label="CAST ZFP standard cabinet with Z41/CA touchscreen">
+    <div class="cast-zfp-door">
+      <div class="cast-zfp-blank" aria-hidden="true"></div>
+      <div class="cast-zfp-module">
+        <div class="cast-zfp-bank" aria-hidden="true">
+          ${['Power','Supply Fault','Access','System Fault','Sounder Fault','Network Fault','Delays Running'].map(label=>lamp(label)).join('')}
+          ${Array.from({length:5},()=>'<span class="cast-zfp-lamp cast-spare"><i></i></span>').join('')}
+        </div>
+        <div class="lcd cast-zfp-screen" aria-label="CAST ZFP touchscreen"></div>
+        <div class="cast-zfp-bottom" aria-hidden="true"><i class="cast-zfp-keyhole"></i>${['Fire','Fault','Disablement','Test'].map(label=>lamp(label)).join('')}</div>
+      </div>
+    </div><i class="cast-zfp-lock" aria-hidden="true"></i>
+  </div><ul class="leds" role="list" aria-label="Simulated indicator states"></ul>`;
+}
+function castZfpScreen(screen){
+  const key=(id,label,classes='',attrs='')=>`<button type="button" data-key="${id}" class="${classes}" ${attrs}>${esc(label)}</button>`;
+  const tabs=[['alarm','Alarms'],['faults','Faults'],['disables','Disablements'],['tests','Tests']];
+  const currentTab=id=>[id,id==='faults'?'fault-detail':id==='alarm'?'fire-detail':'__'].includes(screen.screen);
+  const tabBtns=tabs.map(([id,label])=>{
+    const total=screen.scenario===id?screen.count:0;
+    const style=id==='alarm'?'cast-fire':'cast-warn';
+    return key(id,id==='alarm'?label:total+' '+label,'cast-tab'+(total?' '+style:'')+(currentTab(id)?' cast-chosen':''),
+      (currentTab(id)?'aria-current="true" ':'')+(total?'':'aria-disabled="true"'));
+  }).join('');
+  const lines=screen.menu?`<div class="cast-zfp-menu cast-zfp-${screen.screen}">${screen.menu.map(o=>key(o.id,o.label,
+    o.id===screen.selected?'cast-chosen':'',o.id===screen.selected?'aria-current="true"':'')).join('')}</div>`
+    :screen.records?`<div class="cast-zfp-records">${screen.records.map((r,i)=>`<div${i===0?' class="cast-chosen" aria-current="true"':''}>
+      <strong>${esc(r.kind)} · ${esc(r.time)}</strong><span>${screen.position+i+1} / ${screen.total}</span><p>${esc(r.message)}</p></div>`).join('')}</div>`
+    :screen.entryAction?key(screen.entryAction,screen.lines.join(' · '),'cast-zfp-card cast-chosen','aria-current="true"')
+    :`<div class="cast-zfp-lines">${screen.lines.map((line,i)=>`<p${i===0&&screen.current?' class="cast-chosen" aria-current="true"':''}>${esc(line)}</p>`).join('')}</div>`;
+  return `<div class="cast-zfp-topline" role="group" aria-label="System event tabs">${tabBtns}${key('up','▲','cast-arrow','aria-label="Scroll up"')}</div>
+    <div class="cast-zfp-content"><div class="cast-zfp-title" tabindex="-1" role="status" aria-live="polite">${esc(screen.title)}</div>${lines}</div>
+    <div class="cast-zfp-nav" role="group" aria-label="Touchscreen navigation">
+      ${key('menu','Menu')}<span>Reset</span><span>Mute</span><span>Silence</span>${key('back','↶','','aria-label="Back"')}${key('down','▼','cast-arrow','aria-label="Scroll down"')}
+    </div>`;
+}
+function castZfpAudit(t){
+  const refs=(ids,base)=>ids.map(([label,section,availability])=>`<li><b>${esc(label)}</b> · ${esc(availability)} <a href="${base}">${esc(section)}</a></li>`).join('');
+  const blocks=[
+    ['General user (AL1)',t.source.url+'#page=14',[
+      ['Lamps Test and firmware display','§6.4','Playable'],['View Alarm Counter','§6.5','Playable'],
+      ['Access levels and Clean the Display','§§6.2–6.3, 6.6','Reference only']]],
+    ['Authorised user (AL2)',t.source.url+'#page=16',[
+      ['Display Event Log → Show Event Log / Show Alarm Log','§7.7','Playable read-only'],['Alarm Counter','§7.9','Read-only'],
+      ['Disablement Functions: Zones, Devices, Input/Output Groups; printer and supervisory options depend on installation','§§7.8.1–7.8.7','Reference only'],
+      ['Sounder controls, reset, time/date, access code, printer and supervisory controls','§§7.2–7.6, 7.10–7.13','Not simulated']]],
+    ['Engineering (AL3)', 'https://c-tec.com/download/cast-zfp-engineer-manual/',[
+      ['Engineering Functions, including Device Manager and system details','§8.5','Reference only'],
+      ['Commissioning Functions, Event Log Functions, Disablement Functions','§§8.6–8.8','Not simulated']]],
+  ];
+  return `<details class="mx-map" open><summary>CAST ZFP menu and settings audit</summary>
+    <p>The § numbers below are manual section references, not numbers to enter on the touchscreen. Counts, zone numbers, panel/loop/address and log positions are fictional readings. The CAST guide does not show a numbered operator command menu.</p>
+    ${blocks.map(([title,base,ids])=>`<h3>${title}</h3><ul class="mx-tree">${refs(ids,base)}</ul>`).join('')}
+    <p>Printer, supervisory and other fitted options may change what a real installation shows. This build does not simulate disarming, configuration, access prompts or alarm outputs.</p>
+    <ul class="mx-tree">${t.sources.map(s=>`<li><a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.title)}</a></li>`).join('')}</ul>
+  </details>`;
+}
 function renderTrainer(t) {
-  let state = t.initialState();
-  const haes = t.fascia === 'haes-esprit-apollo', cfp = t.fascia === 'cfp704', cpa = t.fascia === 'kentec-sigma-cpa', duo = t.fascia === 'fike-duonet', mx4 = t.fascia === 'mxpro4', mx = t.fascia === 'mxpro5', id3 = t.fascia === 'id3000', dx = t.fascia === 'morley-dxc1', zp = t.fascia === 'ziton-zp3', st = t.fascia === 'gent-sentri-one';
+  let state = t.initialState(), lampTimeout;
+  const cast = t.fascia === 'cast-zfp', haes = t.fascia === 'haes-esprit-apollo', cfp = t.fascia === 'cfp704', cpa = t.fascia === 'kentec-sigma-cpa', duo = t.fascia === 'fike-duonet', mx4 = t.fascia === 'mxpro4', mx = t.fascia === 'mxpro5', id3 = t.fascia === 'id3000', dx = t.fascia === 'morley-dxc1', zp = t.fascia === 'ziton-zp3', st = t.fascia === 'gent-sentri-one';
   const workflowLink = w => {
     // Digital copies with numbered HTML pages can link directly to the manual page.
     const source = new URL(t.source.url);
@@ -496,17 +555,17 @@ function renderTrainer(t) {
   content.innerHTML = `<div class="nav"><a class="button" href="#builds">← All test builds</a><a class="button" href="${packPath(t.packId)}">Open manual pack</a></div>
     <p class="eyebrow">OFFLINE TRAINING · ${esc(t.category.toUpperCase())}</p><h1>${esc(t.title)}</h1>
     <p class="intro">${esc(t.scope)}</p>
-    <div class="player${mx?' mx-player':id3?' id3-player':dx?' dx-player':zp?' zp3-player':st?' sentri-player':mx4?' mx4-player':duo?' duo-player':cpa?' cpa-player':cfp?' cfp-player':haes?' haes-player':''}"><section class="board${mx?' mx-board':''}" aria-label="Practice panel">
-      ${mx ? mxproFascia() : id3 ? id3000Fascia() : dx ? morleyFascia() : zp ? zp3Fascia() : st ? sentriFascia() : mx4 ? mx4Fascia() : duo ? duonetFascia() : cpa ? cpaFascia() : cfp ? cfpFascia() : haes ? haesFascia() : `${modelPhoto(t).replace('<img','<img class="fascia"')}
+    <div class="player${mx?' mx-player':id3?' id3-player':dx?' dx-player':zp?' zp3-player':st?' sentri-player':mx4?' mx4-player':duo?' duo-player':cpa?' cpa-player':cfp?' cfp-player':haes?' haes-player':cast?' cast-zfp-player':''}"><section class="board${mx?' mx-board':''}" aria-label="Practice panel">
+      ${mx ? mxproFascia() : id3 ? id3000Fascia() : dx ? morleyFascia() : zp ? zp3Fascia() : st ? sentriFascia() : mx4 ? mx4Fascia() : duo ? duonetFascia() : cpa ? cpaFascia() : cfp ? cfpFascia() : haes ? haesFascia() : cast ? castZfpFascia() : `${modelPhoto(t).replace('<img','<img class="fascia"')}
       <div class="lcd" role="status" aria-live="polite" aria-atomic="true"></div>
       <ul class="leds" role="list" aria-label="Simulated indicators"></ul>
       ${buttons(false)?`<p class="eyebrow">SUPPORTED PANEL KEYS</p><div class="keys">${buttons(false)}</div>`:''}
       ${buttons(true)?`<p class="eyebrow">FINDR SCENARIO CONTROLS</p><div class="demo">${buttons(true)}</div>`:''}`}
-      ${mx || id3 || dx || zp || st || mx4 || duo || cpa || haes ? '<p class="mx-cursor-label" data-cursor-label aria-hidden="true"></p>' : ''}
+      ${mx || id3 || dx || zp || st || mx4 || duo || cpa || haes || cast ? '<p class="mx-cursor-label" data-cursor-label aria-hidden="true"></p>' : ''}
       ${haes ? `<div class="haes-touch" role="group" aria-label="Larger Apollo navigation buttons">
         ${t.controls.filter(k=>!k.demo).map(k=>`<button type="button" data-haes-key="${esc(k.id)}">${esc(k.label)}</button>`).join('')}
       </div>` : ''}
-      ${id3 || dx || zp || st || duo || cpa || cfp || haes ? `<p class="eyebrow">FINDR SCENARIO CONTROLS</p><div class="demo">${buttons(true)}</div>` : ''}
+      ${id3 || dx || zp || st || duo || cpa || cfp || haes || cast ? `<p class="eyebrow">FINDR SCENARIO CONTROLS</p><div class="demo">${buttons(true)}</div>` : ''}
       <p class="note" data-screen-note></p><button type="button" data-reset>Reset demo</button>
     </section><div><section class="scope"><h2>What you can try</h2>
       <p><a href="${esc(t.source.url)}" target="_blank" rel="noopener noreferrer">${esc(t.source.title)}</a></p>
@@ -514,6 +573,7 @@ function renderTrainer(t) {
       ${mx ? mxproMap() : ''}
       ${mx4 ? mx4Map(t) : ''}
       ${duo ? duonetMap() : ''}
+      ${cast ? castZfpAudit(t) : ''}
       ${haes ? `<details class="mx-map" open><summary>Esprit Apollo report map</summary><ul class="mx-tree">
         <li><b>Open report demo → Report → History</b> shows fictional records. Up and Down move the highlight. Enter shows the selected timestamp.</li>
         <li><b>Report → Events → Fault</b> shows the current sample fault count and entries.</li>
@@ -557,12 +617,17 @@ function renderTrainer(t) {
     }).join('');
     const matrix = mx && screen.matrix ? `<div class="mx-menu" style="--mx-columns:${screen.matrix[0].length}">${screen.matrix.flatMap((row,r)=>row.map((label,c)=>
       `<span${r===screen.selected[0]&&c===screen.selected[1]?' class="mx-selected" aria-current="true"':''}>${esc(label || '')}</span>`)).join('')}</div>` : textRows;
-    lcd.innerHTML = id3 ? id3000Screen(screen) : zp ? zp3Screen(screen) : st ? sentriScreen(screen) : mx4 ? mx4Display(screen) : duo ? duonetScreen(screen) : haes ? haesScreen(screen) : `<strong>${esc(screen.title)}</strong>${dx?morleyRows(screen):cpa?screen.lines.map((line,i)=>`<p${i===0&&screen.current?' aria-current="true"':''}>${esc(line)}</p>`).join(''):matrix}`;
+    const focusedCastKey=cast&&lcd.contains(document.activeElement)?document.activeElement.dataset.key:null;
+    lcd.innerHTML = cast ? castZfpScreen(screen) : id3 ? id3000Screen(screen) : zp ? zp3Screen(screen) : st ? sentriScreen(screen) : mx4 ? mx4Display(screen) : duo ? duonetScreen(screen) : haes ? haesScreen(screen) : `<strong>${esc(screen.title)}</strong>${dx?morleyRows(screen):cpa?screen.lines.map((line,i)=>`<p${i===0&&screen.current?' aria-current="true"':''}>${esc(line)}</p>`).join(''):matrix}`;
+    if(focusedCastKey){
+      (Array.from(lcd.querySelectorAll('[data-key]')).find(el=>el.dataset.key===focusedCastKey)||
+        lcd.querySelector('.cast-zfp-title')).focus({preventScroll:true});
+    }
     if (id3) cursorLabel = screen.fields ? screen.fieldLabel + ' ' + screen.fields[screen.selectedField]
       : screen.rows?.[screen.selectedRow] || '';
     if (dx) cursorLabel=screen.matrix ? screen.matrix[screen.selected[0]][screen.selected[1]]
       : screen.rows?.[screen.selectedRow] || screen.current || '';
-    if (zp || st || mx4 || duo || cpa || haes) cursorLabel=screen.current || '';
+    if (zp || st || mx4 || duo || cpa || haes || cast) cursorLabel=screen.current || '';
     if (st) {
       for (const [key,label] of [['menu-select',screen.legend[0]],['quit',screen.legend[1]]]) {
         const btn=content.querySelector(`[data-key="${key}"]`);
@@ -570,9 +635,19 @@ function renderTrainer(t) {
         btn.setAttribute('aria-disabled',String(!label));
       }
     }
-    if (mx || id3 || dx || zp || st || mx4 || duo || cpa || haes) content.querySelector('[data-cursor-label]').textContent = cursorLabel
+    if (mx || id3 || dx || zp || st || mx4 || duo || cpa || haes || cast) content.querySelector('[data-cursor-label]').textContent = cursorLabel
       ? 'Highlighted: ' + cursorLabel : 'Screen: ' + screen.title;
     const indicators=screen.indicators || [];
+    if(cast){
+      const bank=new Map(indicators.map(item=>[item.label,item]));
+      for(const lamp of content.querySelectorAll('[data-cast-lamp]')){
+        const item=bank.get(lamp.dataset.castLamp);
+        lamp.dataset.active=String(Boolean(item?.active));
+        lamp.dataset.color=item?.color||'';
+        lamp.dataset.flashing=String(Boolean(item?.active&&item.pattern==='flashing'));
+      }
+      for(const spare of content.querySelectorAll('.cast-spare'))spare.dataset.active=String(state.lamps);
+    }
     if(haes){
       const bank=new Map(indicators.map(item=>[item.label,item]));
       for(const lamp of content.querySelectorAll('[data-haes-lamp]')){
@@ -632,7 +707,18 @@ function renderTrainer(t) {
   };
   content.querySelector('.board').addEventListener('click',event=>{
     const key = event.target.closest('button');
-    if (key?.dataset.key && key.getAttribute('aria-disabled')!=='true') { state=t.press(state,zp&&key.dataset.key.startsWith('keypad-')?key.dataset.key.slice(7):key.dataset.key);paint(); }
+    if (key?.dataset.key && key.getAttribute('aria-disabled')!=='true') {
+      state=t.press(state,zp&&key.dataset.key.startsWith('keypad-')?key.dataset.key.slice(7):key.dataset.key);
+      paint();
+      if(cast&&key.dataset.key==='lamp-test'&&state.lamps){
+        clearTimeout(lampTimeout);
+        lampTimeout=setTimeout(()=>{
+          if(!lcd.isConnected)return;
+          state=t.press(state,'lamp-expired');
+          paint();
+        },2000);
+      }
+    }
     else if (haes && key?.dataset.haesKey) { state=t.press(state,key.dataset.haesKey);paint(); }
     else if (key?.hasAttribute('data-reset')) { state=t.initialState();paint(); }
   });

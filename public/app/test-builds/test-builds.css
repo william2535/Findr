@@ -439,3 +439,57 @@ button.cfp-key:focus-visible{outline:2px solid #fff1ab;outline-offset:1px}
   .haes-touch{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.35rem;margin:.5rem 0 1rem}
   .haes-touch button{font-size:.85rem;padding:.35rem .25rem}
 }
+
+/* CAST ZFP standard cabinet / Z41-CA touchscreen, DFU5030050 Rev 3. */
+.cast-zfp-case{container-type:inline-size;position:relative;width:min(100%,43rem);margin:0 auto 1rem;padding:19% 7% 24%;
+  box-sizing:border-box;background:linear-gradient(145deg,#e3e7e7,#b9c2c4);border:1px solid #9ca7aa;border-radius:3px;
+  box-shadow:inset 2px 2px #f8fbfb,inset -3px -3px #8d9a9e,0 8px 18px #0008}
+.cast-zfp-door{display:flex;gap:3px;padding:4px;background:#89979c;border-radius:3px;box-shadow:inset 1px 1px #4e585e}
+.cast-zfp-blank{flex:.24;min-width:5px;background:linear-gradient(150deg,#353e44,#222b30);border-radius:2px}
+.cast-zfp-module{flex:1;min-width:0;display:grid;grid-template-columns:minmax(0,.19fr) minmax(0,.81fr);gap:3px;padding:4px;
+  border-radius:3px;background:linear-gradient(135deg,#283236,#30383b);color:#fff;font:700 clamp(5px,1.55cqw,9px)/1.15 system-ui}
+.cast-zfp-bank{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px;align-content:start}
+.cast-zfp-lamp{display:grid;justify-items:center;align-items:center;text-align:center;overflow-wrap:anywhere;
+  justify-content:stretch;padding:1px;background:#e9ebdc;color:#252f31;border-radius:2px}
+.cast-zfp-lamp i{width:clamp(4px,1.35cqw,9px);aspect-ratio:1;border-radius:50%;margin:1px;background:#66706b;border:1px solid #394345}
+.cast-zfp-lamp[data-active=true] i{background:#ffed42;border-color:#9a6d00;box-shadow:0 0 3px #ffd04a}
+.cast-zfp-lamp[data-active=true][data-color=green] i{background:#63f866;border-color:#05631f}
+.cast-zfp-lamp[data-active=true][data-color=red] i{background:#ff6259;border-color:#a92616}
+.cast-zfp-lamp[data-flashing=true] i{outline:1px solid #252f31;outline-offset:1px}
+.cast-zfp-bottom{grid-column:2;display:grid;grid-template-columns:.5fr repeat(4,minmax(0,1fr));gap:2px}
+.cast-zfp-keyhole,.cast-zfp-lock{aspect-ratio:1;display:block;border-radius:50%;background:radial-gradient(circle,#151a1d 22%,#939ea1 38%,#39464b 59%,#bec7c8 73%);width:68%;align-self:center}
+.cast-zfp-lock{position:absolute;width:4%;right:2%;top:56%}
+.cast-zfp-screen.lcd{margin:0;min-height:0;min-width:0;padding:0;border:1px solid #243b59;border-radius:2px;display:grid;grid-template-rows:auto minmax(4.2em,1fr) auto;
+  background:radial-gradient(ellipse at 65% 130%,#46c9ed,#0878bb 52%,#073968);color:#fff;font:700 clamp(8px,2.2cqw,13px)/1.18 system-ui,sans-serif}
+.cast-zfp-topline,.cast-zfp-nav{display:grid;gap:1px;min-width:0}
+.cast-zfp-topline{grid-template-columns:1fr 1fr 1.55fr 1fr .46fr}
+.cast-zfp-nav{grid-template-columns:repeat(5,minmax(0,1fr)) .52fr}
+.cast-zfp-screen button,.cast-zfp-nav span{min-width:0;min-height:28px;display:grid;place-items:center;padding:2px;border:1px solid #8dccf1;
+  border-radius:3px;background:#035fa8;color:#fff;font:inherit;line-height:1;text-align:center;overflow-wrap:anywhere}
+.cast-zfp-nav span{opacity:.68}
+.cast-zfp-screen button:focus-visible{outline:2px solid #fff2a1;outline-offset:-1px}
+.cast-zfp-screen .cast-tab{background:#67ccec;color:#062c43}
+.cast-zfp-screen .cast-fire{background:#fc4d4d;color:#170303}
+.cast-zfp-screen .cast-warn{background:#ffe23c;color:#201900}
+.cast-zfp-screen button[aria-disabled=true]{cursor:default}
+.cast-zfp-content{min-width:0;padding:3px;min-height:clamp(85px,28cqw,160px);align-content:center}
+.cast-zfp-title{text-align:center;padding:2px 2px 4px}
+.cast-zfp-lines,.cast-zfp-menu,.cast-zfp-records{display:grid;gap:3px}
+.cast-zfp-menu{grid-template-columns:repeat(2,minmax(0,1fr))}
+.cast-zfp-menu button{justify-content:start;text-align:left;padding:4px}
+.cast-zfp-records>div,.cast-zfp-lines>p{border:1px solid #8eccf0;padding:4px;color:#fff;background:#074f86;border-radius:2px}
+.cast-zfp-records>div{display:grid;grid-template-columns:1fr auto;gap:2px}
+.cast-zfp-records p{grid-column:1/-1}
+.cast-zfp-screen .cast-zfp-card{width:100%}
+.cast-zfp-screen .cast-chosen{outline:2px solid #fff;outline-offset:-2px;font-weight:800;text-decoration:underline}
+.cast-zfp-screen .cast-zfp-card.cast-chosen,.cast-zfp-menu .cast-chosen,.cast-zfp-records .cast-chosen{background:#062d50;color:#fff}
+@container(max-width:380px){
+  .cast-zfp-blank{display:none}
+  .cast-zfp-module{grid-template-columns:minmax(0,.14fr) minmax(0,.86fr);padding:2px}
+  .cast-zfp-bank{grid-template-columns:minmax(0,1fr);font-size:5px}
+  .cast-zfp-bank>span:nth-child(n+8){display:none}
+  .cast-zfp-screen button,.cast-zfp-nav span{padding:2px 1px;min-height:32px}
+}
+.cast-zfp-menu1{grid-template-rows:repeat(4,auto);grid-auto-flow:column}
+.cast-zfp-log-menu{grid-template-columns:minmax(0,1fr);width:78%}
+@container(max-width:380px){.cast-zfp-screen .cast-tab[data-key="disables"]{font-size:clamp(6px,1.8cqw,9px)}}

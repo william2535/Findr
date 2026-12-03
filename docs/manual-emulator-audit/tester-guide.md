@@ -19,6 +19,8 @@ Pick a panel you know and check one route. Note any difference in the fascia, la
 
 - [Haes Esprit Apollo](https://william2535.github.io/Findr/app/test-builds/index.html#build/haes-esprit): Open report demo → Report → History. Use Down to highlight a different record, press Enter for its time, and use Return to get back to the Report menu with History highlighted.
 
+- [C-TEC CAST ZFP](https://william2535.github.io/Findr/app/test-builds/index.html#build/c-tec-cast-zfp): Menu → Lamps Test shows the firmware display; view the two alarm counters separately. Open read-only AL2 demo → Display Event Log → Show Alarm Log, then check Back highlights the selected filter. The CAST menu audit is on the trainer.
+
 Other playable trainers remain available, including the Veritas R8 and Menvier TS510 recognition scenarios.
 
 After each test, try the back link. On mobile check for any clipped controls or unreadable text. Once the main app reports ready offline, test opening the lab from Emulators without a connection. The linked PDFs themselves may still need internet access.

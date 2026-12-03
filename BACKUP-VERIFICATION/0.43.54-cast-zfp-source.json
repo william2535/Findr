@@ -1,0 +1,24 @@
+{
+  "webVersion": "0.43.54",
+  "target": "GitHub Pages",
+  "previousSourceRevision": "3222142a6fa7815e4e86e38cf093559641a46ab7",
+  "sourceRevision": "The Git commit containing this manifest",
+  "preservedBranch": "backup/web-0.43.53-before-cast-zfp",
+  "changedSourceSha256": {
+    "docs/manual-emulator-audit/cast-zfp-menu-audit.md": "c59b6da871fbc2f4b9f6a7246fb3fd8a390e86effe01169baf273a1f364c3c46",
+    "docs/manual-emulator-audit/tester-guide.md": "8b73ea3a020212ae6fb32c718963a9aeaa5f8b07d549cefde1fa902917e81cf4",
+    "public/app-release.json": "b1f786f519c2a06696e36e2a1726eeef2de22e2cdf256766a5d68f209789ad1d",
+    "public/app/app.mjs": "c909f52205dccbbb3f215931336eaf0fece04dc3a5c12c00ef6de6d296452cc6",
+    "public/app/index.html": "139a7e4fc1c9922c4b734af3372d9c1fc7cf84cf2433ef32873937eee2308ff3",
+    "public/app/test-builds/c-tec-cast-zfp.mjs": "b79b2fdd51dbd88dcfe77561472de46f59061db7d2fc8544273e8bc6ec7ed480",
+    "public/app/test-builds/index.html": "e749452a511d60627f8585dd21a5804f2a37ba29d93fa496b6a3ed896b8e237e",
+    "public/app/test-builds/registry.mjs": "d63bab756fc5a5352bdd380d1259a74750c65881a53eefda5c2e4649a9319afa",
+    "public/app/test-builds/test-builds.css": "35e4e239862af205dbd697ca0f852a99aedade644e4c2afc8a31561e3f277f5d",
+    "public/app/test-builds/test-builds.mjs": "9f82230a480c51cb87400ba9288b882a940661638ce840087a30e21a6f0b0c84",
+    "public/app/version.mjs": "8dd0592b955fe44fabe96d1c0cef4de2824cc2e1a39c4ac4b5b393e8dd7d60bc",
+    "scripts/qa-manual-test-builds.py": "1d1a68acf920fa6641d77974af158dc497f1c7fa81c396adb4e60c7246f29669",
+    "tests/test-build-c-tec-cast-zfp.test.mjs": "dc2cb9742f730479232f50f2668b53b8ea951c47057882cdd37c0f5145c3140e"
+  },
+  "evidence": "CAST DFU5030050 Rev 3, DFU5030060 Rev 3, DFU5030000 Rev 5 feature headings, Z41/CA product specifications, C-TEC field photos, exact-model Device Manager video and distributor corroboration.",
+  "limits": "No access entries, programming, live equipment, alarm output operations or disabling state; fictional read-only snapshots. Original picker and saved data remain untouched."
+}
