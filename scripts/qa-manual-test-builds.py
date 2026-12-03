@@ -116,6 +116,27 @@ def smoke(browser, root, models, width, offline):
                     expect(marker).to_have_attribute("data-color", lamp["color"])
                 if flashing:
                     expect(marker).to_have_attribute("data-flashing", "true")
+            if model["id"] == "fike-twinflexpro":
+                def tfkey(value):
+                    return player.locator(f'[data-key="{value}"]')
+                front=player.locator(".tf-case")
+                expect(front.locator(".tf-zones [data-tf-lamp]")).to_have_count(8)
+                tfkey("callpoint").click()
+                expect(front.locator('[data-tf-lamp="Zone 3 — alarm"]')).to_have_attribute("data-flashing","true")
+                for key in ("zone-fault","open-current","enter","digit-2","enter"):
+                    tfkey(key).click()
+                expect(display).to_contain_text("Device missing")
+                tfkey("esc").click()
+                selected=display.locator("[aria-current=true]")
+                expect(selected).to_have_text("2. Current Faults")
+                expect(selected).to_have_css("background-color","rgb(32, 57, 46)")
+                for key in ("open-supervisor","digit-5","enter","digit-3","enter","esc"):
+                    tfkey(key).click()
+                expect(selected).to_have_text("3. Fault Logs")
+                expect(player.locator("[data-cursor-label]")).to_have_text("Highlighted: Fault Logs")
+                assert front.evaluate("(el) => el.scrollWidth <= el.clientWidth")
+                if not offline and width in (320,1440):
+                    front.screenshot(path=f"/tmp/tf-{width}.png")
             if model["id"] == "advanced-axis-en":
                 def akey(value):
                     return player.locator(f'[data-key="{value}"]')

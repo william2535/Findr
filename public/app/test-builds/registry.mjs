@@ -8,7 +8,7 @@ import {trainer as id2000} from './notifier-id2000.mjs';
 import {trainer as i9851} from './scantronic-9851.mjs';
 import {trainer as mxpro4} from './mxpro4.mjs?findr_release=0.43.49';
 import {trainer as kentec} from './kentec-sigma-cpa.mjs?findr_release=0.43.51';
-import {trainer as fike} from './fike-twinflexpro.mjs';
+import {trainer as fike} from './fike-twinflexpro.mjs?findr_release=0.43.59';
 import {trainer as cfpAlarmSense} from './c-tec-cfp-alarmsense.mjs?findr_release=0.43.52';
 import {trainer as ts690} from './menvier-ts690.mjs';
 import {trainer as pearl} from './notifier-pearl.mjs?findr_release=0.43.56';

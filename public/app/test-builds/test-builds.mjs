@@ -1,4 +1,4 @@
-import {trainers} from './registry.mjs?findr_release=0.43.58';
+import {trainers} from './registry.mjs?findr_release=0.43.59';
 
 const content = document.querySelector('#content');
 const labRelease = new URL(import.meta.url).searchParams.get('findr_release') || 'unversioned';
@@ -656,9 +656,36 @@ function axisEnScreen(screen){
     :screen.lines.map((line,i)=>`<p${screen.selectedRow===i?' class="axis-en-pick" aria-current="true"':''}>${esc(line.replace(/^\[(VIEW)\]$/,'$1'))}</p>`).join('');
   return `<strong>${esc(screen.title)}</strong><div class="axis-en-rows">${rows}</div>`;
 }
+function twinflexFascia(){
+  const key=(id,mark,name)=>`<button type="button" data-key="${id}" aria-label="${name||mark}">${mark}</button>`;
+  const lamp=(id,label=id)=>`<span data-tf-lamp="${id}"><i></i>${label}</span>`;
+  return `<div class="tf-case" aria-label="Original Fike TWINFLEXpro eight-zone fascia">
+    <div class="tf-face"><strong class="tf-logo">TWINFLEX<small>pro</small></strong>
+      <div class="tf-indicators" aria-hidden="true">${['FIRE','FAULT','DISABLED','TEST','POWER'].map(x=>lamp(x)).join('')}</div>
+      <div class="lcd tf-lcd" role="status" aria-live="polite"></div>
+      <div class="tf-zones" aria-hidden="true">${Array.from({length:8},(_,i)=>lamp(i===2?'Zone 3 — alarm':'Zone '+(i+1),i+1)).join('')}</div>
+      <div class="tf-fire-controls" aria-hidden="true"><span>Silence alarms</span><span>Reset system</span><span>Sound alarms</span><span>Silence buzzer</span>${lamp('Controls Enabled','Enable controls')}<i></i></div>
+      <div class="tf-lower">
+        <div class="tf-system" aria-hidden="true"><b>System indication</b>${[
+          ['SYSTEM FAULT','System fault'],['POWER FAULT','Power fault'],['EARTH FAULT','Earth fault'],['ZONE — fault','Zone'],
+          ['SOUNDER','Sounder'],['FIRE OUTPUT','Fire output'],['DAY','Day'],['ROUTINE SERVICE','Routine service'],['DELAY','Delay'],
+          ['ALARMS','Alarms'],['BUZZER SILENCED','Buzzer silenced']].map(([id,name])=>lamp(id,name)).join('')}</div>
+        <div class="tf-keys"><div class="tf-nav" role="group" aria-label="Menu navigation">
+          ${key('up','↑','Up')}<span aria-hidden="true">‹</span>${key('enter','✓','Enter')}<span aria-hidden="true">›</span>${key('down','↓','Down')}
+        </div><div class="tf-digits" role="group" aria-label="Numbered menu options">
+          ${Array.from({length:9},(_,i)=>key('digit-'+(i+1),i+1,String(i+1))).join('')}${key('esc','* Esc','Escape')}<span>0</span><span>#</span>
+        </div></div>
+      </div><b class="tf-brand">Fike</b>
+    </div><div class="tf-door"></div>
+  </div><ul class="leds" role="list" aria-label="Simulated indicator states"></ul>`;
+}
+function twinflexScreen(screen){
+  return `<div class="tf-heading"><b>${esc(screen.title)}</b><span>${esc(screen.mode)}</span></div>
+    <div class="tf-rows">${screen.lines.map((row,i)=>`<p${screen.selectedRow===i?' aria-current="true" class="tf-selected"':''}>${esc(row)}</p>`).join('')}</div>`;
+}
 function renderTrainer(t) {
   let state = t.initialState(), lampTimeout;
-  const axis = t.fascia === 'axis-en-5000v', pr65 = t.fascia === 'protec-6500', pearl = t.fascia === 'pearl-2loop', xfp = t.fascia === 'cast-xfp', cast = t.fascia === 'cast-zfp', haes = t.fascia === 'haes-esprit-apollo', cfp = t.fascia === 'cfp704', cpa = t.fascia === 'kentec-sigma-cpa', duo = t.fascia === 'fike-duonet', mx4 = t.fascia === 'mxpro4', mx = t.fascia === 'mxpro5', id3 = t.fascia === 'id3000', dx = t.fascia === 'morley-dxc1', zp = t.fascia === 'ziton-zp3', st = t.fascia === 'gent-sentri-one';
+  const twin = t.fascia === 'twinflexpro-8', axis = t.fascia === 'axis-en-5000v', pr65 = t.fascia === 'protec-6500', pearl = t.fascia === 'pearl-2loop', xfp = t.fascia === 'cast-xfp', cast = t.fascia === 'cast-zfp', haes = t.fascia === 'haes-esprit-apollo', cfp = t.fascia === 'cfp704', cpa = t.fascia === 'kentec-sigma-cpa', duo = t.fascia === 'fike-duonet', mx4 = t.fascia === 'mxpro4', mx = t.fascia === 'mxpro5', id3 = t.fascia === 'id3000', dx = t.fascia === 'morley-dxc1', zp = t.fascia === 'ziton-zp3', st = t.fascia === 'gent-sentri-one';
   const workflowLink = w => {
     // Digital copies with numbered HTML pages can link directly to the manual page.
     const source = new URL(t.source.url);
@@ -678,17 +705,17 @@ function renderTrainer(t) {
   content.innerHTML = `<div class="nav"><a class="button" href="#builds">← All test builds</a><a class="button" href="${packPath(t.packId)}">Open manual pack</a></div>
     <p class="eyebrow">OFFLINE TRAINING · ${esc(t.category.toUpperCase())}</p><h1>${esc(t.title)}</h1>
     <p class="intro">${esc(t.scope)}</p>
-    <div class="player${mx?' mx-player':id3?' id3-player':dx?' dx-player':zp?' zp3-player':st?' sentri-player':mx4?' mx4-player':duo?' duo-player':cpa?' cpa-player':cfp?' cfp-player':haes?' haes-player':cast?' cast-zfp-player':xfp?' xfp-player':pearl?' pearl-player':pr65?' pr65-player':axis?' axis-en-player':''}"><section class="board${mx?' mx-board':''}" aria-label="Practice panel">
-      ${mx ? mxproFascia() : id3 ? id3000Fascia() : dx ? morleyFascia() : zp ? zp3Fascia() : st ? sentriFascia() : mx4 ? mx4Fascia() : duo ? duonetFascia() : cpa ? cpaFascia() : cfp ? cfpFascia() : haes ? haesFascia() : cast ? castZfpFascia() : xfp ? castXfpFascia() : pearl ? pearlFascia() : pr65 ? protec6500Fascia() : axis ? axisEnFascia() : `${modelPhoto(t).replace('<img','<img class="fascia"')}
+    <div class="player${mx?' mx-player':id3?' id3-player':dx?' dx-player':zp?' zp3-player':st?' sentri-player':mx4?' mx4-player':duo?' duo-player':cpa?' cpa-player':cfp?' cfp-player':haes?' haes-player':cast?' cast-zfp-player':xfp?' xfp-player':pearl?' pearl-player':pr65?' pr65-player':axis?' axis-en-player':twin?' tf-player':''}"><section class="board${mx?' mx-board':''}" aria-label="Practice panel">
+      ${mx ? mxproFascia() : id3 ? id3000Fascia() : dx ? morleyFascia() : zp ? zp3Fascia() : st ? sentriFascia() : mx4 ? mx4Fascia() : duo ? duonetFascia() : cpa ? cpaFascia() : cfp ? cfpFascia() : haes ? haesFascia() : cast ? castZfpFascia() : xfp ? castXfpFascia() : pearl ? pearlFascia() : pr65 ? protec6500Fascia() : axis ? axisEnFascia() : twin ? twinflexFascia() : `${modelPhoto(t).replace('<img','<img class="fascia"')}
       <div class="lcd" role="status" aria-live="polite" aria-atomic="true"></div>
       <ul class="leds" role="list" aria-label="Simulated indicators"></ul>
       ${buttons(false)?`<p class="eyebrow">SUPPORTED PANEL KEYS</p><div class="keys">${buttons(false)}</div>`:''}
       ${buttons(true)?`<p class="eyebrow">FINDR SCENARIO CONTROLS</p><div class="demo">${buttons(true)}</div>`:''}`}
-      ${mx || id3 || dx || zp || st || mx4 || duo || cpa || haes || cast || xfp || pearl || pr65 || axis ? '<p class="mx-cursor-label" data-cursor-label aria-hidden="true"></p>' : ''}
+      ${mx || id3 || dx || zp || st || mx4 || duo || cpa || haes || cast || xfp || pearl || pr65 || axis || twin ? '<p class="mx-cursor-label" data-cursor-label aria-hidden="true"></p>' : ''}
       ${haes ? `<div class="haes-touch" role="group" aria-label="Larger Apollo navigation buttons">
         ${t.controls.filter(k=>!k.demo).map(k=>`<button type="button" data-haes-key="${esc(k.id)}">${esc(k.label)}</button>`).join('')}
       </div>` : ''}
-      ${id3 || dx || zp || st || duo || cpa || cfp || haes || cast || xfp || pearl || pr65 ? `<p class="eyebrow">FINDR SCENARIO CONTROLS</p><div class="demo">${buttons(true)}</div>` : ''}
+      ${id3 || dx || zp || st || duo || cpa || cfp || haes || cast || xfp || pearl || pr65 || twin ? `<p class="eyebrow">FINDR SCENARIO CONTROLS</p><div class="demo">${buttons(true)}</div>` : ''}
       <p class="note" data-screen-note></p><button type="button" data-reset>Reset demo</button>
     </section><div><section class="scope"><h2>What you can try</h2>
       <p><a href="${esc(t.source.url)}" target="_blank" rel="noopener noreferrer">${esc(t.source.title)}</a></p>
@@ -697,6 +724,11 @@ function renderTrainer(t) {
       ${mx4 ? mx4Map(t) : ''}
       ${duo ? duonetMap() : ''}
       ${cast ? castZfpAudit(t) : ''}
+      ${twin ? `<details class="mx-map" open><summary>Original TWINFLEXpro menu map and evidence</summary><ul class="mx-tree">
+        <li><b>Normal:</b> load an alarm or fault and open View Events to read current events.</li>
+        <li><b>Supervisor demo:</b> 5 → Enter opens View Logs. The four documented filters use fictional records. No operational controls are enabled.</li>
+        <li><a href="https://www.youtube.com/watch?v=JyPfNotKBsU" target="_blank" rel="noopener noreferrer">Original pro demonstration (two-zone example)</a> supports the fascia family only. The eight-zone layout and menu flow use the original V2.00 manual.</li>
+      </ul></details>` : ''}
       ${axis ? `<details class="mx-map" open><summary>Axis EN source and menu map</summary><ul class="mx-tree">
         <li>View Menu 2 → PANEL → LOCAL-HARDWARE or SOFTWARE. Read-only fictional data.</li>
         <li>View Menu 2 → LOG → All Events, Fire Events Only or Alarm Counter. Down shows older records; the number pad finds a fictional record.</li>
@@ -764,7 +796,7 @@ function renderTrainer(t) {
     const matrix = mx && screen.matrix ? `<div class="mx-menu" style="--mx-columns:${screen.matrix[0].length}">${screen.matrix.flatMap((row,r)=>row.map((label,c)=>
       `<span${r===screen.selected[0]&&c===screen.selected[1]?' class="mx-selected" aria-current="true"':''}>${esc(label || '')}</span>`)).join('')}</div>` : textRows;
     const focusedCastKey=(cast||pr65)&&lcd.contains(document.activeElement)?document.activeElement.dataset.key:null;
-    lcd.innerHTML = axis ? axisEnScreen(screen) : pr65 ? protec6500Screen(screen) : pearl ? pearlScreen(screen) : xfp ? castXfpScreen(screen) : cast ? castZfpScreen(screen) : id3 ? id3000Screen(screen) : zp ? zp3Screen(screen) : st ? sentriScreen(screen) : mx4 ? mx4Display(screen) : duo ? duonetScreen(screen) : haes ? haesScreen(screen) : `<strong>${esc(screen.title)}</strong>${dx?morleyRows(screen):cpa?screen.lines.map((line,i)=>`<p${i===0&&screen.current?' aria-current="true"':''}>${esc(line)}</p>`).join(''):matrix}`;
+    lcd.innerHTML = twin ? twinflexScreen(screen) : axis ? axisEnScreen(screen) : pr65 ? protec6500Screen(screen) : pearl ? pearlScreen(screen) : xfp ? castXfpScreen(screen) : cast ? castZfpScreen(screen) : id3 ? id3000Screen(screen) : zp ? zp3Screen(screen) : st ? sentriScreen(screen) : mx4 ? mx4Display(screen) : duo ? duonetScreen(screen) : haes ? haesScreen(screen) : `<strong>${esc(screen.title)}</strong>${dx?morleyRows(screen):cpa?screen.lines.map((line,i)=>`<p${i===0&&screen.current?' aria-current="true"':''}>${esc(line)}</p>`).join(''):matrix}`;
     if(focusedCastKey){
       (Array.from(lcd.querySelectorAll('[data-key]')).find(el=>el.dataset.key===focusedCastKey)||
         lcd.querySelector('.cast-zfp-title, .pr65-body > strong')).focus({preventScroll:true});
@@ -773,7 +805,7 @@ function renderTrainer(t) {
       : screen.rows?.[screen.selectedRow] || '';
     if (dx) cursorLabel=screen.matrix ? screen.matrix[screen.selected[0]][screen.selected[1]]
       : screen.rows?.[screen.selectedRow] || screen.current || '';
-    if (zp || st || mx4 || duo || cpa || haes || cast || xfp || pearl || pr65 || axis) cursorLabel=screen.current || '';
+    if (zp || st || mx4 || duo || cpa || haes || cast || xfp || pearl || pr65 || axis || twin) cursorLabel=screen.current || '';
     if (st) {
       for (const [key,label] of [['menu-select',screen.legend[0]],['quit',screen.legend[1]]]) {
         const btn=content.querySelector(`[data-key="${key}"]`);
@@ -781,9 +813,17 @@ function renderTrainer(t) {
         btn.setAttribute('aria-disabled',String(!label));
       }
     }
-    if (mx || id3 || dx || zp || st || mx4 || duo || cpa || haes || cast || xfp || pearl || pr65 || axis) content.querySelector('[data-cursor-label]').textContent = cursorLabel
+    if (mx || id3 || dx || zp || st || mx4 || duo || cpa || haes || cast || xfp || pearl || pr65 || axis || twin) content.querySelector('[data-cursor-label]').textContent = cursorLabel
       ? 'Highlighted: ' + cursorLabel : 'Screen: ' + screen.title;
     const indicators=screen.indicators || [];
+    if(twin){
+      for(const lamp of content.querySelectorAll('[data-tf-lamp]')){
+        const item=indicators.find(x=>x.label===lamp.dataset.tfLamp);
+        lamp.dataset.active=String(Boolean(item?.active));
+        lamp.dataset.color=item?.color||'';
+        lamp.dataset.flashing=String(Boolean(item?.active&&item?.pattern==='flashing'));
+      }
+    }
     if(axis){
       for(const lamp of content.querySelectorAll('[data-axis-lamp]')){
         const item=indicators.find(x=>x.label===lamp.dataset.axisLamp);

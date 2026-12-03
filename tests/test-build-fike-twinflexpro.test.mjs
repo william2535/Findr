@@ -11,8 +11,8 @@ test('uses exact original TWINFLEXpro manual and fascia; controls are fictional 
   assert.equal(trainer.image,'fike-twinflexpro.webp');
   assert.ok(existsSync(new URL('../public/app/panels/'+trainer.image,import.meta.url)));
   assert.match(trainer.source.title,/26-1028 Issue 3/);
-  assert.deepEqual([...new Set(trainer.workflows.map(item=>item.pdfPage))],[9,13]);
-  assert.ok(trainer.controls.every(control=>control.demo === true));
+  assert.deepEqual([...new Set(trainer.workflows.map(item=>item.pdfPage))],[9,13,16,23]);
+  assert.equal(trainer.controls.filter(control=>!control.demo).length,13);
   const baseline=trainer.initialState();
   assert.equal(trainer.press(baseline,'reset-system'),baseline);
   assert.deepEqual(active(trainer.view(baseline)),['POWER']);
@@ -30,4 +30,29 @@ test('yellow system indicators distinguish zone fault and loss of mains without 
   assert.deepEqual(active(scene('supply-fault')),['FAULT','POWER','POWER FAULT']);
   assert.match(scene('supply-fault').lines.join(' '),/standby power/);
   assert.deepEqual(active(trainer.view(trainer.press({scenario:'zone-fault'},'normal'))),['POWER']);
+});
+
+
+test('normal current events require a fictional active state and Escape restores the selection',()=>{
+  const run=(...keys)=>keys.reduce(trainer.press,trainer.initialState());
+  assert.equal(trainer.view(run('open-current')).title,'Normal indications');
+  const fault=run('zone-fault','open-current','enter','digit-2','enter');
+  assert.match(trainer.view(fault).lines.join(' '),/Demo store.*Device missing/);
+  const back=trainer.press(fault,'esc');
+  assert.equal(trainer.view(back).current,'Current Faults');
+  assert.equal(trainer.view(back).lines.length,3);
+});
+
+test('Supervisor numbered choices require Enter and the four log filters do not change indications',()=>{
+  const run=(...keys)=>keys.reduce(trainer.press,trainer.initialState());
+  const menu=run('open-supervisor','digit-5');
+  assert.equal(trainer.view(menu).title,'Supervisor Menu');
+  assert.equal(trainer.view(menu).current,'View Logs');
+  const logs=trainer.press(menu,'enter');
+  assert.deepEqual(trainer.view(logs).lines,['1. All Event Logs','2. Fire Logs','3. Fault Logs','4. Panel Event Logs']);
+  const faults=run('open-supervisor','digit-5','enter','digit-3','enter');
+  assert.match(trainer.view(faults).lines.join(' '),/Device missing/);
+  assert.equal(trainer.view(trainer.press(faults,'esc')).current,'Fault Logs');
+  assert.ok(!trainer.view(faults).indicators.find(i=>i.label==='FAULT').active);
+  assert.equal(trainer.press(faults,'reset'),faults);
 });

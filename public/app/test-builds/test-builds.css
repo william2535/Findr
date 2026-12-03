@@ -626,3 +626,40 @@ button.cfp-key:focus-visible{outline:2px solid #fff1ab;outline-offset:1px}
 .axis-en-nav button:nth-child(4){grid-area:2/3}.axis-en-nav button:nth-child(5){grid-area:3/2}
 .axis-en-optional{display:grid;justify-items:center;gap:3px}.axis-en-optional i{display:block;width:54%;aspect-ratio:1;border-radius:2px;background:#a9b1ae;border:1px solid #666e6d}
 .axis-en-badge{display:block;margin-top:5%;text-align:right;color:#253a32;font-size:clamp(8px,2.2cqw,13px)}
+
+/* Original TWINFLEXpro V2.00 4/8-zone fascia, 26-1028 Issue 3 p.9. */
+.tf-case{container-type:inline-size;display:grid;grid-template-columns:minmax(0,2fr) minmax(0,.85fr);width:min(100%,31rem);margin:0 auto 1rem;
+  padding:3%;gap:3%;border:1px solid #9fa7a7;border-radius:4px;background:linear-gradient(140deg,#e4e7e4,#cad0cf);
+  box-shadow:inset 3px 3px #fafaf6,inset -4px -4px #a5acaa,0 8px 16px #0008}
+.tf-face{background:linear-gradient(140deg,#2a3539,#141f24);color:#eeffff;border-radius:4px;padding:4%;font:650 clamp(6px,1.8cqw,11px)/1.15 system-ui}
+.tf-logo{display:block;text-align:center;font-size:clamp(11px,4cqw,21px);margin-bottom:4%}.tf-logo small{color:inherit}
+.tf-door{border-left:1px solid #a9b2b1;background:linear-gradient(90deg,#bec7c5,#e4e8e6 12%,#d8ddda);border-radius:2px}
+.tf-indicators,.tf-zones,.tf-fire-controls{display:grid;gap:2px;padding:3%;margin:3% 0;border:1px solid #797e7f;border-radius:5px;text-align:center}
+.tf-indicators{grid-template-columns:repeat(5,minmax(0,1fr))}.tf-zones{grid-template-columns:repeat(8,minmax(0,1fr))}
+.tf-fire-controls{grid-template-columns:repeat(5,minmax(0,1fr)) .6fr;align-items:center}
+.tf-fire-controls>span:not([data-tf-lamp]){background:#a83d34;border-radius:35%;padding:3px 1px;overflow-wrap:anywhere}
+.tf-fire-controls>i{width:95%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#182025 20%,#b0b9b9 30%,#546368 55%,#ccd5d5 70%)}
+.tf-lcd.lcd{margin:0;min-height:0;background:#dae9d9;color:#1a3125;border:3px solid #536363;padding:0;border-radius:4px;
+  font:700 clamp(7px,2.15cqw,12px)/1.14 ui-monospace,monospace}
+.tf-heading{display:flex;justify-content:space-between;gap:2px;border-bottom:1px solid #748574;padding:3px}
+.tf-rows{padding:2px;min-height:4em}
+.tf-rows p{padding:2px;overflow-wrap:anywhere}
+.tf-rows .tf-selected{background:#20392e;color:#fff;outline:1px solid white;outline-offset:-1px}
+.tf-face [data-tf-lamp]{display:grid;justify-items:center;gap:2px;overflow-wrap:anywhere}
+.tf-face [data-tf-lamp] i{width:clamp(4px,1.5cqw,8px);aspect-ratio:1;border-radius:50%;background:#869190;border:1px solid #45565a}
+.tf-face [data-active=true] i{background:#ffe85d;border-color:#946b1f;box-shadow:0 0 3px #fae271}
+.tf-face [data-active=true][data-color=green] i{background:#53f68b;border-color:#156339;box-shadow:0 0 3px #79fc9d}
+.tf-face [data-active=true][data-color=red] i{background:#ff6668;border-color:#9f2025;box-shadow:0 0 3px #f78282}
+.tf-face [data-flashing=true] i{outline:1px solid white;outline-offset:1px}
+.tf-lower{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start;gap:4px}
+.tf-system,.tf-keys{border:1px solid #738284;border-radius:4px;padding:3%;text-align:center}
+.tf-system [data-tf-lamp]{display:flex;align-items:center;justify-content:start;gap:3px;text-align:left;padding:2px 0}
+.tf-nav,.tf-digits{display:grid;gap:2px}.tf-nav{grid-template-columns:1fr;justify-items:center;margin-bottom:5px}.tf-digits{grid-template-columns:repeat(3,minmax(0,1fr))}
+.tf-keys button,.tf-keys span{min-width:0;min-height:22px;border:1px solid #798885;border-radius:10px;background:#425154;color:#fff;text-align:center;
+  padding:1px;display:grid;place-content:center;font:700 clamp(7px,2.2cqw,12px)/1 system-ui}
+.tf-nav button{width:80%}.tf-brand{display:block;margin-top:6%;text-align:right;font-size:clamp(10px,3cqw,16px)}
+@container(max-width:345px){.tf-case{display:block}.tf-door{display:none}.tf-system{padding:2%}}
+.tf-nav{grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid #738284;border-radius:50%;padding:2px}
+.tf-nav button,.tf-nav span{width:100%}
+.tf-nav button:nth-child(1){grid-area:1/2}.tf-nav span:nth-child(2){grid-area:2/1}.tf-nav button:nth-child(3){grid-area:2/2}
+.tf-nav span:nth-child(4){grid-area:2/3}.tf-nav button:nth-child(5){grid-area:3/2}

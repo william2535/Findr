@@ -1,0 +1,22 @@
+{
+  "webVersion": "0.43.59",
+  "target": "GitHub Pages",
+  "previousSourceRevision": "6d0e75b04ee35f5a8d0db420d48ee599596601fb",
+  "preservedBranch": "backup/web-0.43.58-before-twinflexpro",
+  "changedSourceSha256": {
+    "docs/manual-emulator-audit/tester-guide.md": "c5478db53c6f5099576c1b059d3e09fe604d67bc99637c38b47817ae053b0f04",
+    "docs/manual-emulator-audit/twinflexpro-evidence.md": "984b5ef793905c5a59a6de5dbde05d8ee1426695cbb3fd11a2e0d6d640b6165e",
+    "public/app-release.json": "b08099aaea837c68f3ca76bfdc0760b0bba0956756e2740574f4c61ea89891fa",
+    "public/app/app.mjs": "ae3378e9f59bcba6d5186d4eaa5d7f39b0b1a48e677bc47df83e9bb6da35538f",
+    "public/app/index.html": "d02fee6aaf12c1760753231dcaf6f0f64a47540e218eb441548ad3449c71e087",
+    "public/app/test-builds/fike-twinflexpro.mjs": "8bd28ed02169e3301e7a9c81411c3005848572f48eab5f4cf140ebd26d3d34d1",
+    "public/app/test-builds/index.html": "23fad5d06a0f8df486d99526f715f8cb2cdcd614a91a4d3a3c6c1fc4b3aaad6d",
+    "public/app/test-builds/registry.mjs": "1161f879af2179ab69d300091ea5496c1d2bbc61e63984eb5b2174b3cc25c03d",
+    "public/app/test-builds/test-builds.css": "b24a7ad4174451bd3b4b7b625e0cc52ad28d18b118e04c1030fe5c907750cd17",
+    "public/app/test-builds/test-builds.mjs": "ddf4864e19c875569f23179d64fc2230c9ef1799275bf0f787e24b833ee64bf5",
+    "public/app/version.mjs": "ea272082fc385545adf0d2cfb1e5e5f8442553ea4280a284e08ff6387b21f4cf",
+    "scripts/qa-manual-test-builds.py": "a9f4619c22e43810b41ab382f1fcac3c16d975bff3acea5225227a1ef9f6c1f1",
+    "tests/test-build-fike-twinflexpro.test.mjs": "4cd2eeb737a1f9840db2be9f091da6b22115589e58779b9dae0bf5dbee7490b5"
+  },
+  "evidence": "26-1028 Issue 3 original V2.00 4/8-zone fascia and read-only log screenshots. Original-era distributor demonstration frame comparison is family-level, not an exact eight-zone reference; later pro2 and V1.00 excluded."
+}
