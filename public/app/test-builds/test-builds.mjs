@@ -1,4 +1,4 @@
-import {trainers} from './registry.mjs?findr_release=0.43.87';
+import {trainers} from './registry.mjs?findr_release=0.43.88';
 
 const content = document.querySelector('#content');
 const labRelease = new URL(import.meta.url).searchParams.get('findr_release') || 'unversioned';
@@ -1289,6 +1289,7 @@ function renderTrainer(t) {
         <li><a href="https://www.lboro.ac.uk/services/health-safety/documents/fire-alarm-panel/protec6300/" target="_blank" rel="noopener noreferrer">Installed-panel photos</a> and <a href="https://www.youtube.com/watch?v=nmRDnLCwa8A" target="_blank" rel="noopener noreferrer">6300 field footage</a> corroborate the layout. The operating manual defines selections and screens.</li>
       </ul></details>` : ''}
       ${id2 ? `<details class="mx-map" open><summary>ID2000 menu map and evidence</summary><ul class="mx-tree">
+        <li><b>User → 0 Test → 0 Zone.</b> Enter the fictional zone and confirm. To end, press ×, then 0 Test → 0 Zone and confirm CANCEL TEST MODE. Engineer device enrolment/removal is not verified for this model.</li>
         <li><b>2 Log/Display → 1 Events.</b> Browse fictional history with arrows. ✓ selects date, then time.</li>
         <li><b>2 Log/Display → 0 Devices → 0 Display.</b> Select Sensor or Module and a sample zone. Select a device to display its sample percentage.</li>
         <li><b>5 Alarm Count.</b> Fictional count. All other numbered top-level functions are labels for recognition only.</li>
@@ -1345,6 +1346,8 @@ function renderTrainer(t) {
       ${id3 ? `<p><a href="${esc(t.video.url)}" target="_blank" rel="noopener noreferrer">${esc(t.video.title)}</a><br>
         <small>Field footage used for the fascia and key layout; read-only menus are mapped from the operating manual.</small></p>
         <details class="mx-map" open><summary>ID3000 menu map</summary><ul class="mx-tree">
+          <li><b>User → 1: Test → 1: Zone Walk Test.</b> Select the fictional zone and confirm. Re-select the zone and confirm CANCEL TEST MODE to finish.</li>
+          <li><b>Service → 6: Configuration → 1: Loop Device Configuration → 3: Learn Devices on Loops.</b> Manual learn is limited to one fictional spare, Loop 1 Sensor 05. <a href="https://notifierknowledge.com/downloads/ID3000/997-506-000-3.pdf#page=55">NOTIFIER Configuration Manual</a>.</li>
           <li><b>User → Log/display/print menu</b><ul>
             <li>Log/display device data → Sensor or Module → Zone → Device.</li>
             <li>Display/print event log → Event number, Date or Time. No printing.</li></ul></li>

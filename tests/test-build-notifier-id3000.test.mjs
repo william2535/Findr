@@ -44,7 +44,7 @@ test('Only bounded offline recognition and read-only log navigation are exposed'
   assert.equal(press(open,'disable'),open);
   assert.equal(press(open,'password'),open);
   const imported = trainer.controls.filter(control=>control.demo).map(control=>control.id);
-  assert.deepEqual(imported,['open-log','demo-fault','demo-normal']);
+  assert.deepEqual(imported,['demo-detector','demo-spare','open-log','demo-fault','demo-normal']);
   assert.equal(trainer.image,'notifier-id3000.webp');
   assert.equal(trainer.packId,'notifier-fire');
 });
@@ -94,4 +94,23 @@ test('Device data can be browsed without logging, changing or printing anything'
   const empty = keys(user,'digit-2','digit-2');
   assert.equal(view(empty).selectedRow,-1);
   assert.equal(keys(empty,'right'),empty);
+});
+
+test('User walk test starts, detects a fictional fixture and clears on cancel',()=>{
+  const user=keys(initialState(),'practice-role:al1','practice-role:al2');
+  const start=keys(user,'digit-1','digit-1','digit-2','select','demo-detector');
+  assert.equal(start.walkZone,0);
+  assert.ok(view(start).indicators.find(i=>i.label==='Test').active);
+  const end=keys(start,'change-tabs','digit-1','digit-1','digit-2','select');
+  assert.equal(end.walkZone,-1);
+  assert.equal(view(end).indicators.find(i=>i.label==='Test').active,false);
+});
+
+test('Service Manual Learn accepts or deletes only the fictional spare',()=>{
+  const add=keys(initialState(),'practice-role:al3','digit-6','digit-1','demo-spare','digit-3','select','digit-3');
+  assert.equal(add.learned,true);
+  assert.equal(view(add).lines[1],'CONFIGURED');
+  const del=keys(add,'back','demo-spare','digit-3','select','digit-2');
+  assert.equal(del.learned,false);
+  assert.equal(view(del).lines[1],'DELETED');
 });

@@ -1,0 +1,21 @@
+{
+  "version": "0.43.88",
+  "previousCommit": "b02fbdd62a51a01e216bda2fb3dcf60d0b860105",
+  "backupBranch": "backup/web-0.43.87-before-notifier-practice",
+  "scope": "Separate ID3000 and ID2000 Lab roles and silent simulated zone tests, plus fictional ID3000 small-range Manual Learn",
+  "sha256": {
+    "docs/manual-emulator-audit/capability-audit.md": "f801f4f056ad74769054581085c0843f9464959582ba9fc3affdc79b357e47f9",
+    "public/app-release.json": "e8c605015ccbf8a8987d9c3026a2edf36d742085743027db357f3e41c20ae26f",
+    "public/app/app.mjs": "f5c0d65c009f8132419c00b3afda8f07aaf037efd37457952e46d5db1871b5b5",
+    "public/app/index.html": "3862541b84ed531b067ed4facb7996611fd25cd7e944c7c3c68bbe596b58293d",
+    "public/app/test-builds/index.html": "9ec7faeca0a47048672f4eacde88ef854b40b282e16caf0d491c4e7fba837f1f",
+    "public/app/test-builds/notifier-id2000.mjs": "429d10cf9d4a8ed5adcc24f32ef8ebb823414c70f4ad447e24443f93de219425",
+    "public/app/test-builds/notifier-id3000.mjs": "57b95a84b8fce94c8698ad64766468918b0b8fe73462800693d64f265f538229",
+    "public/app/test-builds/registry.mjs": "0c45b5b3eb59f20a7bf7cf05b18d6a002e4f1d728b009485461d8bf041bee4e4",
+    "public/app/test-builds/test-builds.mjs": "939f46a9a309d24592e11a56c4696178bdcfe9cf69c879e531a5b81694b50241",
+    "public/app/version.mjs": "ecf796998c51093ebfa213b2579ab6fa9ceef9dd43c9eba8e337d14bb1a2c048",
+    "scripts/qa-manual-test-builds.py": "13a35bd14a86e2d2b2fc896d84c232e5ef086926390a71c34631a9afeeaf24c5",
+    "tests/test-build-notifier-id2000.test.mjs": "8541eccc5dc88eed2ee419988a998c032010203704066b8e7cb0d82568e9966f",
+    "tests/test-build-notifier-id3000.test.mjs": "c579bb8da6afb8e9bcc00acaafba592eb1883758f3664ffdf5fa28a1bc9ce50d"
+  }
+}

@@ -10,7 +10,7 @@ test('ID2000 uses the exact catalogue image and Issue 4 manual',()=>{
   assert.equal(trainer.packId,'notifier-fire');
   assert.match(trainer.source.title,/997-434-000-4 Issue 4/);
   assert.deepEqual(trainer.controls.filter(control=>control.demo).map(control=>control.id),
-    ['open-log','demo-fault','demo-normal','open-menu']);
+    ['demo-detector','open-log','demo-fault','demo-normal','open-menu']);
 });
 
 test('ID2000 sample fault lights panel and zone indicators, without changing inputs on a real panel',()=>{
@@ -69,4 +69,17 @@ test('ID2000 sample zone, nearest address, and device reading paths',()=>{
   assert.match(view(module).lines[1],/23%/);
   const empty=use(initialState(),'digit-2','digit-0','digit-0','digit-1','digit-9','select','select');
   assert.match(view(empty).lines[1],/No sample devices/);
+});
+
+test('ID2000 standalone walk test requires User and the separate 0/0 cancel path',()=>{
+  const {initialState,press,view}=trainer;
+  const g=(s,...keys)=>keys.reduce(press,s);
+  const level1=g(initialState(),'practice-role:al1','digit-0','digit-0');
+  assert.equal(level1.screen,'status');
+  const good=g(level1,'practice-role:al2','digit-0','digit-0','digit-2','select','select','demo-detector');
+  assert.equal(view(good).title,'ZONE 2 IN TEST');
+  assert.ok(view(good).indicators.find(i=>i.label==='Test').active);
+  const cancel=g(good,'back','digit-0','digit-0');
+  assert.equal(view(cancel).title,'CANCEL TEST MODE');
+  assert.equal(view(press(cancel,'select')).indicators.find(i=>i.label==='Test').active,false);
 });

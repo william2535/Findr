@@ -651,6 +651,23 @@ def smoke(browser, root, models, width, offline):
                     page.keyboard.press(key)
                 expect(display.locator('[aria-current="true"]')).to_contain_text("31%")
                 expect(player.locator("[data-cursor-label]")).to_contain_text("31%")
+                role=page.get_by_label("Practice access mode")
+                role.select_option("al1")
+                expect(id2key("open-menu")).to_be_hidden()
+                role.select_option("al2")
+                for k in ("digit-0","digit-0","digit-2","select","select","demo-detector"):
+                    id2key(k).click()
+                expect(display).to_contain_text("ZONE 2 IN TEST")
+                expect(display).to_contain_text("Demo detector tested.")
+                expect(front.locator('[data-id2-lamp="Test"]')).to_have_attribute("data-active","true")
+                expect(front.locator('[data-id2-lamp="Zone 2 fault / disable / test"]')).to_have_attribute("data-active","true")
+                for k in ("back","digit-0","digit-0"):
+                    id2key(k).click()
+                expect(display).to_contain_text("CANCEL TEST MODE")
+                id2key("select").click()
+                expect(front.locator('[data-id2-lamp="Test"]')).to_have_attribute("data-active","false")
+                role.select_option("al3")
+                expect(display).to_contain_text("recognition only")
                 if not offline and width in (320,1440):
                     front.screenshot(path=f"/tmp/id2-{width}.png")
             if model["id"] == "fike-twinflexpro":
@@ -1189,6 +1206,26 @@ def smoke(browser, root, models, width, offline):
                 expect(display).to_contain_text("31%")
                 expect(selected).to_have_text("L1 S04: Workshop smoke")
                 expect(page.get_by_text("ID3000 menu map", exact=True)).to_be_visible()
+                role=page.get_by_label("Practice access mode")
+                role.select_option("al1")
+                key("change-tabs").click()
+                expect(display).not_to_contain_text("User Menu")
+                role.select_option("al2")
+                for k in ("digit-1","digit-1","digit-2","select","demo-detector"):
+                    key(k).click()
+                expect(display).to_contain_text("Inputs: Tested 1")
+                for k in ("change-tabs","digit-1","digit-1","digit-2"):
+                    key(k).click()
+                expect(display).to_contain_text("CANCEL TEST MODE")
+                key("select").click()
+                expect(display).to_contain_text("Test Menu")
+                role.select_option("al3")
+                for k in ("digit-6","digit-1","demo-spare","digit-3","select","digit-3"):
+                    key(k).click()
+                expect(display).to_contain_text("CONFIGURED")
+                for k in ("back","demo-spare","digit-3","select","digit-2"):
+                    key(k).click()
+                expect(display).to_contain_text("DELETED")
             if model["id"] == "mxpro5":
                 expect(player.locator(".mx-enclosure")).to_be_visible()
                 expect(player.locator(".mx-digits button")).to_have_count(12)

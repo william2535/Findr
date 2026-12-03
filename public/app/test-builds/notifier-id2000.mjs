@@ -16,7 +16,10 @@ const hh = n => String(n).padStart(2,'0');
 const eventTime = event => event.day*24*60+event.hour*60+event.minute;
 const log = state => state.fault ? events : events.slice(0,-1);
 
+const roles=[{id:'al1',label:'Level 1 · General user'},{id:'al2',label:'Level 2 · User'},{id:'al3',label:'Level 3 · Engineer'}];
+const controlAvailable=(s,key)=>key==='demo-detector'?s.screen==='walk-active'&&s.walkZone>0:s.role==='al1'?!['open-menu','open-log'].includes(key):true;
 const choices = {
+  test:[['0','Zone'],['1','Output'],['2','Lamps']],
   menu:[['0','Test'],['1','Dis/Enable'],['2','Log/Display'],['3','Set Clock'],['4','Configure'],['5','Alarm Count'],['6','Time of Day Override'],['7','Language']],
   display:[['0','Devices'],['1','Events'],['2','Printer Control']],
   devices:[['0','Display'],['1','Full Printer Dump']],
@@ -27,21 +30,44 @@ const samples = {
   Module:[{id:8,zone:2,type:'Monitor',location:'Demo office',value:19},{id:21,zone:4,type:'Monitor',location:'Demo workshop',value:23}],
 };
 const points = state => samples[state.kind].filter(p=>!state.zone || p.zone===state.zone);
-function initialState() {
-  return {screen:'status',fault:false,cursor:0,day:today,hour:hourNow};
+function initialState(role='al2') {
+  return {role,walkZone:0,walkPick:0,walkTested:false,screen:'status',fault:false,cursor:0,day:today,hour:hourNow};
 }
 
 function press(state,key) {
-  if (key === 'demo-normal') return initialState();
-  if (key === 'demo-fault') return {...initialState(), fault:true};
+  const role=roles.find(r=>key==='practice-role:'+r.id);
+  if(role&&role.id!==state.role)return {...state,role:role.id,screen:role.id==='al1'?'status':role.id==='al2'?'menu':'service-ref',pick:role.id==='al2'?0:2};
+  if(!controlAvailable(state,key))return state;
+  if(key==='demo-normal'||key==='demo-fault')return {...initialState(state.role),fault:key==='demo-fault',walkZone:state.walkZone,walkTested:state.walkTested};
   if (key === 'open-menu') return {...state,screen:'menu',pick:2};
   const digit = /^digit-([0-9])$/.exec(key)?.[1];
+  if(state.screen==='status'&&state.role==='al1')return state;
+  if(state.screen==='service-ref'&&key==='back')return {...state,role:'al2',screen:'menu',pick:2};
+  if(state.screen==='walk-entry'){
+    if(digit)return {...state,input:(state.input+digit).slice(0,2)};
+    if(key==='back')return {...state,screen:'test',pick:0};
+    if(key==='select'&&[1,2,3,4].includes(Number(state.input)))return {...state,screen:'walk-confirm',walkPick:Number(state.input)};
+    return state;
+  }
+  if(state.screen==='walk-confirm'){
+    if(key==='back')return {...state,screen:'walk-entry'};
+    if(key==='select')return {...state,screen:'walk-active',walkZone:state.walkPick,walkTested:false};
+  }
+  if(state.screen==='walk-active'){
+    if(key==='back')return {...state,screen:'menu',pick:0};
+    if(key==='demo-detector')return {...state,walkTested:true};
+    return state;
+  }
+  if(state.screen==='walk-cancel'){
+    if(key==='back')return {...state,screen:'walk-active'};
+    if(key==='select')return {...state,screen:'status',walkZone:0,walkTested:false};
+  }
   const options=choices[state.screen];
   if (options) {
     if(key==='up'||key==='down') return {...state,pick:cap((state.pick||0)+(key==='up'?-1:1),options.length-1)};
     const selected=digit ?? (key==='select'?options[state.pick||0][0]:null);
-    if(key==='back') return {...state,screen:({menu:'status',display:'menu',devices:'display',type:'devices'})[state.screen],pick:({display:2})[state.screen]||0};
-    const next=({menu:{2:'display',5:'counter'},display:{0:'devices',1:'log'},devices:{0:'type'},type:{0:'zone',1:'zone'}})[state.screen][selected];
+    if(key==='back') return {...state,screen:({menu:'status',test:'menu',display:'menu',devices:'display',type:'devices'})[state.screen],pick:({display:2})[state.screen]||0};
+    const next=({menu:{0:'test',2:'display',5:'counter'},test:{0:state.walkZone?'walk-cancel':'walk-entry'},display:{0:'devices',1:'log'},devices:{0:'type'},type:{0:'zone',1:'zone'}})[state.screen][selected];
     if(next) return {...state,screen:next,pick:0,cursor:next==='log'?log(state).length-1:0,input:'',
       kind:state.screen==='type'?(selected==='0'?'Sensor':'Module'):state.kind};
     const index=options.findIndex(([id])=>id===selected);
@@ -108,14 +134,25 @@ function view(state) {
   const indicators = [
     {label:'Power',active:true,color:'green'},
     {label:'Fault',active:state.fault,color:'amber'},
-    {label:'Zone 4 fault / disable / test',active:state.fault,color:'amber'},
+    {label:'Zone 4 fault / disable / test',active:state.fault||state.walkZone===4,color:'amber'},
+    ...Array.from({length:3},(_,i)=>({label:'Zone '+(i+1)+' fault / disable / test',active:state.walkZone===i+1,color:'amber'})),
     {label:'Fire',active:false},
+    {label:'Test',active:state.walkZone>0,color:'amber'},
   ];
 
+  const walkViews={
+    'service-ref':['Engineer access',['Configuration is recognition only. Choose User to practise the walk test.']],
+    'walk-entry':['TEST MODE',['Enter ZONE no.: '+state.input,'✓ to select']],
+    'walk-confirm':['TEST ZONE '+state.walkPick,['Confirm (✓/X)?']],
+    'walk-active':['ZONE '+state.walkZone+' IN TEST',[state.walkTested?'Demo detector tested.':'Trigger a fictional detector.','× opens top-level menu']],
+    'walk-cancel':['CANCEL TEST MODE',['Confirm (✓/X)?']],
+  };
+  if(walkViews[state.screen]){const [title,lines]=walkViews[state.screen];return {title,lines:[title,lines.join(" · ")],indicators,selectedRow:1,current:lines[0],
+    note:state.screen==='walk-active'?'To end: ×, 0 Test, 0 Zone, ✓ confirm. This is an offline, silent exercise.':'Demo only. No safety outputs or equipment are operated.'};}
   if(choices[state.screen]){
     const group=choices[state.screen];
     const selected=group[state.pick||0];
-    return {title:({menu:'Top-level key list',display:'Log/Display',devices:'Devices',type:'Display device type'})[state.screen],
+    return {title:({menu:'Top-level key list',test:'TEST',display:'Log/Display',devices:'Devices',type:'Display device type'})[state.screen],
       indicators,choices:group,pick:state.pick||0,current:selected.join(' = '),
       lines:group.map(pair=>pair.join('=')),note:'Number keys open the documented read-only choices. Arrows and the highlight are FINDR training aids. Other options are recognition only.'};
   }
@@ -170,7 +207,7 @@ export const trainer = {
   id:'notifier-id2000',
   title:'NOTIFIER ID2000',
   category:'Fire',
-  scope:'ID2000 Series · Issue 4 operating manual · UK fascia · read-only events, device display and alarm count',
+  scope:'ID2000 Series · Issue 4 operating manual · UK fascia · read-only reports and authorised fictional zone walk test',
   fascia:'id2000',
   image:'notifier-id2000.webp',
   packId:'notifier-fire',
@@ -178,7 +215,9 @@ export const trainer = {
     title:'NOTIFIER 997-434-000-4 Issue 4 (May 2010)',
     url:'https://www.plpfire.co.uk/wp-content/uploads/2019/12/Notifier-ID2000-Fire-Control-Panel-User-Manual.pdf',
   },
+  roles,controlAvailable,
   controls:[
+    {id:'demo-detector',label:'Trigger fictional detector',demo:true},
     {id:'up',label:'▲ Up'},
     {id:'down',label:'▼ Down'},
     {id:'select',label:'✓ Confirm'},
@@ -194,6 +233,7 @@ export const trainer = {
     {label:'Scroll historical events',description:'Open the fictional event log via the FINDR shortcut, then step through events with the panel arrows.',pdfPage:39},
     {label:'Browse sensor and module values',description:'Press 2 → 0 → 0 on the panel, then choose the device type and a sample zone.',pdfPage:33},
     {label:'Read the alarm count',description:'Press 5 from the top-level screen to read the fictional installation total.',pdfPage:11},
+    {label:'Start and end a fictional zone walk test',description:'In User mode, select 0 Test then 0 Zone, enter a demo zone and confirm. To end, press × then 0 Test, 0 Zone and confirm CANCEL TEST MODE.',pdfPage:21},
     {label:'Find a point in time',description:'Use ✓ to enter date search, choose the date and hour, and find the first sample event after that time.',pdfPage:39},
   ],
   initialState,press,view,

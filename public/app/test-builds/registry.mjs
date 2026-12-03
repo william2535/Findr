@@ -1,10 +1,10 @@
 // A build is listed here only after its manual, image scope and interactive tests pass.
 import {trainer as mxpro} from './mxpro5.mjs?findr_release=0.43.83';
-import {trainer as id3000} from './notifier-id3000.mjs?findr_release=0.43.44';
+import {trainer as id3000} from './notifier-id3000.mjs?findr_release=0.43.88';
 import {trainer as veritas} from './veritas-r8.mjs?findr_release=0.43.70';
 import {trainer as menvier} from './menvier-ts510.mjs?findr_release=0.43.71';
 import {trainer as euroMini} from './pyronix-euro-mini.mjs?findr_release=0.43.68';
-import {trainer as id2000} from './notifier-id2000.mjs?findr_release=0.43.60';
+import {trainer as id2000} from './notifier-id2000.mjs?findr_release=0.43.88';
 import {trainer as i9851} from './scantronic-9851.mjs?findr_release=0.43.66';
 import {trainer as mxpro4} from './mxpro4.mjs?findr_release=0.43.86';
 import {trainer as kentec} from './kentec-sigma-cpa.mjs?findr_release=0.43.85';
