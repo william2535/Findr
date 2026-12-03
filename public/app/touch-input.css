@@ -1,0 +1,5 @@
+/* Fast repeated taps must remain taps, including inside scrollable panels.
+   Specific touch rules for panning and drawing still take precedence. */
+:where(*) {
+  touch-action: manipulation;
+}

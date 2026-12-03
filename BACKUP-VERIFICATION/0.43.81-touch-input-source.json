@@ -1,0 +1,16 @@
+{
+  "version": "0.43.81",
+  "previousCommit": "e766967a0099c2251684737e72781f59261a9861",
+  "backupBranch": "backup/web-0.43.80-before-touch-input",
+  "scope": "Prevent native double-tap page zoom across FINDR, Test Lab and installed emulator shortcuts without changing the magnifier settings",
+  "sha256": {
+    "public/app-release.json": "95891bb2f7a343aad94774ad62ef504494b191c9d0a34571a66f9211b4d433b6",
+    "public/app/app.mjs": "5b96c65967b925578542e4cf510542c5c1167d5d341191e3d0c3c1f0fb90f922",
+    "public/app/index.html": "1dd7d613b883630466142e81d7d0baa251d1f306eec250ccb2fbcaae63afbfa3",
+    "public/app/test-builds/index.html": "a402d175df7a42045ba9fbae7e712c41dbf95dcfa2b50b70a29aff19180af08e",
+    "public/app/test-builds/test-builds.mjs": "39dc7a0a5cdea2f3878eff4f5a0bc05d2563d370cf33e8492efc99bb2a108aca",
+    "public/app/version.mjs": "fbb5c5760b55032da959cfe248b69aaeac4009872a392a00ab5dccfb404e0446",
+    "public/app/touch-input.css": "d5e3861768c7da1ce1b6846ae671d7e831a96f8260b84bf2585cec878a8b924b",
+    "scripts/qa-touch-input.py": "8ed5febdb6acd6c2127bff9fbb0e329f90ae8da2f2bb33748b7e0fde49c81952"
+  }
+}
