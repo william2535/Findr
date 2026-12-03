@@ -78,6 +78,7 @@ const sequence={
  'hkc-securewave-10270-touch':['yes','older'],
  'esser-iq8control-m':['down','f1'],
  'silent-knight-6808-legacy':['enter','3'],
+ 'mircom-fx-2000-ds':['trouble-queue'],
  'tynetec-advent-xt2-manager':['event-log','demo-flat-a','refresh'],
  'risco-lightsys-air':['comms-trouble'],
  'c-tec-cast-zfp':['demo-fault','faults','down','fault-detail'],
@@ -93,7 +94,7 @@ console.log(JSON.stringify(trainers.map(t=>{
  if (!differs(state)) throw Error('Exercise does not change the visible trainer: '+t.id);
  const end=t.view(state);
  const lamps=(end.indicators || []).filter(i=>i.color || i.pattern === 'flashing');
- return {id:t.id,title:t.title,category:t.category,illustration:t.illustration||null,keys,initial:t.fascia==="id2000"?start.lines[0]:start.title,result:t.fascia==="id2000"?end.lines[0]:t.fascia==="castle-euro-mini-lcd"?end.display[0]:end.title,lamps};
+ return {id:t.id,title:t.title,category:t.category,illustration:t.illustration||null,keys,initial:t.fascia==="id2000"?start.lines[0]:start.title,result:t.fascia==="id2000"?end.lines[0]:t.fascia==="castle-euro-mini-lcd"?end.display[0]:t.fascia==="mircom-fx-2000-ds-trouble"?end.lines[2]:end.title,lamps};
 })));
 """
 
@@ -334,6 +335,19 @@ def smoke(browser, root, models, width, offline):
                 cfkey("restore").click()
                 expect(display.locator(".cf3-rows li")).to_have_count(1)
                 expect(display.locator(".cf3-detail")).to_contain_text("Fault restored")
+            if model["id"] == "mircom-fx-2000-ds":
+                front=player.locator(".mir141-case")
+                expect(display.locator('[aria-current="true"]')).to_contain_text("TRB 001")
+                front.get_by_role("button",name="Previous trouble",exact=True).click()
+                expect(display.locator('[aria-current="true"]')).to_contain_text("TRB 002")
+                front.get_by_role("button",name="Next trouble",exact=True).click()
+                front.get_by_role("button",name="Next trouble",exact=True).click()
+                expect(display.locator('[aria-current="true"]')).to_contain_text("TRB 003")
+                assert front.locator(".mir141-lcd").evaluate("(el) => el.scrollWidth <= el.clientWidth")
+                expect(front.get_by_role("button",name="Trouble Queue",exact=True)).to_have_attribute("aria-pressed","true")
+                assert front.get_by_role("button",name="SYSTEM RESET",exact=True).count() == 0
+                if not offline and width in (320,1440):
+                    front.screenshot(path=f"/tmp/mir141-{width}.png")
             if model["id"] == "silent-knight-6808-legacy":
                 front=player.locator(".sk140-case")
                 expect(display).to_contain_text("TROUBLE RESTORED")

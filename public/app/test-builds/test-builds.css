@@ -2023,3 +2023,32 @@ button.cfp-key:focus-visible{outline:2px solid #fff1ab;outline-offset:1px}
 .sk140-badge small{font-size:8px}
 .sk140-lock{position:absolute;right:14px;bottom:20px;width:11px;height:11px;border:2px solid #321214;border-radius:50%;background:#24262a}
 .sk140-case .leds[hidden]{display:none}
+
+/* Mircom FX-2000 New DS 4×20 fascia; no physical controls. */
+.mir141-case{position:relative;box-sizing:border-box;width:min(100%,35rem);margin:auto;padding:clamp(9px,3vw,24px);border:2px solid #701519;border-radius:4px;background:linear-gradient(120deg,#be262b,#91171e 66%,#ab1f26);box-shadow:inset 0 0 0 2px #da3c42a0,0 9px 25px #0008;color:#e0e4e5}
+.mir141-slot{height:clamp(14px,6vw,34px);border:2px solid #1e2020;margin-bottom:5px;background:repeating-linear-gradient(90deg,#24292a 0 8px,#333c3a 8px 9px);box-shadow:inset 0 3px 8px #060807}
+.mir141-face{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(74px,1fr);align-items:center;gap:5px;box-sizing:border-box;background:#373c3d;padding:clamp(4px,1.5vw,14px);border:2px solid #141a1a;border-radius:2px}
+.mir141-status{display:flex;gap:4px;grid-column:1;font-size:clamp(6px,1.45vw,9px);font-weight:850;color:#1b2425}
+.mir141-status span{display:inline-flex;align-items:center;gap:2px;border:1px solid #8c9499;background:#cdd4d4;padding:1px 3px;border-radius:3px}
+.mir141-status span::before{content:'';width:5px;height:4px;background:#3e4949}
+.mir141-status span.on::before{background:#177132}
+.mir141-screen{grid-column:1;container-type:inline-size}
+.mir141-player .mir141-screen .lcd{padding:3px;min-height:0;border:3px solid #141b19;border-radius:1px;background:#8cd47f;color:#15391b;box-shadow:inset 0 1px 8px #315727;text-shadow:none}
+.mir141-lcd{font:750 clamp(7px,7.1cqi,17px)/1.3 ui-monospace,monospace;white-space:pre;letter-spacing:0}
+.mir141-lcd div{padding-inline:2px;min-height:1.3em}
+.mir141-lcd [aria-current=true]{color:#e3ffe0;background:#23512c}
+.mir141-navigation{grid-column:2;grid-row:1/3;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;text-align:center;align-items:center;font-size:clamp(7px,2vw,16px);font-weight:800}
+.mir141-navigation :is(span,button){padding:0;min-width:0;min-height:25px;background:#171e1e;border:1px solid #306465;border-radius:2px;color:#a5efef;display:grid;place-items:center}
+.mir141-navigation button{min-height:32px;cursor:pointer;touch-action:manipulation}
+.mir141-navigation :is(button:first-child,button:nth-child(7)){grid-column:2}
+.mir141-navigation span:nth-child(2),.mir141-navigation span:last-child{grid-column:4}
+.mir141-queues{grid-column:1/-1;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:2px}
+.mir141-queues :is(span,button){border:1px solid #111818;border-radius:2px;min-width:0;min-height:29px;display:flex;align-items:center;gap:1px;box-sizing:border-box;padding:1px;background:#202626;color:#1c2626;font-size:clamp(5.5px,1.24vw,10px);font-weight:900;line-height:1}
+.mir141-queues button{border-color:#f9d228;cursor:pointer;touch-action:manipulation}
+.mir141-queues :is(button,span) i{width:4px;height:4px;background:#4a5050;flex:none}
+.mir141-queues b{background:#e2e7e6;border:1px solid #889393;padding:2px 0;flex:1;align-content:center;text-align:center}
+.mir141-queues .alarm b{border-color:#ff4439}.mir141-queues .sup b{border-color:#ed9732}.mir141-queues .building b{border-color:#3fb4f0}.mir141-queues button b{border-color:#ffda25}.mir141-queues button[aria-pressed=true] i{background:#ffdb39}
+.mir141-face button:focus-visible{outline:2px solid #fff;outline-offset:1px}
+.mir141-brand{margin-top:12px;font-size:12px;letter-spacing:.04em;font-weight:900}.mir141-brand small{font-size:9px;margin-left:4px}
+.mir141-latch{position:absolute;bottom:10px;right:12px;width:9px;height:9px;border:1px solid #2c2323;border-radius:50%;background:#484d4e}
+.mir141-case .leds[hidden]{display:none}

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 350" role="img" aria-label="Red Mircom FX-2000 with a New DS display and cyan cursor keys">
+ <defs>
+  <linearGradient id="red" x2="1" y2="1"><stop stop-color="#c92b32"/><stop offset="1" stop-color="#84171e"/></linearGradient>
+  <pattern id="slots" width="8" height="5" patternUnits="userSpaceOnUse"><rect x="1" y="1" width="4" height="2" rx="1" fill="#621419"/></pattern>
+  <rect id="k" width="30" height="17" rx="3" fill="#cdd4d4" stroke="#1a2426"/>
+  <path id="arrow" d="M0 13h16L8 0Z" fill="#a6e7e6" stroke="#202b2c" stroke-width="1.2"/>
+ </defs>
+ <rect x="36" y="11" width="268" height="327" rx="5" fill="url(#red)" stroke="#6a151a" stroke-width="3"/>
+ <rect x="51" y="22" width="238" height="19" fill="url(#slots)"/>
+ <rect x="51" y="307" width="238" height="19" fill="url(#slots)"/>
+ <rect x="55" y="51" width="229" height="241" rx="3" fill="#2c2f2f" stroke="#222526" stroke-width="2"/>
+ <rect x="67" y="65" width="205" height="39" rx="2" fill="#343c3d" stroke="#15191a" stroke-width="2"/>
+ <rect x="67" y="110" width="205" height="39" rx="2" fill="#343c3d" stroke="#15191a" stroke-width="2"/>
+ <rect x="66" y="155" width="208" height="112" rx="2" fill="#3c4445" stroke="#1b2223" stroke-width="2"/>
+ <rect x="76" y="174" width="119" height="40" fill="#78bd70" stroke="#242c27" stroke-width="3"/>
+ <g fill="#142b17" font-family="monospace" font-size="6.5"><text x="80" y="183">MIRCOM FX-2000</text><text x="80" y="191">Sample trouble</text><text x="80" y="199">TRAINING DISPLAY</text><text x="80" y="207">Dec 03    11:00 AM</text></g>
+ <g fill="#d7dede" stroke="#212b2a"><rect x="77" y="161" width="24" height="9" rx="2"/><rect x="105" y="161" width="25" height="9" rx="2"/><rect x="134" y="161" width="25" height="9" rx="2"/></g>
+ <circle cx="81" cy="165" r="2" fill="#398a3a"/><g fill="#243130" font-family="sans-serif" font-size="5" font-weight="bold"><text x="86" y="167">AC</text><text x="111" y="167">CPU</text><text x="141" y="167">GND</text></g>
+ <use href="#arrow" x="220" y="174"/><use href="#arrow" transform="translate(236 214) rotate(180)"/><use href="#arrow" transform="translate(201 200) rotate(-90)"/><use href="#arrow" transform="translate(254 184) rotate(90)"/>
+ <g fill="#aae6e7" stroke="#233436"><rect x="223" y="187" width="11" height="11" rx="2"/><rect x="258" y="172" width="10" height="10" rx="2"/><rect x="258" y="185" width="10" height="10" rx="2"/><rect x="258" y="198" width="10" height="10" rx="2"/></g>
+ <g font-family="sans-serif" font-size="6" font-weight="bold" fill="#223336"><text x="260" y="179">M</text><text x="261" y="192">X</text><text x="261" y="205">?</text></g>
+ <g><use href="#k" x="73" y="220"/><use href="#k" x="106" y="220"/><use href="#k" x="139" y="220"/><use href="#k" x="172" y="220"/><use href="#k" x="205" y="220"/><use href="#k" x="238" y="220"/><use href="#k" x="73" y="241"/><use href="#k" x="106" y="241"/><use href="#k" x="139" y="241"/><use href="#k" x="172" y="241"/><use href="#k" x="205" y="241"/><use href="#k" x="238" y="241"/></g>
+ <g fill="none" stroke-width="1.6"><rect x="75" y="222" width="26" height="13" rx="2" stroke="#e94337"/><rect x="108" y="222" width="26" height="13" rx="2" stroke="#dc802c"/><rect x="141" y="222" width="26" height="13" rx="2" stroke="#b2850b"/><rect x="174" y="222" width="26" height="13" rx="2" stroke="#0d80bb"/></g>
+ <g fill="#293432" font-family="sans-serif" font-size="5.5" text-anchor="middle" font-weight="bold"><text x="88" y="231">ALM</text><text x="121" y="231">SUP</text><text x="154" y="231">TBL</text><text x="187" y="231">BLDG</text></g>
+ <circle cx="292" cy="180" r="6" fill="#36393a" stroke="#784042" stroke-width="1.5"/>
+ <text x="68" y="280" fill="#dfebeb" font-family="sans-serif" font-size="8.5" font-weight="bold">MIRCOM FX-2000 · NEW DS</text>
+</svg>

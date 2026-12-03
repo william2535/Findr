@@ -1,0 +1,21 @@
+{
+  "version": "0.43.141",
+  "previousCommit": "627e3148174ba4c572c7e5529abd8d5f19a52f0f",
+  "backupBranch": "backup/web-0.43.140-before-mircom-fx-2000-ds",
+  "scope": "Add Mircom FX-2000 New DS fictional current Trouble Queue only. Original trainers unchanged.",
+  "sha256": {
+    "docs/manual-emulator-audit/mircom-fx-2000-ds-evidence.md": "bfe5009967287ba29c5985afb367cbabf7a6385b06debdd6257bd453058ad4cc",
+    "public/app-release.json": "bde586ae46a00be3de578d83fe25f78baa293c0276dfb8d8f8c44df3e261f054",
+    "public/app/app.mjs": "3a5c9848f2ce1c44ab3ef2cb641671f5fca0accd444e9fa2377d3c4682707180",
+    "public/app/index.html": "f8c148f105423bf949fe33acb2806e0a148fa0d21a87b07a187d760196f904c4",
+    "public/app/panels/mircom-fx-2000-ds-training.svg": "e6f3a1afb705f1863c054ca00de8d56bf25799646e1c463b72335c6e720916b1",
+    "public/app/test-builds/index.html": "d3f5c8ed8a37d86f4d07235ae8e7475c0843f1d8debe944d0b92f10c9e99403b",
+    "public/app/test-builds/mircom-fx-2000-ds.mjs": "8fa46024dc42b3362a40d3751430f60f4f1e9599aef3e936a5fc49afec3be433",
+    "public/app/test-builds/registry.mjs": "2efdb9cf6f84e10edc730ce172ea69ae02ded28d0d75d965e6b52c95d0947c7e",
+    "public/app/test-builds/test-builds.css": "d20cb196ccbc2d492d92ff7f1e9d99e8fb434636edb8cfe35453b6c833b28456",
+    "public/app/test-builds/test-builds.mjs": "2f9f519b5466a1bbb8b3cbaa44cc70a4a7f1d31869b01f76920f8fb89e0153bf",
+    "public/app/version.mjs": "d568039104d53fa1a1265efa95dc83e4c395215df85fc69a7e68166a0cc8f1b5",
+    "scripts/qa-manual-test-builds.py": "a30281f8739ed58148fb296eea89b92c16335f56cf2c3cf7f216cb71c02f27ac",
+    "tests/test-build-mircom-fx-2000-ds.test.mjs": "9fea3ff8097a83c518b20edbf915d9d6709da5722f8b9cb603a149619d586b29"
+  }
+}
