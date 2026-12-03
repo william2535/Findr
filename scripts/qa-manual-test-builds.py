@@ -116,6 +116,34 @@ def smoke(browser, root, models, width, offline):
                     expect(marker).to_have_attribute("data-color", lamp["color"])
                 if flashing:
                     expect(marker).to_have_attribute("data-flashing", "true")
+            if model["id"] == "menvier-ts690":
+                def mkey(value):
+                    return player.locator(f'[data-key="{value}"]')
+                shell=player.locator(".m690-shell")
+                expect(shell.locator(".m690-grid button")).to_have_count(16)
+                expect(mkey("inert-ent")).to_have_attribute("aria-disabled","true")
+                mkey("open-menu").click()
+                expect(display.locator('[aria-current="true"]')).to_contain_text("9: View Log")
+                mkey("nine").click()
+                expect(display.locator('[aria-current="true"]')).to_have_text("AC RESTORED")
+                shell.focus()
+                for key in ["a","a","b"]:
+                    page.keyboard.press(key)
+                expect(display.locator('[aria-current="true"]')).to_have_text("Demo corridor")
+                expect(player.locator("[data-cursor-label]")).to_contain_text("Demo corridor")
+                mkey("cover").click()
+                expect(mkey("cover")).to_have_attribute("aria-expanded","false")
+                expect(mkey("a")).to_be_hidden()
+                mkey("cover").click()
+                expect(mkey("a")).to_be_visible()
+                if not offline and width in (320,1440):
+                    shell.screenshot(path=f"/tmp/ts690-{width}.png")
+                shell.focus()
+                for key in ["Escape","Escape","Escape"]:
+                    page.keyboard.press(key)
+                expect(display).to_contain_text("SYSTEM OPEN")
+                mkey("power-loss").click()
+                expect(shell.locator('[data-m690-lamp="Power"]')).to_have_attribute("data-flashing","true")
             if model["id"] == "tynetec-advent-xt2-manager":
                 def xtkey(value):
                     return player.locator(f'[data-key="{value}"]')

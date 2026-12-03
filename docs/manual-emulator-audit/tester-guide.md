@@ -53,3 +53,6 @@ Choose **Open read-only user menu**, browse left/right to **View Alarm Count** a
 
 ### Tynetec Advent XT2 Manager’s Display Panel
 Open **Event Log**, change **Flat ID** to **Demo Flat B**, then tap **Refresh**. The list stays put until Refresh, then shows one sample smoke-alarm entry. **Clear Filter** restores the list. **Show sample calls → Alarm Status** compares red new and yellow already-accepted calls without answering them. **Flat Status → 9–16 → More information** opens a fictional flat. Settings, Notice Board and the mode slider are not interactive.
+
+### Menvier TS690 Networker LCD
+Choose **Open read-only User Menu 2 → 9 → A → A → B** to see the sample circuit label. **C** returns towards newer entries, and **ESC** three times returns to SYSTEM OPEN. Closing the keypad cover prevents key input while leaving the LCD visible. Under **Simulate mains loss** a ring indicates the green Power light would flash.

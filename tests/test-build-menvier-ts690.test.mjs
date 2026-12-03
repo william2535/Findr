@@ -30,3 +30,26 @@ test('TS690 recent-first read-only log supports A/C, LCD circuit text and three 
   assert.deepEqual(press(log,'esc','esc','esc'),idle);
   assert.ok(trainer.workflows.some(item=>item.pdfPage===35));
 });
+
+test('legacy TS690 has a gated read-only Menu 2, no credential or actuation route',()=>{
+  const idle=trainer.initialState();
+  assert.equal(press(idle,'nine'),idle);
+  const menu=press(idle,'open-menu');
+  assert.equal(screen(menu).current,'9: View Log');
+  assert.equal(press(menu,'inert-1','inert-ent','inert-d'),menu);
+  const log=press(menu,'nine');
+  assert.equal(screen(log).current,'AC RESTORED');
+  assert.equal(screen(press(log,'a','a','b')).current,'Demo corridor');
+  assert.deepEqual(press(log,'esc','esc','esc'),idle);
+});
+
+test('TS690 fold-down cover gates clicks and AC OFF exposes a no-motion flashing marker',()=>{
+  const initial=trainer.initialState();
+  const log=press(initial,'open-log');
+  const covered=press(log,'cover');
+  assert.equal(covered.coverOpen,false);
+  assert.equal(press(covered,'a'),covered);
+  assert.deepEqual(press(covered,'cover'),log);
+  const power=screen(press(initial,'power-loss')).indicators[0];
+  assert.deepEqual(power,{label:'Power',active:true,color:'green',pattern:'flashing'});
+});

@@ -1,0 +1,22 @@
+{
+  "version": "0.43.65",
+  "previousCommit": "332f4c9552ca529efd7242ab127769a802d7f847",
+  "backupBranch": "backup/web-0.43.64-before-ts690-networker",
+  "scope": "Menvier TS690 Networker lettered LCD read-only fictional history",
+  "evidence": "docs/manual-emulator-audit/menvier-ts690-networker-evidence.md",
+  "sha256": {
+    "docs/manual-emulator-audit/menvier-ts690-networker-evidence.md": "950f86299ceb94ea6abcae8ea81490d2b7daeb02bb6da4c0ad931beb6dd2bb5b",
+    "docs/manual-emulator-audit/tester-guide.md": "f2336522a094721a0ff2516b6823b54e4d7b328adae3fd141e628a1f6e8a9025",
+    "public/app-release.json": "a2789bd3702ba9c51e8148d338f346ac3910f1daa593469a1da8819c40ea708d",
+    "public/app/app.mjs": "443fd64d38ab20c07f94af875482f21ddddb43970e32ffc7b92141295c525ec6",
+    "public/app/index.html": "7f549928048fc70ab05b773d4a00aa9a8d9841a4a928216cec5ca07611af9dd3",
+    "public/app/test-builds/index.html": "1b7d333dd26069dd0cdf2e337c52294603fa677952ee9f9877b9ec4370768868",
+    "public/app/test-builds/menvier-ts690.mjs": "8a86b2e67ded68cdd99990a5a8b85ae018fac176cf9b6f494b305c938a80677f",
+    "public/app/test-builds/registry.mjs": "725d2d4ac5f410848007d8eed7a1d4123948519fed36540db5cbebd9a5ce33e1",
+    "public/app/test-builds/test-builds.css": "a36f7ff14789f38e113a2a6b8793a7ff7f8a2476a59b66e4f6370d95f5618816",
+    "public/app/test-builds/test-builds.mjs": "d1ec577b1736a16a30c23f0cfb903572b505757419255ea06b5d2ee9f8fea11c",
+    "public/app/version.mjs": "395c030abea1c605076d209ce388eee2fdc5608353e0787695d9b1b6c25dc469",
+    "scripts/qa-manual-test-builds.py": "2f180543ca8bddeb0ace679111875315029aa9cd46cc17582ab6d76b1a4194ec",
+    "tests/test-build-menvier-ts690.test.mjs": "3b48c9a74435c79e8d0ba7adbf3fbfee11a961d525080687474cd3707a74d2a6"
+  }
+}

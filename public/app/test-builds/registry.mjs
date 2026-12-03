@@ -10,7 +10,7 @@ import {trainer as mxpro4} from './mxpro4.mjs?findr_release=0.43.49';
 import {trainer as kentec} from './kentec-sigma-cpa.mjs?findr_release=0.43.51';
 import {trainer as fike} from './fike-twinflexpro.mjs?findr_release=0.43.59';
 import {trainer as cfpAlarmSense} from './c-tec-cfp-alarmsense.mjs?findr_release=0.43.52';
-import {trainer as ts690} from './menvier-ts690.mjs';
+import {trainer as ts690} from './menvier-ts690.mjs?findr_release=0.43.65';
 import {trainer as pearl} from './notifier-pearl.mjs?findr_release=0.43.56';
 import {trainer as veritasPlus} from './veritas-r8-plus.mjs';
 import {trainer as esprit} from './haes-esprit.mjs?findr_release=0.43.53';
