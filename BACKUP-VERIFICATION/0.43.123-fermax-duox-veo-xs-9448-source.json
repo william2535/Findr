@@ -1,0 +1,21 @@
+{
+  "version": "0.43.123",
+  "previousCommit": "1790ce9fa278ea1787803910bd9372bb19b867de",
+  "backupBranch": "backup/web-0.43.122-before-fermax-veoxs9448",
+  "scope": "Add Fermax VEO-XS 9448 offline picture calibration trainer.",
+  "sha256": {
+    "docs/manual-emulator-audit/fermax-duox-veo-xs-9448-evidence.md": "f26065d5bc5dcefbd85e81c206f5cf504d30da831885c1de8ac5f833f1b95113",
+    "public/app-release.json": "92536463fb3ff9b35f698b635acd6ed079fcd5083d998c403990e7c8b1d76e1f",
+    "public/app/app.mjs": "0fdef70dc18686a9078db5798f92b03e26fe9a1d06a3f22fca3dc4f62d790d15",
+    "public/app/index.html": "0d9d66970d1c0a16ea43527729e1e04b93729a20b4f4dc072134b8b98d8bf85f",
+    "public/app/panels/fermax-duox-veo-xs-9448-training.svg": "eed13b5385c8f00de6cbe501eefc38800d776bcb3e9f6b28dced7a85936699be",
+    "public/app/test-builds/fermax-duox-veo-xs-9448.mjs": "44a4cdd09621b8b98b4feb1730b425892c21486491e3cea38a52aacbe782c906",
+    "public/app/test-builds/index.html": "4c53428d15783bde5fdfb0ecf913c99531397643b85b6a0fa0a406db36cdaf04",
+    "public/app/test-builds/registry.mjs": "f50da72168e4d42ed35864103d79eefbaceddc479c2dab394c041d6c51fc831a",
+    "public/app/test-builds/test-builds.css": "94ee40c4e4da569a815c9b5cd7468d5c736af027b16342322d9dac1f84152a36",
+    "public/app/test-builds/test-builds.mjs": "45c3acb0919ddcf6724ea9e3b16341c600e2e745b75187ed67ea2822a11e3f56",
+    "public/app/version.mjs": "ac2aa2c6bca627ff764207124804582ed542f11d4c27f8868b9489e4ad6111c3",
+    "scripts/qa-manual-test-builds.py": "73c7f67aa6c4853f5cfaad3468f38c66c16c551a5518a616d2e570daec94b121",
+    "tests/test-build-fermax-veo-xs-9448.test.mjs": "9ab40236ec62da9b96126577d4fb3d610b78b99253aa7962ed3bdd0d90ed9ee5"
+  }
+}

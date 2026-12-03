@@ -62,6 +62,7 @@ const sequence={
  'fire-lite-es-200x':['mode','digit-1','digit-1','digit-1','digit-0','digit-4','digit-1'],
  'edwards-est3-3-lcd':['next','details'],
  'kilsen-kfp-af2':['f1','down','down','press'],
+ 'fermax-duox-veo-xs-9448':['demo','menu','brightness','plus'],
  'tynetec-advent-xt2-manager':['event-log','demo-flat-a','refresh'],
  'risco-lightsys-air':['comms-trouble'],
  'c-tec-cast-zfp':['demo-fault','faults','down','fault-detail'],
@@ -292,6 +293,23 @@ def smoke(browser, root, models, width, offline):
                 cfkey("restore").click()
                 expect(display.locator(".cf3-rows li")).to_have_count(1)
                 expect(display.locator(".cf3-detail")).to_contain_text("Fault restored")
+            if model["id"] == "fermax-duox-veo-xs-9448":
+                front=player.locator(".fermax123-case")
+                sample=display.get_by_role("img",name="Generated foyer test image")
+                expect(display.locator('[aria-current="true"]')).to_have_text("Brightness 6/10")
+                image_before=sample.get_attribute("style")
+                front.locator('[data-key="apply"]').click()
+                expect(display).to_contain_text("Sample picture")
+                expect(sample).to_have_attribute("style",image_before)
+                front.locator('[data-key="menu"]').click()
+                front.locator('[data-key="contrast"]').click()
+                front.locator('[data-key="minus"]').click()
+                expect(display.locator('[aria-current="true"]')).to_have_text("Contrast 4/10")
+                if not offline and width in (320,1440):
+                    front.screenshot(path=f"/tmp/fermax123-{width}.png")
+                front.locator('[data-key="cancel"]').click()
+                expect(sample).to_have_attribute("style",image_before)
+                assert display.evaluate("(el) => el.scrollWidth <= el.clientWidth")
             if model["id"] == "kilsen-kfp-af2":
                 front=player.locator(".kfp122-case")
                 expect(display.locator('[aria-current="true"]')).to_contain_text("circuit supervision")
