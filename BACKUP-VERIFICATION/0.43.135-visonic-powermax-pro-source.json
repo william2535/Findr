@@ -1,0 +1,21 @@
+{
+  "version": "0.43.135",
+  "previousCommit": "22e283262ee1756b89ae48db2c484ee6a1b2c82b",
+  "backupBranch": "backup/web-0.43.134-before-visonic-powermax-pro",
+  "scope": "Add PowerMax Pro closed-cover read-only trouble practice. Preserve original trainers, search, and packs.",
+  "sha256": {
+    "docs/manual-emulator-audit/visonic-powermax-pro-evidence.md": "f29ad4446a0204e22a0b2e32786363875d6348be9f53069374213ad9f69ed4f3",
+    "public/app-release.json": "17c57c7965eda909fbf9cda9ba2cfb88530e380478dbc0f1e9e58ad00c77f487",
+    "public/app/app.mjs": "19a6f1e4b2f5a8a3f91480fe7a018da3b91aa2cf732477c084e3aef8426fb5f5",
+    "public/app/index.html": "06fb3fa77d60aff7c3d2f56d3fc822b73019ad17e9a7291774d82252b595ef0c",
+    "public/app/panels/visonic-powermax-pro-training.svg": "e069349d43be032e59d6c57ac5a6cd7f02cdc1c86d161828ea5a4698655b1fb3",
+    "public/app/test-builds/index.html": "034aeea4507c93244320a23fd2ff5fac31accc31c22cd77fafe15e388f1621c5",
+    "public/app/test-builds/registry.mjs": "b7d3158837fb3bb13426778cff0ead9b1e4dabd832227de42a26f6893fcb9f8b",
+    "public/app/test-builds/test-builds.css": "590a7551ac34ff5df75e71dc214b5a994bac59867b39894c6a9490b47b9d7aad",
+    "public/app/test-builds/test-builds.mjs": "df2704a7232fff5c17c278b582022ec01a04f1d86ad01af2a513876bbb1d8bfd",
+    "public/app/test-builds/visonic-powermax-pro.mjs": "4874cfb888f3e77256944ac5d91aab1e5a21e3891929d0fa3302869d71f1bf5d",
+    "public/app/version.mjs": "397fc04c37ba0f35a9de1bee5606943d9c8c0ad23f17755eaf5b5127147d5dcb",
+    "scripts/qa-manual-test-builds.py": "ec8d065cb2928c7aa3a6fbe7bebf892e58d6837a1fef9ce5cdb5fc335c186ab3",
+    "tests/test-build-visonic-powermax-pro.test.mjs": "0c8155e683f9bb3100708de44f7b0fc6e2696419a9b150ab252b630bf7d1e038"
+  }
+}

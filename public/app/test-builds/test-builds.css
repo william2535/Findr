@@ -1872,3 +1872,27 @@ button.cfp-key:focus-visible{outline:2px solid #fff1ab;outline-offset:1px}
 .bell134-pad button svg{width:17px;height:17px}.bell134-pad button:focus-visible{outline:2px solid #0a4ad8;outline-offset:2px}
 .bell134-pad>span{background:#67717a;color:#dde4e9;font-size:12px}
 .bell134-case footer{display:table;margin:11px auto 0;padding:3px 6px;color:#f2f5f8;background:#34404a;font:600 10px system-ui;border-radius:2px}
+
+/* Visonic PowerMax Pro integrated panel with the keypad cover closed. */
+.vis135-player .board{display:block}
+.vis135-case{max-width:410px;margin:auto;min-width:0}
+.vis135-bevel{padding:min(8vw,27px);border:1px solid #e2e8e8;border-radius:7px;background:linear-gradient(153deg,#f7fafa,#dce5e6);box-shadow:inset 0 0 0 2px #b7c2c5,0 7px 20px #0007}
+.vis135-core{min-width:0;border-left:6px solid #283951;border-right:6px solid #283951;border-radius:5px;padding:8px 6px 5px;background:#ecf1f4;box-shadow:inset 0 0 0 1px #667789}
+.vis135-indicators{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:center;text-align:center;gap:1px;color:#293444;font:600 8px system-ui;margin-bottom:7px}
+.vis135-indicators span{display:grid;justify-content:center;justify-items:center;gap:2px}
+.vis135-indicators i{width:8px;height:8px;border:1px solid #62707f;border-radius:50%;background:#74808c}
+.vis135-indicators i[data-vis135-on="true"][data-vis135-lamp="Power"]{background:#287842;border-color:#105733;box-shadow:0 0 5px #43986480}
+.vis135-indicators i[data-vis135-on="true"][data-vis135-lamp="Trouble"]{background:#e78b20;border-color:#944a0b;box-shadow:0 0 5px #f38a3480}
+.vis135-bezel{background:#2b3a53;padding:4px;border-radius:7px}
+.vis135-bezel .lcd{min-width:0;min-height:46px;background:#aac6ea;color:#162536;display:grid;align-content:center;gap:2px;padding:4px;text-align:center;border:1px solid #546f92;border-radius:3px;font:700 clamp(10px,3vw,15px)/1.22 monospace}
+.vis135-bezel .lcd strong{color:#111e2f}.vis135-bezel .lcd small{color:#28384b;font:inherit}
+.vis135-keys{display:flex;justify-content:center;margin:5px 0 0;gap:3px}
+.vis135-keys button,.vis135-keys span{display:grid;place-items:center;min-height:44px;min-width:47px;padding:0 4px;background:#2f4463;color:#f2f7ff;border:1px solid #202e43;border-radius:5px;font:700 13px system-ui}
+.vis135-keys span{background:#536378}
+.vis135-keys button:focus-visible{outline:2px solid #28599c;outline-offset:2px}
+.vis135-cover{display:grid;justify-items:center;align-content:end;gap:8px;padding:7px 2px 10px;min-height:56px;border:1px solid #acbccc;border-radius:0 0 6px 6px;margin-top:5px;background:linear-gradient(#ecf3f7,#d8e2ed);color:#324557;font:600 10px system-ui}
+.vis135-cover i{width:30px;height:4px;background:#406486;border-radius:5px}
+.vis135-scenarios{display:flex;justify-content:center;gap:3px;flex-wrap:wrap;margin-top:6px}
+.vis135-scenarios button{min-height:44px;padding:2px 8px;background:#252d39;color:#f4f6fa;border:1px solid #566578;border-radius:5px;font:600 11px system-ui}
+.vis135-scenarios button[aria-pressed="true"]{border-color:#ebc46d;color:#fff3d1}
+.vis135-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}

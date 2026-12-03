@@ -72,6 +72,7 @@ const sequence={
  'samsung-svr960c':['search','down','down','down','enter','search'],
  'ajax-hub-2-jeweller':['devices','hub'],
  'bell-system-bellagio':['digit-2','digit-7','bell'],
+ 'visonic-powermax-pro':['demo-trouble','info','info'],
  'tynetec-advent-xt2-manager':['event-log','demo-flat-a','refresh'],
  'risco-lightsys-air':['comms-trouble'],
  'c-tec-cast-zfp':['demo-fault','faults','down','fault-detail'],
@@ -328,6 +329,18 @@ def smoke(browser, root, models, width, offline):
                 cfkey("restore").click()
                 expect(display.locator(".cf3-rows li")).to_have_count(1)
                 expect(display.locator(".cf3-detail")).to_contain_text("Fault restored")
+            if model["id"] == "visonic-powermax-pro":
+                front=player.locator(".vis135-case")
+                expect(display.locator('[aria-current="true"]')).to_have_text("Z09 LOW BATT")
+                expect(display).to_contain_text("DEMO STUDY")
+                expect(front.locator('[data-vis135-lamp="Trouble"]')).to_have_attribute("data-vis135-on","true")
+                front.get_by_role("button",name="i OK",exact=True).click()
+                expect(display).to_contain_text("DEMO LANDING")
+                if not offline and width in (320,1440):
+                    front.screenshot(path=f"/tmp/vis135-{width}.png")
+                front.get_by_role("button",name="i OK",exact=True).click()
+                expect(display).to_contain_text("READY TRBL")
+                expect(front.locator('[data-vis135-lamp="Trouble"]')).to_have_attribute("data-vis135-on","true")
             if model["id"] == "bell-system-bellagio":
                 front=player.locator(".bell134-case")
                 expect(display).to_contain_text("Sample flat 27")
