@@ -1,0 +1,20 @@
+{
+  "version": "0.43.106",
+  "previousCommit": "75e72115943b51c2f3d5fa426539d0d3c9a7af1b",
+  "backupBranch": "backup/web-0.43.105-before-axis-a1001",
+  "scope": "Add one AXIS A1001 Entry Manager read-only sample Event Log trainer.",
+  "sha256": {
+    "docs/manual-emulator-audit/axis-a1001-evidence.md": "a1b3050af9fefb4673cf1df5fc4c4f24243db9b80f5d9e2159c106db35db97d1",
+    "public/app-release.json": "02b88c6e4834cae94ad3bb65e72228c9bb41326c8bf0cd4bb9e3b110c7914749",
+    "public/app/app.mjs": "d16dea0c35599f57263590a92fbd76c3ca39fc5173856932e59ab86116367711",
+    "public/app/index.html": "e9285b6ed8d89a461eeeb499ddf393d11d0325042a459414c95dc428ba696504",
+    "public/app/test-builds/axis-a1001.mjs": "623bc0ea9e854a66e7c9e5bc416e60dd122ca85911af2868936128af5dae5771",
+    "public/app/test-builds/index.html": "c57bacfbf2d4600c71753701b73f295f763dae82d0f8f7a96912e8fc4b417f8e",
+    "public/app/test-builds/registry.mjs": "fbaa4f45a74298e6b1683cbeb111b10fddcdd4c44ef437f3146fe2a9e6a3bb52",
+    "public/app/test-builds/test-builds.css": "0522762a654f33760af33071a23c68477323785efc170f9db27f68bbce2b7780",
+    "public/app/test-builds/test-builds.mjs": "e932bb1acf1dd1eafd4ca9ca35cb45452f556eb136c7feed364a2c94c3ef4141",
+    "public/app/version.mjs": "7c4dab7adcee3f619832843c80b78e703f2248726c329059398078de7d117c0f",
+    "scripts/qa-manual-test-builds.py": "d262ee8416ef99820543c9c2e29faadcf428580ea079c5b3a8d270df75180313",
+    "tests/test-build-axis-a1001.test.mjs": "11c3a0c2a15d707821eeb981b82925b1cfe67370d8d7174743a4a6d61b42ceea"
+  }
+}

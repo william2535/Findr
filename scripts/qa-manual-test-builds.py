@@ -45,6 +45,7 @@ const sequence={
  'eaton-cf3000':['show-faults','faults-tab','down'],
  'tunstall-careassist':['demo-history','select','right'],
  'simplex-4100es':['demo-events','menu','reference-3'],
+ 'axis-a1001':['event-log'],
  'tynetec-advent-xt2-manager':['event-log','demo-flat-a','refresh'],
  'risco-lightsys-air':['comms-trouble'],
  'c-tec-cast-zfp':['demo-fault','faults','down','fault-detail'],
@@ -263,6 +264,22 @@ def smoke(browser, root, models, width, offline):
                 cfkey("restore").click()
                 expect(display.locator(".cf3-rows li")).to_have_count(1)
                 expect(display.locator(".cf3-detail")).to_contain_text("Fault restored")
+            if model["id"] == "axis-a1001":
+                front=player.locator(".axis106-case")
+                expect(display.locator(".axis106-row")).to_have_count(4)
+                display.get_by_label("Door & floor").select_option("lobby")
+                display.get_by_label("Topic").select_option("card")
+                expect(display.locator(".axis106-row")).to_have_count(4)
+                display.get_by_role("button",name="Apply filters").click()
+                expect(display.locator(".axis106-row")).to_have_count(1)
+                display.locator(".axis106-row").click()
+                expect(display.locator(".axis106-detail")).to_contain_text("Fictional lobby")
+                expect(display.locator(".axis106-row")).to_have_attribute("aria-expanded","true")
+                assert display.evaluate("(el) => el.scrollWidth <= el.clientWidth")
+                if not offline and width in (320,1440):
+                    front.screenshot(path=f"/tmp/axis-a1001-{width}.png")
+                display.get_by_role("button",name="Overview").click()
+                expect(display).to_contain_text("Offline training fixture")
             if model["id"] == "simplex-4100es":
                 front=player.locator(".se105-case")
                 def sekey(k):
