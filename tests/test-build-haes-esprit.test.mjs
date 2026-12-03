@@ -12,7 +12,7 @@ test('uses the Esprit Apollo fascia and correct manufacturer edition, not siblin
   assert.equal(trainer.image,'haes-esprit-apollo.webp');
   assert.ok(existsSync(new URL('../public/app/panels/'+trainer.image,import.meta.url)));
   assert.match(trainer.source.title,/UI-EAP-01 Issue 1.2/);
-  assert.deepEqual([...new Set(trainer.workflows.map(w=>w.pdfPage))],[1,28,32]);
+  assert.deepEqual([...new Set(trainer.workflows.map(w=>w.pdfPage))],[1,36,70,78,80,28,32]);
   assert.deepEqual(active(trainer.view(start())),['Supply Healthy']);
   assert.equal(trainer.view(start()).indicators.filter(led=>led.label.startsWith('Zone ')).length,18);
 });
@@ -36,4 +36,38 @@ test('fault list scrolling remains read-only and clamped; unsupported physical c
   assert.equal(trainer.press(moved,'left').cursor,0);
   assert.deepEqual(active(trainer.view(state)),active(trainer.view(moved)));
   assert.deepEqual(active(example('power')),['Supply Healthy','General Fault','Power Supply Fault']);
+});
+
+
+const run=(...keys)=>keys.reduce(trainer.press,start());
+const report=['open-report','right','right','enter'];
+
+test('main icons and Report history selection follow the documented keys',()=>{
+  const main=run('open-report');
+  assert.deepEqual(trainer.view(main).lines,['User','Config','Report','Eng']);
+  assert.equal(trainer.press(main,'up'),main);
+  const history=run(...report,'right','right','right','enter','down');
+  assert.equal(trainer.view(history).current,'0041 : BATTERY MISSING');
+  const stamp=trainer.press(history,'enter');
+  assert.match(trainer.view(stamp).lines[0],/0041 : 03-DEC-26 09:12:48/);
+  assert.equal(trainer.view(trainer.press(stamp,'return')).current,'History');
+});
+
+test('current fault report follows the chosen scenario and returns to Main Menu',()=>{
+  const faults=run('faults',...report,'enter','right','enter');
+  assert.match(trainer.view(faults).lines[0],/F 2/);
+  assert.equal(trainer.view(trainer.press(faults,'return')).current,'Report');
+  const normal=run(...report,'enter','right','enter');
+  assert.match(trainer.view(normal).lines[0],/F 0/);
+  assert.deepEqual(active(trainer.view(faults)),['Supply Healthy','General Fault','Power Supply Fault']);
+});
+
+test('version and counter views are read-only and never simulate access',()=>{
+  const config=run('open-report','right','enter');
+  assert.equal(trainer.view(config).current,'Config');
+  assert.match(trainer.view(config).note,/recognition only/);
+  const versions=run(...report,'right','right','enter');
+  assert.match(trainer.view(versions).lines[0],/DISPLAY VER/);
+  const counter=run(...report,'right','right','right','right','enter');
+  for(const key of ['enter','access','reset','clear-count']) assert.equal(trainer.press(counter,key),counter);
 });

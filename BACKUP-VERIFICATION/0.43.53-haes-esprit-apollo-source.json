@@ -1,0 +1,24 @@
+{
+  "webVersion": "0.43.53",
+  "target": "GitHub Pages",
+  "previousSourceRevision": "152b635653d782ed2c41725a024f745d092f3b2f",
+  "sourceRevision": "The Git commit containing this manifest",
+  "preservedBranch": "backup/web-0.43.52-before-esprit-apollo",
+  "changedSourceSha256": {
+    "docs/manual-emulator-audit/tester-guide.md": "d12fd13c0534678d4380ee3e690073fb67b0138973df5c67f0a40f665a589644",
+    "public/app-release.json": "401a813cf3d836c9ce6b020d8ba276f547973d3ff3448f8aaa4009415dc847a8",
+    "public/app/app.mjs": "f91ec4e893e82adae7a897f201f41c9b3ecc7ada4691625ce117c73737c6c9f1",
+    "public/app/index.html": "9bf70861c8bb83d47d2efcd1a15ae085215f6aa211f72ec5dff179a98be62b65",
+    "public/app/test-builds/haes-esprit.mjs": "f55dc2a7813b34979ad555b3bda7b9e4dbf52174effd255104de0ce7433bc2da",
+    "public/app/test-builds/index.html": "ae6ef8ef06e63e0471efe2e79369bdcadd822b093ae686f3de22aebf3aa54e03",
+    "public/app/test-builds/registry.mjs": "b60cbcb148e2df376d9485f6747d5c41c890588c39764218f4bbf8aa3003054f",
+    "public/app/test-builds/test-builds.css": "d736c459bb62a63c3c279d3f33b5811825e226aa450e46da2aca0ed468a4e2b1",
+    "public/app/test-builds/test-builds.mjs": "d948abe0aeeb0283f9b0e34a12ab50d873736373ddc9868169d67ed7e1ac89e6",
+    "public/app/version.mjs": "f858eb79b01cdbb6a4f6c815d13ec82a81a6f7a15fa4afd313d2a31d3654487a",
+    "scripts/qa-manual-test-builds.py": "1c2a73689d54a78b5853d6e793bfbfacbfced3df192b0d7e28fc4b8cfd29c951",
+    "tests/test-build-haes-esprit.test.mjs": "9f0ee946a684a5fdc15c3b07f6e5c54a75897730a1595fbaeff03299d1349354"
+  },
+  "manual": "https://haes-tech.com/app/uploads/2022/08/UI-EAP-01-Iss-1_2-ESPRIT-Apollo-Addressable.pdf",
+  "evidence": "UI-EAP-01 Issue 1.2 exact Apollo 1\u20132 loop enclosure and 18-zone fascia; report pages 67\u201379 (printed numbers). Manufacturer catalogue picture already bundled. Esprit-A family video was not used as exact-model evidence.",
+  "limits": "Fictional history timestamps, fault report, version report, and read-only counter. No panel access, configuration, sounder, or reset actions."
+}

@@ -1,4 +1,4 @@
-import {trainers} from './registry.mjs?findr_release=0.43.52';
+import {trainers} from './registry.mjs?findr_release=0.43.53';
 
 const content = document.querySelector('#content');
 const labRelease = new URL(import.meta.url).searchParams.get('findr_release') || 'unversioned';
@@ -433,9 +433,50 @@ function cfpFascia(){
   </div><div class="lcd cfp-readout" role="status" aria-live="polite" aria-atomic="true"></div>
   <ul class="leds" role="list" aria-label="Simulated indicator states"></ul>`;
 }
+function haesFascia(){
+  const lamp=name=>`<span class="haes-lamp" data-haes-lamp="${esc(name)}"><i></i>${esc(name)}</span>`;
+  const key=(id,mark,label)=>`<button type="button" data-key="${id}" aria-label="${label}">${mark}</button>`;
+  return `<div class="haes-case" aria-label="Interactive Haes Esprit Apollo 1–2 loop fascia">
+    <div class="haes-face">
+      <div class="haes-main">
+        <div class="lcd haes-lcd" role="status" aria-live="polite" aria-atomic="true"></div>
+        <div class="haes-controls">
+          ${['Resound Alarms','Silence Alarms','Reset System','Mute Buzzer'].map((label,i)=>`<span title="For recognition only"><i>${['+','−','↻','×'][i]}</i>${label}</span>`).join('')}
+          <div>${key('return','↶','Return')}<span>Return</span></div>
+        </div>
+        <div class="haes-common" aria-hidden="true">${['General Fire','General Fault','Supply Healthy','Delay Status','Disablement','Power Supply Fault','Sounder Status','Test Mode','System Fault'].map(lamp).join('')}</div>
+        <div class="haes-lock" title="For recognition only"><i></i><span>Activate Controls</span></div>
+      </div>
+      <div class="haes-nav" role="group" aria-label="Apollo cursor keys">
+        ${key('up','↑','Up')}${key('left','‹','Left')}${key('enter','✓','Enter')}${key('right','›','Right')}${key('down','↓','Down')}
+      </div>
+      <div class="haes-zones" aria-hidden="true"><b>Detection zones</b><div>
+        ${Array.from({length:18},(_,i)=>lamp('Zone '+(i+1))).join('')}
+      </div></div>
+      <span class="haes-brand">HAES</span>
+    </div>
+  </div><ul class="leds" role="list" aria-label="Simulated indicator states"></ul>`;
+}
+function haesScreen(screen){
+  const icon={
+    User:'M8 4a2 2 0 1 0 4 0 2 2 0 0 0-4 0ZM6 17v-6H4l1-4h10l1 4h-2v6h-3v-6H9v6Z',
+    Config:'M8 2h4l1 3 3 1 2 3-2 2v3l-3 3-3-1-3 1-3-3v-3L2 9l2-3 3-1Zm2 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8Z',
+    Report:'M5 2h10v4h3v9h-3v3H5v-3H2V6h3Zm2 2v3h6V4Zm0 8v4h6v-4Z',
+    Eng:'M3 2l4 4 2-2V2l2 1 1 4-2 2 7 6-2 3-7-7-4 1-3-3V5l3 3 2-2Z',
+    Events:'M4 2h12v16H4Zm2 3v2h8V5Zm0 4v2h8V9Zm0 4v2h8v-2Z',
+    Status:'M2 14h4V8h3v6h2V3h3v11h4v3H2Z',
+    Versions:'M3 4h14v12H3Zm3 3v2h8V7Zm0 4v2h6v-2Z',
+    History:'M10 2a8 8 0 1 0 0 16 8 8 0 0 0 0-16Zm-1 3h2v4l3 2-1 2-4-3Z',
+    Counter:'M3 4h14v12H3Zm3 3v6h2V7Zm4 0v6h4V7Z',
+  };
+  return `<strong>${esc(screen.title)}</strong><div class="${screen.layout==='icons'?'haes-icon-row':'haes-lines'}">
+    ${screen.lines.map((line,i)=>`<div${i===screen.selectedRow?' aria-current="true" class="haes-selected"':''}>
+      ${screen.layout==='icons'&&icon[line]?`<svg viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="${icon[line]}"/></svg>`:''}${esc(line)}</div>`).join('')}
+  </div>`;
+}
 function renderTrainer(t) {
   let state = t.initialState();
-  const cfp = t.fascia === 'cfp704', cpa = t.fascia === 'kentec-sigma-cpa', duo = t.fascia === 'fike-duonet', mx4 = t.fascia === 'mxpro4', mx = t.fascia === 'mxpro5', id3 = t.fascia === 'id3000', dx = t.fascia === 'morley-dxc1', zp = t.fascia === 'ziton-zp3', st = t.fascia === 'gent-sentri-one';
+  const haes = t.fascia === 'haes-esprit-apollo', cfp = t.fascia === 'cfp704', cpa = t.fascia === 'kentec-sigma-cpa', duo = t.fascia === 'fike-duonet', mx4 = t.fascia === 'mxpro4', mx = t.fascia === 'mxpro5', id3 = t.fascia === 'id3000', dx = t.fascia === 'morley-dxc1', zp = t.fascia === 'ziton-zp3', st = t.fascia === 'gent-sentri-one';
   const workflowLink = w => {
     // Digital copies with numbered HTML pages can link directly to the manual page.
     const source = new URL(t.source.url);
@@ -455,14 +496,17 @@ function renderTrainer(t) {
   content.innerHTML = `<div class="nav"><a class="button" href="#builds">← All test builds</a><a class="button" href="${packPath(t.packId)}">Open manual pack</a></div>
     <p class="eyebrow">OFFLINE TRAINING · ${esc(t.category.toUpperCase())}</p><h1>${esc(t.title)}</h1>
     <p class="intro">${esc(t.scope)}</p>
-    <div class="player${mx?' mx-player':id3?' id3-player':dx?' dx-player':zp?' zp3-player':st?' sentri-player':mx4?' mx4-player':duo?' duo-player':cpa?' cpa-player':cfp?' cfp-player':''}"><section class="board${mx?' mx-board':''}" aria-label="Practice panel">
-      ${mx ? mxproFascia() : id3 ? id3000Fascia() : dx ? morleyFascia() : zp ? zp3Fascia() : st ? sentriFascia() : mx4 ? mx4Fascia() : duo ? duonetFascia() : cpa ? cpaFascia() : cfp ? cfpFascia() : `${modelPhoto(t).replace('<img','<img class="fascia"')}
+    <div class="player${mx?' mx-player':id3?' id3-player':dx?' dx-player':zp?' zp3-player':st?' sentri-player':mx4?' mx4-player':duo?' duo-player':cpa?' cpa-player':cfp?' cfp-player':haes?' haes-player':''}"><section class="board${mx?' mx-board':''}" aria-label="Practice panel">
+      ${mx ? mxproFascia() : id3 ? id3000Fascia() : dx ? morleyFascia() : zp ? zp3Fascia() : st ? sentriFascia() : mx4 ? mx4Fascia() : duo ? duonetFascia() : cpa ? cpaFascia() : cfp ? cfpFascia() : haes ? haesFascia() : `${modelPhoto(t).replace('<img','<img class="fascia"')}
       <div class="lcd" role="status" aria-live="polite" aria-atomic="true"></div>
       <ul class="leds" role="list" aria-label="Simulated indicators"></ul>
       ${buttons(false)?`<p class="eyebrow">SUPPORTED PANEL KEYS</p><div class="keys">${buttons(false)}</div>`:''}
       ${buttons(true)?`<p class="eyebrow">FINDR SCENARIO CONTROLS</p><div class="demo">${buttons(true)}</div>`:''}`}
-      ${mx || id3 || dx || zp || st || mx4 || duo || cpa ? '<p class="mx-cursor-label" data-cursor-label aria-hidden="true"></p>' : ''}
-      ${id3 || dx || zp || st || duo || cpa || cfp ? `<p class="eyebrow">FINDR SCENARIO CONTROLS</p><div class="demo">${buttons(true)}</div>` : ''}
+      ${mx || id3 || dx || zp || st || mx4 || duo || cpa || haes ? '<p class="mx-cursor-label" data-cursor-label aria-hidden="true"></p>' : ''}
+      ${haes ? `<div class="haes-touch" role="group" aria-label="Larger Apollo navigation buttons">
+        ${t.controls.filter(k=>!k.demo).map(k=>`<button type="button" data-haes-key="${esc(k.id)}">${esc(k.label)}</button>`).join('')}
+      </div>` : ''}
+      ${id3 || dx || zp || st || duo || cpa || cfp || haes ? `<p class="eyebrow">FINDR SCENARIO CONTROLS</p><div class="demo">${buttons(true)}</div>` : ''}
       <p class="note" data-screen-note></p><button type="button" data-reset>Reset demo</button>
     </section><div><section class="scope"><h2>What you can try</h2>
       <p><a href="${esc(t.source.url)}" target="_blank" rel="noopener noreferrer">${esc(t.source.title)}</a></p>
@@ -470,6 +514,12 @@ function renderTrainer(t) {
       ${mx ? mxproMap() : ''}
       ${mx4 ? mx4Map(t) : ''}
       ${duo ? duonetMap() : ''}
+      ${haes ? `<details class="mx-map" open><summary>Esprit Apollo report map</summary><ul class="mx-tree">
+        <li><b>Open report demo → Report → History</b> shows fictional records. Up and Down move the highlight. Enter shows the selected timestamp.</li>
+        <li><b>Report → Events → Fault</b> shows the current sample fault count and entries.</li>
+        <li><b>Report → Versions</b> and <b>Report → Counter</b> show sample readings only. Other labels are for recognition.</li>
+        <li>This demo opens the menu directly. It never enables controls or requests access codes.</li>
+      </ul></details>` : ''}
       ${cfp ? `<p><a href="${esc(t.product.url)}" target="_blank" rel="noopener noreferrer">${esc(t.product.title)}</a><br>
          <a href="${esc(t.video.url)}" target="_blank" rel="noopener noreferrer">${esc(t.video.title)}</a><br>
          <small>Product footage is a cabinet reference; control behaviour is taken from the user manual.</small></p>` : ''}
@@ -507,12 +557,12 @@ function renderTrainer(t) {
     }).join('');
     const matrix = mx && screen.matrix ? `<div class="mx-menu" style="--mx-columns:${screen.matrix[0].length}">${screen.matrix.flatMap((row,r)=>row.map((label,c)=>
       `<span${r===screen.selected[0]&&c===screen.selected[1]?' class="mx-selected" aria-current="true"':''}>${esc(label || '')}</span>`)).join('')}</div>` : textRows;
-    lcd.innerHTML = id3 ? id3000Screen(screen) : zp ? zp3Screen(screen) : st ? sentriScreen(screen) : mx4 ? mx4Display(screen) : duo ? duonetScreen(screen) : `<strong>${esc(screen.title)}</strong>${dx?morleyRows(screen):cpa?screen.lines.map((line,i)=>`<p${i===0&&screen.current?' aria-current="true"':''}>${esc(line)}</p>`).join(''):matrix}`;
+    lcd.innerHTML = id3 ? id3000Screen(screen) : zp ? zp3Screen(screen) : st ? sentriScreen(screen) : mx4 ? mx4Display(screen) : duo ? duonetScreen(screen) : haes ? haesScreen(screen) : `<strong>${esc(screen.title)}</strong>${dx?morleyRows(screen):cpa?screen.lines.map((line,i)=>`<p${i===0&&screen.current?' aria-current="true"':''}>${esc(line)}</p>`).join(''):matrix}`;
     if (id3) cursorLabel = screen.fields ? screen.fieldLabel + ' ' + screen.fields[screen.selectedField]
       : screen.rows?.[screen.selectedRow] || '';
     if (dx) cursorLabel=screen.matrix ? screen.matrix[screen.selected[0]][screen.selected[1]]
       : screen.rows?.[screen.selectedRow] || screen.current || '';
-    if (zp || st || mx4 || duo || cpa) cursorLabel=screen.current || '';
+    if (zp || st || mx4 || duo || cpa || haes) cursorLabel=screen.current || '';
     if (st) {
       for (const [key,label] of [['menu-select',screen.legend[0]],['quit',screen.legend[1]]]) {
         const btn=content.querySelector(`[data-key="${key}"]`);
@@ -520,9 +570,18 @@ function renderTrainer(t) {
         btn.setAttribute('aria-disabled',String(!label));
       }
     }
-    if (mx || id3 || dx || zp || st || mx4 || duo || cpa) content.querySelector('[data-cursor-label]').textContent = cursorLabel
+    if (mx || id3 || dx || zp || st || mx4 || duo || cpa || haes) content.querySelector('[data-cursor-label]').textContent = cursorLabel
       ? 'Highlighted: ' + cursorLabel : 'Screen: ' + screen.title;
     const indicators=screen.indicators || [];
+    if(haes){
+      const bank=new Map(indicators.map(item=>[item.label,item]));
+      for(const lamp of content.querySelectorAll('[data-haes-lamp]')){
+        const item=bank.get(lamp.dataset.haesLamp);
+        lamp.dataset.active=String(Boolean(item?.active));
+        lamp.dataset.color=item?.color||'';
+        lamp.dataset.flashing=String(Boolean(item?.active&&item.pattern==='flashing'));
+      }
+    }
     if(cfp){
       content.querySelector('[data-key="lamp-test"]').setAttribute('aria-disabled',String(!screen.accessed));
       for(const key of content.querySelectorAll('.demo button')){
@@ -574,6 +633,7 @@ function renderTrainer(t) {
   content.querySelector('.board').addEventListener('click',event=>{
     const key = event.target.closest('button');
     if (key?.dataset.key && key.getAttribute('aria-disabled')!=='true') { state=t.press(state,zp&&key.dataset.key.startsWith('keypad-')?key.dataset.key.slice(7):key.dataset.key);paint(); }
+    else if (haes && key?.dataset.haesKey) { state=t.press(state,key.dataset.haesKey);paint(); }
     else if (key?.hasAttribute('data-reset')) { state=t.initialState();paint(); }
   });
   if (mx || mx4) content.querySelector(mx4?'.mx4-cabinet':'.mx-enclosure').addEventListener('keydown',event=>{
@@ -600,6 +660,11 @@ function renderTrainer(t) {
     const physical={ArrowUp:'up',ArrowDown:'down',Escape:'back',Home:'home',m:'menu',F1:'f1'}[event.key]
       || (/^[0-9]$/.test(event.key)?'digit-'+event.key:'');
     if(physical){event.preventDefault();state=t.press(state,physical);paint();}
+  });
+  if (haes) content.querySelector('.haes-case').addEventListener('keydown',event=>{
+    if(event.altKey||event.ctrlKey||event.metaKey||event.shiftKey||(event.key==='Enter'&&event.target.closest('button')))return;
+    const key={ArrowUp:'up',ArrowDown:'down',ArrowLeft:'left',ArrowRight:'right',Escape:'return',Enter:'enter'}[event.key];
+    if(key){event.preventDefault();state=t.press(state,key);paint();}
   });
   const input = content.querySelector('[data-feedback]'), copied=content.querySelector('[data-copy-status]');
   content.querySelector('[data-copy]').addEventListener('click',async ()=>{

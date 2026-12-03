@@ -392,3 +392,50 @@ button.cfp-key:focus-visible{outline:2px solid #fff1ab;outline-offset:1px}
   .cfp-full{display:none}
   .cfp-short{display:inline;letter-spacing:-.02em}
 }
+
+/* Haes Esprit Apollo 1–2 loop, 18-zone fascia, UI-EAP-01 Issue 1.2. */
+.haes-case{position:relative;container-type:inline-size;width:min(100%,40rem);margin:0 auto 1rem;
+  padding:18% 7% 15%;box-sizing:border-box;border:1px solid #9a9fa4;border-radius:4px;
+  background:linear-gradient(151deg,#dfdfdd,#b1b2af 74%,#9ea5a4);box-shadow:inset 2px 3px #f6f6f5,inset -3px -4px #888e91,0 7px 16px #0008}
+.haes-face{position:relative;display:grid;grid-template-columns:minmax(0,1.64fr) minmax(0,1fr) minmax(0,.99fr);
+  gap:2%;padding:5% 4% 5%;border-radius:clamp(4px,2.4cqw,14px);background:linear-gradient(140deg,#12366a,#0d2750);color:#f3f8ff;
+  font:600 clamp(6px,2cqw,11px)/1.13 system-ui,sans-serif;min-width:0}
+.haes-main{min-width:0}
+.haes-lcd.lcd{min-height:0;margin:0 0 4%;padding:0;border:1px solid #03112a;border-radius:2px;
+  color:#fff;background:#426eb2;font-size:clamp(6px,2.5cqw,13px);line-height:1.12;box-shadow:0 0 0 2px #082461}
+.haes-lcd>strong{display:block;background:#e4eeff;color:#172b4e;padding:3px 4px}
+.haes-lines{padding:3px;min-height:3em}
+.haes-lines>div{padding:2px}
+.haes-icon-row{display:flex;flex-wrap:wrap;justify-content:center;gap:2px;padding:3px}
+.haes-icon-row>div{display:grid;justify-items:center;align-items:center;box-sizing:border-box;padding:2px 3px;border:1px solid transparent}
+.haes-icon-row svg{width:1.3em;height:1.3em;fill:currentColor}
+.haes-lcd .haes-selected{background:#132b58;color:#fff;border:1px solid #fff;outline:1px solid #132b58;border-radius:2px;font-weight:bold}
+.haes-controls{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;text-align:center;align-items:start}
+.haes-controls>span,.haes-controls>div{display:grid;justify-items:center;gap:2px;min-width:0;overflow-wrap:anywhere}
+.haes-controls i,.haes-controls button,.haes-nav button{display:grid;place-content:center;min-height:0;aspect-ratio:1;width:100%;
+  max-width:2.1rem;padding:0;border:1px solid #111622;border-radius:50%;background:radial-gradient(at 30% 25%,#48515c,#15191f 70%);color:#fff;font:700 1.1em/1 system-ui}
+.haes-controls button,.haes-nav button{position:relative}
+.haes-controls button::after,.haes-nav button::after{content:'';position:absolute;inset:-3px}
+.haes-common{display:grid;grid-template:repeat(3,auto)/repeat(3,minmax(0,1fr));grid-auto-flow:column;gap:3px;margin-top:6%}
+.haes-lamp{display:flex;align-items:center;gap:2px;overflow-wrap:anywhere}
+.haes-lamp i{width:clamp(4px,1.4cqw,8px);flex:none;aspect-ratio:1;border-radius:50%;background:#829fbb;border:1px solid #30415a}
+.haes-lamp[data-active=true] i{background:#ffe45b;border-color:#796015;box-shadow:0 0 4px #ffe57a}
+.haes-lamp[data-active=true][data-color=red] i{background:#fb655c;border-color:#7d1621;box-shadow:0 0 4px #f86b63}
+.haes-lamp[data-active=true][data-color=green] i{background:#41f478;border-color:#00773a;box-shadow:0 0 4px #52dd7e}
+.haes-lamp[data-flashing=true] i{outline:1px solid #fff;outline-offset:1px}
+.haes-nav{display:grid;grid-template:repeat(3,auto)/repeat(3,minmax(0,1fr));align-self:start;justify-items:center;gap:2px;margin-inline:2px;max-width:7.5rem}
+.haes-nav button{min-width:0;max-width:2.2rem;font-size:clamp(13px,4.5cqw,22px)}
+.haes-nav button:nth-child(1){grid-area:1/2}.haes-nav button:nth-child(2){grid-area:2/1}.haes-nav button:nth-child(3){grid-area:2/2}
+.haes-nav button:nth-child(4){grid-area:2/3}.haes-nav button:nth-child(5){grid-area:3/2}
+.haes-controls button:focus-visible,.haes-nav button:focus-visible{outline:2px solid #ffe99a;outline-offset:1px}
+.haes-zones{min-width:0;text-align:center}
+.haes-zones b{display:block;margin-bottom:5%;border-bottom:1px solid #8498b7;padding-bottom:3px}
+.haes-zones>div{display:grid;grid-template:repeat(9,auto)/repeat(2,minmax(0,1fr));grid-auto-flow:column;gap:4px 2px;text-align:left}
+.haes-lock{display:grid;place-items:center;gap:2px;margin-top:4%}
+.haes-lock i{width:14%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#35393c 17%,#c0c5c8 25%,#515b65 54%,#f3f5f5 66%)}
+.haes-brand{font-weight:750;position:absolute;bottom:3%;right:5%;letter-spacing:.05em}
+.haes-touch{display:none}
+@media(max-width:760px){
+  .haes-touch{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.35rem;margin:.5rem 0 1rem}
+  .haes-touch button{font-size:.85rem;padding:.35rem .25rem}
+}

@@ -113,6 +113,36 @@ def smoke(browser, root, models, width, offline):
                     expect(marker).to_have_attribute("data-color", lamp["color"])
                 if flashing:
                     expect(marker).to_have_attribute("data-flashing", "true")
+            if model["id"] == "haes-esprit":
+                def hkey(value):
+                    return player.locator(f'[data-key="{value}"]')
+                front=player.locator(".haes-case")
+                expect(front.locator(".haes-zones .haes-lamp")).to_have_count(18)
+                expect(front.locator('[data-haes-lamp="General Fault"]')).to_have_attribute("data-flashing","true")
+                hkey("open-report").click()
+                active=display.locator("[aria-current=true]")
+                expect(active).to_have_text("User")
+                if width <= 390:
+                    player.locator('[data-haes-key="right"]').click()
+                else:
+                    hkey("left").press("ArrowRight")
+                hkey("right").click()
+                expect(active).to_have_text("Report")
+                expect(active).to_have_css("background-color","rgb(19, 43, 88)")
+                expect(player.locator("[data-cursor-label]")).to_have_text("Highlighted: Report")
+                hkey("enter").press("Enter")
+                for key in ("right","right","right","enter","down"):
+                    hkey(key).click()
+                expect(active).to_have_text("0041 : BATTERY MISSING")
+                hkey("enter").click()
+                expect(display).to_contain_text("03-DEC-26 09:12:48")
+                hkey("return").click()
+                expect(active).to_have_text("History")
+                hkey("return").click()
+                expect(active).to_have_text("Report")
+                assert front.evaluate("(el) => el.scrollWidth <= el.clientWidth")
+                if not offline and width in (320,1440):
+                    front.screenshot(path=f"/tmp/haes-{width}.png")
             if model["id"] == "c-tec-cfp-alarmsense":
                 def cfpkey(value):
                     return player.locator(f'[data-key="{value}"]')

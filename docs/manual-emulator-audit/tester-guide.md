@@ -17,6 +17,8 @@ Pick a panel you know and check one route. Note any difference in the fascia, la
 - [Kentec Sigma CP-A](https://william2535.github.io/Findr/app/test-builds/index.html#build/kentec-sigma-cpa): Lamp Test lights all 26 lamps. Open the zone-test preview and press Select (+1) to check that the highlighted zone updates.
 - [C-TEC CFP704-2 AlarmSense](https://william2535.github.io/Findr/app/test-builds/index.html#build/c-tec-cfp-alarmsense): load the zone 3 fault and silence the internal sounder. The two fault lights should stay marked as flashing. Open the lamp-test demo, press Lamp Test, and press it again to return to the fault.
 
+- [Haes Esprit Apollo](https://william2535.github.io/Findr/app/test-builds/index.html#build/haes-esprit): Open report demo → Report → History. Use Down to highlight a different record, press Enter for its time, and use Return to get back to the Report menu with History highlighted.
+
 Other playable trainers remain available, including the Veritas R8 and Menvier TS510 recognition scenarios.
 
 After each test, try the back link. On mobile check for any clipped controls or unreadable text. Once the main app reports ready offline, test opening the lab from Emulators without a connection. The linked PDFs themselves may still need internet access.
