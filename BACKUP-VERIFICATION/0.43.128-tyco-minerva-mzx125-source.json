@@ -1,0 +1,20 @@
+{
+  "version": "0.43.128",
+  "previousCommit": "ee5444d8a60176a86f03ff703bfc6660fe515cae",
+  "backupBranch": "backup/web-0.43.127-before-tyco-mzx125",
+  "scope": "Add Tyco MINERVA MZX125 read-only sample event-category browsing. Preserve original Minerva builds.",
+  "sha256": {
+    "docs/manual-emulator-audit/tyco-minerva-mzx125-evidence.md": "6ade47aab49ca96c4828761ea1411c9104bb341cd3bc3721d2dfd97780995063",
+    "public/app-release.json": "087db6fac88cff015d9149c165f4dcae69395ff1e1158891eeffa46f407c1116",
+    "public/app/app.mjs": "0b834962b97cd05c2d559c9a439f05b3f5b14376d4423a757b9b14576e74837c",
+    "public/app/index.html": "d1a917b0d909384db3f87f10d26d5fd0c4b9323ce248ad73d1abe3083e2f7c6e",
+    "public/app/test-builds/index.html": "cb949c5b41accf604c79ee3c38d198d58a84725513bbaa653b2b18743d162ebc",
+    "public/app/test-builds/registry.mjs": "d209c54c351b0ac9697d56d75353213b25eab47f032a5b7322bbb8b54da20bcf",
+    "public/app/test-builds/test-builds.css": "335ad23ce31e1847082aa77d694ab2d8c733ee9f31aaed9362a1a6fad58a02cb",
+    "public/app/test-builds/test-builds.mjs": "fc14a5af8875913a05ede8ae5b41f3c6515a405eff81b3d235f91a8a95f7c10c",
+    "public/app/test-builds/tyco-minerva-mzx125.mjs": "9c4c045a1bb414f727464e9a96ce8f8708dd0a65903d3e0d079b4d43a9f7dabd",
+    "public/app/version.mjs": "5249bb6c8ede0d000577746fbddeabe7a7daa4b841ffe425cadd1d8ffecc8934",
+    "scripts/qa-manual-test-builds.py": "0a01b836876578cc845afece125411216a800b780143009b9eaeebc66adb559f",
+    "tests/test-build-tyco-minerva-mzx125.test.mjs": "9ee1670d98f4bdfbca0730d4f6fad9e4036cb0ead083fae533393ab2891ff4d7"
+  }
+}

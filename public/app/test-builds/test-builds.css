@@ -1690,3 +1690,24 @@ button.cfp-key:focus-visible{outline:2px solid #fff1ab;outline-offset:1px}
 .hrde127-rack button{display:grid;place-items:center;min-height:44px;min-width:44px;padding:.18rem .35rem;border:1px solid #8b99a5;border-radius:.42rem;background:#f8fafb;color:#2e4251;touch-action:manipulation;font:750 .73rem/1.2 system-ui}
 .hrde127-rack button:focus-visible{outline:2px solid #124664;outline-offset:1px}
 .hrde127-photo img{display:block;max-width:100%;height:4.4rem;object-fit:contain;margin-inline:auto}
+
+/* Tyco MINERVA MZX125 read-only fictional event display. */
+.tyco128-case{display:grid;grid-template-columns:minmax(0,1fr);gap:.44rem;min-width:0;padding:clamp(.44rem,1.8vw,1rem);border:2px solid #9ca49f;border-radius:.42rem;background:linear-gradient(130deg,#ebebe0,#b9bdb3);color:#293a3c}
+.tyco128-brand{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.26rem;font:760 .75rem/1.2 system-ui}
+.tyco128-inset{display:grid;grid-template-columns:minmax(0,1fr);gap:.35rem;min-width:0;padding:.42rem;border:1px solid #87979a;border-radius:.35rem;background:#3f5054}
+.tyco128-console{display:grid;grid-template-columns:minmax(0,1fr);gap:.25rem}
+.tyco128-player .tyco128-lcd{display:grid;grid-template-columns:minmax(0,1fr);min-width:0;gap:.18rem;margin:0;padding:.35rem;border:1px solid #647d5e;border-radius:.2rem;background:#b8d18a;color:#22391f;font:700 .72rem/1.23 ui-monospace,monospace}
+.tyco128-lcd header{width:auto;margin:0;display:flex;flex-wrap:wrap;justify-content:space-between;gap:.2rem;border-bottom:1px solid #658255;padding-bottom:.18rem}
+.tyco128-lcd [aria-current=true]{background:#365629;color:#edf8d7;padding-inline:.13rem}
+.tyco128-lcd small{color:#254424}
+.tyco128-counts{font-size:.62rem}
+.tyco128-soft{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.18rem}
+.tyco128-soft span,.tyco128-inset button{display:grid;place-items:center;border:1px solid #8ba9b7;border-radius:.26rem;background:#d9e6eb;color:#243e4b;min-height:44px;padding:0;font:740 .7rem/1.2 system-ui;touch-action:manipulation}
+.tyco128-soft span{opacity:.52}
+.tyco128-inset button:focus-visible{outline:2px solid #ffea90;outline-offset:1px}
+.tyco128-scroll{display:flex;gap:.25rem;justify-content:center}
+.tyco128-scroll button{padding:.2rem .55rem}
+.tyco128-zones{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:.12rem;text-align:center;color:#cbdce1}
+.tyco128-zones i{font:700 .55rem/1 system-ui;padding:.16rem 0;border:1px solid #6b818a}
+.tyco128-photo{display:grid;justify-items:center}
+.tyco128-photo img{max-width:100%;height:6rem;object-fit:contain}
