@@ -1,0 +1,19 @@
+{
+  "version": "0.43.131",
+  "previousCommit": "9a14991f6a529b9f0dc02ca25762c213d3294e2d",
+  "backupBranch": "backup/web-0.43.130-before-test-lab-model-search",
+  "scope": "Search standalone Test Lab by exact model identifiers without indexing unsupported variants or changing cards, drawer guidance, trainers, or packs.",
+  "sha256": {
+    "public/app-release.json": "c1e13b18342086333ce7ae461908144a77c3285d0f14b381eff1044b5eb74e51",
+    "public/app/app.mjs": "197f3a6f3b54113f114abdca5f7703d55ca2c9fee84af32c482f36f5567ff3ff",
+    "public/app/index.html": "29eeabaea4cc60e1c27a423ea4fda05cb1ebc769384f4fdb0fff110515150359",
+    "public/app/test-builds/index.html": "6dab851cf9919ea475f2bbcbc9795e7fa420e4bec7d740f147febbaae26f2394",
+    "public/app/test-builds/lib/trainer-search.mjs": "7d90ca1b45ea2e6032dd8484ae36f85c09598495aa4da64f2395c6f8d2a19cc9",
+    "public/app/test-builds/registry.mjs": "7d31cdc601e0671e0118bfcb3e4230f541e88d73e547ad54bf9c1056027e504a",
+    "public/app/test-builds/test-builds.mjs": "85b8e7a57334dfb9b3865e6044b352d57abc5b4b9511340e13b78e1294448a30",
+    "public/app/test-builds/tunstall-careassist.mjs": "9969920fd585300d7f1adf7097d8e9d644d87d9a51a54cb774914413df261401",
+    "public/app/version.mjs": "f2937f7ce981b00e9489b9d03d501199a5e7cf6a17fbfce5cbd7ab0312f6ad4d",
+    "scripts/qa-manual-test-builds.py": "741e6261f4b098e34c2e389bff5e79f17b987f36df170951bf4e703a446e011c",
+    "tests/test-build-lab-search.test.mjs": "66ac9fef254856b796e9b9ec81d608da3a2aa2835eec175a18e2f62aa721a713"
+  }
+}

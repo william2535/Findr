@@ -38,7 +38,7 @@ import {trainer as castXfp} from './c-tec-cast-xfp.mjs?findr_release=0.43.84';
 
 import {trainer as cf3000} from './eaton-cf3000.mjs?findr_release=0.43.103';
 
-import {trainer as careAssist} from './tunstall-careassist.mjs?findr_release=0.43.104';
+import {trainer as careAssist} from './tunstall-careassist.mjs?findr_release=0.43.131';
 
 import {trainer as simplex105} from './simplex-4100es.mjs?findr_release=0.43.105';
 

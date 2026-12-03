@@ -174,6 +174,17 @@ def smoke(browser, root, models, width, offline):
             if count:
                 search.fill(category)
                 expect(page.locator(".grid .card:visible")).to_have_count(count)
+        for code,trainer_id in [
+            ("SMART10/64","zeta-smartconnect-smart10-64"), ("smart1064","zeta-smartconnect-smart10-64"),
+            ("SN.CIE20.A","cygnus-smartnet-sn-cie20-a"), ("sncie20a","cygnus-smartnet-sn-cie20-a"),
+            ("68100/01","tunstall-careassist"), ("6810001","tunstall-careassist"),
+            ("FC361-ZA","siemens-fc361-za"), ("9448","fermax-duox-veo-xs-9448"),
+        ]:
+            search.fill(code)
+            expect(page.locator(".grid .card:visible")).to_have_count(1)
+            expect(page.locator(".grid .card:visible a")).to_have_attribute("href","#build/"+trainer_id)
+        search.fill("SPCK420")
+        expect(page.locator(".grid .card:visible")).to_have_count(0)
         search.fill("no such panel 0000")
         expect(page.locator("[data-trainer-results]")).to_have_text("No matching trainers.")
         expect(page.locator(".grid .card:visible")).to_have_count(0)

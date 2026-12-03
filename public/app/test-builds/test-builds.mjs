@@ -1,4 +1,5 @@
-import {trainers} from './registry.mjs?findr_release=0.43.130';
+import {trainers} from './registry.mjs?findr_release=0.43.131';
+import {trainerSearchIndex, matchesTrainer} from './lib/trainer-search.mjs?findr_release=0.43.131';
 
 const content = document.querySelector('#content');
 const labRelease = new URL(import.meta.url).searchParams.get('findr_release') || 'unversioned';
@@ -36,21 +37,17 @@ function renderBuilds() {
   content.innerHTML = intro('builds') + `<p>${trainers.length} playable test builds, sorted by how many documented exercises they cover.</p>
     <label class="pack-search">Find a trainer<input type="search" placeholder="Search by model, brand or type"></label>
     <p class="note" role="status" data-trainer-results></p>
-    <div class="grid">${trainers.map(t=>`<article class="card" data-lookup="${esc(t.title + ' ' + t.category)}">${modelPhoto(t)}
+    <div class="grid">${trainers.map(t=>`<article class="card" data-trainer-id="${esc(t.id)}">${modelPhoto(t)}
       <span class="status">${esc(t.category)} · ${t.workflows.length} exercises</span><h2>${esc(t.title)}</h2>
       <p>${esc(t.scope)}</p><a class="button primary" href="#build/${encodeURIComponent(t.id)}">Try ${esc(t.title)}</a></article>`).join('')}</div>`;
   const cards = [...content.querySelectorAll('.grid .card')];
   const status = content.querySelector('[data-trainer-results]');
-  const normalize = value => value.toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+  const indexes = new Map(trainers.map(t => [t.id, trainerSearchIndex(t)]));
   content.querySelector('input[type="search"]').addEventListener('input',event=>{
-    const term = normalize(event.target.value);
-    const terms = term.split(' ').filter(Boolean);
-    for (const card of cards) {
-      const model = normalize(card.dataset.lookup);
-      card.hidden = !terms.every(token=>model.includes(token)) && !model.replaceAll(' ','').includes(terms.join(''));
-    }
+    const term = event.target.value.trim();
+    for (const card of cards) card.hidden = !matchesTrainer(indexes.get(card.dataset.trainerId), term);
     const count = cards.filter(card=>!card.hidden).length;
-    status.textContent = term ? count === 0 ? 'No matching trainers.' : `${count} matching trainer${count===1?'':'s'}.` : '';
+    status.textContent = /[a-z0-9]/i.test(term) ? count === 0 ? 'No matching trainers.' : `${count} matching trainer${count===1?'':'s'}.` : '';
   });
 }
 function loadPacks() {

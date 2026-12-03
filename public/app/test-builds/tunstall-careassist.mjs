@@ -40,6 +40,7 @@ function view(s){
 }
 export const trainer={
   id:'tunstall-careassist',title:'Tunstall CareAssist',category:'Warden call',packId:'tunstall-warden-call',
+  searchAliases:Object.freeze(['68100/01']),
   image:'tunstall-careassist.webp',fascia:'tunstall-careassist',
   source:{title:'Tunstall CareAssist Programming and user guide · D6707281F',url:manual},
   scope:'UK CareAssist portable receiver 68100/01. Read local history with fictional recorded events; no call handling or live configuration.',
