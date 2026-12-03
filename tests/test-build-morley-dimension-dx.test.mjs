@@ -79,3 +79,18 @@ test('Dimension Learn confirms with tick and counts a fictional add or removal',
   const remove=['back','demo-spare','two','enter'].reduce(trainer.press,add);
   assert.match(trainer.view(remove).lines[0],/Added:000 Removed:001/);
 });
+
+test('Dimension read-only shortcut never changes or borrows a practice role',()=>{
+  for(const role of ['al1','al2','al3']){
+    const shortcut=run('practice-role:'+role,'demo-menu');
+    assert.equal(shortcut.role,role);
+    assert.equal(trainer.press(shortcut,'two'),shortcut);
+    const count=['five','down','six'].reduce(trainer.press,shortcut);
+    assert.match(trainer.view(count).lines[0],/Alarm Count is 03/);
+    const back=['back','back'].reduce(trainer.press,count);
+    assert.equal(back.screen,'readMenu');
+    assert.equal(back.role,role);
+    assert.equal(trainer.press(back,'two'),back);
+    assert.equal(trainer.press(back,'back').screen,'normal');
+  }
+});

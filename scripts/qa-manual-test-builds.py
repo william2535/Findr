@@ -586,8 +586,13 @@ def smoke(browser, root, models, width, offline):
                 expect(dimkey("reset")).to_have_attribute("aria-disabled","true")
                 expect(display.locator('[aria-current="true"]')).to_contain_text("DEMO EAST CORRIDOR")
                 expect(front.locator('[data-d20-lamp="Fault"]')).to_have_attribute("data-active","true")
+                role=page.get_by_label("Practice access mode")
+                expect(role).to_have_value("al1")
                 dimkey("demo-menu").click()
+                expect(role).to_have_value("al1")
                 expect(display.locator('[aria-current="true"]')).to_have_text("5:View Mode")
+                dimkey("two").click()
+                expect(display).not_to_contain_text("2:Test")
                 dimkey("five").click()
                 expect(display.locator('[aria-current="true"]')).to_have_text("View Mode · 1/2")
                 dimkey("down").click()
@@ -618,6 +623,12 @@ def smoke(browser, root, models, width, offline):
                 for k in ("back","demo-spare","two","enter"):
                     dimkey(k).click()
                 expect(display).to_contain_text("Added:000 Removed:001")
+                dimkey("demo-menu").click()
+                expect(role).to_have_value("al3")
+                for k in ("five","down","six","back","back","two"):
+                    dimkey(k).click()
+                expect(role).to_have_value("al3")
+                expect(display.locator('[aria-current="true"]')).to_have_text("5:View Mode")
                 if not offline and width in (320,1440):
                     front.screenshot(path=f"/tmp/d20-{width}.png")
             if model["id"] == "protec-6300":
@@ -987,6 +998,23 @@ def smoke(browser, root, models, width, offline):
                 expect(active).to_have_text("History")
                 hkey("return").click()
                 expect(active).to_have_text("Report")
+                role=page.get_by_label("Practice access mode")
+                expect(role).to_have_value("al1")
+                role.select_option("al3")
+                for k in ("enter","enter"):
+                    hkey(k).click()
+                expect(display).to_contain_text("Whole-panel learn")
+                role.select_option("al2")
+                for k in ("enter","right","enter","right","enter","enter","enter","return","left","enter","right","right","enter"):
+                    hkey(k).click()
+                expect(active).to_have_text("Without Sounders")
+                expect(front.locator('[data-haes-lamp="Test Mode"]')).to_have_attribute("data-active","true")
+                hkey("demo-haes-detector").click()
+                expect(player.locator("[data-screen-note]")).to_contain_text("detector tested")
+                for k in ("left","left","enter"):
+                    hkey(k).click()
+                expect(active).to_have_text("Off")
+                expect(front.locator('[data-haes-lamp="Test Mode"]')).to_have_attribute("data-active","false")
                 assert front.evaluate("(el) => el.scrollWidth <= el.clientWidth")
                 if not offline and width in (320,1440):
                     front.screenshot(path=f"/tmp/haes-{width}.png")

@@ -1,0 +1,21 @@
+{
+  "version": "0.43.91",
+  "previousCommit": "a19077db4e94a71cec2e4e281a486a3349cfa70c",
+  "backupBranch": "backup/web-0.43.90-before-haes-practice",
+  "scope": "Haes Esprit Apollo exact issue 1.2 offline walk test and roles; preserve Morley Dimension Lab role on report shortcut",
+  "sha256": {
+    "docs/manual-emulator-audit/capability-audit.md": "37336b1d66eb56a9fc38663ed9458cb208935d4e9759b4b373ba02d4d89b4d7d",
+    "public/app-release.json": "79946fd9f2d9d2f27cabc10e188f538a92030bb9e10ce52b62a47a90b57c1da7",
+    "public/app/app.mjs": "6a7adde21ae426c4d53970b6418afaa19813cdb21e0208481a563e67ec4d0da0",
+    "public/app/index.html": "1d966608d8a33d435f81d80ef5506300312830251329ed507fc10015c70db37e",
+    "public/app/test-builds/haes-esprit.mjs": "9775aee03f37a83b3a69d6211e30c5d5843b5a59af16aef49fbd2da3bd740420",
+    "public/app/test-builds/index.html": "bb544d45ae99f07b54a5ce37ce75c623e7f10e22afaf9a96bac8bb4f9a907311",
+    "public/app/test-builds/morley-dimension-dx.mjs": "7ad74b2f2b11cc2596e22a9cd0994d20b3c3e0f4021f83dffb44c0b2e7d9d906",
+    "public/app/test-builds/registry.mjs": "019891cbbd6c58b2d3b333699a1306cd1b12d756b1b643685d22e986902a9eb6",
+    "public/app/test-builds/test-builds.mjs": "27afe21297a9af3935fe3574bfc2b2512ee7daa671bde39984e67a57bceb63fb",
+    "public/app/version.mjs": "9b03ccbdc708ab689b21b98d5812becc65e5dfcd81482e55989b5f2cebc5c5e2",
+    "scripts/qa-manual-test-builds.py": "3f7ad550a09e9ef2a2454a8eb5f6cd1af8ce4a6a8bdc99a060363fb623c3a207",
+    "tests/test-build-haes-esprit.test.mjs": "a7c3f51a30b1740db253a8f7903ed62c6f34836c9811f1186090c00c29cdcad2",
+    "tests/test-build-morley-dimension-dx.test.mjs": "80785a7323b0dda9a6653cf26253c8f99aa7ee754de1f9d5b6bf4a792a8de9a8"
+  }
+}

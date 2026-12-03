@@ -21,7 +21,7 @@ const log = fault => fault
 const padded = (number,width) => String(number).padStart(width,'0');
 
 function initialState(role='al1') {
-  return {role,onTest:[],tested:[],learned:false,spareOnLoop:false,testZone:1,testPick:false,screen:'normal',fault:false,index:0};
+  return {role,readOnly:false,onTest:[],tested:[],learned:false,spareOnLoop:false,testZone:1,testPick:false,screen:'normal',fault:false,index:0};
 }
 const go = (state,screen,index=0) => ({...state,screen,index});
 const status = state => state.fault ? 'summary' : 'normal';
@@ -34,7 +34,7 @@ const voltageSamples=['BATTERY VOLTS = 25.8','CHARGER = 27.1','SUPPLY = 28.0'];
 function press(state,key) {
   const {screen,fault,index} = state;
   const role=roles.find(r=>key==='practice-role:'+r.id);
-  if(role&&role.id!==state.role)return {...go(state,role.id==='al1'?status(state):role.id==='al2'?'userMenu':'commission'),role:role.id};
+  if(role&&role.id!==state.role)return {...go(state,role.id==='al1'?status(state):role.id==='al2'?'userMenu':'commission'),role:role.id,readOnly:false};
   if(!controlAvailable(state,key))return state;
   if(key==='demo-spare')return {...state,spareOnLoop:!state.spareOnLoop};
   if(screen==='learnConfirm'&&state.role==='al3'&&key==='enter')return {...go(state,'learnSummary'),learned:state.spareOnLoop,
@@ -52,12 +52,13 @@ function press(state,key) {
   if(screen==='stopConfirm'&&state.role==='al2'&&key==='enter')return {...go(state,'zonesMenu'),onTest:[],tested:[]};
   if (key==='demo-normal') return {...go(state,'normal'),fault:false};
   if (key==='demo-fault') return {...go(state,'zone'),fault:true};
-  if (key==='demo-menu') return {...go(state,'userMenu'),role:'al2'};
+  if (key==='demo-menu') return {...go(state,'readMenu'),readOnly:true};
   if (key==='back') {
     const parent={loopMenu:'commission',editDevices:'loopMenu',learnConfirm:'loopMenu',learnSummary:'loopMenu',testMenu:'userMenu',zonesMenu:'testMenu',zoneState:'zonesMenu',stopConfirm:'zonesMenu'};
     if(parent[screen])return go(state,parent[screen]);
     if (readScreens.includes(screen)) return go(state,moreScreens.includes(screen)?'viewMore':'view');
-    if (screen==='view' || screen==='viewMore') return go(state,'userMenu');
+    if (screen==='view' || screen==='viewMore') return go(state,state.readOnly?'readMenu':'userMenu');
+    if (screen==='readMenu') return {...go(state,status(state)),readOnly:false};
     if (screen !== 'normal' && screen !== 'summary') return go(state,status(state));
     return state;
   }
@@ -76,7 +77,8 @@ function press(state,key) {
     if(key==='one')return {...go(state,'zoneState'),testZone:1,testPick:state.onTest.includes(1)};
     if(key==='two')return go(state,'stopConfirm');
   }
-  if (screen==='userMenu' && key==='five') return go(state,'view');
+  if (screen==='readMenu' && key==='five') return go(state,'view');
+  if (screen==='userMenu' && state.role==='al2' && key==='five') return {...go(state,'view'),readOnly:false};
   if (screen==='view' || screen==='viewMore') {
     const next=(screen==='view'?{one:'devices',two:'log',three:'viewFaults',four:'disabled',five:'service'}:{six:'count',seven:'volts',eight:'version'})[key];
     if(next) return go(state,next);
@@ -103,6 +105,7 @@ function view(state) {
     'Load a fictional zone fault or start the already-authorised read-only menu exercise.');
   if (screen==='summary') return display('Status summary',['FIRES:0   <FAULTS:2>','DISABLED:0   IN TEST:'+state.onTest.length],
     'The summary counts describe the demo only. Use the Zone fault sample to revisit the latest device.',0,'Faults: 2');
+  if(screen==='readMenu')return {...display('Read-only menu exercise',['5:View Mode'],'This shortcut opens the sample reports only and does not change the practice access mode.',0,'View Mode'),options:[['5','View Mode']],selectedOption:'5'};
   if(screen==='userMenu')return {...display('Level 2 menu',['1:Commission  2:Test  3:Clock','4:Disable/Enable  5:View Mode'],
     'The practice selector opens this menu without access credentials.',0,'Level 2 menu'),options:userOptions,selectedOption:'5'};
   if(screen==='testMenu')return {...display('Test',['1:LEDs 2:LCD 3:Zones','4:Outputs 5:Buzzer'],'Only the fictional zone test is playable here.'),options:testOptions};

@@ -16,7 +16,7 @@ Status meanings: **functional** is a tested, offline fictional workflow; **refer
 | NOTIFIER ID2000 | Level 1 and User; Engineer recognition only | Unverified for exact 997-435 configuration | AL2 0 Test → 0 Zone; return and repeat to cancel | 997-434 Issue 4, standalone. No copied ID3000 menus. |
 | NOTIFIER Pearl (two-loop) | Level 1 status and Level 2 menus; Level 3 recognition | Unverified; not implemented | AL2 Start/End Tests → Zones; check TEST tab, clear each zone on MENU | Operating manual 997-670-000-2 §§3.2, 5.2.1–5.2.1.2. No other test or commissioning action. |
 | Morley DXc1 ConneXion | Level 1, 2 and 3 implemented | AL3 Loop → Learn adds/removes one fictional spare | AL2 1 Run Test → 4 Zones; choose NOT IN TEST to clear | 996-202-600-3 Rev03 and 996-203 Rev02; separate DXc controls. |
-| Morley Dimension DX1e-20S | Level 1, 2 and 3 implemented | AL3 3 Loop → 2 Learn adds/removes one fictional spare | AL2 2 Test → 3 Zones, separate Stop All | 996-148-000-5 Rev05 and 996-147-000-4 Rev04; not ConneXion. |
+| Morley Dimension DX1e-20S | Level 1, 2 and 3 implemented | AL3 3 Loop → 2 Learn adds/removes one fictional spare | AL2 2 Test → 3 Zones, separate Stop All | 996-148-000-5 Rev05 and 996-147-000-4 Rev04; not ConneXion. Read-only shortcut preserves the chosen role. |
 | Protec 6100 | Level 1, User and Engineer | Fictional allocation/deallocation of one prelogged spare | Zone Options → Testing on/off, one zone at a time | N93-571-87 Issue 5 §14.6; N93-572-88 Issue 12 §7.18 only. |
 | Protec 6300 (Rev 6) | Normal display, User and High Security recognition | Standalone add/remove unverified; same-type exchange reference only | Configured User → Advanced Options → Walk Test; OFF clears | 93-518-18 Issue 3 Rev 6 §6.7. Older issue uses a different key label. |
 | Protec 6500 | Pending | Pending | Pending | Tests log filter is not a walk test. |
@@ -24,7 +24,7 @@ Status meanings: **functional** is a tested, offline fictional workflow; **refer
 | Fike original TWINFLEXpro V2.00 | Normal, User, Supervisor; Engineer recognition only | Not applicable: conventional zones | Supervisor Silent Test; 1.START / 2.END for selected zone | 26-1028 pp.17, 19–21; no Audible/System or bulk tests. |
 | Kentec Sigma CP-A KA11080M2 | Level 1 general, Level 2 test and Level 3 recognition | Not applicable: conventional zones | AL2 Mode t → Select → Enter, then reverse | Exact Man-1138 Issue 08 §17.12; output controls not simulated. |
 | C-TEC CFP704-2 AlarmSense | Level 1 general, Level 2 lamp exercise and Level 3 test | Not applicable: conventional zones | AL3 practice select/toggle; repeat to clear, then Escape Access | DFU7002020 pp.15–17 and DFU0000702; lamp test remains separate. |
-| Haes Esprit Apollo | Pending | Pending | Pending | Confirm role and protocol variation. |
+| Haes Esprit Apollo UI-EAP-01 Issue 1.2 | Level 1 display, Level 2 Authorised User, Level 3 Config recognition | Single-device add/remove unverified; whole-panel Learn inert | AL2 Test Settings → Zones, then On/Off starts silent test and OFF clears | Exact 18-zone Apollo, pp.42–43 and 53–55. Not Argus, Gas or a later revision. |
 | Menvier TS690 and TS510 | Pending separately | Pending | Pending | LCD Networker versus five-zone LED cabinet. |
 | Scantronic 9851/9930 | Pending | Pending | Pending | Model and remote keypad must match. |
 | Texecom Veritas R8 and R8 Plus | Pending separately | No wireless/device pairing in these exercises | Pending | Distinct variants and menu levels despite similar LED remote. |

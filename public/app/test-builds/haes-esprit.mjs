@@ -1,4 +1,4 @@
-// Fictional operator reports only; no access, configuration or output controls.
+// Fictional reporting and silent test practice only. No equipment or credentials.
 const manual = 'https://haes-tech.com/app/uploads/2022/08/UI-EAP-01-Iss-1_2-ESPRIT-Apollo-Addressable.pdf';
 const supply = 'Supply Healthy';
 const fire = 'General Fire';
@@ -12,34 +12,61 @@ const delta = {left:-1,up:-1,right:1,down:1};
 const commonNote = 'Fictional display text and indicator highlighting. The text describes whether active lamps are steady or pulsing; no hardware commands are sent.';
 
 // UI-EAP-01 Issue 1.2: main icon order p.35; Report descriptions pp.67–79.
+const roles=[{id:'al1',label:'Level 1 · General user'},{id:'al2',label:'Level 2 · Authorised user'},{id:'al3',label:'Level 3 · Engineer'}];
 const menus={
   main:['User','Config','Report','Eng'],
   report:['Events','Status','Versions','History','Counter'],
   events:['Alarm','Fault','Disable','Test','Other'],
+  user:['Disable','Test','Delay','Scan','Time & Date','Lamp Test','Contrast','Buzzer'],
+  test:['On/Off','Settings'],
+  testOn:['Off','With Sounders','Without Sounders'],
+  testSettings:['Zones','Include All Zones','Exclude All Zones'],
+  engineer:['Panel','Devices','Network','PSU'],
+  configPanel:['Learn','Tones','Zones','Options','Default','Password'],
+  configDevices:['Devices','Sounders','Relay'],
 };
 const records=[
   {label:'0042 : PANEL RESET',time:'03-DEC-26 09:16:03'},
   {label:'0041 : BATTERY MISSING',time:'03-DEC-26 09:12:48'},
   {label:'0040 : MAINS FAIL',time:'03-DEC-26 09:10:12'},
 ];
-const initialState=()=>({scenario:'normal',cursor:0,page:null,selected:0,feedback:''});
+const initialState=(role='al1')=>({role,enrolledTests:[],tested:[],walkOn:false,walkZone:1,scenario:'normal',cursor:0,page:null,selected:0,feedback:''});
 const show=(state,page,selected=0)=>({...state,page,selected,feedback:''});
+const controlsAllowed=(s,k)=>k==='demo-haes-detector'?s.role==='al2'&&s.walkOn&&s.enrolledTests.includes(s.walkZone)&&!s.tested.includes(s.walkZone):true;
 function press(state,key) {
-  if (scenarios.has(key)) return {...initialState(),scenario:key};
-  if (key==='open-report') return show(state,'main');
-  const menu=menus[state.page];
+  const role=roles.find(r=>key==='practice-role:'+r.id);
+  if(role&&role.id!==state.role)return {...show(state,role.id==='al2'?'main':role.id==='al3'?'engineer':null),role:role.id,reportOnly:false};
+  if (scenarios.has(key)) return {...initialState(state.role),scenario:key,enrolledTests:state.enrolledTests,walkOn:state.walkOn,tested:state.tested,walkZone:state.walkZone};
+  if (!state.page&&key==='enter'&&state.role==='al3')return show(state,'engineer');
+  if (key==='open-report') return {...show(state,'main'),reportOnly:true};
+  if (key==='demo-haes-detector'&&controlsAllowed(state,key))return {...state,tested:[...state.tested,state.walkZone],feedback:'Fictional Zone '+state.walkZone+' detector tested.'};
+  const menu=menus[state.page], testAccess=state.role==='al2'&&!state.reportOnly;
+  if (!state.page&&key==='enter'&&state.role==='al2') return {...show(state,'main'),reportOnly:false};
   if (state.page&&key==='return'){
     const parent={report:['main',2],events:['report',0],reportFault:['main',2],history:['report',3],
-      stamp:['report',3],counter:['report',4],versions:['report',2]};
+      stamp:['report',3],counter:['report',4],versions:['report',2],user:['main',0],test:['user',1],
+      testOn:['test',0],testSettings:['test',1],testZones:['test',1],configPanel:['engineer',0],configDevices:['engineer',1],learnRef:['configPanel',0]};
     return show(state,...(parent[state.page]||[null]));
   }
+  if(state.page==='testZones'&&testAccess){
+    if(key==='up'||key==='down')return {...state,walkZone:state.walkZone===1?2:1};
+    if(key==='enter')return state.enrolledTests.includes(state.walkZone)
+      ?{...state,enrolledTests:state.enrolledTests.filter(n=>n!==state.walkZone),tested:state.tested.filter(n=>n!==state.walkZone)}
+      :{...state,enrolledTests:[...state.enrolledTests,state.walkZone]};
+  }
+  if(state.page==='testOn'&&testAccess&&key==='enter'){
+    if(state.selected===0)return {...state,walkOn:false,tested:[],feedback:'Silent practice ended. Test Mode lamp off.'};
+    if(state.selected===2&&state.enrolledTests.length)return {...state,walkOn:true,walkZone:state.enrolledTests.includes(state.walkZone)?state.walkZone:state.enrolledTests[0],feedback:'Silent fictional test active.'};
+    return {...state,feedback:state.selected===1?'Sounder tests are recognition only.':'Select a demo zone under Settings first.'};
+  }
   if (menu){
-    const move=key==='left'?-1:key==='right'?1:state.page==='main'?0:key==='up'?-1:key==='down'?1:0;
+    const move=key==='left'?-1:key==='right'?1:['main','user','test','testOn'].includes(state.page)?0:key==='up'?-1:key==='down'?1:0;
     if(move) return show(state,state.page,Math.min(menu.length-1,Math.max(0,state.selected+move)));
     if(key==='enter'){
-      const next={main:{2:'report'},report:{0:'events',2:'versions',3:'history',4:'counter'},events:{1:'reportFault'}};
+      const next={main:{2:'report',...(testAccess?{0:'user'}:{})},report:{0:'events',2:'versions',3:'history',4:'counter'},
+        events:{1:'reportFault'},engineer:state.role==='al3'?{0:'configPanel',1:'configDevices'}:{},configPanel:state.role==='al3'?{0:'learnRef'}:{},configDevices:{},user:testAccess?{1:'test'}:{},test:testAccess?{0:'testOn',1:'testSettings'}:{},testSettings:testAccess?{0:'testZones'}:{}};
       const target=next[state.page][state.selected];
-      return target?show(state,target):{...state,feedback:'Shown for recognition only in this read-only trainer.'};
+      return target?show(state,target):{...state,feedback:'Shown for recognition only in this training mode.'};
     }
     return state;
   }
@@ -81,16 +108,25 @@ function statusView(state) {
 }
 
 function view(state){
-  const base=statusView(state);
+  const status=statusView(state);
+  const base={...status,indicators:status.indicators.map(lamp=>lamp.label==='Test Mode'?{...lamp,active:state.walkOn}:lamp)};
   const preset=state.page;
   if(!preset){
     if(state.scenario==='faults')return {...base,current:faults[state.cursor],selectedRow:1};
     return base;
   }
   const menu=menus[preset], index=state.selected;
-  const titles={main:'Main Menu',report:'Report Menu',events:'Report Events',history:'Event History',stamp:'Event History',
+  if(preset==='learnRef')return {...base,title:'Learn Panel',lines:['Whole-panel learn · recognition only','No settings or devices are changed.'],
+    note:'This option is not an individual add/remove workflow. The fictional trainer does not run whole-panel learning.'};
+  if(preset==='testZones'){
+    const tag=state.enrolledTests.includes(state.walkZone)?'TESTING':'EXCLUDED';
+    return {...base,title:'Zones',lines:['ZONE: DEMO '+state.walkZone,'STATUS: '+tag,...(state.tested.includes(state.walkZone)?['Fictional detector tested.']:[])],selectedRow:0,current:'Zone '+state.walkZone+' · '+tag,
+      note:'Up/Down selects one of the two fictional zones. Enter toggles that zone. Return goes back to Test Mode.'};
+  }
+  const titles={engineer:'Config Menu',configPanel:'Config Panel',configDevices:'Config Devices',user:'User Menu',test:'Test Mode',testOn:'Test On/Off',testSettings:'Test Settings',main:'Main Menu',report:'Report Menu',events:'Report Events',history:'Event History',stamp:'Event History',
     versions:'Versions',counter:'Alarm Count',reportFault:'Fault'};
-  const note=state.feedback||'Fictional records. Use Return to go back. This demo does not enable any panel controls.';
+  const note=state.feedback||(preset==='testOn'?(state.walkOn?'Silent fictional test active. Choose OFF and confirm to end it.':'Silent training only. Confirm Without Sounders after selecting a demo zone.'):
+    'Fictional practice only. Use Return to go back.');
   if(menu)return {...base,title:titles[preset],lines:menu,current:menu[index],selectedRow:index,layout:'icons',note};
   if(preset==='history')return {...base,title:titles[preset],lines:records.map(record=>record.label),current:records[index].label,selectedRow:index,note:'Use Up or Down to select a fictional record; press Enter to see its timestamp.'};
   const count=state.scenario==='faults'?2:state.scenario==='power'?1:0;
@@ -106,10 +142,12 @@ function view(state){
 
 export const trainer = {
   id:'haes-esprit',title:'Haes Esprit Apollo',category:'Fire',fascia:'haes-esprit-apollo',
-  scope:'Apollo-protocol 1–2 loop cabinet, with the 18-zone fascia in UI-EAP-01 Issue 1.2. Browse fictional reports, fault indications and event history. Not the Argus or Gas variants.',
+  scope:'Apollo-protocol 1–2 loop cabinet, with the 18-zone fascia in UI-EAP-01 Issue 1.2. Browse fictional reports or practise a silent zone test in Authorised User. Not the Argus or Gas variants.',
   image:'haes-esprit-apollo.webp',packId:'haes-fire',
   source:{title:'Haes Esprit Apollo Operating Manual · UI-EAP-01 Issue 1.2',url:manual},
+  roles,controlAvailable:controlsAllowed,
   controls:[
+    {id:'demo-haes-detector',label:'Trigger the selected fictional detector',demo:true},
     {id:'up',label:'↑ Up'}, {id:'down',label:'↓ Down'},
     {id:'left',label:'← Left'}, {id:'right',label:'→ Right'},
     {id:'enter',label:'Enter'}, {id:'return',label:'Return'},
@@ -121,6 +159,8 @@ export const trainer = {
     {id:'power',label:'Show mains supply fault',demo:true},
   ],
   workflows:[
+    {label:'Start and clear a fictional silent walk test',description:'In Authorised User mode, open User then Test. Under Settings, choose Zones and select a fictional zone. Return to Test Mode, open On/Off, and select Without Sounders for the exercise. Choose Off in the same menu to clear it.',pdfPage:42},
+
     {label:'Identify the Apollo front-panel family',description:'Compare the enclosure photographs and locate the display, direction keys and LED area. Not all cabinets show the same number of zone indicators.',pdfPage:1},
     {label:'Follow the boxed icon cursor',description:'Open FINDR’s report demo. The Left and Right arrows move the box to Report; Enter opens it.',pdfPage:36},
     {label:'View current faults',description:'Open Report → Events → Fault. Compare the reported count with the fictional fault scenario you loaded.',pdfPage:70},

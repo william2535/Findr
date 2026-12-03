@@ -12,7 +12,7 @@ test('uses the Esprit Apollo fascia and correct manufacturer edition, not siblin
   assert.equal(trainer.image,'haes-esprit-apollo.webp');
   assert.ok(existsSync(new URL('../public/app/panels/'+trainer.image,import.meta.url)));
   assert.match(trainer.source.title,/UI-EAP-01 Issue 1.2/);
-  assert.deepEqual([...new Set(trainer.workflows.map(w=>w.pdfPage))],[1,36,70,78,80,28,32]);
+  assert.deepEqual([...new Set(trainer.workflows.map(w=>w.pdfPage))],[42,1,36,70,78,80,28,32]);
   assert.deepEqual(active(trainer.view(start())),['Supply Healthy']);
   assert.equal(trainer.view(start()).indicators.filter(led=>led.label.startsWith('Zone ')).length,18);
 });
@@ -70,4 +70,24 @@ test('version and counter views are read-only and never simulate access',()=>{
   assert.match(trainer.view(versions).lines[0],/DISPLAY VER/);
   const counter=run(...report,'right','right','right','right','enter');
   for(const key of ['enter','access','reset','clear-count']) assert.equal(trainer.press(counter,key),counter);
+});
+
+test('Esprit Apollo needs separate zone selection and silent activation in authorised user mode',()=>{
+  const use=(...keys)=>keys.reduce(trainer.press,trainer.initialState());
+  const denied=use('open-report','enter');
+  assert.equal(denied.role,'al1');
+  assert.equal(denied.page,'main');
+  const active=use('practice-role:al2','enter','right','enter','right','enter','enter','enter','return','left','enter','right','right','enter','demo-haes-detector');
+  assert.equal(active.walkOn,true);
+  assert.deepEqual(active.tested,[1]);
+  const stopped=['left','left','enter'].reduce(trainer.press,active);
+  assert.equal(stopped.walkOn,false);
+  assert.deepEqual(stopped.tested,[]);
+  assert.equal(trainer.view(stopped).indicators.find(i=>i.label==='Test Mode').active,false);
+});
+
+test('Esprit Apollo Engineer Learn gives recognition only and does not modify devices',()=>{
+  const learn=['practice-role:al3','enter','enter'].reduce(trainer.press,trainer.initialState());
+  assert.equal(trainer.view(learn).title,'Learn Panel');
+  assert.equal(trainer.press(learn,'enter'),learn);
 });

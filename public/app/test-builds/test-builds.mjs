@@ -1,4 +1,4 @@
-import {trainers} from './registry.mjs?findr_release=0.43.90';
+import {trainers} from './registry.mjs?findr_release=0.43.91';
 
 const content = document.querySelector('#content');
 const labRelease = new URL(import.meta.url).searchParams.get('findr_release') || 'unversioned';
@@ -1281,7 +1281,7 @@ function renderTrainer(t) {
       </ul></details>` : ''}
       ${d20 ? `<details class="mx-map" open><summary>Dimension DX1e-20S menu map and evidence</summary><ul class="mx-tree"><li><b>Level 2 → 2: Test → 3: Zones.</b> Set up the fictional zone with arrows and ✓. To clear, select Stop All Zone Tests and confirm with ✓.</li>
         <li><b>Level 3 → 3: Loop → 2: Learn.</b> Confirm the demo fixture with ✓. Added/Removed reports the fictional spare change. <a href="https://fireandelectrical.co.uk/wp-content/uploads/2018/07/DX-1-2-Loop-Product-Manual.pdf#page=64">Dimension product manual p.64</a>.</li>
-        <li><b>Read-only menu exercise → 5 View.</b> Page one: Devices, Log, Faults, Disablements and Service Info. Page two: Alarm Count, Voltages and Version.</li>
+        <li><b>Read-only menu exercise → 5 View.</b> Page one: Devices, Log, Faults, Disablements and Service Info. Page two: Alarm Count, Voltages and Version. The shortcut never changes your practice role.</li>
         <li><b>Zone fault sample:</b> right arrow opens the point, then its text. X returns to the summary. No access or operational controls.</li>
         <li><a href="https://prod-edam.honeywell.com/content/dam/honeywell-edam/hbt/en-us/documents/literature-and-specs/datasheets/morley-ias-uk/hba-fire-DX1e-Component-Spares.pdf?download=false" target="_blank" rel="noopener noreferrer">Honeywell compact fascia photo</a>. The manual's larger panel has extra zone banks; this build has twenty.</li>
       </ul></details>` : ''}
@@ -1334,7 +1334,10 @@ function renderTrainer(t) {
         <li><b>AL2 demo → Event Log Functions → Display Event History.</b> Print, reset, configuration and access labels are reference only.</li>
         <li><a href="https://c-tec.com/info/xfp-cast-resources/" target="_blank" rel="noopener noreferrer">C-TEC CAST XFP guides and training videos</a>. Video frames corroborate the panel family; DFU5020000 and the exact catalogue photo define this variant.</li>
       </ul></details>` : ''}
-      ${haes ? `<details class="mx-map" open><summary>Esprit Apollo report map</summary><ul class="mx-tree">
+      ${haes ? `<details class="mx-map" open><summary>Esprit Apollo practice menus and evidence</summary><ul class="mx-tree">
+        <li><b>Authorised User → User → Test → Settings → Zones:</b> select one of the fictional zones and choose Testing. Under On/Off select Without Sounders to start; choose OFF to end. UI-EAP-01 Issue 1.2 pp.42–43.</li>
+        <li><b>Engineer → Config Panel → Learn:</b> recognition only, because the documented function is a whole-panel learn. Individual add/remove is not implemented.</li>
+        <li><a href="https://www.youtube.com/watch?v=uRo3Rklrun0" target="_blank" rel="noopener noreferrer">Haes Esprit addressable training video</a> is supplementary to the exact Apollo Issue 1.2 manual.</li>
         <li><b>Open report demo → Report → History</b> shows fictional records. Up and Down move the highlight. Enter shows the selected timestamp.</li>
         <li><b>Report → Events → Fault</b> shows the current sample fault count and entries.</li>
         <li><b>Report → Versions</b> and <b>Report → Counter</b> show sample readings only. Other labels are for recognition.</li>

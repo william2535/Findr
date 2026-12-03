@@ -13,7 +13,7 @@ import {trainer as cfpAlarmSense} from './c-tec-cfp-alarmsense.mjs?findr_release
 import {trainer as ts690} from './menvier-ts690.mjs?findr_release=0.43.65';
 import {trainer as pearl} from './notifier-pearl.mjs?findr_release=0.43.89';
 import {trainer as veritasPlus} from './veritas-r8-plus.mjs?findr_release=0.43.67';
-import {trainer as esprit} from './haes-esprit.mjs?findr_release=0.43.53';
+import {trainer as esprit} from './haes-esprit.mjs?findr_release=0.43.91';
 import {trainer as exgo} from './advanced-exgo.mjs?findr_release=0.43.78';
 import {trainer as morleyDxc} from './morley-dx-connexion.mjs?findr_release=0.43.87';
 import {trainer as protec6100} from './protec-6100.mjs?findr_release=0.43.90';
@@ -25,7 +25,7 @@ import {trainer as duonet} from './fike-duonet.mjs?findr_release=0.43.50';
 import {trainer as sentriOne} from './gent-sentri-one.mjs?findr_release=0.43.48';
 import {trainer as orisecWcp40k} from './orisec-wcp40k.mjs?findr_release=0.43.84';
 import {trainer as net2Plus} from './paxton-net2-plus.mjs?findr_release=0.43.76';
-import {trainer as morleyDimension} from './morley-dimension-dx.mjs?findr_release=0.43.87';
+import {trainer as morleyDimension} from './morley-dimension-dx.mjs?findr_release=0.43.91';
 import {trainer as protec6500} from './protec-6500.mjs?findr_release=0.43.57';
 import {trainer as comelit125} from './comelit-ipnvr125a.mjs?findr_release=0.43.75';
 import {trainer as lightsysAir} from './risco-lightsys-air.mjs?findr_release=0.43.74';
