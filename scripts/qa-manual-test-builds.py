@@ -30,6 +30,7 @@ const sequence={
  'advanced-axis-en':['menu','enter','down','down','enter','enter','enter'],
  'gent-sentri-one':['menu-select','menu-select','cycle','menu-select','menu-select'],
  'fike-duonet':['event-log','down'],
+ 'kentec-sigma-cpa':['zone-fault'],
  'morley-dimension-dx':['demo-fault','right','right'],
  'orisec-wcp40k':['open-log','down','right'],
  'comelit-ipnvr125a':['device-log','exception'],
@@ -111,6 +112,30 @@ def smoke(browser, root, models, width, offline):
                     expect(marker).to_have_attribute("data-color", lamp["color"])
                 if flashing:
                     expect(marker).to_have_attribute("data-flashing", "true")
+            if model["id"] == "kentec-sigma-cpa":
+                def ckey(value):
+                    return player.locator(f'[data-key="{value}"]')
+                front = player.locator(".cpa-case")
+                expect(front).to_be_visible()
+                expect(front.locator('[data-cpa-lamp="Zone 4 Fault"]')).to_have_attribute("data-active","true")
+                ckey("lamp-test").click()
+                expect(front.locator('[data-cpa-lamp][data-active="true"]')).to_have_count(26)
+                ckey("lamp-test").click()
+                expect(front.locator('[data-cpa-lamp][data-active="true"]')).to_have_count(3)
+                ckey("preview").click()
+                ckey("select-zone").click()
+                expect(front.locator('[data-cpa-mode]')).to_have_attribute("aria-label","System mode t2")
+                selection=display.locator("[aria-current=true]")
+                expect(selection).to_have_text("Zone 2 is selected.")
+                expect(selection).to_have_css("background-color","rgb(64, 55, 17)")
+                expect(player.locator("[data-cursor-label]")).to_have_text("Highlighted: Zone 2")
+                ckey("confirm-preview").press("Enter")
+                expect(selection).to_contain_text("No zone was put into test.")
+                ckey("exit-preview").click()
+                expect(display).to_contain_text("Simulated fault")
+                assert front.evaluate("(el) => el.scrollWidth <= el.clientWidth")
+                if not offline and width in (320,1440):
+                    front.screenshot(path=f"/tmp/cpa-{width}.png")
             if model["id"] == "fike-duonet":
                 def dkey(value):
                     return player.locator(f'[data-key="{value}"]')

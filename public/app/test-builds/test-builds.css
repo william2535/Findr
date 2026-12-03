@@ -310,3 +310,38 @@ input,textarea{width:100%;min-height:44px;padding:.65rem;border:1px solid #6e6b5
 .duo-nav button:focus-visible{outline:2px solid #ffdb4e;outline-offset:1px}.duo-arrows [data-key="enter"]{min-width:2.38rem}
 .duo-readout.leds{margin:.65rem 0 .2rem}
 @media(max-width:420px){.duo-case{grid-template-columns:minmax(0,1fr) .68rem}.duo-door{margin-left:.13rem}.duo-door span{width:.36rem;height:.36rem}.duo-zonebox,.duo-fire-controls,.duo-system-lamps,.duo-nav{padding:.14rem}}
+
+/* Kentec Sigma CP-A KA11080M2, Man-1138 fascia drawing (p.7). */
+.cpa-case {position:relative; container-type:inline-size; isolation:isolate; width:min(100%,36rem); margin:0 auto 1rem; padding:16% 12% 5% 8%; border:1px solid #a9adae; border-radius:7px;
+  box-sizing:border-box; background:linear-gradient(146deg,#e4e7e7,#c2c5c6 63%,#aeb4b7); box-shadow:inset 2px 2px 0 #f9fafa,inset -4px -4px 0 #969a9c,0 8px 22px #0007;color:#141c21}
+.cpa-vent {position:absolute; left:9%; right:12%; top:7%; height:5%; background:radial-gradient(ellipse at center,#8c9297 27%,transparent 32%) 0 0/3% 50%}
+.cpa-face {display:grid; grid-template-columns:14% minmax(0,1fr); gap:2%; background:#f4f4f1; padding:3%; border-radius:clamp(8px,3.5cqw,26px); border:1px solid #7c8284;
+  text-align:center; font:600 clamp(5px,1.7cqw,11px)/1.1 system-ui,sans-serif}
+.cpa-chart {text-align:left; padding-right:10%;border-right:1px solid #7e8487; display:grid; grid-template-rows:auto repeat(8,1fr);gap:2px}
+.cpa-chart span {border-bottom:1px solid #959b9d;padding:1px 0}
+.cpa-banks {display:grid; grid-template-columns:minmax(0,1.34fr) minmax(0,1fr) minmax(0,.51fr);gap:3%;align-items:start}
+.cpa-common {text-align:left}
+.cpa-common >div {margin-top:4%;display:grid; grid-auto-flow:column; grid-template:repeat(5,minmax(0,1fr))/1fr 1.18fr;gap:3px}
+.cpa-lamp {display:flex;align-items:center;gap:2px;overflow-wrap:anywhere}
+.cpa-lamp i {display:block;flex:none;width:clamp(4px,1.7cqw,9px);aspect-ratio:1;border-radius:50%; background:#859095;border:1px solid #525e64}
+.cpa-lamp[data-active=true] i {background:#ffe457;border-color:#604d03; box-shadow:0 0 4px #b39200}
+.cpa-lamp[data-active=true][data-color=red] i {background:#ff4e4e;border-color:#912421;box-shadow:0 0 4px #dc2f27}
+.cpa-lamp[data-active=true][data-color=green] i {background:#45df63;border-color:#18572b;box-shadow:0 0 4px #459d5c}
+.cpa-lamp[data-flashing=true] i {outline:1px solid currentColor; outline-offset:1px}
+.cpa-zone-bank {border-inline:1px solid #7e8487;padding-inline:5%;display:grid;gap:4px}
+.cpa-zones {display:grid;grid-template-columns:repeat(4,1fr);margin:2px 0}
+.cpa-zones>span {display:grid;justify-items:center;gap:1px}
+.cpa-mode {display:grid;justify-items:center;gap:3px}
+.cpa-mode [data-cpa-mode] {display:flex;width:100%;max-width:5rem;min-height:14px;aspect-ratio:1.55;justify-content:center;align-items:center;gap:4%;background:#21181b;border-radius:3px}
+.cpa-mode svg {width:35%;fill:#46272b}
+.cpa-mode svg .lit {fill:#ff5654}
+.cpa-mode i,.cpa-lock {border-radius:50%;aspect-ratio:1;background:radial-gradient(circle,#17202a 25%,#babfc2 32%,#717779 62%,#e8ebec 70%); width:55%}
+.cpa-lock {position:absolute;right:3%;top:52%;width:5%}
+.cpa-keys {display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:1%;border-top:1px solid #7d8588;margin-top:4%;padding-top:2%}
+.cpa-keys button,.cpa-keys span {min-width:0;min-height:44px;display:grid;grid-template-rows:1fr auto;justify-items:center;align-items:center;gap:3px;padding:2px 0;background:none;border:0;border-radius:4px;color:inherit;font:inherit;overflow-wrap:anywhere}
+.cpa-keys button::after,.cpa-keys span::after {content:'';width:clamp(10px,4cqw,22px);aspect-ratio:1;border-radius:50%;border:1px solid #5b6b73;background:radial-gradient(at 30% 28%,#b0bec8,#74838f);box-shadow:0 1px 1px #0004}
+.cpa-keys button:active::after {background:#465a69}
+.cpa-keys button:focus-visible {outline:2px solid #15526a}
+.cpa-badges {display:flex;justify-content:space-between;margin-top:14%;gap:1rem;align-items:center;font-size:clamp(7px,2.2cqw,14px)}
+.cpa-badges>* {padding:3% 5%;background:#f4f4f1;border-radius:2px;color:#172329}
+.cpa-readout [aria-current=true] {padding:.35rem .5rem;border-left:3px solid #ffe172;background:#403711;color:#fff4bf;font-weight:700}

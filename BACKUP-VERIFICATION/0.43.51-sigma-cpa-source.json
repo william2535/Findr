@@ -1,0 +1,23 @@
+{
+  "webVersion": "0.43.51",
+  "target": "GitHub Pages",
+  "previousSourceRevision": "c86997005bbe19baf6f83839dab814d86299787f",
+  "sourceRevision": "The Git commit containing this manifest",
+  "preservedBranch": "backup/web-0.43.50-before-sigma-cpa",
+  "changedSourceSha256": {
+    "public/app-release.json": "4ed4e602072b18613206b5758748736b59cc461191a43a3afacba521e048a026",
+    "public/app/app.mjs": "3a20327678df5cf889b87ced89b9ecfb83067bd9ba4bce9354d2115c746cde77",
+    "public/app/index.html": "3ea7ead8dc04afde76b121946eb6556366af05fd9c2d2e273e617b965bf56328",
+    "public/app/test-builds/index.html": "f8ab2f53baebba8bc0e5d543579866f7a81acd9dc186da22bca6016f155754f2",
+    "public/app/test-builds/kentec-sigma-cpa.mjs": "c701166b13c91cfca4daeca391a0ebbed83ec6b0c42eafab0068ebfe4ddd4a4d",
+    "public/app/test-builds/registry.mjs": "cf746768f4046c1f05719aff8faf005454b4ae6b3f515812c5e908b79f583070",
+    "public/app/test-builds/test-builds.css": "f6d9ad8fffcd86b2a2876f930b675bc15a3206e58abea63120b24287479052e4",
+    "public/app/test-builds/test-builds.mjs": "c6ca76d06cc9aa46c7be6e09285af8b772989edf0f28af58e342a5244f3f4e20",
+    "public/app/version.mjs": "85853b650da634dd29f520d7bd2d87bf6cee21cdbfa212d17fa61f4d35b63bc1",
+    "scripts/qa-manual-test-builds.py": "f387322332e636c4654fbbea9c3249e5e5003b663f3f561fa9ead67db925e9bf",
+    "tests/test-build-kentec-sigma-cpa.test.mjs": "c94f66b992286f92627e676c6048d5fb38180b88aed02ff9b148d38d3a123231"
+  },
+  "manual": "https://kentec.co.uk/wp-content/uploads/2018/07/Man-1138-SigmaCP-A_ALARMSENSE_08.pdf",
+  "evidence": "Man-1138 Issue 08, pp.7, 12\u201314; manufacturer product photo already in FINDR. Exact-model video not verified.",
+  "limits": "Fictional indicator and zone preview only; no panel access, configuration, sounder or reset actions. Main emulator selection and existing models are unmodified."
+}

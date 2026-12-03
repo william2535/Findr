@@ -13,20 +13,49 @@ test('Kentec CP-A training binds the exact AlarmSense eight-zone fascia and manu
   const labelled = trainer.view(trainer.initialState()).indicators.map(lamp => lamp.label);
   assert.equal(labelled.filter(label => /^Zone \d Fire$/.test(label)).length, 8);
   assert.equal(labelled.filter(label => /^Zone \d Fault$/.test(label)).length, 8);
-  assert.ok(trainer.controls.every(control => control.demo));
+  assert.deepEqual(trainer.controls.filter(control => !control.demo).map(control => control.id), ['lamp-test','buzzer-silence','select-zone','confirm-preview']);
 });
 
 test('Fictional fire and fault scenarios switch indicators without mixing states or accepting panel commands', () => {
   const initial = trainer.initialState();
   assert.deepEqual(active(initial), ['Power On']);
   const fire = trainer.press(initial, 'zone-fire');
-  assert.deepEqual(active(fire), ['Power On', 'Fire (common)', 'Zone 2 Fire']);
+  assert.deepEqual(active(fire), ['Fire (common)', 'Power On', 'Zone 2 Fire']);
   assert.match(trainer.view(fire).lines[0], /flashing/);
   const zone = trainer.press(fire, 'zone-fault');
   assert.deepEqual(active(zone), ['Power On', 'Fault', 'Zone 4 Fault']);
-  assert.deepEqual(active(trainer.press(zone, 'sounder-fault')), ['Power On', 'Fault', 'Sounder Fault']);
-  assert.deepEqual(active(trainer.press(zone, 'power-fault')), ['Power On', 'Fault', 'Power Fault']);
+  assert.deepEqual(active(trainer.press(zone, 'sounder-fault')), ['Power On', 'Sounder Fault', 'Fault']);
+  assert.deepEqual(active(trainer.press(zone, 'power-fault')), ['Power On', 'Power Fault', 'Fault']);
   assert.strictEqual(trainer.press(zone, 'reset'), zone);
   assert.deepEqual(active(trainer.press(zone, 'normal')), active(initial));
   assert.deepEqual(active(initial), ['Power On']);
+});
+
+test('Lamp test illuminates every lamp without altering the existing fictional alarm', () => {
+  const fire = trainer.press(trainer.initialState(), 'zone-fire');
+  const test = trainer.press(fire, 'lamp-test');
+  assert.equal(active(test).length, 26);
+  assert.equal(trainer.view(test).mode, '');
+  assert.deepEqual(trainer.press(test, 'lamp-test'), fire);
+  const quiet = trainer.press(fire,'buzzer-silence');
+  assert.ok(active(quiet).includes('Alarm/Fault Warning Silenced'));
+  assert.ok(active(quiet).includes('Zone 2 Fire'));
+  assert.equal(trainer.view(quiet).indicators.find(i=>i.label==='Zone 2 Fire').pattern,'flashing');
+});
+
+test('Read-only zone preview highlights and wraps the display without changing any lamps', () => {
+  const fault = trainer.press(trainer.initialState(), 'zone-fault');
+  let state = trainer.press(fault,'preview');
+  assert.equal(trainer.view(state).mode,'t1');
+  for(let i=2;i<=8;i++){
+    state=trainer.press(state,'select-zone');
+    assert.equal(trainer.view(state).mode,'t'+i);
+    assert.equal(trainer.view(state).current,'Zone '+i);
+  }
+  state=trainer.press(state,'select-zone');
+  state=trainer.press(state,'confirm-preview');
+  assert.match(trainer.view(state).lines[0],/Zone 1 previewed/);
+  assert.deepEqual(active(state),active(fault));
+  for (const key of ['mode','reset','disable-zone','silence-sound','access-key']) assert.equal(trainer.press(state,key),state);
+  assert.deepEqual(trainer.press(state,'exit-preview'),fault);
 });

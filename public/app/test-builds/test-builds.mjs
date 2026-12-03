@@ -1,4 +1,4 @@
-import {trainers} from './registry.mjs?findr_release=0.43.50';
+import {trainers} from './registry.mjs?findr_release=0.43.51';
 
 const content = document.querySelector('#content');
 document.querySelector('.skip').addEventListener('click',event=>{
@@ -362,9 +362,46 @@ function duonetMap(){
     <li>The training button opens a read-only view. It does not model access, alarm operations, or live equipment.</li>
   </ul></details>`;
 }
+function cpaFascia(){
+  const lamp=(name,label=name)=>`<span class="cpa-lamp" data-cpa-lamp="${esc(name)}"><i></i>${esc(label)}</span>`;
+  const common=['Fire (common)','Power On','Delay On','Test Mode On','General Disablement','Power Fault','Sounder Fault','Fault','System Fault','Alarm/Fault Warning Silenced'];
+  const zoneGroup=start=>`<div class="cpa-zone-group"><b>Fire in zone</b><div class="cpa-zones">${Array.from({length:4},(_,i)=>{
+    const n=start+i;
+    return `<span>${lamp('Zone '+n+' Fire','')}${n}${lamp('Zone '+n+' Fault','')}</span>`;
+  }).join('')}</div><b>Zone fault / test / disablement</b></div>`;
+  const keys=[['','Silence / Sound Alarm'],['buzzer-silence','Alarm/Fault Warning Silence'],['','Reset'],
+    ['lamp-test','Lamp Test'],['','Mode (+10)'],['select-zone','Select (+1)'],['confirm-preview','Enter']];
+  return `<div class="cpa-case" aria-label="Kentec Sigma CP-A eight-zone simulated front">
+    <div class="cpa-vent" aria-hidden="true"></div>
+    <div class="cpa-face">
+      <div class="cpa-chart" aria-hidden="true"><b>Zone chart</b>${Array.from({length:8},(_,i)=>`<span>${i+1}.</span>`).join('')}</div>
+      <div class="cpa-main">
+        <div class="cpa-banks">
+          <div class="cpa-common" aria-hidden="true"><b>General system status</b><div>${common.map((name,i)=>lamp(name,i===0?'Fire':i===6?'Sounder Fault / Disablement':i===7?'General Fault':name)).join('')}</div></div>
+          <div class="cpa-zone-bank" aria-hidden="true">${zoneGroup(1)}${zoneGroup(5)}</div>
+          <div class="cpa-mode"><div data-cpa-mode aria-label="System mode blank"></div><b>System mode</b><i aria-hidden="true"></i><b>Enable control</b></div>
+        </div>
+        <div class="cpa-keys" role="group" aria-label="Kentec Sigma CP-A controls">
+          ${keys.map(([id,label])=>id?`<button type="button" data-key="${id}">${label}</button>`:`<span title="For recognition only">${label}</span>`).join('')}
+        </div>
+      </div>
+    </div>
+    <div class="cpa-lock" aria-hidden="true"></div>
+    <div class="cpa-badges"><span><b>Fire Alarm Control</b><br>Model: KA11080M2</span><b>AlarmSense</b></div>
+  </div><div class="lcd cpa-readout" role="status" aria-live="polite" aria-atomic="true"></div>
+  <ul class="leds" role="list" aria-label="Simulated indicator states"></ul>`;
+}
+function cpaMode(mode){
+  const glyphs={t:[3,4,5,6],1:[1,2],2:[0,1,3,4,6],3:[0,1,2,3,6],4:[1,2,5,6],5:[0,2,3,5,6],
+    6:[0,2,3,4,5,6],7:[0,1,2],8:[0,1,2,3,4,5,6]};
+  const paths=['M4 1H16L18 3 16 5H4L2 3Z','M17 6 19 4 21 6V16L19 18 17 16Z','M17 23 19 21 21 23V33L19 35 17 33Z',
+    'M4 34H16L18 36 16 38H4L2 36Z','M-1 23 1 21 3 23V33L1 35 -1 33Z','M-1 6 1 4 3 6V16L1 18 -1 16Z','M4 17H16L18 19 16 21H4L2 19Z'];
+  return Array.from({length:2},(_,i)=>`<svg viewBox="-2 0 24 39" aria-hidden="true">${paths.map((p,n)=>
+    `<path d="${p}" class="${glyphs[mode[i]]?.includes(n)?'lit':''}"/>`).join('')}</svg>`).join('');
+}
 function renderTrainer(t) {
   let state = t.initialState();
-  const duo = t.fascia === 'fike-duonet', mx4 = t.fascia === 'mxpro4', mx = t.fascia === 'mxpro5', id3 = t.fascia === 'id3000', dx = t.fascia === 'morley-dxc1', zp = t.fascia === 'ziton-zp3', st = t.fascia === 'gent-sentri-one';
+  const cpa = t.fascia === 'kentec-sigma-cpa', duo = t.fascia === 'fike-duonet', mx4 = t.fascia === 'mxpro4', mx = t.fascia === 'mxpro5', id3 = t.fascia === 'id3000', dx = t.fascia === 'morley-dxc1', zp = t.fascia === 'ziton-zp3', st = t.fascia === 'gent-sentri-one';
   const workflowLink = w => {
     // Digital copies with numbered HTML pages can link directly to the manual page.
     const source = new URL(t.source.url);
@@ -384,14 +421,14 @@ function renderTrainer(t) {
   content.innerHTML = `<div class="nav"><a class="button" href="#builds">← All test builds</a><a class="button" href="${packPath(t.packId)}">Open manual pack</a></div>
     <p class="eyebrow">OFFLINE TRAINING · ${esc(t.category.toUpperCase())}</p><h1>${esc(t.title)}</h1>
     <p class="intro">${esc(t.scope)}</p>
-    <div class="player${mx?' mx-player':id3?' id3-player':dx?' dx-player':zp?' zp3-player':st?' sentri-player':mx4?' mx4-player':duo?' duo-player':''}"><section class="board${mx?' mx-board':''}" aria-label="Practice panel">
-      ${mx ? mxproFascia() : id3 ? id3000Fascia() : dx ? morleyFascia() : zp ? zp3Fascia() : st ? sentriFascia() : mx4 ? mx4Fascia() : duo ? duonetFascia() : `${modelPhoto(t).replace('<img','<img class="fascia"')}
+    <div class="player${mx?' mx-player':id3?' id3-player':dx?' dx-player':zp?' zp3-player':st?' sentri-player':mx4?' mx4-player':duo?' duo-player':cpa?' cpa-player':''}"><section class="board${mx?' mx-board':''}" aria-label="Practice panel">
+      ${mx ? mxproFascia() : id3 ? id3000Fascia() : dx ? morleyFascia() : zp ? zp3Fascia() : st ? sentriFascia() : mx4 ? mx4Fascia() : duo ? duonetFascia() : cpa ? cpaFascia() : `${modelPhoto(t).replace('<img','<img class="fascia"')}
       <div class="lcd" role="status" aria-live="polite" aria-atomic="true"></div>
       <ul class="leds" role="list" aria-label="Simulated indicators"></ul>
       ${buttons(false)?`<p class="eyebrow">SUPPORTED PANEL KEYS</p><div class="keys">${buttons(false)}</div>`:''}
       ${buttons(true)?`<p class="eyebrow">FINDR SCENARIO CONTROLS</p><div class="demo">${buttons(true)}</div>`:''}`}
-      ${mx || id3 || dx || zp || st || mx4 || duo ? '<p class="mx-cursor-label" data-cursor-label aria-hidden="true"></p>' : ''}
-      ${id3 || dx || zp || st || duo ? `<p class="eyebrow">FINDR SCENARIO CONTROLS</p><div class="demo">${buttons(true)}</div>` : ''}
+      ${mx || id3 || dx || zp || st || mx4 || duo || cpa ? '<p class="mx-cursor-label" data-cursor-label aria-hidden="true"></p>' : ''}
+      ${id3 || dx || zp || st || duo || cpa ? `<p class="eyebrow">FINDR SCENARIO CONTROLS</p><div class="demo">${buttons(true)}</div>` : ''}
       <p class="note" data-screen-note></p><button type="button" data-reset>Reset demo</button>
     </section><div><section class="scope"><h2>What you can try</h2>
       <p><a href="${esc(t.source.url)}" target="_blank" rel="noopener noreferrer">${esc(t.source.title)}</a></p>
@@ -399,6 +436,11 @@ function renderTrainer(t) {
       ${mx ? mxproMap() : ''}
       ${mx4 ? mx4Map(t) : ''}
       ${duo ? duonetMap() : ''}
+      ${cpa ? `<details class="mx-map" open><summary>Sigma CP-A display map</summary><ul class="mx-tree">
+        <li><b>Normal:</b> the two-digit System Mode display is blank.</li>
+        <li><b>Zone-test preview:</b> t1 to t8. Select moves the highlight; Enter previews the highlighted zone without making a change.</li>
+        <li>Alarm, reset, keyswitch and configuration controls are recognition only.</li>
+      </ul></details>` : ''}
       ${dx ? morleyMenuMap(t) : ''}
       ${zp ? zp3Map(t) : ''}
       ${st ? sentriMap(t) : ''}
@@ -428,12 +470,12 @@ function renderTrainer(t) {
     }).join('');
     const matrix = mx && screen.matrix ? `<div class="mx-menu" style="--mx-columns:${screen.matrix[0].length}">${screen.matrix.flatMap((row,r)=>row.map((label,c)=>
       `<span${r===screen.selected[0]&&c===screen.selected[1]?' class="mx-selected" aria-current="true"':''}>${esc(label || '')}</span>`)).join('')}</div>` : textRows;
-    lcd.innerHTML = id3 ? id3000Screen(screen) : zp ? zp3Screen(screen) : st ? sentriScreen(screen) : mx4 ? mx4Display(screen) : duo ? duonetScreen(screen) : `<strong>${esc(screen.title)}</strong>${dx?morleyRows(screen):matrix}`;
+    lcd.innerHTML = id3 ? id3000Screen(screen) : zp ? zp3Screen(screen) : st ? sentriScreen(screen) : mx4 ? mx4Display(screen) : duo ? duonetScreen(screen) : `<strong>${esc(screen.title)}</strong>${dx?morleyRows(screen):cpa?screen.lines.map((line,i)=>`<p${i===0&&screen.current?' aria-current="true"':''}>${esc(line)}</p>`).join(''):matrix}`;
     if (id3) cursorLabel = screen.fields ? screen.fieldLabel + ' ' + screen.fields[screen.selectedField]
       : screen.rows?.[screen.selectedRow] || '';
     if (dx) cursorLabel=screen.matrix ? screen.matrix[screen.selected[0]][screen.selected[1]]
       : screen.rows?.[screen.selectedRow] || screen.current || '';
-    if (zp || st || mx4 || duo) cursorLabel=screen.current || '';
+    if (zp || st || mx4 || duo || cpa) cursorLabel=screen.current || '';
     if (st) {
       for (const [key,label] of [['menu-select',screen.legend[0]],['quit',screen.legend[1]]]) {
         const btn=content.querySelector(`[data-key="${key}"]`);
@@ -441,9 +483,21 @@ function renderTrainer(t) {
         btn.setAttribute('aria-disabled',String(!label));
       }
     }
-    if (mx || id3 || dx || zp || st || mx4 || duo) content.querySelector('[data-cursor-label]').textContent = cursorLabel
+    if (mx || id3 || dx || zp || st || mx4 || duo || cpa) content.querySelector('[data-cursor-label]').textContent = cursorLabel
       ? 'Highlighted: ' + cursorLabel : 'Screen: ' + screen.title;
     const indicators=screen.indicators || [];
+    if(cpa){
+      const mode=content.querySelector('[data-cpa-mode]');
+      mode.innerHTML=cpaMode(screen.mode);
+      mode.setAttribute('aria-label',screen.mode?'System mode '+screen.mode:'System mode blank');
+      const bank=new Map(indicators.map(item=>[item.label,item]));
+      for(const lamp of content.querySelectorAll('[data-cpa-lamp]')){
+        const item=bank.get(lamp.dataset.cpaLamp);
+        lamp.dataset.active=String(Boolean(item?.active));
+        lamp.dataset.color=item?.color||'';
+        lamp.dataset.flashing=String(Boolean(item?.active&&item.pattern==='flashing'));
+      }
+    }
     if(duo){
       const bank=new Map(indicators.map(item=>[item.label,item]));
       for(const lamp of content.querySelectorAll('[data-duo-lamp]')){

@@ -1,6 +1,10 @@
 const manual = 'https://kentec.co.uk/wp-content/uploads/2018/07/Man-1138-SigmaCP-A_ALARMSENSE_08.pdf';
+const commonLabels = [
+  'Fire (common)', 'Power On', 'Delay On', 'Test Mode On', 'General Disablement',
+  'Power Fault', 'Sounder Fault', 'Fault', 'System Fault', 'Alarm/Fault Warning Silenced',
+];
 const indicators = [
-  'Power On', 'Fire (common)', 'Fault', 'Power Fault', 'Sounder Fault',
+  ...commonLabels,
   ...Array.from({length: 8}, (_, i) => 'Zone ' + (i + 1) + ' Fire'),
   ...Array.from({length: 8}, (_, i) => 'Zone ' + (i + 1) + ' Fault'),
 ];
@@ -39,13 +43,20 @@ const scenarios = {
 
 export const trainer = {
   id: 'kentec-sigma-cpa',
+  fascia: 'kentec-sigma-cpa',
   title: 'Kentec Sigma CP-A AlarmSense',
   category: 'Fire',
-  scope: 'KA11080M2 eight-zone AlarmSense fascia; selected indicator exercises from Issue 08. Not the conventional Sigma CP. Panel keys and the seven-segment display are not simulated.',
+  scope: 'KA11080M2 eight-zone AlarmSense fascia. Practise identifying indications, running the lamp test and browsing a fictional zone-test preview. This is not the conventional Sigma CP.',
   image: 'kentec-sigma-cp-a-alarmsense.webp',
   packId: 'kentec-fire',
   source: { title: 'Kentec Sigma CP-A AlarmSense · Man-1138 Issue 08', url: manual },
   controls: [
+    { id: 'lamp-test', label: 'Lamp Test' },
+    { id: 'buzzer-silence', label: 'Alarm/Fault Warning Silence' },
+    { id: 'select-zone', label: 'Select (+1)' },
+    { id: 'confirm-preview', label: 'Enter' },
+    { id: 'preview', label: 'Open zone-test preview', demo: true },
+    { id: 'exit-preview', label: 'Close preview / lamp test', demo: true },
     { id: 'normal', label: 'Show normal state', demo: true },
     { id: 'zone-fire', label: 'Show a fictional fire indication', demo: true },
     { id: 'zone-fault', label: 'Simulate zone 4 fault', demo: true },
@@ -53,22 +64,48 @@ export const trainer = {
     { id: 'power-fault', label: 'Simulate power supply fault', demo: true },
   ],
   workflows: [
-    { label: 'Identify the AlarmSense fascia', description: 'Compare the common indicators with the separate red and yellow zone groups in the fascia drawing.', pdfPage: 12 },
+    { label: 'Identify the AlarmSense fascia', description: 'Compare the common indicators with the separate red and yellow zone groups in the fascia drawing.', pdfPage: 7 },
     { label: 'Recognise the normal display', description: 'Find the green Power On indicator in the normal-state example.', pdfPage: 13 },
     { label: 'Recognise the priority fire indication', description: 'Find the common Fire lamp and the fictional zone 2 fire indicator.', pdfPage: 13 },
+    { label: 'Check the indicators', description: 'Press Lamp Test to light the lamps. The trainer holds the result for inspection; close it using the FINDR control.', pdfPage: 13 },
+    { label: 'Explore the two-digit display', description: 'Open the FINDR zone-test preview. Select highlights the next zone; Enter previews the selection without putting any zone into test.', pdfPage: 14 },
     { label: 'Distinguish three fault types', description: 'Compare the extra lamps shown in the zone, sounder and power fault scenarios.', pdfPage: 13 },
   ],
-  initialState: () => ({ scenario: 'normal' }),
+
+  initialState: () => ({ scenario: 'normal', lamps: false, silenced: false, zone: 0, confirmed: false }),
   press(state, key) {
-    return Object.hasOwn(scenarios, key) ? { scenario: key } : state;
+    if (Object.hasOwn(scenarios, key)) return { ...trainer.initialState(), scenario: key };
+    if (key === 'lamp-test') return { ...state, lamps: !state.lamps };
+    if (key === 'exit-preview') return { ...state, lamps: false, zone: 0, confirmed: false };
+    if (key === 'buzzer-silence' && !state.lamps && state.scenario !== 'normal')
+      return { ...state, silenced: true };
+    if (key === 'preview') return { ...state, lamps: false, zone: 1, confirmed: false };
+    if (state.zone && !state.lamps) {
+      if (key === 'select-zone') return { ...state, zone: state.zone % 8 + 1, confirmed: false };
+      if (key === 'confirm-preview') return { ...state, confirmed: true };
+    }
+    return state;
   },
   view(state) {
     const scenario = Object.hasOwn(scenarios, state?.scenario) ? scenarios[state.scenario] : scenarios.normal;
+    const active = [...scenario.active, ...(state.silenced ? ['Alarm/Fault Warning Silenced'] : [])];
+    const lines = state.lamps ? ['All fascia indicators are lit in this sample.']
+      : state.zone ? [state.confirmed ? 'Zone ' + state.zone + ' previewed. No zone was put into test.'
+        : 'Zone ' + state.zone + ' is selected.', 'Use Select (+1) to browse zones.']
+      : [...scenario.lines, ...(state.silenced ? ['The fictional panel buzzer is silenced. Fire and fault indications remain visible.'] : [])];
     return {
-      title: scenario.title,
-      lines: [...scenario.lines],
-      indicators: indicators.map(label => ({ label, active: scenario.active.includes(label) })),
-      note: scenario.note || 'Illustrative recognition exercise, not an exact panel display. No connection to real equipment.',
+      title: state.lamps ? 'Lamp test' : state.zone ? 'Zone-test preview' : scenario.title,
+      lines,
+      current: !state.lamps && state.zone ? 'Zone ' + state.zone : '',
+      mode: !state.lamps && state.zone ? 't' + state.zone : '',
+      indicators: indicators.map(label => ({ label,
+        color: label === 'Power On' ? 'green' : (label === 'Fire (common)' || label.endsWith(' Fire')) ? 'red' : 'yellow',
+        active: state.lamps || active.includes(label),
+        ...(!state.lamps && label === 'Zone 2 Fire' && state.scenario === 'zone-fire' ? {pattern:'flashing'} : {}),
+      })),
+      note: state.lamps ? 'The trainer holds this view for inspection. Press Lamp Test again to return.'
+        : state.zone ? 'FINDR opens the preview directly. No controls are enabled and no testing or disablement is applied.'
+        : scenario.note || 'Fictional training scenario. No connection to equipment.',
     };
   },
 };
