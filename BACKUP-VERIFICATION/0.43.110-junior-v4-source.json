@@ -1,0 +1,20 @@
+{
+  "version": "0.43.110",
+  "previousCommit": "0d538acaf6c3a0b9c6a803753fc24d0a7c4f3a76",
+  "backupBranch": "backup/web-0.43.109-before-junior-v4",
+  "scope": "Add exact JUNIOR V4 software 3.07 permission-limited fictional Historic Log trainer.",
+  "sha256": {
+    "docs/manual-emulator-audit/gfe-junior-v4-evidence.md": "be754484b04d15e9017d872b732d5bf92a1fbba246814032d76f48adf33a5f80",
+    "public/app-release.json": "b567992f0488eb8467904c5a37eb0c9fda7762e500ad638dc32de1323bbf4f03",
+    "public/app/app.mjs": "c66405fa39a5609463e038051042884d3cd0bc3621ef66445a2a41d4e5fab3bf",
+    "public/app/index.html": "08af1800a91be4a23141472e2b872816249d01fd6001ab155f5e3f4a2280278d",
+    "public/app/test-builds/global-fire-junior-v4.mjs": "b92927a46275e94e7ba8331525d6bbb2ab98ea8d259d0ca7c27e6bb23f0f404d",
+    "public/app/test-builds/index.html": "baa9b0013f832d487c8bf2da3636b0d4647cc532edd921cb2759093046a311e2",
+    "public/app/test-builds/registry.mjs": "a63c3ccaca89c7e754e7f006b266f940c62fa0244a7c223191569296591b56dd",
+    "public/app/test-builds/test-builds.css": "4a55ad6f26e1176a19829c1b28af04ce24f7126d6176cc332c2df51ee20e0ec3",
+    "public/app/test-builds/test-builds.mjs": "93cc705097180e957258ffaedca301a94db5b6ed6c9152f48070c076eac8274b",
+    "public/app/version.mjs": "1b0da946879d4569e6e80d0fa10bf00615124c2229dfb597f11770827c075ce4",
+    "scripts/qa-manual-test-builds.py": "848e2f4d4e42f1e7f9319ca3c9e1eca479c23c1ab269a0fee19b2c251a20b814",
+    "tests/test-build-global-fire-junior-v4.test.mjs": "b49d7f6e52690eae287ef038c4538842649d024b8cc0b9b5cf4b569d4649ebd4"
+  }
+}

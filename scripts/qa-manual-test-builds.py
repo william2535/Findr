@@ -49,6 +49,7 @@ const sequence={
  'hikvision-ids7208hqhi-k2-4s':['playback','clip-0'],
  'hochiki-firenet-plus':['demo-trouble'],
  'acre-vanderbilt-spc-comfort-keypad':['demo-status'],
+ 'global-fire-junior-v4':['demo-trouble'],
  'tynetec-advent-xt2-manager':['event-log','demo-flat-a','refresh'],
  'risco-lightsys-air':['comms-trouble'],
  'c-tec-cast-zfp':['demo-fault','faults','down','fault-detail'],
@@ -267,6 +268,26 @@ def smoke(browser, root, models, width, offline):
                 cfkey("restore").click()
                 expect(display.locator(".cf3-rows li")).to_have_count(1)
                 expect(display.locator(".cf3-detail")).to_contain_text("Fault restored")
+            if model["id"] == "global-fire-junior-v4":
+                front=player.locator(".gfe110-case")
+                role=page.get_by_label("Practice access mode")
+                expect(display).to_contain_text("General fault · fictional")
+                expect(front.locator(".gfe110-zones>i")).to_have_count(16)
+                expect(page.get_by_role("button",name="Choose sample entry 2")).to_be_hidden()
+                role.select_option("log-user")
+                expect(display.locator('[aria-current="true"]')).to_have_text("1 Review Historic Log")
+                front.get_by_role("button",name="Enter",exact=True).click()
+                expect(display.locator('[aria-current="true"]')).to_have_text("1-1 Display Historic Log")
+                front.get_by_role("button",name="Enter",exact=True).click()
+                page.get_by_role("button",name="Choose sample entry 2").click()
+                front.get_by_role("button",name="Enter",exact=True).click()
+                expect(display.locator('[aria-current="true"]')).to_have_text("Demo supply fault")
+                assert display.evaluate("(el) => el.scrollWidth <= el.clientWidth")
+                if not offline and width in (320,1440):
+                    front.screenshot(path=f"/tmp/gfe-junior-v4-{width}.png")
+                role.select_option("status")
+                expect(display).to_contain_text("System On")
+                expect(page.get_by_role("button",name="Choose sample entry 2")).to_be_hidden()
             if model["id"] == "acre-vanderbilt-spc-comfort-keypad":
                 front=player.locator(".spc109-case")
                 role=page.get_by_label("Practice access mode")
