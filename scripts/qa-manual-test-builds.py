@@ -77,6 +77,7 @@ const sequence={
  'came-bpt-xts-7ip':['calls'],
  'hkc-securewave-10270-touch':['yes','older'],
  'esser-iq8control-m':['down','f1'],
+ 'silent-knight-6808-legacy':['enter','3'],
  'tynetec-advent-xt2-manager':['event-log','demo-flat-a','refresh'],
  'risco-lightsys-air':['comms-trouble'],
  'c-tec-cast-zfp':['demo-fault','faults','down','fault-detail'],
@@ -333,6 +334,17 @@ def smoke(browser, root, models, width, offline):
                 cfkey("restore").click()
                 expect(display.locator(".cf3-rows li")).to_have_count(1)
                 expect(display.locator(".cf3-detail")).to_contain_text("Fault restored")
+            if model["id"] == "silent-knight-6808-legacy":
+                front=player.locator(".sk140-case")
+                expect(display).to_contain_text("TROUBLE RESTORED")
+                front.get_by_role("button",name="Down arrow",exact=True).click()
+                expect(display).to_contain_text("10:39")
+                front.get_by_role("button",name="Left arrow",exact=True).click()
+                expect(display.locator('[aria-current="true"]')).to_contain_text("3 Event History")
+                assert front.locator(".sk140-lcd").evaluate("(el) => el.scrollWidth <= el.clientWidth")
+                assert front.get_by_role("button",name="ACK",exact=True).count() == 0
+                if not offline and width in (320,1440):
+                    front.screenshot(path=f"/tmp/sk140-{width}.png")
             if model["id"] == "esser-iq8control-m":
                 front=player.locator(".ess139-case")
                 expect(display).to_contain_text("Sample intake lobby")

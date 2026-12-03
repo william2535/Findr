@@ -1995,3 +1995,31 @@ button.cfp-key:focus-visible{outline:2px solid #fff1ab;outline-offset:1px}
 .ess139-nav [data-key="up"],.ess139-nav [data-key="down"]{grid-column:2}
 .ess139-nav>span:first-of-type{grid-column:1}.ess139-nav>span:last-of-type{grid-column:3}
 .ess139-lamps span:last-child{font-size:clamp(6px,1.7vw,7px);white-space:nowrap}
+
+/* Silent Knight 6808, early built-in annunciator. */
+.sk140-case{position:relative;margin:auto;width:min(100%,33rem);box-sizing:border-box;padding:clamp(9px,3.3vw,25px) clamp(8px,4vw,37px) 4rem;border-radius:4px;border:2px solid #70171b;background:linear-gradient(120deg,#bb2428,#901b22 70%,#ad282d);box-shadow:inset 0 0 0 2px #d13b4260,0 8px 23px #0008;color:#e0e4e5}
+.sk140-face{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.65fr);gap:clamp(5px,1.5vw,18px);align-items:center;background:#1a1d22;padding:clamp(7px,2vw,20px);border:2px solid #080a0d;border-radius:2px;box-shadow:inset 0 0 12px #0a0c10}
+.sk140-indicators{display:grid;grid-template-columns:1fr 1fr;gap:4px 2px;font-size:clamp(5.5px,1.35vw,10px);font-weight:750;text-transform:uppercase}
+.sk140-indicators span:not(:empty)::before{content:'';display:inline-block;width:4px;height:4px;border-radius:50%;background:#394147;margin-right:1px}
+.sk140-indicators span.power::before{background:#8be78d;box-shadow:0 0 5px #83e78d88}
+.sk140-player .sk140-bezel .lcd{padding:1px;min-height:0;border:2px solid #aeb5b9;border-radius:1px;background:#233847;color:#d3ecfa;box-shadow:inset 0 1px 8px #14212e;text-shadow:none}
+.sk140-bezel{container-type:inline-size}
+.sk140-lcd{font:700 clamp(7.5px,7.4cqi,14px)/1.29 ui-monospace,monospace;letter-spacing:0;white-space:pre}
+.sk140-lcd div{padding-inline:2px;min-height:1.29em}
+.sk140-lcd [aria-current=true]{background:#d1eef8;color:#14242e}
+.sk140-system,.sk140-digits{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
+.sk140-digits{grid-template-columns:repeat(3,minmax(0,1fr));width:100%;max-width:9rem}
+.sk140-system span,.sk140-digits span,.sk140-case button{display:grid;place-items:center;min-width:0;min-height:24px;border:1px solid #b3c1cc;border-radius:3px;background:linear-gradient(#a1b0bd,#47535e);color:white;font-weight:800;font-size:clamp(7px,1.7vw,13px);padding:1px;text-transform:uppercase}
+.sk140-case button{min-height:36px;touch-action:manipulation;cursor:pointer}
+.sk140-case button:focus-visible{outline:2px solid #ffdf54;outline-offset:1px}
+.sk140-case button[aria-disabled=true]{cursor:default}
+.sk140-review,.sk140-arrows{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px}
+.sk140-review span{text-align:center;font-size:clamp(6px,1.28vw,9px);text-transform:uppercase}
+.sk140-review i{display:block;font-size:13px;font-style:normal;color:#a7b6c3}
+.sk140-arrows button:first-child{grid-column:2}
+.sk140-arrows button:nth-child(2){grid-column:1}
+.sk140-arrows button:last-child{grid-column:2}
+.sk140-badge{margin-top:10px;display:flex;gap:8px;align-items:center;font-size:10px;font-weight:850;letter-spacing:.05em}
+.sk140-badge small{font-size:8px}
+.sk140-lock{position:absolute;right:14px;bottom:20px;width:11px;height:11px;border:2px solid #321214;border-radius:50%;background:#24262a}
+.sk140-case .leds[hidden]{display:none}

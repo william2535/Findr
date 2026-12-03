@@ -1,0 +1,21 @@
+{
+  "version": "0.43.140",
+  "previousCommit": "c2eead3c90b7a7ed4609c744fa13234199b4b673",
+  "backupBranch": "backup/web-0.43.139-before-silent-knight-6808",
+  "scope": "Add legacy 4\u00d720 Silent Knight 6808 fictional event history only. Original trainers unchanged.",
+  "sha256": {
+    "docs/manual-emulator-audit/silent-knight-6808-legacy-evidence.md": "2c0b02ad36f722374617a04f129068cca7b54976803bba38bf8b1b541d39b5f9",
+    "public/app-release.json": "4313d75b2e2b97edc6966cf1dc4fc3e8e3c4dca0a6d9d51c3310909f1ef08a48",
+    "public/app/app.mjs": "397d88075665f76df43b32fe67b9c76a018ffcab5e29b2df5bdefea3b42361f4",
+    "public/app/index.html": "8da5e8cabef72190702b39910c926717d474526f9f0b8250f767d8a7397ca749",
+    "public/app/panels/silent-knight-6808-legacy-training.svg": "a6252c4f9d388f9822fb3b940269a7fc0c074eee4df3483a1678a4d7d361d44d",
+    "public/app/test-builds/index.html": "04debda9f59457c686734cfa24acce5a984b3ee2a507b66dae9cb216779d9eba",
+    "public/app/test-builds/registry.mjs": "bffd1e258ba425135a8342275d5de9baca59a91c5914322e178e9d80d30368e2",
+    "public/app/test-builds/silent-knight-6808-legacy.mjs": "1244787d2817e0001b3ab6a14ba9e7adfe943e7df17f57a6284a36440b13e2f4",
+    "public/app/test-builds/test-builds.css": "d83aefa76692263ea5136f4fd1b7bf4b48044a96834db5d2ee91c8ddb3e952b9",
+    "public/app/test-builds/test-builds.mjs": "ace611490f0c43940ea1d5fe4f8eaba1ce8b28ef6f51af125953bf0cee4a509a",
+    "public/app/version.mjs": "6da030926c6f3d8a578de309901e37c3ce27e15a3041e0bd0764d9779d45d42b",
+    "scripts/qa-manual-test-builds.py": "f42026682da1d3cd0407412e28a659a99700fd33fcea23a7e8053b59ed652926",
+    "tests/test-build-silent-knight-6808-legacy.test.mjs": "863482b3efe20ee59b3fa821d2b4875394cc115b53258dc8a081daae9dcd39d1"
+  }
+}
