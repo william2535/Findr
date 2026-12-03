@@ -10,7 +10,7 @@ test('Pearl has the exact two-loop manual and catalogue match',()=>{
   assert.equal(trainer.image,'notifier-pearl.webp');
   assert.match(trainer.source.title,/997-670-000-2/);
   assert.deepEqual(trainer.controls.filter(control=>control.demo).map(control=>control.id),
-    ['open-view','demo-fault','demo-normal']);
+    ['demo-pearl-detector','open-view','demo-fault','demo-normal']);
 });
 
 test('Pearl fault status shows the affected zone on the LCD but never invents a zone fault lamp',()=>{
@@ -64,4 +64,34 @@ test('CLIP sample demonstrates adjacent address, and Alarm Count is read-only',(
   assert.equal(view(count).title,'Alarm Count');
   assert.equal(view(press(count,'back')).current,'3: Alarm Count');
   assert.equal(press(count,'clear-counter'),count);
+});
+
+test('Pearl walks two fictional zones, reviews each TEST tab entry, and ends only from MENU',()=>{
+  const z=use(initialState(),'select','down','refresh','one','select','two','select');
+  assert.match(view(z).lines[0],/IN TEST$/);
+  assert.match(view(z).lines[1],/IN TEST$/);
+  const tab=press(z,'change-tab');
+  assert.equal(view(tab).tab,'TEST');
+  assert.equal(press(tab,'select'),tab);
+  assert.equal(press(tab,'back'),tab);
+  const tried=use(tab,'left','demo-pearl-detector');
+  assert.match(view(tried).title,/^Zone 1/);
+  assert.match(view(tried).lines[0],/Tested: 1/);
+  const firstEnded=use(tried,'change-tab','one','select');
+  assert.match(view(firstEnded).lines[0],/NORMAL$/);
+  assert.match(view(firstEnded).lines[1],/IN TEST$/);
+  assert.equal(view(firstEnded).indicators.find(i=>i.label==='Test').active,true);
+  const done=use(firstEnded,'two','select');
+  assert.equal(view(done).indicators.find(i=>i.label==='Test').active,false);
+  assert.equal(press(done,'change-tab'),done);
+});
+
+test('Pearl role chooser provides actual Level 1 status, Level 2 menus and Level 3 recognition only',()=>{
+  const guest=use(initialState(),'practice-role:al1','select','open-view');
+  assert.equal(view(guest).title,'Status Normal');
+  const user=press(guest,'practice-role:al2');
+  assert.equal(view(user).title,'Main Menu');
+  const engineer=use(user,'practice-role:al3','two','select','open-view');
+  assert.equal(view(engineer).title,'Level 3 · Engineer');
+  assert.deepEqual(engineer.tests,{});
 });

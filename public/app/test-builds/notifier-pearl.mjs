@@ -10,13 +10,51 @@ const sampleEvents = [
 const eventsFor = state => state.fault ? sampleEvents : sampleEvents.slice(0,-1);
 
 const viewMenu=['1: Historic Log','2: Device Status','3: Alarm Count'];
-const initialState=()=>({screen:'status',fault:false,cursor:0,choice:0,loop:1,device:'Sensor',digits:'',sample:0,more:false});
+// Operating Manual 997-670-000-2, sections 3.2, 5.2.1 and 5.2.1.2.
+const roles=[{id:'al1',label:'Level 1 · General user'},{id:'al2',label:'Level 2 · User'},{id:'al3',label:'Level 3 · Engineer'}];
+const mainMenu=['1: Disable/Enable','2: Start/End Tests','3: Set Clock','4: View Status','5: Commission Tab'];
+const testMenu=['1: Zones','2: Auto High Test','3: Alarm Devices','4: LEDs','5: LCD','6: Buzzer'];
+const zones=['Demo office','Demo workshop'];
+const initialState=(role='al2')=>({role,tests:{},zone:1,testZone:1,choiceMain:0,choiceTest:0,tabReturn:'test-zones',screen:'status',fault:false,cursor:0,choice:0,loop:1,device:'Sensor',digits:'',sample:0,more:false});
 const move=(n,k,max)=>Math.max(0,Math.min(max,n+(k==='down'?1:-1)));
 function press(state,key) {
-  if(key==='demo-normal')return initialState();
-  if(key==='demo-fault')return {...initialState(),fault:true};
+  const role=roles.find(r=>key==='practice-role:'+r.id);
+  if(role&&role.id!==state.role) return {...state,role:role.id,screen:role.id==='al2'?'main':role.id==='al3'?'engineer':'status',choiceMain:0};
+  if(key==='demo-normal'||key==='demo-fault')return {...initialState(state.role),tests:state.tests,fault:key==='demo-fault'};
+  if(state.role!=='al2')return state;
   if(key==='open-view')return {...state,screen:'view',choice:0};
   const screen=state.screen, digit=/^(?:digit-)?([0-9])$/.exec(({one:'1',two:'2',three:'3'})[key]||key)?.[1];
+  const entered=key==='select'||key==='refresh';
+  const active=Object.keys(state.tests).map(Number);
+  if(key==='change-tab'&&active.length){
+    return screen==='test-tab'?{...state,screen:state.tabReturn}:{...state,screen:'test-tab',tabReturn:screen,testZone:active.includes(state.zone)?state.zone:active[0]};
+  }
+  if(screen==='test-tab'){
+    if(key==='left'||key==='right')return {...state,testZone:active[(active.indexOf(state.testZone)+active.length+(key==='right'?1:-1))%active.length]};
+    if(key==='demo-pearl-detector'&&!state.tests[state.testZone])return {...state,tests:{...state.tests,[state.testZone]:true}};
+    return state;
+  }
+  if(screen==='status'&&entered)return {...state,screen:'main',choiceMain:0};
+  if(screen==='main'||screen==='test-menu'){
+    const main=screen==='main', slot=main?'choiceMain':'choiceTest', size=main?mainMenu.length:testMenu.length;
+    if(key==='up'||key==='down')return {...state,[slot]:(state[slot]+size+(key==='down'?1:-1))%size};
+    if(key==='back')return {...state,screen:main?'status':'main'};
+    const pick=digit?+digit-1:entered?state[slot]:-1;
+    const next=main?({1:'test-menu',3:'view'})[pick]:pick===0?'test-zones':null;
+    return pick>=0&&pick<size?{...state,[slot]:pick,...(next?{screen:next,choice:0,choiceTest:0}:{})}:state;
+  }
+  if(screen==='test-zones'){
+    if(key==='back')return {...state,screen:'test-menu'};
+    if(key==='up'||key==='down')return {...state,zone:3-state.zone};
+    if(digit==='1'||digit==='2')return {...state,zone:+digit};
+    if(entered){
+      const tests={...state.tests};
+      if(state.zone in tests)delete tests[state.zone];
+      else tests[state.zone]=false;
+      return {...state,tests};
+    }
+    return state;
+  }
   if(key==='back'){
     const targets={view:'status',log:'view',detail:'log',loop:'view',type:'loop',address:'type',device:'address',count:'view'};
     return targets[screen]?{...state,screen:targets[screen]}:state;
@@ -51,13 +89,33 @@ function press(state,key) {
 }
 
 function view(state) {
+  const active=Object.keys(state.tests).map(Number);
+  const tab=state.screen==='test-tab'?'TEST':'MENU';
   const indicators = [
+    {label:'Test',active:active.length>0,color:'yellow'},
     {label:'Power',active:true,color:'green'},
     {label:'Fault',active:state.fault,color:'yellow',pattern:'flashing'},
     {label:'Fire',active:false,color:'red'},
     {label:'Pre-alarm',active:false},
   ];
   const screen=state.screen;
+  if(screen==='engineer'||(screen==='status'&&state.role==='al3'))return {title:'Level 3 · Engineer',indicators,lines:['Commissioning not reproduced.'],note:'Exact Pearl device add/remove screens are not verified. Choose User mode to practise zone testing.'};
+  if(screen==='main'||screen==='test-menu'){
+    const main=screen==='main', menu=main?mainMenu:testMenu, pick=main?state.choiceMain:state.choiceTest;
+    return {title:main?'Main Menu':'Test Menu',indicators,lines:menu,selectedRow:pick,current:menu[pick],tab,activeTest:active.length>0,
+      note:main?'2 · Start/End Tests, or 4 · View Status. Other choices are shown for recognition only.':'1 · Zones is playable. All other tests are recognition only.'};
+  }
+  if(screen==='test-zones'){
+    const lines=zones.map((name,i)=>`${i+1}: ${name} · ${i+1 in state.tests?'IN TEST':'NORMAL'}`);
+    return {title:'Test Zone',indicators,lines,selectedRow:state.zone-1,current:lines[state.zone-1],tab,activeTest:active.length>0,
+      note:'Choose a fictional zone and press ✓ to start or end its test. Use Change Tabs to view simulated device results.'};
+  }
+  if(screen==='test-tab'){
+    const zone=state.testZone, tested=state.tests[zone];
+    return {title:`Zone ${zone} (${active.indexOf(zone)+1} of ${active.length})`,indicators,
+      lines:[`Tested: ${tested?1:0} / Not Tested: ${tested?0:1}`,`Demo detector · ${tested?'TESTED':'NOT TESTED'}`],selectedRow:1,tab,activeTest:true,
+      note:'Use Left/Right for other zones. Change Tabs returns to MENU, where each zone test is ended separately.'};
+  }
   if(screen==='view')return {title:'View Status Menu',indicators,lines:viewMenu,selectedRow:state.choice,current:viewMenu[state.choice],
     note:'Press 1, 2 or 3, or use Up/Down and ✓. × returns to panel status.'};
   if(screen==='count')return {title:'Alarm Count',indicators,lines:['Total alarm entries: 0003'],
@@ -111,14 +169,18 @@ export const trainer = {
   title:'NOTIFIER Pearl',
   category:'Fire',
   fascia:'pearl-2loop',
-  scope:'Pearl 2-loop · operating manual 997-670-000-2 · fault summary and read-only Historic Log, Device Status and Alarm Count',
+  scope:'Pearl 2-loop · operating manual 997-670-000-2 · Level 2 fictional zone walk tests, fault summary and read-only reports',
   image:'notifier-pearl.webp',
   packId:'notifier-fire',
   source:{
     title:'NOTIFIER Pearl Operating Manual 997-670-000-2',
     url:'https://www.plpfire.co.uk/wp-content/uploads/2019/12/Notifier-Pearl-Fire-Control-Panel-User-Manual.pdf',
   },
+  roles,
+  controlAvailable:(s,key)=>key==='demo-pearl-detector'?s.screen==='test-tab'&&!s.tests[s.testZone]:key==='change-tab'?s.role==='al2'&&Object.keys(s.tests).length>0:key==='open-view'?s.role==='al2':true,
   controls:[
+    {id:'change-tab',label:'Change Tabs'},
+    {id:'demo-pearl-detector',label:'Trigger this fictional detector',demo:true},
     {id:'up',label:'▲ Up'},
     {id:'down',label:'▼ Down'},
     {id:'select',label:'✓ Select'},
@@ -131,6 +193,7 @@ export const trainer = {
     {id:'demo-normal',label:'Load normal scenario',demo:true},
   ],
   workflows:[
+    {label:'Start, review and end a fictional zone walk test',description:'Choose User mode. Select 2 Start/End Tests, then 1 Zones. Choose a demo zone, press ✓ and use Change Tabs to see TEST. Return to MENU and press ✓ on the same zone to end it. Repeat separately for any other active zone.',pdfPage:23},
     {label:'Recognise the normal display',description:'Compare the normal status LCD and the front-panel indicators.',pdfPage:6},
     {label:'Read the fault summary',description:'Load a fictional point fault and compare the general Fault lamp with the affected zone shown on the LCD.',pdfPage:7},
     {label:'Browse the historic log',description:'Open the sample View Status Menu, then use 1 or ✓ and scroll through the records.',pdfPage:30},

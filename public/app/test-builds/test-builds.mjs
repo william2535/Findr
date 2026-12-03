@@ -1,4 +1,4 @@
-import {trainers} from './registry.mjs?findr_release=0.43.88';
+import {trainers} from './registry.mjs?findr_release=0.43.89';
 
 const content = document.querySelector('#content');
 const labRelease = new URL(import.meta.url).searchParams.get('findr_release') || 'unversioned';
@@ -575,6 +575,7 @@ function pearlFascia(){
   return `<div class="pearl-case" aria-label="Interactive NOTIFIER Pearl two-loop fascia">
     <div class="pearl-face">
       <div class="pearl-display">
+        <div class="pearl-tab-keys"><span aria-hidden="true">⇲</span>${key('change-tab','⇄','Change Tabs')}</div>
         <div class="lcd pearl-lcd" role="status" aria-live="polite"></div>
         <div class="pearl-soft" aria-hidden="true"><span>○</span><span>○</span><span>○</span><span>○</span></div>
       </div>
@@ -603,7 +604,7 @@ function pearlFascia(){
 function pearlScreen(screen){
   return `<strong>${esc(screen.title)}</strong><div class="pearl-screen-rows">${screen.lines.map((row,i)=>
     `<p${screen.selectedRow===i?' aria-current="true" class="pearl-chosen"':''}>${esc(row.replace(/^▶ /,''))}</p>`).join('')}</div>
-    <div class="pearl-screen-foot"><span>MENU</span><span>FICTITIOUS PANEL</span></div>`;
+    <div class="pearl-screen-foot"><div class="pearl-screen-tabs"><span${screen.tab==='TEST'?'':' class="pearl-tab-current"'}>MENU</span>${screen.activeTest?`<span${screen.tab==='TEST'?' class="pearl-tab-current"':''}>TEST</span>`:''}</div><span>DEMO</span></div>`;
 }
 function protec6500Fascia(){
   const lamps=['Power','Alarms Disabled','Power Fault','Outputs Delayed','Alarm Routing Operated','Alarm Routing Disabled','Alarm Routing Fault',
@@ -1313,7 +1314,10 @@ function renderTrainer(t) {
           <a href="https://www.dhpolska.pl/sites/default/files/6500_-_instrukcja_uzytkownika.pdf#page=49" target="_blank" rel="noopener noreferrer">6500-specific menu screenshots</a> and
           <a href="https://www.youtube.com/watch?v=t-OW190GYVQ" target="_blank" rel="noopener noreferrer">6500 system-test video</a>. The video is visual corroboration only.</li>
       </ul></details>` : ''}
-      ${pearl ? `<details class="mx-map" open><summary>Pearl View Status menu and sources</summary><ul class="mx-tree">
+      ${pearl ? `<details class="mx-map" open><summary>Pearl practice menus and sources</summary><ul class="mx-tree">
+        <li><b>Level 2 → 2 Start/End Tests → 1 Zones:</b> choose a fictional zone and press ✓. Use the Change Tabs key to review the TEST tab. Select the same zone on MENU and press ✓ to end only that zone’s test. See the operating manual, sections 5.2.1 and 5.2.1.2.</li>
+        <li>Level 1 shows the status only. Level 3 is recognition only; device add/remove is not verified for Pearl.</li>
+        <li><b>Level 2 → 4 View Status:</b></li>
         <li><b>1 Historic Log:</b> newest first highlighted; use arrows and ✓ to review a record.</li>
         <li><b>2 Device Status:</b> loop → sensor/module → sample address. Try 2, 1, 20; or 1, 2, 52 for CLIP. * refreshes fictional readings and × steps out.</li>
         <li><b>3 Alarm Count:</b> read-only installation total.</li>
@@ -1773,7 +1777,7 @@ function renderTrainer(t) {
   if(pearl)content.querySelector('.pearl-case').addEventListener('keydown',event=>{
     if(event.altKey||event.ctrlKey||event.metaKey||(event.key==='Enter'&&event.target.closest('button')))return;
     const key={ArrowUp:'up',ArrowDown:'down',ArrowLeft:'left',ArrowRight:'right',Escape:'back',Enter:'select','*':'refresh',
-      c:'clear',1:'one',2:'two',3:'three'}[event.key]||(/^\d$/.test(event.key)?'digit-'+event.key:'');
+      c:'clear',t:'change-tab',1:'one',2:'two',3:'three'}[event.key]||(/^\d$/.test(event.key)?'digit-'+event.key:'');
     if(key){event.preventDefault();state=t.press(state,key);paint();}
   });
   if(axis)content.querySelector('.axis-en-case').addEventListener('keydown',event=>{

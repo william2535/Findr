@@ -1,0 +1,20 @@
+{
+  "version": "0.43.89",
+  "previousCommit": "05d70b39a56bbdba5a6ebec41ed15ae3ec1ff73b",
+  "backupBranch": "backup/web-0.43.88-before-pearl-practice",
+  "scope": "NOTIFIER Pearl two-loop Lab practice roles, multiple fictional zone walk tests, MENU/TEST tabs and Change Tabs fascia key",
+  "sha256": {
+    "docs/manual-emulator-audit/capability-audit.md": "4275beaf3ce054f40ad6f55e56924611baa61d187cb7dd39054825299f9d9fd2",
+    "public/app-release.json": "0ab5feec9357fb5b475b18557b98faf981d874a57340e882fca582265f94fbb7",
+    "public/app/app.mjs": "caf303bdb28d2182b53fbd546c63e0b26ac920eb177c30c1408a279fbfc06cc8",
+    "public/app/index.html": "e8f7dc965860d9f2b6a941fcd6bee02e6df0b83be712f84c65c2856f230d72b4",
+    "public/app/test-builds/index.html": "19c829b5ff598f5102b4abb76124c283b155775c4b708d6adfa5aa0cac3dfef5",
+    "public/app/test-builds/notifier-pearl.mjs": "a376bc305d46005c67c0077d9a7bb33921bcd5645c51ddb6445d679fbc694d77",
+    "public/app/test-builds/registry.mjs": "6525e591df5999f91272eae49293a751427ba6f2dd91264de640802ad5e5a4e4",
+    "public/app/test-builds/test-builds.css": "99ac66462f951ddcc34ebb5663e99724cae6dd668222dd3b6c2b1ba128946d15",
+    "public/app/test-builds/test-builds.mjs": "b1983bb13ff9ae4d1e39f3073b997a1736d9e44928b37b2d2d615c57641dbbe7",
+    "public/app/version.mjs": "1669d1b629e5eae0ba7b602e69ea358d051afe5550b2c1057ecb136d2a4f8d58",
+    "scripts/qa-manual-test-builds.py": "b88c2adad1d0d8a73ac93278d39299d737e6994f539680d5d643ed83195de947",
+    "tests/test-build-notifier-pearl.test.mjs": "d78bed843407ca46c99f1a484c50501e2c3814ba368d09dac46e08db1b2dfd06"
+  }
+}

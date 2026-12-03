@@ -14,7 +14,7 @@ Status meanings: **functional** is a tested, offline fictional workflow; **refer
 | Advanced Axis EN | Pending | Pending | Pending | Legacy UK versus current variants. |
 | NOTIFIER ID3000 | Level 1, User and Service implemented | Fictional single sensor, Manual Learn ACCEPT/DELETE | AL2 Test → Zone Walk Test; reselect and CANCEL TEST MODE | 997-505 Issue 3 + 997-506 Issue 3. No bulk learning. |
 | NOTIFIER ID2000 | Level 1 and User; Engineer recognition only | Unverified for exact 997-435 configuration | AL2 0 Test → 0 Zone; return and repeat to cancel | 997-434 Issue 4, standalone. No copied ID3000 menus. |
-| NOTIFIER Pearl | Pending | Pending | Pending | Different generation, research independently. |
+| NOTIFIER Pearl (two-loop) | Level 1 status and Level 2 menus; Level 3 recognition | Unverified; not implemented | AL2 Start/End Tests → Zones; check TEST tab, clear each zone on MENU | Operating manual 997-670-000-2 §§3.2, 5.2.1–5.2.1.2. No other test or commissioning action. |
 | Morley DXc1 ConneXion | Level 1, 2 and 3 implemented | AL3 Loop → Learn adds/removes one fictional spare | AL2 1 Run Test → 4 Zones; choose NOT IN TEST to clear | 996-202-600-3 Rev03 and 996-203 Rev02; separate DXc controls. |
 | Morley Dimension DX1e-20S | Level 1, 2 and 3 implemented | AL3 3 Loop → 2 Learn adds/removes one fictional spare | AL2 2 Test → 3 Zones, separate Stop All | 996-148-000-5 Rev05 and 996-147-000-4 Rev04; not ConneXion. |
 | Protec 6100, 6300 and 6500 | Pending separately | Pending | Pending | 6500 Tests log filter is not walk test; legacy revision differences. |
