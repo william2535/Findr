@@ -1,0 +1,21 @@
+{
+  "version": "0.43.130",
+  "previousCommit": "6f74e05135eccb3280e7b78c338f2d2cd8e06849",
+  "backupBranch": "backup/web-0.43.129-before-axis-s3008-mk-ii",
+  "scope": "Add AXIS S3008 Mk II Camera Station Edge fictional timeline only. Preserve original trainers.",
+  "sha256": {
+    "docs/manual-emulator-audit/axis-s3008-mk-ii-evidence.md": "e59d8861828b95626885dd7b2164c5cc297c651c80400c8ffa4c3c3a3c4a7da0",
+    "public/app-release.json": "7702caf72439ac63472c4457ed2872003ad776af1d2cbc1c87daf0ac00a0e676",
+    "public/app/app.mjs": "92eea5e8ca57b2f35a3e5a7bf26a434fbc6ba83ad0cffe7eb3264327c843b19c",
+    "public/app/index.html": "6f5ad3ab843faee49f8ec290001a32b4eea4eac204552024074434791493ab5c",
+    "public/app/panels/axis-s3008-mk-ii-training.svg": "240d30ccc55478664ba1e56f6ce4f186deec97d479a363ce46a84034b1720dc2",
+    "public/app/test-builds/axis-s3008-mk-ii.mjs": "15e6d3c750a189dc20049b7ee196daa185d5be34f342dc98a779309afdad649c",
+    "public/app/test-builds/index.html": "ed665b53d806ee46011ac2d12661b4d020b9cea717dd220359787a12b8940715",
+    "public/app/test-builds/registry.mjs": "674888affa7e93c2c17918b91f8c28a23957972cb1afdeea17c8cfe86d2417ec",
+    "public/app/test-builds/test-builds.css": "10e38d601c9dc1f01934028e88d53e618c03380c3538851c1b8a7c1ef52c5476",
+    "public/app/test-builds/test-builds.mjs": "7804dd3433eb34d25b931a572118def84d2976bb3a1426c05ca8b8ddaa817973",
+    "public/app/version.mjs": "a262777a2e6e8d34c57c9af5a5f75762ab1dd940bcc453f0301abd50d1d4fab8",
+    "scripts/qa-manual-test-builds.py": "6c7399d46b96fbc3f0a87cb587a1d44526179fa1db2c4ef09addb53353786d6a",
+    "tests/test-build-axis-s3008-mk-ii.test.mjs": "05b00133e381b26de61b07220f3ade8141582024193a4df441111303a626f85b"
+  }
+}

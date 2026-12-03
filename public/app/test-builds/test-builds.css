@@ -1733,3 +1733,33 @@ button.cfp-key:focus-visible{outline:2px solid #fff1ab;outline-offset:1px}
 .videx129-case .videx129-controls button[aria-disabled="true"]{opacity:.56}
 .videx129-case button:focus-visible{outline:2px solid #765000;outline-offset:2px}
 .videx129-case .videx129-brand small,.videx129-case .videx129-adjust small{color:#3f474e}
+
+/* AXIS Camera Station Edge playback excerpt; no device controls. */
+.axis130-player .board{display:block}
+.axis130-case{max-width:690px;margin:auto;min-width:0;padding:6px;background:#212932;border:1px solid #3f4d5a;border-radius:10px;color:#f2f6fa}
+.axis130-case .lcd{padding:0;min-width:0;min-height:0;box-sizing:border-box;background:#172028;color:#f2f6fa;font:14px/1.22 system-ui;border:1px solid #36414c;border-radius:6px;overflow:hidden;text-align:left}
+.axis130-top,.axis130-nav,.axis130-date,.axis130-playstatus,.axis130-speed{display:flex;align-items:center;gap:4px;padding:5px 6px;border-bottom:1px solid #3c4650}
+.axis130-top,.axis130-nav,.axis130-playstatus{justify-content:space-between}
+.axis130-top strong{font-size:clamp(10px,3.1vw,15px);color:#fff}.axis130-top span{color:#f3d070;font-size:9px;white-space:nowrap}
+.axis130-nav span,.axis130-playstatus{font-size:clamp(10px,3vw,13px)}
+.axis130-case button{min-height:44px;min-width:0;padding:0 5px;color:#eff4f9;background:#25333f;border:1px solid #536272;border-radius:5px;font:600 11px/1.1 system-ui;overflow-wrap:anywhere}
+.axis130-case button[aria-current="true"],.axis130-case button[aria-pressed="true"]{border-color:#ffe28a;box-shadow:inset 0 0 0 1px #ffe28a;color:#fff5d5}
+.axis130-case button:focus-visible{outline:2px solid #ffe28a;outline-offset:-3px}.axis130-case button[aria-disabled="true"]{opacity:.65}
+.axis130-date small,.axis130-speed small,.axis130-hardware small{color:#c8d2dc}
+.axis130-date button,.axis130-speed button{min-width:35px}
+.axis130-video{position:relative;display:grid;place-content:center;aspect-ratio:20/9;min-height:76px;background:#101820;color:#d4dfe9}
+.axis130-video svg{width:100%;height:100%;position:absolute;inset:0}
+.axis130-scene-name{position:relative;align-self:center;font-size:11px;background:#151e26;color:#f6f8fa;padding:4px 7px;border-radius:3px}
+.axis130-playstatus time{font-variant-numeric:tabular-nums}
+.axis130-playstatus i,.axis130-legend i{display:inline-block;width:8px;height:8px;border-radius:50%;background:#f27c7b;margin-right:4px}
+.axis130-transport{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;padding:4px}
+.axis130-track{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:1px;padding:0 4px}
+.axis130-track button{padding:0;border-radius:4px;font-size:10px;color:white}
+.axis130-track .continuous,.axis130-legend .continuous{background:#176295}
+.axis130-track .motion,.axis130-legend .motion{background:#a23436}
+.axis130-track .gap,.axis130-legend .gap{background:repeating-linear-gradient(-45deg,#43515f,#43515f 3px,#29333e 3px,#29333e 6px)}
+.axis130-legend{display:flex;flex-wrap:wrap;gap:3px 8px;padding:4px 6px;color:#e7eff8;font-size:10px}
+.axis130-hardware{display:flex;align-items:center;justify-content:center;gap:6px;padding-top:5px;font:600 11px/1.2 system-ui}
+.axis130-hardware svg{width:76px;max-height:50px;object-fit:contain}
+.axis130-top{border-top:2px solid #e9bc26;background:#2c333b}
+.axis130-playstatus span{white-space:nowrap}.axis130-playstatus time{white-space:nowrap}

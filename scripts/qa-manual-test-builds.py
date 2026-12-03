@@ -68,6 +68,7 @@ const sequence={
  'honeywell-hrde4x4':['search','down','sel','sel','sel'],
  'tyco-minerva-mzx125':['up','f5'],
  'videx-6256':['demo-call','handset','brightness-right'],
+ 'axis-s3008-mk-ii':['playback','next'],
  'tynetec-advent-xt2-manager':['event-log','demo-flat-a','refresh'],
  'risco-lightsys-air':['comms-trouble'],
  'c-tec-cast-zfp':['demo-fault','faults','down','fault-detail'],
@@ -313,6 +314,19 @@ def smoke(browser, root, models, width, offline):
                 cfkey("restore").click()
                 expect(display.locator(".cf3-rows li")).to_have_count(1)
                 expect(display.locator(".cf3-detail")).to_contain_text("Fault restored")
+            if model["id"] == "axis-s3008-mk-ii":
+                front=player.locator(".axis130-case")
+                expect(display).to_contain_text("Delivery trolley")
+                expect(front.get_by_role("button",name="Second 6: Motion")).to_have_attribute("aria-current","true")
+                front.get_by_role("button",name="Skip 0.5 seconds forward").click()
+                expect(display.locator("time")).to_have_text("09:15:06.5")
+                expect(front.get_by_role("button",name="Skip 0.5 seconds forward")).to_be_focused()
+                if not offline and width in (320,1440):
+                    front.screenshot(path=f"/tmp/axis130-{width}.png")
+                front.get_by_role("button",name="15 September").click()
+                expect(display).to_contain_text("No sample recordings")
+                expect(front.get_by_role("button",name="Play recording")).to_have_attribute("aria-disabled","true")
+                assert front.evaluate("(el) => el.scrollWidth <= el.clientWidth")
             if model["id"] == "videx-6256":
                 front=player.locator(".videx129-case")
                 expect(display).to_contain_text("Brightness 6/10")

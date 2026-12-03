@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="360" viewBox="0 0 420 360">
+<title>AXIS S3008 Mk II recorder with the Camera Station Edge timeline</title>
+<defs><linearGradient id="case" x2="1" y2="1"><stop stop-color="#404855"/><stop offset="1" stop-color="#12171d"/></linearGradient></defs>
+<rect x="48" y="35" width="324" height="206" rx="11" fill="#121820" stroke="#536071" stroke-width="3"/>
+<rect x="56" y="43" width="308" height="190" rx="5" fill="#252f3b"/>
+<rect x="71" y="69" width="278" height="114" rx="4" fill="#83a5b9"/>
+<path d="M71 117l70-33h125l83 67v32H71z" fill="#bdc2b7"/>
+<path d="M71 169l278-30v44H71z" fill="#68767d"/>
+<rect x="250" y="108" width="40" height="57" fill="#3c4b55"/>
+<rect x="72" y="203" width="277" height="13" rx="3" fill="#424d59"/>
+<rect x="72" y="203" width="92" height="13" rx="3" fill="#3694dc"/>
+<rect x="204" y="203" width="62" height="13" rx="3" fill="#e15f5c"/>
+<rect x="293" y="203" width="56" height="13" rx="3" fill="#3694dc"/>
+<path d="M224 196v25" stroke="#fff4b5" stroke-width="3"/>
+<path d="M87 271l28-20h208l27 20z" fill="#38414d"/>
+<rect x="87" y="271" width="263" height="56" rx="9" fill="url(#case)" stroke="#5c6673"/>
+<rect x="104" y="292" width="10" height="8" rx="1" fill="#151a21" stroke="#687585"/>
+<circle cx="170" cy="300" r="12" fill="#1b2129" stroke="#8ed78b" stroke-width="3"/>
+<text x="205" y="307" fill="#dfe5eb" font-family="sans-serif" font-size="14" font-weight="700">S3008 Mk II</text>
+</svg>
