@@ -1,4 +1,4 @@
-import {trainers} from './registry.mjs?findr_release=0.43.79';
+import {trainers} from './registry.mjs?findr_release=0.43.80';
 
 const content = document.querySelector('#content');
 const labRelease = new URL(import.meta.url).searchParams.get('findr_release') || 'unversioned';
@@ -495,13 +495,13 @@ function castZfpScreen(screen){
   const tabs=[['alarm','Alarms'],['faults','Faults'],['disables','Disablements'],['tests','Tests']];
   const currentTab=id=>[id,id==='faults'?'fault-detail':id==='alarm'?'fire-detail':'__'].includes(screen.screen);
   const tabBtns=tabs.map(([id,label])=>{
-    const total=screen.scenario===id?screen.count:0;
+    const total=(screen.scenario===id?screen.count:0)+(id==='tests'?(screen.activeTestCount||0):0);
     const style=id==='alarm'?'cast-fire':'cast-warn';
     return key(id,id==='alarm'?label:total+' '+label,'cast-tab'+(total?' '+style:'')+(currentTab(id)?' cast-chosen':''),
       (currentTab(id)?'aria-current="true" ':'')+(total?'':'aria-disabled="true"'));
   }).join('');
   const lines=screen.menu?`<div class="cast-zfp-menu cast-zfp-${screen.screen}">${screen.menu.map(o=>key(o.id,o.label,
-    o.id===screen.selected?'cast-chosen':'',o.id===screen.selected?'aria-current="true"':'')).join('')}</div>`
+    o.id===screen.selected?'cast-chosen':'',(o.id===screen.selected?'aria-current="true" ':'')+(o.disabled?'disabled':''))).join('')}</div>`
     :screen.records?`<div class="cast-zfp-records">${screen.records.map((r,i)=>`<div${i===0?' class="cast-chosen" aria-current="true"':''}>
       <strong>${esc(r.kind)} · ${esc(r.time)}</strong><span>${screen.position+i+1} / ${screen.total}</span><p>${esc(r.message)}</p></div>`).join('')}</div>`
     :screen.entryAction?key(screen.entryAction,screen.lines.join(' · '),'cast-zfp-card cast-chosen','aria-current="true"')
@@ -517,13 +517,14 @@ function castZfpAudit(t){
   const blocks=[
     ['General user (AL1)',t.source.url+'#page=14',[
       ['Lamps Test and firmware display','§6.4','Playable'],['View Alarm Counter','§6.5','Playable'],
-      ['Access levels and Clean the Display','§§6.2–6.3, 6.6','Reference only']]],
+      ['Access levels and Clean the Display','§§6.2–6.3, 6.6','Use the practice-mode dropdown; cleaning is reference only']]],
     ['Authorised user (AL2)',t.source.url+'#page=16',[
       ['Display Event Log → Show Event Log / Show Alarm Log','§7.7','Playable read-only'],['Alarm Counter','§7.9','Read-only'],
       ['Disablement Functions: Zones, Devices, Input/Output Groups; printer and supervisory options depend on installation','§§7.8.1–7.8.7','Reference only'],
       ['Sounder controls, reset, time/date, access code, printer and supervisory controls','§§7.2–7.6, 7.10–7.13','Not simulated']]],
     ['Engineering (AL3)', 'https://c-tec.com/download/cast-zfp-engineer-manual/',[
-      ['Engineering Functions, including Device Manager and system details','§8.5','Reference only'],
+      ['Engineering Functions → Walk Test / Clear All Tests','§§8.5.6–8.5.7','Playable with fictional detectors only'],
+      ['Device Manager and system details','§8.5','Reference only'],
       ['Commissioning Functions, Event Log Functions, Disablement Functions','§§8.6–8.8','Not simulated']]],
   ];
   return `<details class="mx-map" open><summary>CAST ZFP menu and settings audit</summary>

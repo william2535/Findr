@@ -90,3 +90,39 @@ test('AL2 reference actions are inert, and returning from the log restores the s
   assert.equal(view(press(logs,'back')).current,'Display Event Log');
   assert.equal(view(press(logs,'exit-al2')).level,1);
 });
+
+test('practice access dropdown selects real, distinct ZFP menu roots',()=>{
+  const general=use(initialState(),'menu');
+  assert.equal(press(general,'engineering'),general);
+  const authorised=press(general,'practice-role:al2');
+  assert.equal(view(authorised).title,'Access Level 2');
+  assert.ok(view(authorised).lines.includes('Display Event Log'));
+  assert.equal(press(authorised,'walk-test'),authorised);
+  const engineer=press(authorised,'practice-role:al3');
+  assert.equal(view(engineer).title,'Access Level 3');
+  assert.ok(view(engineer).lines.includes('Engineering Functions'));
+  assert.equal(press(engineer,'display-log'),engineer);
+  assert.equal(press(engineer,'practice-role:invalid'),engineer);
+});
+
+test('ZFP engineering walk test tracks only fictional active zones and ends cleanly',()=>{
+  const root=use(initialState(),'practice-role:al3','engineering');
+  assert.equal(press(root,'clear-tests'),root);
+  const setup=press(root,'walk-test');
+  assert.equal(press(setup,'fixture-1'),setup);
+  const started=use(setup,'zone-1','zone-2','fixture-1','fixture-1');
+  assert.deepEqual(started.tested,[1]);
+  assert.equal(view(started).activeTestCount,2);
+  assert.ok(view(started).indicators.find(i=>i.label==='Test').active);
+  const results=press(started,'tests');
+  assert.equal(view(results).title,'Tests');
+  assert.equal(view(results).lines.length,3);
+  assert.match(view(results).lines[2],/call point · still to test/);
+  const removed=use(results,'back','zone-1');
+  assert.deepEqual(removed.tested,[]);
+  assert.equal(view(removed).activeTestCount,1);
+  const settled=use(removed,'back','clear-tests');
+  assert.equal(view(settled).activeTestCount,0);
+  assert.equal(view(settled).indicators.find(i=>i.label==='Test').active,false);
+  assert.equal(view(use(started,'practice-role:al1')).activeTestCount,0);
+});

@@ -1,0 +1,20 @@
+{
+  "version": "0.43.80",
+  "previousCommit": "c347f7d447bbef5ac11b96e7495d140305c2fdf4",
+  "backupBranch": "backup/web-0.43.79-before-cast-zfp-practice",
+  "scope": "CAST ZFP Test Lab access roles and offline fictional walk test; original emulators unchanged",
+  "evidence": "docs/manual-emulator-audit/capability-audit.md",
+  "sha256": {
+    "docs/manual-emulator-audit/capability-audit.md": "ebe99943be5c9a184dff8ff441da189896ef423712d5c47a69f3ac3bbb3e773c",
+    "public/app-release.json": "c699d721b7a94c51bf7175ba2d033c8f63f7fe506dba7e891ad06fdbe011cecb",
+    "public/app/app.mjs": "fbf4c0ea81f81bdf30205c5ee85cb8a1ffea5140b21b0bcc3c8309afd1a1e012",
+    "public/app/index.html": "ebcd7a8f2e6e3d5f0f5513d2c5831a9cf9179b49497738269aa92da16e983dcb",
+    "public/app/test-builds/c-tec-cast-zfp.mjs": "feab6e70bfa85d163252d8feb9ce31eace56fee5bc4088f74e3a3b211beb0dd2",
+    "public/app/test-builds/index.html": "65777598eb903ae58320e8e73189bbbcb26d29fadeef7b44b66d4472002dd02a",
+    "public/app/test-builds/registry.mjs": "2437c24ef4e1b5698bb522780ae5c3a6d22470cdafc047294d0595e31c386eed",
+    "public/app/test-builds/test-builds.mjs": "5a3e0fcd43bb6a4f198a35273b1f17af8ecd41c9a2c5c8ac0846f4b32a19f156",
+    "public/app/version.mjs": "2f838443008f917e7fc57597fb7786bb846fbd7cbf4a116a022be74e8275c5f7",
+    "scripts/qa-manual-test-builds.py": "8f1aa01c4877b9fc229dd1ae90f109a9fa5002614280f247ea958120fe12aaf1",
+    "tests/test-build-c-tec-cast-zfp.test.mjs": "3a3a34c6a48b3341115e6123a8e88c119510949132268d83e5d143c997f7f734"
+  }
+}
