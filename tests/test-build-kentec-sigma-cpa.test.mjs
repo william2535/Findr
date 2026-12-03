@@ -13,7 +13,7 @@ test('Kentec CP-A training binds the exact AlarmSense eight-zone fascia and manu
   const labelled = trainer.view(trainer.initialState()).indicators.map(lamp => lamp.label);
   assert.equal(labelled.filter(label => /^Zone \d Fire$/.test(label)).length, 8);
   assert.equal(labelled.filter(label => /^Zone \d Fault$/.test(label)).length, 8);
-  assert.deepEqual(trainer.controls.filter(control => !control.demo).map(control => control.id), ['lamp-test','buzzer-silence','select-zone','confirm-preview']);
+  assert.deepEqual(trainer.controls.filter(control => !control.demo).map(control => control.id), ['mode','lamp-test','buzzer-silence','select-zone','confirm-preview']);
 });
 
 test('Fictional fire and fault scenarios switch indicators without mixing states or accepting panel commands', () => {
@@ -58,4 +58,22 @@ test('Read-only zone preview highlights and wraps the display without changing a
   assert.deepEqual(active(state),active(fault));
   for (const key of ['mode','reset','disable-zone','silence-sound','access-key']) assert.equal(trainer.press(state,key),state);
   assert.deepEqual(trainer.press(state,'exit-preview'),fault);
+});
+
+test('Kentec Level 2 t mode confirms and clears one fictional zone',()=>{
+  const use=(s,...keys)=>keys.reduce(trainer.press,s);
+  const base=trainer.initialState();
+  assert.equal(trainer.press(base,'mode'),base);
+  const prep=use(base,'practice-role:al2','mode','select-zone');
+  assert.equal(trainer.view(prep).mode,'t2');
+  assert.equal(trainer.controlAvailable(prep,'demo-zone-detector'),false);
+  const live=use(prep,'confirm-preview','demo-zone-detector');
+  assert.deepEqual(live.onTest,[2]);
+  assert.deepEqual(live.tested,[2]);
+  assert.equal(trainer.view(live).indicators.find(i=>i.label==='Test Mode On').active,true);
+  assert.equal(trainer.view(live).indicators.find(i=>i.label==='Zone 2 Fault').active,true);
+  const clear=use(live,'confirm-preview');
+  assert.deepEqual(clear.tested,[]);
+  assert.equal(trainer.view(clear).indicators.find(i=>i.label==='Test Mode On').active,false);
+  assert.equal(use(base,'practice-role:al3','mode').operatingTest,false);
 });

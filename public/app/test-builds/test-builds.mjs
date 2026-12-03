@@ -1,4 +1,4 @@
-import {trainers} from './registry.mjs?findr_release=0.43.84';
+import {trainers} from './registry.mjs?findr_release=0.43.85';
 
 const content = document.querySelector('#content');
 const labRelease = new URL(import.meta.url).searchParams.get('findr_release') || 'unversioned';
@@ -372,7 +372,7 @@ function cpaFascia(){
     return `<span>${lamp('Zone '+n+' Fire','')}${n}${lamp('Zone '+n+' Fault','')}</span>`;
   }).join('')}</div><b>Zone fault / test / disablement</b></div>`;
   const keys=[['','Silence / Sound Alarm'],['buzzer-silence','Alarm/Fault Warning Silence'],['','Reset'],
-    ['lamp-test','Lamp Test'],['','Mode (+10)'],['select-zone','Select (+1)'],['confirm-preview','Enter']];
+    ['lamp-test','Lamp Test'],['mode','Mode (+10)'],['select-zone','Select (+1)'],['confirm-preview','Enter']];
   return `<div class="cpa-case" aria-label="Kentec Sigma CP-A eight-zone simulated front">
     <div class="cpa-vent" aria-hidden="true"></div>
     <div class="cpa-face">
@@ -1327,11 +1327,11 @@ function renderTrainer(t) {
       </ul></details>` : ''}
       ${cfp ? `<p><a href="${esc(t.product.url)}" target="_blank" rel="noopener noreferrer">${esc(t.product.title)}</a><br>
          <a href="${esc(t.video.url)}" target="_blank" rel="noopener noreferrer">${esc(t.video.title)}</a><br>
-         <small>Product footage is a cabinet reference; control behaviour is taken from the user manual.</small></p>` : ''}
+         <small>Product footage is a cabinet reference; control behaviour is taken from the user manual.</small></p><p><b>Level 3 practice:</b> Open the simulated test controls, choose a zone with Next Option and toggle its test. Escape Access leaves the programming view; repeat the zone toggle to end the test. <a href="https://c-tec.com/download?wpdmdl=12203#page=15">CFP704-2 engineering guide</a>. No physical panel controls or outputs are operated.</p>` : ''}
       ${cpa ? `<details class="mx-map" open><summary>Sigma CP-A display map</summary><ul class="mx-tree">
         <li><b>Normal:</b> the two-digit System Mode display is blank.</li>
-        <li><b>Zone-test preview:</b> t1 to t8. Select moves the highlight; Enter previews the highlighted zone without making a change.</li>
-        <li>Alarm, reset, keyswitch and configuration controls are recognition only.</li>
+        <li><b>Level 2 practice:</b> Mode opens the t display, Select chooses a zone and Enter toggles that fictional zone in or out of test. Use Mode, Select and Enter again to clear it. <a href="https://kentec.co.uk/wp-content/uploads/2018/07/Man-1138-SigmaCP-A_ALARMSENSE_08.pdf#page=14">Kentec manual p. 14</a>.</li><li>The separate zone-test preview does not place a zone in test. Other Mode choices and Level 3 configuration are not simulated.</li>
+        <li>Alarm, reset and configuration controls are recognition only. Use the practice selector instead of a physical key.</li>
       </ul></details>` : ''}
       ${dx ? morleyMenuMap(t) : ''}
       ${zp ? zp3Map(t) : ''}

@@ -47,3 +47,20 @@ test('exact four-zone lamp exercise preserves the underlying alarm or fault, and
   assert.ok(trainer.view(muted).indicators.some(l=>l.label==='Zone 3 Fault/Disable/Test'&&l.pattern==='flashing'));
   for(const key of ['next-option','disable','reset','silence-sounders','digit-1']) assert.strictEqual(trainer.press(accessed,key),accessed);
 });
+
+test('CFP704-2 practises four fictional zones only in Level 3, and reversal clears the Test lamp',()=>{
+  const use=(s,...keys)=>keys.reduce(trainer.press,s);
+  const base=trainer.initialState();
+  assert.equal(use(base,'practice-test-menu','practice-next','practice-toggle-test'),base);
+  const opened=use(base,'practice-role:al3','practice-test-menu');
+  assert.equal(trainer.controlAvailable(opened,'practice-detector'),false);
+  const started=use(opened,'practice-next','practice-toggle-test','practice-exit','practice-detector');
+  assert.deepEqual(started.onTest,[1]);
+  assert.deepEqual(started.tested,[1]);
+  assert.ok(active(started).includes('Test'));
+  assert.ok(active(started).includes('Zone 1 Fault/Disable/Test'));
+  const ready=use(started,'practice-test-menu','practice-next','practice-toggle-test','practice-exit');
+  assert.deepEqual(ready.onTest,[]);
+  assert.deepEqual(ready.tested,[]);
+  assert.equal(active(ready).includes('Test'),false);
+});

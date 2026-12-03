@@ -17,8 +17,8 @@ Status meanings: **functional** is a tested, offline fictional workflow; **refer
 | Protec 6100, 6300 and 6500 | Pending separately | Pending | Pending | 6500 Tests log filter is not walk test; legacy revision differences. |
 | Ziton ZP3, SMS SenTRI ONE, Fike Duonet V3 | Pending separately | Pending | Pending | Exact available level operations and exit path. |
 | Fike original TWINFLEXpro V2.00 | Pending | Pending | Pending | Conventional zone behaviour and legacy firmware. |
-| Kentec Sigma CP-A | Pending | No individual addressable device enrolment | Preview only | Exact variant and test entry/exit need independent review. |
-| C-TEC CFP704-2 AlarmSense | Pending | No individual addressable device enrolment | Lamp demo only | Do not equate lamp demo with zone test. |
+| Kentec Sigma CP-A KA11080M2 | Level 1 general, Level 2 test and Level 3 recognition | Not applicable: conventional zones | AL2 Mode t → Select → Enter, then reverse | Exact Man-1138 Issue 08 §17.12; output controls not simulated. |
+| C-TEC CFP704-2 AlarmSense | Level 1 general, Level 2 lamp exercise and Level 3 test | Not applicable: conventional zones | AL3 practice select/toggle; repeat to clear, then Escape Access | DFU7002020 pp.15–17 and DFU0000702; lamp test remains separate. |
 | Haes Esprit Apollo | Pending | Pending | Pending | Confirm role and protocol variation. |
 | Menvier TS690 and TS510 | Pending separately | Pending | Pending | LCD Networker versus five-zone LED cabinet. |
 | Scantronic 9851/9930 | Pending | Pending | Pending | Model and remote keypad must match. |

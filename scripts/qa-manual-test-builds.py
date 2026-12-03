@@ -912,6 +912,20 @@ def smoke(browser, root, models, width, offline):
                     page.locator("[data-copy]").click()
                     expect(page.locator("[data-copy-status]")).to_have_text("Test note copied.")
                     assert f"Web build: {lab_release}" in page.evaluate("navigator.clipboard.readText()")
+                role=page.get_by_label("Practice access mode")
+                expect(cfpkey("practice-test-menu")).to_be_hidden()
+                role.select_option("al3")
+                for k in ("practice-test-menu","practice-next","practice-toggle-test","practice-exit","practice-detector"):
+                    cfpkey(k).click()
+                expect(display).to_contain_text("Demo detector tested.")
+                expect(front.locator('[data-cfp-lamp="Test"]')).to_have_attribute("data-active","true")
+                role.select_option("al2")
+                expect(cfpkey("practice-toggle-test")).to_be_hidden()
+                expect(cfpkey("lamp-test")).to_have_attribute("aria-disabled","false")
+                role.select_option("al3")
+                for k in ("practice-test-menu","practice-next","practice-toggle-test","practice-exit"):
+                    cfpkey(k).click()
+                expect(front.locator('[data-cfp-lamp="Test"]')).to_have_attribute("data-active","false")
                 assert front.evaluate("(el) => el.scrollWidth <= el.clientWidth")
                 if not offline and width in (320,1440):
                     front.screenshot(path=f"/tmp/cfp-{width}.png")
@@ -936,6 +950,17 @@ def smoke(browser, root, models, width, offline):
                 expect(selection).to_contain_text("No zone was put into test.")
                 ckey("exit-preview").click()
                 expect(display).to_contain_text("Simulated fault")
+                role=page.get_by_label("Practice access mode")
+                ckey("mode").click()
+                expect(front.locator('[data-cpa-mode]')).to_have_attribute("aria-label","System mode blank")
+                role.select_option("al2")
+                for k in ("mode","select-zone","confirm-preview","demo-zone-detector"):
+                    ckey(k).click()
+                expect(display).to_contain_text("Zone 2 is in test.")
+                expect(front.locator('[data-cpa-lamp="Test Mode On"]')).to_have_attribute("data-active","true")
+                ckey("confirm-preview").click()
+                expect(display).to_contain_text("Zone 2 is not in test.")
+                expect(front.locator('[data-cpa-lamp="Test Mode On"]')).to_have_attribute("data-active","false")
                 assert front.evaluate("(el) => el.scrollWidth <= el.clientWidth")
                 if not offline and width in (320,1440):
                     front.screenshot(path=f"/tmp/cpa-{width}.png")

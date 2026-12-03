@@ -1,0 +1,21 @@
+{
+  "version": "0.43.85",
+  "previousCommit": "aa2bb347de31d58762c101f0f42f2b65882e5255",
+  "backupBranch": "backup/web-0.43.84-before-conventional-tests",
+  "scope": "Kentec Sigma CP-A KA11080M2 and CFP704-2 role-specific simulated conventional zone walk tests only",
+  "sha256": {
+    "docs/manual-emulator-audit/capability-audit.md": "3929f712bc72f4e89e00e9e85ab016665833b8477cf1be694081d056a2834f56",
+    "public/app-release.json": "629135498e9f02af3338a6bb17518ca2e4e77b6ed86e923df583609399157368",
+    "public/app/app.mjs": "607c8c8506a9c433b353a5450996e98cce56284983920421b32068bfd786f264",
+    "public/app/index.html": "d6c06e7eca9eaee08b93e805f68205ac81f8663ca8cd6deb7feb8afc5c33fd1b",
+    "public/app/test-builds/c-tec-cfp-alarmsense.mjs": "8e9550f7fc84e17e7a8c6a8cfb6da92299dcc4794960be8bc7ceb0fa497e1436",
+    "public/app/test-builds/index.html": "44c62fa3613cbe5f613bf88c81cefde27eef8c2d13b3059b1eb68863350610dc",
+    "public/app/test-builds/kentec-sigma-cpa.mjs": "d3592c5ecf0dce215cebc47f4fc1f844934b798c8a644100bb80bb8fce092552",
+    "public/app/test-builds/registry.mjs": "1e12b26458fc5faa252de0ebdfa7ec1fbd23cb9c6e80e6dc728818ff1035ce49",
+    "public/app/test-builds/test-builds.mjs": "84fb2b06e876618c61bcfb0da398a11b49fe69eab30acf66ea0f079b6b0cee07",
+    "public/app/version.mjs": "821e8e3444c89e494b713d3148aa231c495c5d88a6adaad8adda6c21800302af",
+    "scripts/qa-manual-test-builds.py": "8374c5ce10a689363bec3033826294924e919d0eaa78f044d8ef2fbc94bc3405",
+    "tests/test-build-c-tec-cfp-alarmsense.test.mjs": "c1f289bc05aa658fee4a6a4de5cbccdc902e51e17168ad8bb6cc661ca64213ec",
+    "tests/test-build-kentec-sigma-cpa.test.mjs": "607c079d203995064c3236ada40b3e17abc913b7705fd8a0095c5155517cbaee"
+  }
+}
