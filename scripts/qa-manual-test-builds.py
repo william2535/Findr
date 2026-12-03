@@ -114,6 +114,34 @@ def smoke(browser, root, models, width, offline):
                     expect(marker).to_have_attribute("data-color", lamp["color"])
                 if flashing:
                     expect(marker).to_have_attribute("data-flashing", "true")
+            if model["id"] == "notifier-pearl":
+                def pkey(value):
+                    return player.locator(f'[data-key="{value}"]')
+                front=player.locator(".pearl-case")
+                expect(front).to_be_visible()
+                pkey("open-view").click()
+                pkey("down").click()
+                chosen=display.locator('[aria-current=true]')
+                expect(chosen).to_have_text("2: Device Status")
+                expect(chosen).to_have_css("background-color","rgb(37, 59, 49)")
+                for key in ("select","two","one","two","digit-0","select"):
+                    pkey(key).click()
+                expect(display).to_contain_text("Loop 2 Sensor 20")
+                expect(display).to_contain_text("Processed: 49")
+                pkey("refresh").click()
+                expect(display).to_contain_text("Processed: 50")
+                pkey("down").click()
+                expect(display).to_contain_text("Demo serial")
+                for _ in range(4):
+                    pkey("back").click()
+                expect(chosen).to_have_text("2: Device Status")
+                pkey("three").click()
+                expect(display).to_contain_text("Total alarm entries: 0003")
+                pkey("back").click()
+                expect(chosen).to_have_text("3: Alarm Count")
+                assert front.evaluate("(el) => el.scrollWidth <= el.clientWidth")
+                if not offline and width in (320,1440):
+                    front.screenshot(path=f"/tmp/pearl-{width}.png")
             if model["id"] == "c-tec-cast-xfp":
                 def xkey(value):
                     return player.locator(f'[data-key="{value}"]')

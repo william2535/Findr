@@ -23,6 +23,8 @@ Pick a panel you know and check one route. Note any difference in the fascia, la
 
 - [C-TEC CAST XFP502/CA](https://william2535.github.io/Findr/app/test-builds/index.html#build/c-tec-cast-xfp): load two sample faults, then press More Information twice for the selected device and sample address. The read-only AL2 History route opens the newest event first.
 
+- [NOTIFIER Pearl](https://william2535.github.io/Findr/app/test-builds/index.html#build/notifier-pearl): Open View Status, choose 2, then Loop 2 → Sensors → address 20 → ✓. Use * to refresh the sample and × to return. Option 3 displays the alarm count.
+
 Other playable trainers remain available, including the Veritas R8 and Menvier TS510 recognition scenarios.
 
 After each test, try the back link. On mobile check for any clipped controls or unreadable text. Once the main app reports ready offline, test opening the lab from Emulators without a connection. The linked PDFs themselves may still need internet access.

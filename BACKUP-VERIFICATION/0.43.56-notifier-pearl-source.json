@@ -1,0 +1,22 @@
+{
+  "webVersion": "0.43.56",
+  "target": "GitHub Pages",
+  "previousSourceRevision": "2ccfad4cfe28c9e3927882e8cc3b748303e1fea0",
+  "preservedBranch": "backup/web-0.43.55-before-notifier-pearl",
+  "changedSourceSha256": {
+    "docs/manual-emulator-audit/notifier-pearl-evidence.md": "eb6fdea6b2f4bfd80bf6900a98f52734a88c849522a4cba2aba7c359b888be1b",
+    "docs/manual-emulator-audit/tester-guide.md": "6fb37e1789b79376e4c575f5058b1b4a78c42f9c9ff37038d0a7890fedc71c07",
+    "public/app-release.json": "3a18aad9aa68c37db1eee8a8f0505b6efa968dfd9b0507fc761bff589bde96db",
+    "public/app/app.mjs": "83b768a54d4c9593300393bab081214b34337cc0192c0fd3b1f11ca374ade68b",
+    "public/app/index.html": "335428ffa4b66e632c2713ee594bad0282f024b84b8ed4b93c3ac40b9184c95f",
+    "public/app/test-builds/index.html": "45548d99f02c89b54d78e12e4797d7987ef7b797a7381ced6d525f7ab5a3ce7d",
+    "public/app/test-builds/notifier-pearl.mjs": "468d174762468d09ebe05e73427557a8cecb0289463028e6003ca88fd362d9c1",
+    "public/app/test-builds/registry.mjs": "c89f69ee1e2b241ed8b6e03abef79e23d9e4f89adc73257b6ba683e9335fe3bd",
+    "public/app/test-builds/test-builds.css": "5b0ac41414f6d727789d804a3df3d5fbf9c020c41daba1b9ed82502c2682e4bf",
+    "public/app/test-builds/test-builds.mjs": "b5bbfde0960b4f298321f7f0c31c5b56b0e5161ef4f1d582499fa5a9363d55b2",
+    "public/app/version.mjs": "c2b4d90d2219156f65a87d0173d1be1b8463c72acb877a7578190dfc68f849e0",
+    "scripts/qa-manual-test-builds.py": "6f9bed369fea355ef14ccde9bca0e8396c7bcd637f274b39e7a4fa324eaeec15",
+    "tests/test-build-notifier-pearl.test.mjs": "26a00334d99be5ecaebf669890b92424ffe589c48574759422c4a6cb5136fe55"
+  },
+  "evidence": "Two-loop 997-670-000-2 manual images and screens; Honeywell family showroom and NACA available bench demo frames corroborate appearance only. No access codes, live hardware or reset/clear actions."
+}

@@ -530,3 +530,37 @@ button.cfp-key:focus-visible{outline:2px solid #fff1ab;outline-offset:1px}
 @container(max-width:330px){.xfp-zones{grid-template-columns:repeat(8,minmax(0,1fr))}}
 
 .xfp-compass button{font-size:clamp(11px,3.2cqw,18px)}
+
+/* Pearl two-loop fascia, 997-670-000-2, pp. 4–5. */
+.pearl-case{container-type:inline-size;width:min(100%,39rem);margin:0 auto 1rem;padding:9% 9% 6%;border:1px solid #595e61;border-radius:4px;
+  background:linear-gradient(130deg,#8b8f91,#6b7073);box-shadow:inset 2px 2px #a7acad,inset -4px -4px #505457,0 7px 14px #0008}
+.pearl-face{display:grid;grid-template-columns:minmax(0,2.4fr) minmax(0,1.05fr) minmax(0,1.25fr);column-gap:3%;row-gap:5px;
+  background:linear-gradient(#b6bbbd,#d6dadb);border-top:4px solid #313538;padding:4% 3%;color:#1c2529;font:650 clamp(6px,1.7cqw,10px)/1.12 system-ui}
+.pearl-lcd.lcd{min-height:clamp(88px,24cqw,160px);margin:0;padding:0;border:2px solid #3e4446;border-radius:3px;background:#e1ede2;color:#17291e;
+  font:700 clamp(7px,2.4cqw,13px)/1.16 ui-monospace,monospace;display:grid;grid-template-rows:auto 1fr auto}
+.pearl-lcd>strong,.pearl-screen-rows{padding:3px 4px}
+.pearl-lcd>strong{border-bottom:1px solid #61766b}
+.pearl-screen-rows p{padding:2px}
+.pearl-screen-rows .pearl-chosen{background:#253b31;color:#f8fff9;font-weight:800}
+.pearl-screen-foot{display:flex;justify-content:space-between;gap:2px;background:#58655e;color:#fff;padding:3px;font-size:.8em}
+.pearl-soft,.pearl-accept,.pearl-digits,.pearl-arrows{display:grid;gap:2px;text-align:center}
+.pearl-soft{grid-template-columns:repeat(4,minmax(0,1fr));margin-top:4px}.pearl-accept,.pearl-digits,.pearl-arrows{grid-template-columns:repeat(3,minmax(0,1fr))}
+.pearl-controls button,.pearl-controls span,.pearl-soft span{min-width:0;min-height:20px;display:grid;place-content:center;padding:1px 0;border:1px solid #3e4749;border-radius:1px;
+  background:#696f72;color:white;font:700 clamp(9px,2.7cqw,14px)/1 system-ui}
+.pearl-accept,.pearl-digits{margin-top:3px}
+.pearl-accept button:first-child{color:#e7ff90}.pearl-accept button:last-child{color:#ffb5b3}.pearl-accept span{color:#b4e5ff}
+.pearl-arrows button:nth-child(1){grid-area:1/2}.pearl-arrows button:nth-child(2){grid-area:2/1}.pearl-arrows button:nth-child(3){grid-area:2/2}.pearl-arrows button:nth-child(4){grid-area:2/3}.pearl-arrows button:nth-child(5){grid-area:3/2}
+.pearl-actions{display:grid;align-content:start;gap:2px;text-align:left}
+.pearl-actions span{background:#c1c7ca;border-left:5px solid #676d71;padding:2px;overflow-wrap:anywhere}
+.pearl-zone-band{grid-column:1/3;display:grid;grid-template-columns:repeat(32,minmax(0,1fr));gap:1px;border:1px solid #97a1a2;border-radius:3px;padding:2px;background:#c1c8ca;text-align:center}
+.pearl-zone-band span,.pearl-lamps span{display:grid;justify-items:center;min-width:0}
+.pearl-zone-band i,.pearl-lamps i{width:clamp(3px,1.3cqw,7px);aspect-ratio:1;border-radius:50%;background:#7e888c;border:1px solid #495759}
+.pearl-lamps{grid-column:1/3;display:grid;grid-template-rows:repeat(4,auto);grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-flow:column;gap:3px;text-align:center;font-size:.85em}
+.pearl-lamps i{display:inline-block;flex:none}
+.pearl-lamps [data-active=true] i{background:#ffe44a;border-color:#59450a}.pearl-lamps [data-active=true][data-color=green] i{background:#52ec7c;border-color:#116028}
+.pearl-lamps [data-flashing=true] i{outline:1px solid #26383d;outline-offset:1px}
+.pearl-keymark{display:grid;gap:4px;justify-items:center;align-content:end;color:#212629;grid-column:3;grid-row:2/4}
+.pearl-keymark i{width:35%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#262b31 22%,#bac3c5 35%,#2b3038 58%,#f6f7f7 70%)}
+.pearl-badge{margin:5% auto 0;width:max-content;background:#f4f5f5;color:#182126;padding:3px 7px;font-size:clamp(7px,2.3cqw,13px);font-weight:800}
+.pearl-badge small{color:inherit}
+@container(max-width:350px){.pearl-zone-band{grid-template-columns:repeat(16,minmax(0,1fr))}.pearl-face{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr) minmax(0,.6fr)}}

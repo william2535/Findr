@@ -46,3 +46,22 @@ test('Pearl reads historic record details and returns to the same position, with
   assert.equal(view(use(detail,'back','back','back')).title,'Status Normal');
   for (const unsupported of ['print','disable','pin','silence']) assert.equal(press(detail,unsupported),detail);
 });
+
+test('Numbered View Status opens the documented OPAL sample and restores the selection',()=>{
+  const screen=use(initialState(),'open-view','two','two','one','two','digit-0','select');
+  assert.equal(view(screen).title,'Loop 2 Sensor 20');
+  assert.match(view(screen).lines.join(' '),/OPAL OPT/);
+  assert.notDeepEqual(view(press(screen,'refresh')).lines,view(screen).lines);
+  assert.match(view(press(screen,'down')).lines.join(' '),/Demo serial/);
+  assert.equal(view(use(screen,'back','back','back','back')).current,'2: Device Status');
+});
+
+test('CLIP sample demonstrates adjacent address, and Alarm Count is read-only',()=>{
+  const screen=use(initialState(),'open-view','two','one','two','digit-5','one','select');
+  assert.match(view(screen).lines[0],/Not configured/);
+  assert.match(view(press(screen,'right')).lines[0],/CLIP MMX/);
+  const count=use(initialState(),'open-view','down','down','select');
+  assert.equal(view(count).title,'Alarm Count');
+  assert.equal(view(press(count,'back')).current,'3: Alarm Count');
+  assert.equal(press(count,'clear-counter'),count);
+});
