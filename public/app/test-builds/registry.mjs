@@ -34,5 +34,7 @@ import {trainer as castZfp} from './c-tec-cast-zfp.mjs?findr_release=0.43.54';
 import {trainer as net2Nano} from './paxton-net2-nano.mjs';
 import {trainer as zitonZp3} from './ziton-zp3.mjs?findr_release=0.43.47';
 
-export const trainers = Object.freeze([mxpro,id3000,veritas,menvier,euroMini,id2000,i9851,mxpro4,kentec,fike,cfpAlarmSense,ts690,pearl,veritasPlus,esprit,exgo,morleyDxc,protec6100,protec6300,agility4,axisEn,sterling10,duonet,sentriOne,orisecWcp40k,net2Plus,morleyDimension,protec6500,comelit125,lightsysAir,adventXt2,castZfp,net2Nano,zitonZp3].sort((a,b) =>
+import {trainer as castXfp} from './c-tec-cast-xfp.mjs?findr_release=0.43.55';
+
+export const trainers = Object.freeze([mxpro,id3000,veritas,menvier,euroMini,id2000,i9851,mxpro4,kentec,fike,cfpAlarmSense,ts690,pearl,veritasPlus,esprit,exgo,morleyDxc,protec6100,protec6300,agility4,axisEn,sterling10,duonet,sentriOne,orisecWcp40k,net2Plus,morleyDimension,protec6500,comelit125,lightsysAir,adventXt2,castZfp,castXfp,net2Nano,zitonZp3].sort((a,b) =>
   b.workflows.length-a.workflows.length || a.title.localeCompare(b.title,'en-GB')));

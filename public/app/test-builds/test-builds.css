@@ -493,3 +493,40 @@ button.cfp-key:focus-visible{outline:2px solid #fff1ab;outline-offset:1px}
 .cast-zfp-menu1{grid-template-rows:repeat(4,auto);grid-auto-flow:column}
 .cast-zfp-log-menu{grid-template-columns:minmax(0,1fr);width:78%}
 @container(max-width:380px){.cast-zfp-screen .cast-tab[data-key="disables"]{font-size:clamp(6px,1.8cqw,9px)}}
+
+/* CAST XFP502/CA, 32-zone fascia, DFU5020000 Rev 3 p.6. */
+.xfp-case{container-type:inline-size;width:min(100%,39rem);margin:0 auto 1rem;padding:12% 5% 10%;border:1px solid #9fa7a7;border-radius:5px;
+  background:linear-gradient(139deg,#e6e6e1,#c0c6c3);box-shadow:inset 2px 2px #fbfbf6,inset -4px -4px #9fa6a8,0 6px 12px #0007}
+.xfp-face{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.5fr);gap:3%;padding:3%;border-radius:5px;background:#434c4f;color:#f8faf9;font:650 clamp(5px,1.5cqw,10px)/1.1 system-ui}
+.xfp-keys{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px;align-content:start;text-align:center}
+.xfp-keys button,.xfp-idle{display:grid;place-content:center;min-height:27px;min-width:0;padding:2px;color:white;background:#4b5558;border:2px solid #aeb4b2;border-radius:4px;font:inherit;overflow-wrap:anywhere}
+.xfp-keys button[data-key=menu]{background:#0679a5}
+.xfp-idle{background:#f4f6ed;color:#263439;grid-column:1/-1;justify-self:center;padding-inline:4px}
+.xfp-compass{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px}
+.xfp-compass button:nth-child(1){grid-area:1/2}.xfp-compass button:nth-child(2){grid-area:2/1}
+.xfp-compass button:nth-child(3){grid-area:2/3}.xfp-compass button:nth-child(4){grid-area:3/2}
+.xfp-action-labels{display:grid;grid-column:1/-1;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px}
+.xfp-action-labels span{padding:3px 1px;border:1px solid #bbb;border-radius:2px;background:#485256;overflow-wrap:anywhere}
+.xfp-action-labels span:first-child{background:#228954}.xfp-action-labels span:last-child{background:#9d3d2b}
+.xfp-lcd.lcd{background:#afcc62;color:#17240c;border:3px solid #788586;border-radius:4px;min-height:0;margin:0 0 4px;padding:3px;
+  font:700 clamp(8px,2.35cqw,13px)/1.2 ui-monospace,monospace}
+.xfp-screen-head{display:flex;justify-content:space-between;gap:3px;font-size:.85em;margin-bottom:3px}
+.xfp-lcd p{padding:2px}
+.xfp-lcd .xfp-chosen{background:#203410;color:#f5ffda;outline:1px solid #fff;border-radius:2px}
+.xfp-fire-row{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px;align-items:start}
+.xfp-fire-row>[data-xfp-lamp]{background:#96392f;padding:3px 1px;border-radius:2px}
+.xfp-zone-panel{background:#626b6e;border-radius:2px;padding:3px;text-align:center;border-top:2px solid #d17d72}
+.xfp-zones{display:grid;grid-template-columns:repeat(16,minmax(0,1fr));gap:2px 1px;margin-top:2px}
+.xfp-player [data-xfp-lamp]{display:grid;justify-items:center;text-align:center;overflow-wrap:anywhere}
+.xfp-player [data-xfp-lamp] i{width:clamp(4px,1.7cqw,8px);aspect-ratio:1;background:#68272b;border:1px solid #30171c;border-radius:50%}
+.xfp-common{background:#666e70;border-radius:2px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px 2px;margin-top:4px;padding:2px}
+.xfp-player .xfp-common i{background:#65604b}
+.xfp-player [data-xfp-lamp][data-active=true] i{background:#ffe84b;box-shadow:0 0 4px #fc4}
+.xfp-player [data-xfp-lamp][data-active=true][data-color=green] i{background:#53ef6f;box-shadow:0 0 4px #7f8}
+.xfp-player [data-xfp-lamp][data-active=true][data-color=red] i{background:#ff6664;box-shadow:0 0 4px #fa686c}
+.xfp-player [data-xfp-lamp][data-flashing=true] i{outline:1px solid white;outline-offset:1px}
+.xfp-door{display:flex;align-items:center;justify-content:space-between;gap:3px;margin-top:4%;padding:4%;border-radius:4px;background:#39454d;color:white;font-size:clamp(7px,2cqw,12px)}
+.xfp-door i{width:8%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#182126 20%,#d6dedc 30%,#69797a 53%,#e5e6dd 65%)}
+@container(max-width:330px){.xfp-zones{grid-template-columns:repeat(8,minmax(0,1fr))}}
+
+.xfp-compass button{font-size:clamp(11px,3.2cqw,18px)}

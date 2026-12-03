@@ -38,6 +38,7 @@ const sequence={
  'tynetec-advent-xt2-manager':['event-log','demo-flat-a','refresh'],
  'risco-lightsys-air':['comms-trouble'],
  'c-tec-cast-zfp':['demo-fault','faults','down','fault-detail'],
+ 'c-tec-cast-xfp':['demo-fault','down','info','info'],
 };
 console.log(JSON.stringify(trainers.map(t=>{
  const initial=t.initialState(), start=t.view(initial);
@@ -113,6 +114,30 @@ def smoke(browser, root, models, width, offline):
                     expect(marker).to_have_attribute("data-color", lamp["color"])
                 if flashing:
                     expect(marker).to_have_attribute("data-flashing", "true")
+            if model["id"] == "c-tec-cast-xfp":
+                def xkey(value):
+                    return player.locator(f'[data-key="{value}"]')
+                front=player.locator(".xfp-case")
+                expect(front.locator(".xfp-zones [data-xfp-lamp]")).to_have_count(32)
+                expect(display).to_contain_text("Loop 2 · Address 008")
+                xkey("demo-normal").click()
+                xkey("menu").click()
+                for key in ("down","down","accept"):
+                    xkey(key).click()
+                expect(display).to_contain_text("Lamp Test")
+                expect(front.locator('[data-xfp-lamp][data-active="true"]')).to_have_count(43)
+                expect(display.locator('[aria-current=true]')).to_have_text("Lamp Test",timeout=5000)
+                xkey("demo-al2").click()
+                for key in ("down","down","down","down","accept","down","accept"):
+                    xkey(key).click()
+                expect(display).to_contain_text("Event 499")
+                xkey("up").click()
+                expect(display).to_contain_text("Event 498")
+                xkey("back").click()
+                expect(display.locator('[aria-current=true]')).to_have_text("Display Event History")
+                assert front.evaluate("(el) => el.scrollWidth <= el.clientWidth")
+                if not offline and width in (320,1440):
+                    front.screenshot(path=f"/tmp/xfp-{width}.png")
             if model["id"] == "c-tec-cast-zfp":
                 def zkey(value):
                     return player.locator(f'[data-key="{value}"]')

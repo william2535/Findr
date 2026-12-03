@@ -1,0 +1,21 @@
+{
+  "webVersion": "0.43.55",
+  "target": "GitHub Pages",
+  "previousSourceRevision": "09300bb911513f5dca1e8651367144f074727e0f",
+  "preservedBranch": "backup/web-0.43.54-before-cast-xfp",
+  "changedSourceSha256": {
+    "docs/manual-emulator-audit/tester-guide.md": "b517c334bbbbe5155a485d3ba125a4f7d490329e63c12cfc9813016d8ed5f8e4",
+    "public/app-release.json": "6233682d2d562367aa2b8ec46c94538a1076acdd4880127015d1b1ad932bf0e2",
+    "public/app/app.mjs": "e53e652bf27edb474e4e6d7f3bfcf831783700f3d5880ce6d783088acaf568ec",
+    "public/app/index.html": "3f8995efda6c567c7e8a84d3e3e18e5e1961a3974f18f8a1886de0668b49252b",
+    "public/app/test-builds/c-tec-cast-xfp.mjs": "6f11de224132e417337b3f42c61524cbce8e8f88930c3cec68b3c08e1dc9cba8",
+    "public/app/test-builds/index.html": "ac93ecb2f4062251972a64c4645d38ed842737ad6cb57f271981d102fb6f4777",
+    "public/app/test-builds/registry.mjs": "dbcb079fbe3233642a6d1bf61e9c5b851dd8ecb84eb794a492941b70340932a9",
+    "public/app/test-builds/test-builds.css": "b7f2c3b59d8737fdaf9ed7af3a3a920af0a7ffc86852d1e410174bd1a0b1df53",
+    "public/app/test-builds/test-builds.mjs": "a80528c55f7c1b500592589423b984de9db46405096af0aea68613931b5d5332",
+    "public/app/version.mjs": "88c7449c3332458c29b625d6e88dcae2b712e5bd68b8b9698a5eda1488f4bbd6",
+    "scripts/qa-manual-test-builds.py": "c2d570e24368bcb85b09897777526b04a16d35ea782657cb05c3027221ed8c1c",
+    "tests/test-build-c-tec-cast-xfp.test.mjs": "4a97d210376a4b36b26b36608c8fcf187cdc0cfc9738b7af22559ba5182c701b"
+  },
+  "evidence": "DFU5020000 Rev 3, exact XFP502/CA product, matching CAST XFP family footage checked as cabinet reference. No panel access or live hardware."
+}
