@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 270 380" role="img" aria-label="CAME Entrotec Apex Type 23 four-column stainless OLED door-entry panel">
+ <defs>
+  <linearGradient id="steel" x2="1" y2="1"><stop stop-color="#737e79"/><stop offset=".36" stop-color="#dbe0dc"/><stop offset=".64" stop-color="#9aaba3"/><stop offset="1" stop-color="#53605b"/></linearGradient>
+  <linearGradient id="front" x2="0" y2="1"><stop stop-color="#b2bdb6"/><stop offset=".52" stop-color="#e1e8e2"/><stop offset="1" stop-color="#85988f"/></linearGradient>
+  <pattern id="grain" width="3" height="13" patternUnits="userSpaceOnUse"><path d="M.5 0v13" stroke="white" opacity=".16"/></pattern>
+  <pattern id="mesh" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="2.5" cy="2.5" r="1.7" fill="#202926"/></pattern>
+  <radialGradient id="key"><stop stop-color="#eff8f2"/><stop offset=".74" stop-color="#c3d0c8"/><stop offset="1" stop-color="#788a80"/></radialGradient>
+  <circle id="dot" r="11" fill="url(#key)" stroke="#64766b" stroke-width="1.5"/>
+  <g id="screw"><circle r="4.5" fill="#ced8d0" stroke="#63766c"/><circle r="1.5" fill="#26382e"/></g>
+ </defs>
+ <rect x="37" y="10" width="196" height="360" rx="6" fill="url(#steel)" stroke="#434f48" stroke-width="2"/>
+ <rect x="56" y="31" width="158" height="318" rx="3" fill="url(#front)" stroke="#667b70" stroke-width="2"/>
+ <rect x="56" y="31" width="158" height="318" rx="3" fill="url(#grain)"/>
+ <use href="#screw" x="64" y="39"/><use href="#screw" x="206" y="39"/><use href="#screw" x="64" y="341"/><use href="#screw" x="206" y="341"/>
+ <rect x="75" y="63" width="49" height="48" rx="2" fill="#e4efed" stroke="#809892" stroke-width="1.5"/>
+ <rect x="96" y="69" width="8" height="2.5" rx="1" fill="#657c75"/>
+ <path d="M85 83l6-6h9l5 4h12v7h-12l-4 5H90l-5-5Z" fill="#1682bd" stroke="#1e5876"/>
+ <text x="99" y="103" fill="#1b475d" font-family="sans-serif" font-size="5.25" font-weight="bold" text-anchor="middle">CAME ENTROTEC</text>
+ <circle cx="170" cy="87" r="25" fill="url(#mesh)"/>
+ <rect x="80" y="137" width="112" height="25" rx="2" fill="#111a1d" stroke="#434d48" stroke-width="1.5"/>
+ <rect x="82" y="139" width="23" height="21" fill="#20292d"/><circle cx="91" cy="149.5" r="3" fill="#181e20" stroke="#394648"/>
+ <g fill="#d4ecff" font-family="monospace" font-size="6.4" text-anchor="middle"><text x="148" y="147">Enter number</text><text x="148" y="155">then press Call</text></g>
+ <g>
+ <use href="#dot" x="98" y="206"/><use href="#dot" x="123" y="206"/><use href="#dot" x="148" y="206"/><use href="#dot" x="173" y="206"/>
+ <use href="#dot" x="98" y="231"/><use href="#dot" x="123" y="231"/><use href="#dot" x="148" y="231"/><use href="#dot" x="173" y="231"/>
+ <use href="#dot" x="98" y="256"/><use href="#dot" x="123" y="256"/><use href="#dot" x="148" y="256"/><use href="#dot" x="173" y="256"/>
+ <use href="#dot" x="98" y="281"/><use href="#dot" x="123" y="281"/><use href="#dot" x="148" y="281"/><use href="#dot" x="173" y="281"/>
+ </g>
+ <g fill="#233e32" font-family="sans-serif" font-size="10" font-weight="bold" text-anchor="middle">
+ <text x="98" y="209">1</text><text x="123" y="209">2</text><text x="148" y="209">3</text><text x="173" y="209">A</text>
+ <text x="98" y="234">4</text><text x="123" y="234">5</text><text x="148" y="234">6</text><text x="173" y="234">B</text>
+ <text x="98" y="259">7</text><text x="123" y="259">8</text><text x="148" y="259">9</text><text x="173" y="259">C</text>
+ <text x="98" y="285" fill="#8f2b32">×</text><text x="123" y="285">0</text><text x="173" y="285">◇</text>
+ </g>
+ <path d="M145 277l2 2-1 1c.5 1 1 2 3 2l1-1 2 2-1 1c-4 1-8-3-7-6Z" fill="#246644"/>
+ <circle cx="72" cy="242" r="1.6" fill="#263e33"/><circle cx="72" cy="249" r="1.6" fill="#263e33"/>
+ <g fill="#263e33" font-family="sans-serif" font-size="7" font-weight="bold" text-anchor="middle"><text x="98" y="300">Cancel</text><text x="148" y="300">Call</text></g>
+</svg>

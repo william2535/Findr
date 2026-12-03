@@ -2184,3 +2184,32 @@ button.iq145-tab{cursor:pointer;touch-action:manipulation}
 .iq145-case .leds[hidden],.iq145-foot button[hidden]{display:none}
 .iq145-foot{text-align:center;margin-top:6px}
 .iq145-foot button{cursor:pointer;touch-action:manipulation}
+
+/* Type 23 steel estate entrance panel, four-column OLED fascia. */
+.apex146-case{box-sizing:border-box;width:min(100%,23rem);margin:auto;border-radius:7px;padding:clamp(10px,2.9vw,20px);border:2px solid #6d716f;background:repeating-linear-gradient(90deg,#ffffff0d 0 1px,#383e3a12 1px 3px),linear-gradient(172deg,#989d9a,#dee1df 35%,#9da5a0 70%,#5b6460);box-shadow:0 8px 24px #0007,inset 0 0 0 2px #f6fdf844;color:#26362f}
+.apex146-inset{position:relative;padding:clamp(11px,4.4vw,27px) clamp(8px,3.6vw,25px) 10px;border:2px solid #7b8380;border-radius:3px;background:repeating-linear-gradient(90deg,#ffffff13 0 1px,#4a515018 1px 2px),linear-gradient(144deg,#bfc5c1,#ebeeeb 43%,#929b95);box-shadow:inset 0 0 0 1px #fff9}
+.apex146-inset::before,.apex146-inset::after{content:'';width:7px;height:7px;border:1px solid #545e59;border-radius:50%;position:absolute;left:4px;top:4px;background:radial-gradient(circle,#38413d 25%,#c8ceca 28%,#68726c 64%);box-shadow:var(--screws,none)}
+.apex146-inset::after{left:auto;right:4px}
+.apex146-top{display:grid;grid-template-columns:1fr 1fr;justify-items:center;align-items:center;gap:4px;padding-bottom:12px}
+.apex146-reader{display:grid;min-width:50px;justify-items:center;border:1px solid #67746b;border-radius:2px;box-shadow:inset 0 1px 4px #63736a66;background:#e3ebe8;padding:1px;color:#23628c}
+.apex146-reader b{font-size:25px;line-height:1.1}
+.apex146-reader small{white-space:nowrap;font-size:clamp(4px,1.3vw,7px);font-weight:900}
+.apex146-speaker{width:clamp(30px,13vw,53px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#192523 1.6px,transparent 2px) 0 0/7px 7px}
+.apex146-bezel{display:grid;grid-template-columns:1fr 5fr;margin:0 3px 17px;border:2px solid #434c48;background:#10171a;border-radius:2px;container-type:inline-size}
+.apex146-bezel>span{background:radial-gradient(circle at center,#252e34 8%,#151d20 16%,#303b3d 19%,#131b1d 25%)}
+.apex146-player .apex146-bezel .lcd{padding:2px;border:0;min-height:0;background:#0c151a;color:#c4e7ff;border-radius:0;box-shadow:none;text-shadow:none}
+.apex146-lcd{font:750 clamp(8px,7.6cqi,15px)/1.23 ui-monospace,monospace;letter-spacing:0;white-space:pre;text-align:center}
+.apex146-lcd div{min-height:1.23em}
+.apex146-lcd [aria-current=true]{color:#e1f3ff}
+.apex146-controls{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;justify-items:center;align-items:center}
+.apex146-controls :is(button,span){display:grid;place-items:center;width:min(100%,40px);aspect-ratio:1;min-height:26px;border:1px solid #68736d;border-radius:50%;color:#21312b;background:radial-gradient(circle at 34% 18%,#f6fbf8,#bac4be 65%,#818c85);font-size:clamp(13px,4vw,19px);font-weight:850;box-shadow:inset 0 0 0 2px #e7eeeb9f;padding:0}
+.apex146-controls button{cursor:pointer;touch-action:manipulation}
+.apex146-controls button[aria-disabled=true]{opacity:.72;cursor:default}
+.apex146-controls button:focus-visible{outline:2px solid #154b67;outline-offset:1px}
+.apex146-controls button.cancel{color:#98262a}
+.apex146-controls button.call{color:#256947}
+.apex146-controls small{color:#26362f;font-size:clamp(6px,1.7vw,11px);font-weight:850}
+.apex146-mic{position:absolute;left:3px;bottom:48px;width:3px;height:3px;border-radius:50%;background:#1b2422;box-shadow:0 6px #1b2422}
+.apex146-screw{width:7px;height:7px;box-sizing:border-box;border:1px solid #545e59;border-radius:50%;position:absolute;bottom:4px;background:radial-gradient(circle,#38413d 25%,#c8ceca 28%,#68726c 64%)}
+.apex146-screw.lower-left{left:4px}.apex146-screw.lower-right{right:4px}
+.apex146-case ul[hidden]{display:none}

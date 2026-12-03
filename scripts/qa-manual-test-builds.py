@@ -83,6 +83,7 @@ const sequence={
  'gamewell-fci-7100-log':['menu','6','1'],
  'aritech-ats1110a-log':['menu','3','1'],
  'qolsys-iq-panel-2-plus-messages':['open-center','alerts'],
+ 'entrotec-apex-type23':['2','7','call'],
  'tynetec-advent-xt2-manager':['event-log','demo-flat-a','refresh'],
  'risco-lightsys-air':['comms-trouble'],
  'c-tec-cast-zfp':['demo-fault','faults','down','fault-detail'],
@@ -339,6 +340,19 @@ def smoke(browser, root, models, width, offline):
                 cfkey("restore").click()
                 expect(display.locator(".cf3-rows li")).to_have_count(1)
                 expect(display.locator(".cf3-detail")).to_contain_text("Fault restored")
+            if model["id"] == "entrotec-apex-type23":
+                front=player.locator(".apex146-case")
+                expect(display).to_contain_text("Calling flat 27")
+                expect(display).to_contain_text("Sample call only")
+                assert front.locator(".apex146-lcd").evaluate("(el) => el.scrollWidth <= el.clientWidth")
+                if not offline and width in (320,1440):
+                    front.screenshot(path=f"/tmp/apex146-{width}.png")
+                front.get_by_role("button",name="Cancel",exact=True).click()
+                expect(display).to_contain_text("Enter number")
+                for key in ("2","8","call"):
+                    front.locator('[data-key="'+key+'"]').click()
+                expect(display).to_contain_text("Not in this demo")
+                assert front.get_by_role("button",name="A",exact=True).count() == 0
             if model["id"] == "qolsys-iq-panel-2-plus-messages":
                 touch=player.locator(".iq145-case")
                 expect(display).to_contain_text("low battery")

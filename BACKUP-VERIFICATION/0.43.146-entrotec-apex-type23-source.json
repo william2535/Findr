@@ -1,0 +1,21 @@
+{
+  "version": "0.43.146",
+  "previousCommit": "413424fdff46b540d9024a84cee855be1c1e45ea",
+  "backupBranch": "backup/web-0.43.145-before-entrotec-apex-type23",
+  "scope": "Add CAME Entrotec Apex Type 23 OLED locally simulated sample call. Original trainers unchanged.",
+  "sha256": {
+    "docs/manual-emulator-audit/entrotec-apex-type23-evidence.md": "34c1aadeff51a7ab8b69317982632bde80ab93b9c602ba38a8573099362e77da",
+    "public/app-release.json": "e3a1bcb9e40d38e9a5cd4e2c9a9d5a2cb015155f3b68539e7189541cd47f7060",
+    "public/app/app.mjs": "b907921801e2ed5410bcf436132dffc31565a7a64f6816e9053a817ecc786fc1",
+    "public/app/index.html": "e61d29e53abb0b2df63948d04aca5f2aae9251b87de8304b7fc33e1eaea5d74c",
+    "public/app/panels/entrotec-apex-type23-training.svg": "4bc4583c0a5b888d3f71ec1d1bfe15a7ebed02ec76909b6883b72c53fc5f5183",
+    "public/app/test-builds/entrotec-apex-type23.mjs": "f5f8a44b3f04c7701c5516bfdb0cb7cd0eeacda97c7fe302adb32977d5b3bebd",
+    "public/app/test-builds/index.html": "0b6bce368fda3995beffac0a811bb6f097bdf615e0af355773d73f7bae85e23f",
+    "public/app/test-builds/registry.mjs": "dc0e4690fb5e1e13a689e4b95e5f71a6e0d9cb3ae5cd2a225ff3112b69b91492",
+    "public/app/test-builds/test-builds.css": "a2a88a215a74d20cf9d90906a526a9b3625793aeb4a5e17dcb8fafcb047818bc",
+    "public/app/test-builds/test-builds.mjs": "dd450a3de9f64cdc9062c5edbd9ca6f51afa614736c40816c852c475a81f416e",
+    "public/app/version.mjs": "fc11251deff99da90436299618bac7490d6cac4685c19a9f54b077b684901f90",
+    "scripts/qa-manual-test-builds.py": "7d37b1b281e18edf7c29026d052223eeb8bd13779fb78a98ab20a52bba1df8da",
+    "tests/test-build-entrotec-apex-type23.test.mjs": "0225d4a36d7b5cd0f97ca4210719a01099c33ed733276519b72a8365ddce6377"
+  }
+}
