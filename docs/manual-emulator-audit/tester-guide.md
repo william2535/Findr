@@ -98,3 +98,6 @@ Press **Next sample** twice, then **▼** to highlight the second fictional faul
 
 ### W-CP-40K practice modes and walk test
 Switch to **User mode** and check that System tests and the event-log shortcuts are unavailable. Switch to **Manager mode**, scroll to **System tests → Walk test zones**, and simulate each demo detector. **Back** ends the test. Opening it again starts the counter at zero. No engineer enrol/remove sequence is claimed for this variant yet.
+
+### Eaton Cooper CF3000 (UK touchscreen)
+Choose **Show two sample faults**, tap **Faults 2**, and use **▼** to select the store room in Zone 7. In **Open sample View Log**, choose **Fault → Oldest** to highlight the north lobby first. **Restore** narrows the demo list to the incoming restore sample. Changing the history query does not change the panel's status.

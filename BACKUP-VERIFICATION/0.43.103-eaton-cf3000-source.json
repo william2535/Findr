@@ -1,0 +1,21 @@
+{
+  "version": "0.43.103",
+  "previousCommit": "46b166f1fc017e454805d7028de42dad90f86ef5",
+  "backupBranch": "backup/web-0.43.102-before-cf3000",
+  "scope": "Add one UK Eaton/Cooper CF3000 read-only fictional status and history trainer.",
+  "sha256": {
+    "docs/manual-emulator-audit/eaton-cf3000-evidence.md": "235e5b2ffc8206e48b61ad1c9dc62f4af489cb84d1d92f8bb9ebd295e73030bf",
+    "docs/manual-emulator-audit/tester-guide.md": "aa32fb8eaf7919d613e98de57d6e8929c39c0c21a877f25911925c9ebae6b3cb",
+    "public/app-release.json": "f2e38ba17b43524d05b8faf7fb617d137abff470d84fc71944f8e7b7f99a807f",
+    "public/app/app.mjs": "7c275818fa822e4babf72185e674a7644d07a3424020ac2cce206354ef9bed53",
+    "public/app/index.html": "1da199ca889cde90a8b0cfc0cc0c905433dd6b85504d431edc0af738c9dc68ee",
+    "public/app/test-builds/eaton-cf3000.mjs": "696a19570d7e1aeceeb2d5136c745a05b60419c3f1318751d05587bd72be3af2",
+    "public/app/test-builds/index.html": "beac913e510c30975bf969bdd6dc6ca068966fbfae134d4aea9996aa1f708d0b",
+    "public/app/test-builds/registry.mjs": "4dfbb2b54769380fbe65ff0965b152ef982218ab60581196caf4a41afd76e4f8",
+    "public/app/test-builds/test-builds.css": "1d8499c2b8e708a8c29546029ff0e89ac99bd453b9b4fa1782a25465f6b71282",
+    "public/app/test-builds/test-builds.mjs": "f09cea7a4a84b202a6862f63e33a9df95a262ac8be281af1ca5dd20dede0e471",
+    "public/app/version.mjs": "1de39aa7a68e08d501eeb9e9c52e2ae37a35fa689325e220caca2475b98e8866",
+    "scripts/qa-manual-test-builds.py": "2bab4c933ab6697377e96f879e04b22a0783db10923cdada7500f649556b9258",
+    "tests/test-build-eaton-cf3000.test.mjs": "bc9cf0b1e0c794bfaff321122756effefa930566f0e134728763b5923b8be598"
+  }
+}

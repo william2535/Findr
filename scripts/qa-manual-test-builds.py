@@ -42,6 +42,7 @@ const sequence={
  'paxton-net2-plus':['server-100'],
  'paxton-net2-nano':['wireless'],
  'advanced-exgo':['next-sample','next-sample','down'],
+ 'eaton-cf3000':['show-faults','faults-tab','down'],
  'tynetec-advent-xt2-manager':['event-log','demo-flat-a','refresh'],
  'risco-lightsys-air':['comms-trouble'],
  'c-tec-cast-zfp':['demo-fault','faults','down','fault-detail'],
@@ -234,6 +235,32 @@ def smoke(browser, root, models, width, offline):
                 expect(display).to_contain_text("Completed")
                 ek("no").click()
                 expect(display).to_contain_text("WALK TEST?")
+            if model["id"] == "eaton-cf3000":
+                front=player.locator(".cf3-case")
+                def cfkey(value):
+                    return player.locator(f'[data-key="{value}"]')
+                expect(front.locator("[data-cf3-zone]")).to_have_count(96)
+                expect(front.locator('[data-cf3-lamp="General Fault"]')).to_have_attribute("data-active","true")
+                expect(display.locator('.cf3-rows [aria-current="true"]')).to_contain_text("Demo store")
+                expect(display.locator(".cf3-detail")).to_contain_text("Zone 7")
+                expect(player.locator("[data-cursor-label]")).to_contain_text("Demo store")
+                cfkey("status-tab").click()
+                expect(display).to_contain_text("First event: Demo north lobby")
+                expect(display).to_contain_text("Last event: Demo store room")
+                cfkey("open-log").click()
+                expect(display.locator('.cf3-rows [aria-current="true"]')).to_contain_text("Demo entrance")
+                cfkey("fault").click()
+                expect(display.locator(".cf3-rows li")).to_have_count(2)
+                cfkey("oldest").click()
+                expect(display.locator('.cf3-rows [aria-current="true"]')).to_contain_text("Demo north lobby")
+                front.focus()
+                page.keyboard.press("ArrowDown")
+                expect(display.locator('.cf3-rows [aria-current="true"]')).to_contain_text("Demo store")
+                if not offline and width in (320,1440):
+                    front.screenshot(path=f"/tmp/cf3000-{width}.png")
+                cfkey("restore").click()
+                expect(display.locator(".cf3-rows li")).to_have_count(1)
+                expect(display.locator(".cf3-detail")).to_contain_text("Fault restored")
             if model["id"] == "advanced-exgo":
                 front=player.locator(".exgo-case")
                 def exkey(value):
