@@ -1,0 +1,20 @@
+{
+  "version": "0.43.105",
+  "previousCommit": "3cae58fdbf4b64d56428327cea4c0153dbb798dc",
+  "backupBranch": "backup/web-0.43.104-before-simplex-4100es",
+  "scope": "Add exact Simplex 4100ES Color ES touchscreen status practice; menu labels reference only.",
+  "sha256": {
+    "docs/manual-emulator-audit/simplex-4100es-evidence.md": "8e381699285e51182b6c61f7a4aa0636dc4bf3240dac4d4da5ea475dea61d295",
+    "public/app-release.json": "d88f4770658aaeaf508fe04d381612503a4d6a7a0a009a520203829cecb377cb",
+    "public/app/app.mjs": "b410cd1a7380dbcece1edf89da73cbb17fbe2b490b1f495b9d61f546203e4543",
+    "public/app/index.html": "48631775611324f5ebfcf41d5c606bfebc4e5bc8e1dc35413f655ddf2f659402",
+    "public/app/test-builds/index.html": "cba3f421378d1a34722eddf560f52c83a4f7788f1aff7af590f7bd95ab6f130e",
+    "public/app/test-builds/registry.mjs": "e57a5f0928d62fce955a1c2a03653a76f492617f06e2d502269a628c45d4db2d",
+    "public/app/test-builds/simplex-4100es.mjs": "45bb700e9ec2344e918d155a0da77d14bd59068a60ebf1c84542bea57e86e99c",
+    "public/app/test-builds/test-builds.css": "5990ce55f26219a18a2b4de4e2a18ae06512a11a80aef43b38c78e50769d4063",
+    "public/app/test-builds/test-builds.mjs": "8b6f36d41bc37b0d61623fcab75e8fe05b9de741c75dbec06576033eede227a1",
+    "public/app/version.mjs": "6db06195e4ed32bad7399adaa20dbd109c305d1b65e4f162301b63bff4f2a065",
+    "scripts/qa-manual-test-builds.py": "69f9239b9446dba7a32c16ab0304b12727e442ae0b41bfe1bd919135ce33cf4e",
+    "tests/test-build-simplex-4100es.test.mjs": "8c32edd1f7a62adf004e3aae9b394f67b7a52dc18907cb2cd8961e38dd31690c"
+  }
+}

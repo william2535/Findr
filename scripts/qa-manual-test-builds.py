@@ -44,6 +44,7 @@ const sequence={
  'advanced-exgo':['next-sample','next-sample','down'],
  'eaton-cf3000':['show-faults','faults-tab','down'],
  'tunstall-careassist':['demo-history','select','right'],
+ 'simplex-4100es':['demo-events','menu','reference-3'],
  'tynetec-advent-xt2-manager':['event-log','demo-flat-a','refresh'],
  'risco-lightsys-air':['comms-trouble'],
  'c-tec-cast-zfp':['demo-fault','faults','down','fault-detail'],
@@ -262,6 +263,23 @@ def smoke(browser, root, models, width, offline):
                 cfkey("restore").click()
                 expect(display.locator(".cf3-rows li")).to_have_count(1)
                 expect(display.locator(".cf3-detail")).to_contain_text("Fault restored")
+            if model["id"] == "simplex-4100es":
+                front=player.locator(".se105-case")
+                def sekey(k):
+                    return player.locator(f'[data-key="{k}"]')
+                expect(display.locator('[aria-current="true"]')).to_have_text("Trouble Log")
+                expect(player.locator("[data-screen-note]")).to_contain_text("reference label")
+                expect(display.locator(".se105-counts")).to_contain_text("TRBL 2")
+                expect(front.locator(".se105-soft")).to_have_count(7)
+                expect(front.get_by_role("button",name="Acknowledge")).to_have_count(0)
+                assert display.evaluate("(el) => el.scrollWidth <= el.clientWidth")
+                if not offline and width in (320,1440):
+                    front.screenshot(path=f"/tmp/simplex-4100es-touch-{width}.png")
+                sekey("home").click()
+                expect(display).to_contain_text("Demo workshop")
+                sekey("demo-normal").click()
+                expect(display).to_contain_text("System is Normal")
+                expect(display.locator(".se105-counts")).to_contain_text("TRBL 0")
             if model["id"] == "tunstall-careassist":
                 front=player.locator(".care104-case")
                 def carekey(k):

@@ -1,0 +1,5 @@
+# Simplex 4100ES with Color ES Touch Screen Display
+
+- [Simplex S4100-1031 Rev. 22](https://docs.johnsoncontrols.com/simplex/api/khub/documents/723gdjWYGR5tKw5alWoHcg/content#page=10), printed p.10, Figure 9, anchors the Basic Panel touchscreen fascia, Main Menu labels, four event counters, Home/Menu icons, and adjacent seven programmable rows. Page 1 shows the two-bay cabinet. This is not the monochrome 2×40, 4100ESi, InfoAlarm, or NDU.
+- Printed p.11 supports comparing fictional activity on the display, including yellow supervisory/trouble categories. The sample does not assert the exact layout of an event detail screen or change configured event display modes.
+- Menu entries are read-only recognition, including the separate Alarm Log and Trouble Log labels. The operator's guide for this variant is 579-1329 and was not available as exact interaction evidence. No acknowledgement, remote commands, programming, release, override, disablement, or simulated physical operations. All event records and location strings are fictional.
