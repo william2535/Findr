@@ -36,5 +36,21 @@ test('ExGo scope exposes no safety, programming, or release controls',() => {
   }
   assert.deepEqual(trainer.controls.filter(k=>!k.demo).map(k=>k.id),['up','down']);
   assert.match(trainer.source.title,/680-148.*Rev 02/);
-  assert.deepEqual(trainer.workflows.map(w=>w.pdfPage),[5,11]);
+  assert.deepEqual(trainer.workflows.map(w=>w.pdfPage),[5,11,14]);
+});
+
+
+test('ExGo sample fault history is bounded, newest first and does not modify the status exercise',()=>{
+  const fault=demo('next-sample');
+  const history=trainer.press(fault,'history-open');
+  assert.equal(trainer.fascia,'advanced-exgo-readonly');
+  assert.match(trainer.view(history).current,/3\/3.*ZONE 3/);
+  const older=trainer.press(history,'up');
+  assert.match(trainer.view(older).current,/2\/3.*ZONE 2/);
+  assert.equal(trainer.press(history,'down'),history);
+  assert.deepEqual(trainer.view(history).indicators,trainer.view(fault).indicators);
+  assert.deepEqual(trainer.press(older,'history-back'),fault);
+  for(const key of ['release','abort','hold','reset','mute','disable','menu','program','1','enter']){
+    assert.equal(trainer.press(older,key),older);
+  }
 });

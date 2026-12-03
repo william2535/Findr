@@ -1,0 +1,22 @@
+{
+  "version": "0.43.78",
+  "previousCommit": "04414a572936b0b7db22af0b7f89b551d4b64a14",
+  "backupBranch": "backup/web-0.43.77-before-advanced-exgo",
+  "scope": "FINDR Test Lab: read-only ExGo EX-3001 only; original emulators unchanged",
+  "evidence": "docs/manual-emulator-audit/advanced-exgo-evidence.md",
+  "sha256": {
+    "docs/manual-emulator-audit/advanced-exgo-evidence.md": "972a8ff5e0c98c583053941679cb192997624c920bf78f2a6b287c8e4a01d250",
+    "docs/manual-emulator-audit/tester-guide.md": "e22b42be7d01f74bcefcf0c62d569ced138eb0b89234fe30ead1e245550bd45f",
+    "public/app-release.json": "4f0f6368f5ca2164bc549d08d7763d09d35e942f9f00d2f5ccaaaf8b558d40b5",
+    "public/app/app.mjs": "03c71aa4f9771089c956022e5ba4013063fa78bfd158fa641009023c584171e9",
+    "public/app/index.html": "e530e982e6c43b87cdcc272f188fb17fc26f2d8f2f1c84c3fcaddeda5553b3e8",
+    "public/app/test-builds/advanced-exgo.mjs": "163ea4b5ad6ae3036eec3f405926a21054b0ea3c9bc504df9c1a75aa82c4225a",
+    "public/app/test-builds/index.html": "56f872fdc699ad124323983f97cd2085b175bc67d3a25679736eaf1e0b299e89",
+    "public/app/test-builds/registry.mjs": "4ed4630fb53f8c726710c16f4ca9be5562759c41be8d44159555fca27c46e375",
+    "public/app/test-builds/test-builds.css": "f815113937d69e18bae27495083b382f3c62b6ec55a7d51fc68ecb21ca7fff08",
+    "public/app/test-builds/test-builds.mjs": "b9bd05f1a8bc2f6bb7b547544753c4c80ed3a7b31987b3f26f771275cbbec4ce",
+    "public/app/version.mjs": "7108fcaa841862813ce74b26a30f6caa96aaf463b8e003660d10423a251a6237",
+    "scripts/qa-manual-test-builds.py": "8931a5dceca119de5cfd9042d8b80d96fe012fe7e0c398386cdeec2817f7842f",
+    "tests/test-build-advanced-exgo.test.mjs": "96195d456cbb44e4c327c1107829666d5c07c757f7c317b3e2aa3e8d1a546478"
+  }
+}

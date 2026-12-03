@@ -1175,3 +1175,24 @@ button.cfp-key:focus-visible{outline:2px solid #fff1ab;outline-offset:1px}
 .nano-bay{position:absolute;inset:66% 9% 6%;border:1px solid #bdc1bd;border-radius:4px;background:linear-gradient(#d5d8d3 0 25%,#4d5455 25% 33%,#eaebe5 33%)}
 .nano-cover{display:flex;gap:.35rem;align-items:flex-start;justify-content:flex-end;padding:6%;background:linear-gradient(138deg,#fff,#e6eae4);color:#364b45;font:740 .8rem/1.15 system-ui}
 .nano-cover b{color:#458942}.nano-toggle{background:#d5e1ee;color:#172e46;border:1px solid #6e8ca9;border-radius:5px;padding:.35rem .55rem}
+
+/* ExGo EX-3001 recognition panel: only the two scroll controls are interactive. */
+.exgo-player .board{min-width:0}
+.exgo-case{width:min(100%,540px);box-sizing:border-box;container-type:inline-size;margin:0 auto .8rem;padding:clamp(.48rem,4vw,1.15rem);border:1px solid #a0a7ab;border-radius:6px;background:linear-gradient(115deg,#e6e8e6,#acb2b6 81%,#818a8f);box-shadow:inset 2px 2px 3px #fff,inset -2px -2px 4px #82898b,0 8px 18px #0009}
+.exgo-face{display:grid;grid-template-columns:minmax(0,6.2fr) minmax(0,1.8fr) minmax(0,2.1fr);align-items:start;gap:clamp(.24rem,1.8cqi,.62rem);padding:clamp(.45rem,4cqi,1.05rem);border:1px solid #22272b;border-radius:8px;background:linear-gradient(140deg,#212529,#0b1014);color:#e5e9ed}
+.exgo-lcd.lcd{box-sizing:border-box;margin:0;min-width:0;min-height:7.1em;display:grid;align-content:center;padding:.25em .3em;border:2px solid #5e686a;border-radius:3px;background:linear-gradient(110deg,#c8d8c0,#a3b59b);color:#16251e;font:750 clamp(.49rem,3.5cqi,1rem)/1.11 ui-monospace,monospace;box-shadow:inset 0 0 6px #526454}
+.exgo-lcd.lcd p{padding:.05em .1em;margin:0;color:inherit;font:inherit;overflow-wrap:anywhere}
+.exgo-lcd.lcd [aria-current=true]{background:#294f38;color:#f1f6e7}
+.exgo-nav{display:grid;gap:1px;place-items:center;border:1px solid #9d9567;border-radius:45%;padding:3px;color:#d8d5bd;text-align:center;font:800 .65rem/1 system-ui}
+.exgo-nav button{width:100%;min-height:clamp(17px,6cqi,28px);padding:0;border:0;border-radius:50%;background:#303738;color:#fff;font:800 clamp(.62rem,3.8cqi,1rem)/1 system-ui}
+.exgo-nav button:focus-visible{outline:2px solid #ebda69;outline-offset:1px}
+.exgo-guard{height:clamp(32px,19cqi,79px);border:2px outset #d0b044;border-radius:4px;background:linear-gradient(124deg,#fadc57,#b89b39)}
+.exgo-lamps{display:grid;gap:3px;font:700 clamp(.46rem,3.1cqi,.78rem)/1.1 system-ui}
+.exgo-lamps span{display:flex;gap:5px;align-items:center}
+.exgo-lamps i{display:block;width:clamp(6px,3.4cqi,12px);aspect-ratio:1;border-radius:50%;border:1px solid #767e82;background:#424648}
+.exgo-lamps i[data-active=true][data-exgo-lamp=Power]{background:#67d279;box-shadow:0 0 5px #317a38}
+.exgo-lamps i[data-active=true][data-exgo-lamp="General Fault"]{background:#fbc868;box-shadow:0 0 5px #d79428}
+.exgo-keypad{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px}
+.exgo-keypad span{aspect-ratio:1;border:1px solid #777867;border-radius:1px;background:#272b2b}
+.exgo-legend{display:grid;justify-items:center;align-self:center;font:700 clamp(.42rem,3cqi,.68rem)/1.2 system-ui;color:#cfd6dc}
+.exgo-legend b{font-size:1.4em}.exgo-frame{display:flex;justify-content:space-between;padding:.45rem .1rem 0;color:#222a2d;font:750 clamp(.65rem,3.2cqi,.85rem)/1.2 system-ui}

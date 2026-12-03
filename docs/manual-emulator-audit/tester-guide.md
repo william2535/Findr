@@ -92,3 +92,6 @@ Set **Server connected · 10 Mbit/s**, then **Open sample Net2 Events**. Search 
 
 ### Paxton Net2 Nano (654-772 plastic cabinet)
 Choose **Show: Net2Air activity shown**. The light beside **Net2Air** is blue while the green **OK** heartbeat has a ring. Open **Sample Net2 Events**, select **Workshop** from Door, then select the **10:14** row. Switch to **Show cabinet exterior** and back: the selected sample should remain highlighted.
+
+### Advanced ExGo EX-3001 (status and history only)
+Press **Next sample** twice, then **▼** to highlight the second fictional fault. Choose **Open sample fault history**, press **▲** for an earlier record, then **Return to the sample status**. The second fault should still be highlighted. Only the read-only navigation arrows respond on the illustrated panel.

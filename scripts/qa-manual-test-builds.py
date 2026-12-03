@@ -40,6 +40,7 @@ const sequence={
  'comelit-ipnvr125a':['device-log'],
  'paxton-net2-plus':['server-100'],
  'paxton-net2-nano':['wireless'],
+ 'advanced-exgo':['next-sample','next-sample','down'],
  'tynetec-advent-xt2-manager':['event-log','demo-flat-a','refresh'],
  'risco-lightsys-air':['comms-trouble'],
  'c-tec-cast-zfp':['demo-fault','faults','down','fault-detail'],
@@ -173,6 +174,25 @@ def smoke(browser, root, models, width, offline):
                 ek("fault").click()
                 expect(front.locator('[data-emin-lamp="Fault"]')).to_have_attribute("data-active","true")
                 expect(front.locator('[data-emin-lamp="Fault"]')).to_have_attribute("data-flashing","false")
+            if model["id"] == "advanced-exgo":
+                front=player.locator(".exgo-case")
+                def exkey(value):
+                    return player.locator(f'[data-key="{value}"]')
+                expect(front.locator("button")).to_have_count(2)
+                expect(front.locator('[data-exgo-lamp="General Fault"]')).to_have_attribute("data-active","true")
+                expect(display).to_contain_text("DETECTION ZONE 3")
+                expect(player.locator("[data-cursor-label]")).to_contain_text("Condition 2 of 2")
+                exkey("history-open").click()
+                expect(display).to_contain_text("EVENT: 3/3")
+                front.focus()
+                page.keyboard.press("ArrowUp")
+                expect(display).to_contain_text("EVENT: 2/3")
+                expect(display.locator('[aria-current="true"]')).to_have_text("OPEN CIRCUIT")
+                if not offline and width in (320,1440):
+                    front.screenshot(path=f"/tmp/exgo-{width}.png")
+                exkey("history-back").click()
+                expect(display).to_contain_text("DETECTION ZONE 3")
+                expect(player.locator("[data-cursor-label]")).to_contain_text("Condition 2 of 2")
             if model["id"] == "paxton-net2-nano":
                 front=player.locator(".pax-nano")
                 def nanokey(value):

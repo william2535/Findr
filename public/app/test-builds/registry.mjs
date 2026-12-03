@@ -14,7 +14,7 @@ import {trainer as ts690} from './menvier-ts690.mjs?findr_release=0.43.65';
 import {trainer as pearl} from './notifier-pearl.mjs?findr_release=0.43.56';
 import {trainer as veritasPlus} from './veritas-r8-plus.mjs?findr_release=0.43.67';
 import {trainer as esprit} from './haes-esprit.mjs?findr_release=0.43.53';
-import {trainer as exgo} from './advanced-exgo.mjs';
+import {trainer as exgo} from './advanced-exgo.mjs?findr_release=0.43.78';
 import {trainer as morleyDxc} from './morley-dx-connexion.mjs?findr_release=0.43.46';
 import {trainer as protec6100} from './protec-6100.mjs?findr_release=0.43.63';
 import {trainer as protec6300} from './protec-6300.mjs?findr_release=0.43.61';
