@@ -90,6 +90,7 @@ const sequence={
  'paradox-esprit-646-troubles':['tbl','2nd'],
  'ge-vigilant-vs2-history':['menu','enter','enter','enter','enter'],
  'honeywell-l5000-messages':['messages','sample-0'],
+ 'paxton10-video-playback':['seek-motion'],
  'tynetec-advent-xt2-manager':['event-log','demo-flat-a','refresh'],
  'risco-lightsys-air':['comms-trouble'],
  'c-tec-cast-zfp':['demo-fault','faults','down','fault-detail'],
@@ -346,6 +347,20 @@ def smoke(browser, root, models, width, offline):
                 cfkey("restore").click()
                 expect(display.locator(".cf3-rows li")).to_have_count(1)
                 expect(display.locator(".cf3-detail")).to_contain_text("Fault restored")
+            if model["id"] == "paxton10-video-playback":
+                front=player.locator(".pa153-shell")
+                expect(display).to_contain_text("Recorded video")
+                expect(display.locator(".pa153-camera svg")).to_have_count(3)
+                front.get_by_role("button",name="Back 15 seconds",exact=True).click()
+                expect(display).to_contain_text("No recording at this time")
+                front.get_by_role("button",name="Choose recording date",exact=True).click()
+                front.get_by_role("button",name="2 December",exact=True).click()
+                scrub=front.get_by_role("slider",name="Scrub sample timeline")
+                scrub.fill("22")
+                expect(display).to_contain_text("15:00:22")
+                expect(display).to_contain_text("Recorded video")
+                assert front.evaluate("(el) => el.scrollWidth <= el.clientWidth")
+                assert front.get_by_role("button",name="Go live",exact=True).count() == 0
             if model["id"] == "honeywell-l5000-messages":
                 front=player.locator(".lyn152-case")
                 audio=front.locator("audio")

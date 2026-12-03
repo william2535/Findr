@@ -1,0 +1,21 @@
+{
+  "version": "0.43.153",
+  "previousCommit": "9de3c26d12cde3dd7c3955881eb2551457fc7542",
+  "backupBranch": "backup/web-0.43.152-before-paxton10-video",
+  "scope": "Add Paxton10 synchronized offline fictional footage and timeline. Original trainers unchanged.",
+  "sha256": {
+    "docs/manual-emulator-audit/paxton10-video-evidence.md": "3507d768ff1b9e7b75f35b3b57af162be59f79abd022f7dc03fa97d7e95087a6",
+    "public/app-release.json": "8b14fe5625626518a0a08072903d15c8d611d8dbd371b15d134d9105412320ac",
+    "public/app/app.mjs": "0c482cf31ce553133236b5844af22c779339791155a55ec7873c425d1bcedcba",
+    "public/app/index.html": "74f09ad9958ead2ebb9743b6d06ac0fde96e3bd67cf664bd1ac178480d9a82d9",
+    "public/app/panels/paxton10-video-report-training.svg": "978bbb0dac6e0631a316805f72c205031d6800b32ab27756c55ac6868f503f42",
+    "public/app/test-builds/index.html": "78616ddaa5bf96359593ac8fe0f36fb2cdc5250095153f9e56156ccce91cd38e",
+    "public/app/test-builds/paxton10-video-playback.mjs": "71ec039799d913fd49ae5364bffe186c116b27ed7b2a7534f0ea7487e9e646b3",
+    "public/app/test-builds/registry.mjs": "a09c42448b8d646a6f9224c6c494de65dcd5f45c2e6868530e23a55577cd87b4",
+    "public/app/test-builds/test-builds.css": "5f1954fd8171e4da9b20f44755d62e0669e0c97cf1efbe3837f5ba702128e4e6",
+    "public/app/test-builds/test-builds.mjs": "dc9fc54136828391516166e04385228eb71d6754c55fa7a311d3bc44c9e326cd",
+    "public/app/version.mjs": "64a37956316dfb2fa21d54d7fe44ed978381be599ca0c013cdb4498de52bf6fe",
+    "scripts/qa-manual-test-builds.py": "8d3cc335d470eafd93c6c1be7f68180210e51126e4bb51e096288a61a8890e11",
+    "tests/test-build-paxton10-video.test.mjs": "02cc76635689531f8afa82df67f22e7700c72cc4fb3c457fc19543b7c7e607d2"
+  }
+}
