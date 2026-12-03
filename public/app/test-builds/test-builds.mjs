@@ -1,4 +1,4 @@
-import {trainers} from './registry.mjs?findr_release=0.43.85';
+import {trainers} from './registry.mjs?findr_release=0.43.86';
 
 const content = document.querySelector('#content');
 const labRelease = new URL(import.meta.url).searchParams.get('findr_release') || 'unversioned';
@@ -316,6 +316,8 @@ function mx4Map(t){
   return `<p><a href="${esc(t.video.url)}" target="_blank" rel="noopener noreferrer">${esc(t.video.title)}</a><br>
     <small>The panel shown in the video preview is the fascia reference. The manual defines the menu routes.</small></p>
     <details class="mx-map" open><summary>Mx-4200 menu map</summary><ul class="mx-tree">
+      <li><b>Level 2 TEST → ZONES → WITHOUT SOUNDERS</b> starts a demo zone test. ESC → FINISHED TEST clears it.</li>
+      <li><b>Level 3 → LOOPS → AUTO LEARN</b> accepts or deletes the single fictional spare. The separate <a href="https://resources.prairieskyconsulting.com/dorm-03/doc/subFIRE/680-014-13%20MxPro4%20Installation.pdf#page=36">MxPro 4 commissioning manual</a> documents the menu. No bulk or live control actions.</li>
       <li><b>Menu → VIEW → FAULTS</b> opens the zone list; press → for inputs and again for point details.</li>
       <li><b>Menu → VIEW → LOG</b> opens the all-events, fire-only and alarm-counter choices. Press Esc to return to LOG in View Menu.</li>
       <li>Other choices and the inactive keys are shown for recognition only. All sample events and equipment labels are fictional.</li>
@@ -675,7 +677,7 @@ function twinflexFascia(){
         <div class="tf-keys"><div class="tf-nav" role="group" aria-label="Menu navigation">
           ${key('up','↑','Up')}<span aria-hidden="true">‹</span>${key('enter','✓','Enter')}<span aria-hidden="true">›</span>${key('down','↓','Down')}
         </div><div class="tf-digits" role="group" aria-label="Numbered menu options">
-          ${Array.from({length:9},(_,i)=>key('digit-'+(i+1),i+1,String(i+1))).join('')}${key('esc','* Esc','Escape')}<span>0</span><span>#</span>
+          ${Array.from({length:9},(_,i)=>key('digit-'+(i+1),i+1,String(i+1))).join('')}${key('esc','* Esc','Escape')}${key('digit-0','0')}<span>#</span>
         </div></div>
       </div><b class="tf-brand">Fike</b>
     </div><div class="tf-door"></div>
@@ -1233,7 +1235,7 @@ function renderTrainer(t) {
       ${haes ? `<div class="haes-touch" role="group" aria-label="Larger Apollo navigation buttons">
         ${t.controls.filter(k=>!k.demo).map(k=>`<button type="button" data-haes-key="${esc(k.id)}">${esc(k.label)}</button>`).join('')}
       </div>` : ''}
-      ${mx || id3 || dx || zp || st || duo || cpa || cfp || haes || cast || xfp || pearl || pr65 || twin || id2 || p63 || d20 || p61 || xt2 || m690 || s98 || r8p || vr8 || emin || sl10 || t5 || o40 || ag4 || air || pplus || pnano || exg ? `<p class="eyebrow">FINDR SCENARIO CONTROLS</p><div class="demo">${buttons(true)}</div>` : ''}
+      ${mx || mx4 || id3 || dx || zp || st || duo || cpa || cfp || haes || cast || xfp || pearl || pr65 || twin || id2 || p63 || d20 || p61 || xt2 || m690 || s98 || r8p || vr8 || emin || sl10 || t5 || o40 || ag4 || air || pplus || pnano || exg ? `<p class="eyebrow">FINDR SCENARIO CONTROLS</p><div class="demo">${buttons(true)}</div>` : ''}
       <p class="note" data-screen-note></p><button type="button" data-reset>Reset demo</button>
     </section><div><section class="scope"><h2>What you can try</h2>
       <p><a href="${esc(t.source.url)}" target="_blank" rel="noopener noreferrer">${esc(t.source.title)}</a></p>
@@ -1290,6 +1292,7 @@ function renderTrainer(t) {
         <li><a href="https://www.notifier.es/documentacion/notifier/manualesobs/MIDT180.pdf#page=1" target="_blank" rel="noopener noreferrer">Manufacturer ID2000 cabinet photograph</a>. UK labels and navigation use the Issue 4 manual. ID2002 field test footage does not verify this menu.</li>
       </ul></details>` : ''}
       ${twin ? `<details class="mx-map" open><summary>Original TWINFLEXpro menu map and evidence</summary><ul class="mx-tree">
+        <li><b>Level 2B Supervisor → Test Modes → Test Zone → Silent Test.</b> Enter a demo zone, then choose 1.START or 2.END. Level 2A User can test the indicator lamps but cannot run a zone walk test in this trainer. <a href="https://www.firequeen.co.uk/wp-content/uploads/2021/01/Fike-Twinflex-Pro-User-Guide.pdf#page=21">Fike user guide p. 21</a>.</li>
         <li><b>Normal:</b> load an alarm or fault and open View Events to read current events.</li>
         <li><b>Supervisor demo:</b> 5 → Enter opens View Logs. The four documented filters use fictional records. No operational controls are enabled.</li>
         <li><a href="https://www.youtube.com/watch?v=JyPfNotKBsU" target="_blank" rel="noopener noreferrer">Original pro demonstration (two-zone example)</a> supports the fascia family only. The eight-zone layout and menu flow use the original V2.00 manual.</li>

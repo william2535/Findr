@@ -10,13 +10,13 @@ Status meanings: **functional** is a tested, offline fictional workflow; **refer
 | MxPro5 MX-5404 | Level 1, Level 2 and Level 3 implemented | AL3 one fictional spare via Auto Learn; no bulk actions | TEST → ZONES → WITHOUT SOUNDERS; FINISHED TEST | Advanced 680-166 §§3.1, 3.13.1 and 680-165 §§3.2–3.3.3. Training fixtures only. |
 | CAST ZFP | AL1 General user, AL2 Authorised user, AL3 Engineer implemented | Implemented in AL3 for one fictional spare; existing fixtures never change | Implemented for AL3, including Clear All Tests | DFU5030000 Rev 5 §§8.5.1.4, 8.5.6–8.5.7 and 8.6.2; removal confirmation is a simulator control. |
 | CAST XFP502/CA | Level 1, 2 and 3 implemented | AL3 can add a spare with Replace/Add Device; single removal unverified | AL3 toggles Normal operation/Walk Test Mode; AL1/2 can view | Exact DFU5010020 Rev 5 pp.2, 27, 42; not Apollo or 16-zone. |
-| Advanced MxPro4 MX4200 | Pending | Pending | Pending | Do not attach MxPro5 commissioning behaviour. |
+| Advanced MxPro4 MX4200 | Level 1, 2 and 3 implemented | AL3 learns/forgets one fictional spare | AL2 TEST → ZONES; FINISHED TEST clears | Separate 680-015-10A §§3.1, 3.10 and 680-014-13 pp.28–37. |
 | Advanced Axis EN | Pending | Pending | Pending | Legacy UK versus current variants. |
 | NOTIFIER ID3000, ID2000 and Pearl | Pending separately | Pending | Pending | Different generations and authorised menus. |
 | Morley DXc1 and Dimension DX1e-20S | Pending separately | Pending | Pending | Distinct platforms; no inherited role behaviours. |
 | Protec 6100, 6300 and 6500 | Pending separately | Pending | Pending | 6500 Tests log filter is not walk test; legacy revision differences. |
 | Ziton ZP3, SMS SenTRI ONE, Fike Duonet V3 | Pending separately | Pending | Pending | Exact available level operations and exit path. |
-| Fike original TWINFLEXpro V2.00 | Pending | Pending | Pending | Conventional zone behaviour and legacy firmware. |
+| Fike original TWINFLEXpro V2.00 | Normal, User, Supervisor; Engineer recognition only | Not applicable: conventional zones | Supervisor Silent Test; 1.START / 2.END for selected zone | 26-1028 pp.17, 19–21; no Audible/System or bulk tests. |
 | Kentec Sigma CP-A KA11080M2 | Level 1 general, Level 2 test and Level 3 recognition | Not applicable: conventional zones | AL2 Mode t → Select → Enter, then reverse | Exact Man-1138 Issue 08 §17.12; output controls not simulated. |
 | C-TEC CFP704-2 AlarmSense | Level 1 general, Level 2 lamp exercise and Level 3 test | Not applicable: conventional zones | AL3 practice select/toggle; repeat to clear, then Escape Access | DFU7002020 pp.15–17 and DFU0000702; lamp test remains separate. |
 | Haes Esprit Apollo | Pending | Pending | Pending | Confirm role and protocol variation. |

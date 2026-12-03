@@ -652,6 +652,19 @@ def smoke(browser, root, models, width, offline):
                     tfkey(key).click()
                 expect(selected).to_have_text("3. Fault Logs")
                 expect(player.locator("[data-cursor-label]")).to_have_text("Highlighted: Fault Logs")
+                role=page.get_by_label("Practice access mode")
+                role.select_option("user")
+                for k in ("digit-2","enter"):
+                    tfkey(k).click()
+                expect(display).not_to_contain_text("Test Zone")
+                role.select_option("supervisor")
+                for k in ("digit-2","enter","digit-2","enter","digit-1","enter","digit-0","digit-3","enter","digit-1","demo-detector"):
+                    tfkey(k).click()
+                expect(display).to_contain_text("Demo detector tested.")
+                expect(front.locator('[data-tf-lamp="TEST"]')).to_have_attribute("data-active","true")
+                tfkey("digit-2").click()
+                expect(display).to_contain_text("Zone not in test")
+                expect(front.locator('[data-tf-lamp="TEST"]')).to_have_attribute("data-active","false")
                 assert front.evaluate("(el) => el.scrollWidth <= el.clientWidth")
                 if not offline and width in (320,1440):
                     front.screenshot(path=f"/tmp/tf-{width}.png")
@@ -1012,6 +1025,25 @@ def smoke(browser, root, models, width, offline):
                 expect(display).to_contain_text("ENTRY 0042")
                 mx4key("esc").click()
                 expect(selected).to_have_text("LOG")
+                role=page.get_by_label("Practice access mode")
+                role.select_option("al1")
+                expect(display).to_contain_text("ENABLE CONTROLS")
+                role.select_option("al2")
+                for k in ("down","enter","enter","enter","enter","sample-detector"):
+                    mx4key(k).click()
+                expect(display).to_contain_text("0008 IN TEST !")
+                mx4key("esc").click()
+                expect(selected).to_have_text("FINISHED TEST")
+                mx4key("enter").click()
+                expect(display).to_contain_text("Test Menu")
+                role.select_option("al3")
+                expect(display).to_contain_text("TIME/DATE")
+                for k in ("enter","enter","demo-loop-spare","right","enter","enter"):
+                    mx4key(k).click()
+                expect(display).to_contain_text("013 · Demo spare present")
+                for k in ("esc","demo-loop-spare","right","enter","down","enter"):
+                    mx4key(k).click()
+                expect(display).to_contain_text("013 · No demo record")
             if model["id"] == "gent-sentri-one":
                 def skey(value):
                     return player.locator(f'[data-key="{value}"]')

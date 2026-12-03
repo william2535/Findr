@@ -11,8 +11,8 @@ test('uses exact original TWINFLEXpro manual and fascia; controls are fictional 
   assert.equal(trainer.image,'fike-twinflexpro.webp');
   assert.ok(existsSync(new URL('../public/app/panels/'+trainer.image,import.meta.url)));
   assert.match(trainer.source.title,/26-1028 Issue 3/);
-  assert.deepEqual([...new Set(trainer.workflows.map(item=>item.pdfPage))],[9,13,16,23]);
-  assert.equal(trainer.controls.filter(control=>!control.demo).length,13);
+  assert.deepEqual([...new Set(trainer.workflows.map(item=>item.pdfPage))],[9,13,16,23,21]);
+  assert.equal(trainer.controls.filter(control=>!control.demo).length,14);
   const baseline=trainer.initialState();
   assert.equal(trainer.press(baseline,'reset-system'),baseline);
   assert.deepEqual(active(trainer.view(baseline)),['POWER']);
@@ -55,4 +55,21 @@ test('Supervisor numbered choices require Enter and the four log filters do not 
   assert.equal(trainer.view(trainer.press(faults,'esc')).current,'Fault Logs');
   assert.ok(!trainer.view(faults).indicators.find(i=>i.label==='FAULT').active);
   assert.equal(trainer.press(faults,'reset'),faults);
+});
+
+test('role selector separates User lamp exercise from Supervisor silent zone testing',()=>{
+  const use=(s,...keys)=>keys.reduce(trainer.press,s);
+  const user=use(trainer.initialState(),'practice-role:user','digit-2','enter');
+  assert.deepEqual(trainer.view(user).lines,['1. Test Cntrls & Disp']);
+  assert.equal(trainer.view(use(user,'enter','digit-2','enter')).title,'LEDs TESTING');
+  const input=use(user,'practice-role:supervisor','digit-2','enter','digit-2','enter','digit-1','enter');
+  assert.equal(trainer.view(input).title,'Silent Test (Zones)');
+  assert.equal(trainer.press(input,'enter').screen,'testInput');
+  const start=use(input,'digit-0','digit-3','enter','digit-1','demo-detector');
+  assert.deepEqual(start.onTest,[3]);
+  assert.deepEqual(start.tested,[3]);
+  assert.ok(active(trainer.view(start)).includes('TEST'));
+  const end=trainer.press(start,'digit-2');
+  assert.deepEqual(end.onTest,[]);
+  assert.equal(active(trainer.view(end)).includes('TEST'),false);
 });

@@ -1,0 +1,22 @@
+{
+  "version": "0.43.86",
+  "previousCommit": "027660a89c26715791bb167269d9dc528e2fcc2b",
+  "backupBranch": "backup/web-0.43.85-before-mx4-fike-tests",
+  "scope": "MxPro 4 MX4200 and original Fike TWINFLEXpro Lab roles and simulated tests only",
+  "sha256": {
+    "docs/manual-emulator-audit/capability-audit.md": "346a1a128458a6b45c0ea23e858fef4bf28ff8eb69a72fb6f87a3536d882e8f4",
+    "public/app-release.json": "f7f4c4bbc3473523733297dd992456dc80d677d7431cc9c741006e92a5db5ad9",
+    "public/app/app.mjs": "b83aa8faf1af5732607af3d69ea3432eee298520b077e8cb186bcbadb1d1e2bc",
+    "public/app/index.html": "ed4cd4b5509f0183d85c40c530f58dac78c62260367f274037ebe8350ea5c6f8",
+    "public/app/test-builds/fike-twinflexpro.mjs": "0fda75d218af243a6ce1ef21cdd7c00d2935308e01e5a6c0816ee8927c7b6cdc",
+    "public/app/test-builds/index.html": "392108d1388bd43637293b384aefabf990f678515f0283b8c673e9e5c5c5de3c",
+    "public/app/test-builds/mxpro4.mjs": "0e4a4741ff991be4f4a4ee70064de192f5f98f2372aff2f973d70d23e0632cb7",
+    "public/app/test-builds/registry.mjs": "f54de17749bd253e5f1b25749c894aad76b0e3b59334da69f8c8e634f25dc604",
+    "public/app/test-builds/test-builds.mjs": "815714084eaf5cc963b621c6e63f655ec0e5daf045cc62b3c08ee42dbe479e1b",
+    "public/app/version.mjs": "ff3b692b5247a4250303b5b0cdaea37ac2e2abe0865d90ce83efa4328be790bc",
+    "scripts/qa-manual-test-builds.py": "5b3868fd850ce6a98e644bc547dc19e909fcb04b09620248088e1947b4560e48",
+    "tests/test-build-fike-twinflexpro.test.mjs": "3bd2aacd795d76d99c5e3c2765fc2843196de9127de9bc4c3311d763834cf886",
+    "tests/test-build-mxpro4.test.mjs": "a62e1c1d3c82e86dc9b1f25a908ddea0c0af4cd1e6d998015972d6d13c2d0198",
+    "public/app/test-builds/test-builds.css": "9be79055cf0a48f7e64f67de48ecdd67bbd430a0ac708fd364240358af98b34f"
+  }
+}

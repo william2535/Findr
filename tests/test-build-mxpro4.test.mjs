@@ -65,3 +65,25 @@ test('Mx-4200 Level 2 cursor matches the manual and keeps unsupported options in
   assert.equal(trainer.view(trainer.press(log,'down')).current,'FIRE EVENTS ONLY');
   assert.equal(trainer.view(trainer.press(log,'esc')).current,'LOG');
 });
+
+test('Mx-4200 Level 2 uses its own Test and Finished Test menus',()=>{
+  const {initialState,press,view}=trainer;
+  const go=(s,...keys)=>keys.reduce(press,s);
+  const user=go(initialState(),'practice-role:al1');
+  assert.deepEqual(view(user).matrix,[['ENABLE CONTROLS','VIEW'],['LED TEST','STATUS']]);
+  const start=go(user,'practice-role:al2','down','enter','enter','enter','enter','sample-detector');
+  assert.match(view(start).lines[1],/0008\s+IN TEST !/);
+  assert.equal(view(start).indicators.find(i=>i.label==='Test').active,true);
+  assert.equal(view(go(start,'esc','enter')).indicators.find(i=>i.label==='Test').active,false);
+});
+
+test('Mx-4200 Engineer Auto Learn records and deletes one fictional spare',()=>{
+  const {initialState,press,view}=trainer;
+  const go=(s,...keys)=>keys.reduce(press,s);
+  const engineer=go(initialState(),'practice-role:al3');
+  assert.deepEqual(view(engineer).matrix[1],['OUTPUTS','TIME/DATE','VIEW']);
+  const add=go(engineer,'enter','enter','demo-loop-spare','right','enter','enter');
+  assert.match(view(add).lines[1],/013 · Demo spare present/);
+  const removed=go(add,'esc','demo-loop-spare','right','enter','down','enter');
+  assert.match(view(removed).lines[1],/013 · No demo record/);
+});
