@@ -1,0 +1,20 @@
+{
+  "version": "0.43.93",
+  "previousCommit": "c1cb2c08bf2b0ec5a67468e0190a06df445af5a6",
+  "backupBranch": "backup/web-0.43.92-before-axis-en-practice",
+  "scope": "Axis EN UK 5200V offline silent walk test and one fictional Loop 1 spare with preserved role separation.",
+  "sha256": {
+    "docs/manual-emulator-audit/capability-audit.md": "c2aecd82184f838093600f307d9f15703881c557bde2bc9cad6ca3c175562112",
+    "public/app-release.json": "4aba9e79872bb3c7766281ad92b29a57aa6a3ba63d3a89138f2a2ed7c22b33a5",
+    "public/app/app.mjs": "ae00e26293678cca774488cf13eb41a4455f010ed5fc36d92ca790fc9a6ecd3e",
+    "public/app/index.html": "da635cf501a755226464f5f52429fc88ce72d26667a6664351b6f8290de37397",
+    "public/app/test-builds/advanced-axis-en.mjs": "2ddc2c23749a23b47a33419d7d72b4d44fa2f81810915f55c25f821e369ad34f",
+    "public/app/test-builds/index.html": "389def90bf042c653f182f5a23bc655cfe22d74e5a28c069b1313901019dd28f",
+    "public/app/test-builds/registry.mjs": "3c83dbc201ff8e8ae65be2359d7e8930a0a84db849f0edd7310cffa9965dd057",
+    "public/app/test-builds/test-builds.css": "9ae96b11bfb1289a1abcf20ff483ec4d04441239ffb2f3839eade9e05fa5db40",
+    "public/app/test-builds/test-builds.mjs": "fa9ba351adca7c4399ba1c64aa28cc59ae3bd064a20a2fa461bd90f9e6d2e451",
+    "public/app/version.mjs": "743142efa238d987f6f0df47bde6078b115d5304d4235dfc24105f36fed99a30",
+    "scripts/qa-manual-test-builds.py": "553d55879f3990d60c3fadda8d4de020576ae7465d48f29447917855c4ffd778",
+    "tests/test-build-advanced-axis-en.test.mjs": "a01562b54ccabdb37da60c262f105f8a1266e2dc3870bc1974cb39b707d44230"
+  }
+}

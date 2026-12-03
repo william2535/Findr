@@ -64,3 +64,25 @@ test('Axis EN fire-only records are searchable by number; counter is read-only',
   assert.equal(trainer.view(count).title,'View Alarm Counter');
   assert.equal(trainer.press(count,'reset'),count);
 });
+
+test('Axis EN authorised role starts and clears the documented silent test path',()=>{
+  const r=interact('menu','down','enter','enter','enter','enter','demo-axis-detector');
+  assert.deepEqual(r.activeZones,[0]);
+  assert.deepEqual(r.tested,[0]);
+  assert.equal(trainer.view(r).indicators.find(i=>i.label==='Test').active,true);
+  assert.equal(trainer.view(trainer.press(r,'esc')).current,'FINISHED TEST');
+  const ended=['esc','enter'].reduce(trainer.press,r);
+  assert.deepEqual(ended.activeZones,[]);
+  assert.deepEqual(ended.tested,[]);
+});
+
+test('Axis EN Commission Learn registers and deletes only the fictional spare',()=>{
+  const add=interact('practice-role:al3','enter','enter','demo-axis-spare','right','enter','enter');
+  assert.equal(add.allocated,true);
+  const remove=['esc','demo-axis-spare','enter','down','enter'].reduce(trainer.press,add);
+  assert.equal(remove.allocated,false);
+  assert.equal(remove.removed,1);
+  const general=interact('practice-role:al1','menu','right','enter','esc');
+  assert.equal(trainer.view(general).title,'Controls Disabled');
+  assert.equal(general.role,'al1');
+});

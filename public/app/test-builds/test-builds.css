@@ -613,7 +613,7 @@ button.cfp-key:focus-visible{outline:2px solid #fff1ab;outline-offset:1px}
   background:#e5eee3;color:#172c21;font:700 clamp(7px,2.05cqw,12px)/1.14 ui-monospace,monospace}
 .axis-en-lcd>strong{display:block;padding:3px;border-bottom:1px solid #718276}.axis-en-rows{padding:2px}
 .axis-en-rows p,.axis-en-grid span{padding:2px;overflow-wrap:anywhere}
-.axis-en-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px}
+.axis-en-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px}.axis-en-grid[data-columns="4"]{grid-template-columns:repeat(4,minmax(0,1fr))}
 .axis-en-rows .axis-en-pick{background:#253a30;color:#f7fff9;outline:1px solid #fff;outline-offset:-1px;border-radius:2px}
 .axis-en-status{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;margin-top:4px}
 .axis-en-status>div{display:grid;gap:2px}.axis-en-status>span,.axis-en-status>div>span{background:#24282b;border-radius:3px;padding:2px}

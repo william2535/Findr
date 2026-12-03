@@ -770,6 +770,31 @@ def smoke(browser, root, models, width, offline):
                 akey("esc").click()
                 expect(choice).to_have_text("LOG")
                 expect(player.locator("[data-cursor-label]")).to_have_text("Highlighted: LOG")
+                role=page.get_by_label("Practice access mode")
+                role.select_option("al1")
+                for key in ("menu","right","enter"):
+                    akey(key).click()
+                expect(role).to_have_value("al1")
+                expect(display).to_contain_text("View Menu 1")
+                role.select_option("al4")
+                expect(display).to_contain_text("Specialist")
+                role.select_option("al2")
+                for key in ("down","enter","enter","enter","enter","demo-axis-detector"):
+                    akey(key).click()
+                expect(choice).to_contain_text("IN TEST")
+                expect(choice).to_contain_text("!")
+                lamp=front.locator('[data-axis-lamp="Test"]')
+                expect(lamp).to_have_attribute("data-active","true")
+                for key in ("esc","enter"):
+                    akey(key).click()
+                expect(lamp).to_have_attribute("data-active","false")
+                role.select_option("al3")
+                for key in ("enter","enter","demo-axis-spare","right","enter","enter"):
+                    akey(key).click()
+                expect(display).to_contain_text("Added 1 · Removed 0")
+                for key in ("esc","demo-axis-spare","enter","down","enter"):
+                    akey(key).click()
+                expect(display).to_contain_text("Added 0 · Removed 1")
                 assert front.evaluate("(el) => el.scrollWidth <= el.clientWidth")
                 if not offline and width in (320,1440):
                     front.screenshot(path=f"/tmp/axis-{width}.png")

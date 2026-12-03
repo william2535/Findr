@@ -1,4 +1,4 @@
-import {trainers} from './registry.mjs?findr_release=0.43.92';
+import {trainers} from './registry.mjs?findr_release=0.43.93';
 
 const content = document.querySelector('#content');
 const labRelease = new URL(import.meta.url).searchParams.get('findr_release') || 'unversioned';
@@ -660,7 +660,8 @@ function axisEnFascia(){
   </div><ul class="leds" role="list" aria-label="Simulated indicator states"></ul>`;
 }
 function axisEnScreen(screen){
-  const rows=screen.grid?`<div class="axis-en-grid">${screen.grid.flatMap((row,r)=>Array.from({length:3},(_,c)=>
+  const columns=screen.grid?Math.max(3,...screen.grid.map(row=>row.length)):3;
+  const rows=screen.grid?`<div class="axis-en-grid" data-columns="${columns}">${screen.grid.flatMap((row,r)=>Array.from({length:columns},(_,c)=>
     `<span${r===screen.row&&c===screen.col?' class="axis-en-pick" aria-current="true"':''}>${esc(row[c]||'')}</span>`)).join('')}</div>`
     :screen.lines.map((line,i)=>`<p${screen.selectedRow===i?' class="axis-en-pick" aria-current="true"':''}>${esc(line.replace(/^\[(VIEW)\]$/,'$1'))}</p>`).join('');
   return `<strong>${esc(screen.title)}</strong><div class="axis-en-rows">${rows}</div>`;
@@ -1240,7 +1241,7 @@ function renderTrainer(t) {
       ${haes ? `<div class="haes-touch" role="group" aria-label="Larger Apollo navigation buttons">
         ${t.controls.filter(k=>!k.demo).map(k=>`<button type="button" data-haes-key="${esc(k.id)}">${esc(k.label)}</button>`).join('')}
       </div>` : ''}
-      ${mx || mx4 || id3 || dx || zp || st || duo || cpa || cfp || haes || cast || xfp || pearl || pr65 || twin || id2 || p63 || d20 || p61 || xt2 || m690 || s98 || r8p || vr8 || emin || sl10 || t5 || o40 || ag4 || air || pplus || pnano || exg ? `<p class="eyebrow">FINDR SCENARIO CONTROLS</p><div class="demo">${buttons(true)}</div>` : ''}
+      ${mx || mx4 || id3 || dx || zp || st || duo || cpa || cfp || haes || cast || xfp || pearl || pr65 || axis || twin || id2 || p63 || d20 || p61 || xt2 || m690 || s98 || r8p || vr8 || emin || sl10 || t5 || o40 || ag4 || air || pplus || pnano || exg ? `<p class="eyebrow">FINDR SCENARIO CONTROLS</p><div class="demo">${buttons(true)}</div>` : ''}
       <p class="note" data-screen-note></p><button type="button" data-reset>Reset demo</button>
     </section><div><section class="scope"><h2>What you can try</h2>
       <p><a href="${esc(t.source.url)}" target="_blank" rel="noopener noreferrer">${esc(t.source.title)}</a></p>
@@ -1355,6 +1356,10 @@ function renderTrainer(t) {
       </ul></details>` : ''}
       ${dx ? morleyMenuMap(t) : ''}
       ${zp ? zp3Map(t) : ''}
+      ${axis ? `<details class="mx-map" open><summary>Axis EN 5200V practice menus</summary><ul class="mx-tree">
+        <li><b>Authorised User → Test → Zones:</b> choose Without Sounders for the fictional exercise. Esc and Finished Test clear the test state. See Axis EN 680-166 Rev 04 pp.33–34.</li>
+        <li><b>Engineer → Loops → Loop 1 → Auto Learn:</b> add or remove one simulated spare only. Other loops and bulk choices are recognition only. <a href="https://www.advancedco.com/wp-content/uploads/680-165V-07-Axis-EN-Product-Manual.pdf#page=46" target="_blank" rel="noopener noreferrer">Advanced 5000V commissioning manual</a>.</li>
+        <li>Level 1 can open read-only View reports. Level 4 is recognition only.</li></ul></details>` : ''}
       ${st ? sentriMap(t) : ''}
       ${id3 ? `<p><a href="${esc(t.video.url)}" target="_blank" rel="noopener noreferrer">${esc(t.video.title)}</a><br>
         <small>Field footage used for the fascia and key layout; read-only menus are mapped from the operating manual.</small></p>
