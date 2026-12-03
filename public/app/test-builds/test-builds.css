@@ -1645,3 +1645,28 @@ button.cfp-key:focus-visible{outline:2px solid #fff1ab;outline-offset:1px}
 .siemens124-pins i{border-radius:50%;text-align:center;padding:.1rem;color:#294651;background:#b4c3c6;font:700 .58rem/1.2 system-ui}
 .siemens124-photo{display:grid;justify-items:center}
 .siemens124-photo img{max-width:100%;height:6rem;object-fit:contain}
+
+/* Nittan Evolution 1 full-user historical training excerpt. */
+.nittan126-case{display:grid;grid-template-columns:minmax(0,1fr);gap:.42rem;min-width:0;padding:clamp(.38rem,1.8vw,1rem);background:linear-gradient(140deg,#dfe0dc,#aeb2af);color:#26383f;border:2px solid #89918d;border-radius:.38rem}
+.nittan126-inset{display:grid;grid-template-columns:minmax(0,1fr);min-width:0;gap:.36rem;padding:.4rem;background:#eaeded;border:1px solid #7f8b89;border-radius:.26rem}
+.nittan126-brand,.nittan126-note{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.24rem;font:750 .72rem/1.22 system-ui}
+.nittan126-brand strong{color:#9f232c}
+.nittan126-zones{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:.1rem;font:700 .53rem/1.2 system-ui;text-align:center}
+.nittan126-zones span{display:grid;justify-items:center;gap:.12rem}.nittan126-zones i,.nittan126-note i{width:.21rem;height:.21rem;border-radius:50%;background:#798380}.nittan126-note i{background:#428755}
+.nittan126-player .nittan126-lcd{display:grid;grid-template-columns:minmax(0,1fr);min-width:0;gap:.35rem;margin:0;padding:.38rem;border:1px solid #6f9a9c;border-radius:.24rem;background:#e0eeef;color:#172f37;font:650 .74rem/1.23 system-ui}
+.nittan126-lcd header{width:auto;margin:0;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.25rem;padding:.18rem .1rem;border-bottom:1px solid #71979c}
+.nittan126-lcd header span,.nittan126-events small{color:#345561;font-size:.64rem}
+.nittan126-menu,.nittan126-nav{display:flex;flex-wrap:wrap;gap:.23rem}
+.nittan126-lcd button{min-height:44px;padding:.22rem .38rem;border-radius:.2rem;border:1px solid #75949a;background:#f0f6f6;color:#1e4650;font:700 .71rem/1.2 system-ui;touch-action:manipulation}
+.nittan126-lcd button:focus-visible{outline:2px solid #124e72;outline-offset:1px}
+.nittan126-lcd button:disabled{opacity:.45}
+.nittan126-events{display:grid;gap:.24rem}
+.nittan126-events article{display:grid;grid-template-columns:1.8rem minmax(0,1fr);gap:.14rem;background:#f8fbf9;border:1px solid #9db5b6}
+.nittan126-events article>b{display:grid;place-items:center;background:#aec5c6}
+.nittan126-events article :is(p,strong,small){display:block;padding:.12rem .19rem}
+.nittan126-events [data-kind=fault] strong{background:#ffed77}
+.nittan126-events [data-kind=alarm] strong{background:#ff9d9d}
+.nittan126-events [data-kind=test] strong{background:#a5ddab}
+.nittan126-events [aria-current=true]{outline:2px solid #145572}
+.nittan126-photo{display:grid;justify-items:center}
+.nittan126-photo img{height:6rem;max-width:100%;object-fit:contain}

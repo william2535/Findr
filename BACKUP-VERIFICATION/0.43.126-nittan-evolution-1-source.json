@@ -1,0 +1,20 @@
+{
+  "version": "0.43.126",
+  "previousCommit": "34af77c21455e5cff1c7162a7faae2227ed231cc",
+  "backupBranch": "backup/web-0.43.125-before-nittan-evolution1",
+  "scope": "Add Nittan Evolution 1 Full user read-only historical training.",
+  "sha256": {
+    "docs/manual-emulator-audit/nittan-evolution-1-evidence.md": "ffd604f9e4420d35ea419f68e1b44f6889a88bd73664703a70daa746359c3717",
+    "public/app-release.json": "4ec1651a9d332c9fca89aea82f02959a394d627a4d27eeb4552af573c9dd1e9c",
+    "public/app/app.mjs": "e1aaabe1c7e7a96f76182e4096c527041bf102ba7a819931c67528ff6535d694",
+    "public/app/index.html": "099712ee7210c74489792f7d51a390326c74646db8cb491c11e58007dc99055c",
+    "public/app/test-builds/index.html": "3edb874d068c6d7660a3f5257d756ecdc1346e5019e3fcd2cb9679998783f9c1",
+    "public/app/test-builds/nittan-evolution-1.mjs": "3fe77da2a6a7264fb951923bedda70852d36ce803a53e835e8b8d330b063d27f",
+    "public/app/test-builds/registry.mjs": "3dc0bfb9f534eb0d846fb0b5696350f6d4bfe411976a53b0b5bffadf263306d2",
+    "public/app/test-builds/test-builds.css": "1d0f62321bb2a22dedffd81cbadfa0f29723f075955f3f944f7f4f0f6a034593",
+    "public/app/test-builds/test-builds.mjs": "256efe285112df4629e05c3e91d3c28dc2914d0c298ecf2866fe89043452bf0c",
+    "public/app/version.mjs": "b5a1ae6965f71ca73cb0ce5cdf303a9fb77d83ed95b36b4f728b505013fb0cf6",
+    "scripts/qa-manual-test-builds.py": "7d55315cdab9bf1b55fb5356f07d11f631a7ea6509a44fa9a5ad890a2b1d1395",
+    "tests/test-build-nittan-evolution-1.test.mjs": "5a99a1a001fdedc3425bf65dc2405e7bdaf13576aaa926c18d7df03f27ab19a4"
+  }
+}

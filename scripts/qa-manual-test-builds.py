@@ -64,6 +64,7 @@ const sequence={
  'kilsen-kfp-af2':['f1','down','down','press'],
  'fermax-duox-veo-xs-9448':['demo','menu','brightness','plus'],
  'siemens-fc361-za':['menu','right','right','right','down'],
+ 'nittan-evolution-1':['log','down','down'],
  'tynetec-advent-xt2-manager':['event-log','demo-flat-a','refresh'],
  'risco-lightsys-air':['comms-trouble'],
  'c-tec-cast-zfp':['demo-fault','faults','down','fault-detail'],
@@ -75,7 +76,7 @@ console.log(JSON.stringify(trainers.map(t=>{
  const key=t.controls.find(k=>differs(t.press(initial,k.id)))?.id;
  const keys=sequence[t.id] || [key];
  if (keys.some(id=>!t.controls.some(k=>k.id===id))) throw Error('Bad exercise sequence '+t.id);
- const state=keys.reduce((s,k)=>t.press(s,k),t.id==='zeta-smartconnect-smart10-64'?t.press(initial,'practice-role:user'):t.id==='siemens-fc361-za'?t.press(initial,'practice-role:l2'):initial);
+ const state=keys.reduce((s,k)=>t.press(s,k),['zeta-smartconnect-smart10-64','nittan-evolution-1'].includes(t.id)?t.press(initial,'practice-role:user'):t.id==='siemens-fc361-za'?t.press(initial,'practice-role:l2'):initial);
  if (!differs(state)) throw Error('Exercise does not change the visible trainer: '+t.id);
  const end=t.view(state);
  const lamps=(end.indicators || []).filter(i=>i.color || i.pattern === 'flashing');
@@ -187,7 +188,7 @@ def smoke(browser, root, models, width, offline):
             state_parts = player.locator(".lcd, .leds, [data-screen-note]")
             expect(display).to_contain_text(model["initial"])
             before = state_parts.all_text_contents()
-            if model["id"] == "zeta-smartconnect-smart10-64":
+            if model["id"] in ("zeta-smartconnect-smart10-64","nittan-evolution-1"):
                 page.locator("[data-lab-role]").select_option("user")
             if model["id"] == "siemens-fc361-za":
                 player.locator('[data-key="menu"]').click()
@@ -309,6 +310,18 @@ def smoke(browser, root, models, width, offline):
                 cfkey("restore").click()
                 expect(display.locator(".cf3-rows li")).to_have_count(1)
                 expect(display.locator(".cf3-detail")).to_contain_text("Fault restored")
+            if model["id"] == "nittan-evolution-1":
+                front=player.locator(".nittan126-case")
+                expect(display.locator('[aria-current="true"]')).to_contain_text("historical test record")
+                expect(display.locator('[aria-current="true"]')).to_have_attribute("data-kind","test")
+                expect(front.locator('[data-key="delete"]')).to_have_count(0)
+                assert display.evaluate("(el) => el.scrollWidth <= el.clientWidth")
+                if not offline and width in (320,1440):
+                    front.screenshot(path=f"/tmp/nittan126-{width}.png")
+                front.locator('[data-key="back"]').click()
+                expect(display).to_contain_text("User menu")
+                page.locator("[data-lab-role]").select_option("observer")
+                expect(display).to_contain_text("Select Full user practice")
             if model["id"] == "siemens-fc361-za":
                 front=player.locator(".siemens124-case")
                 expect(display.locator('[aria-current="true"]')).to_have_text("− Sample trouble cleared")
