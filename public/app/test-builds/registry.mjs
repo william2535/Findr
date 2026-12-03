@@ -128,5 +128,7 @@ import {trainer as ac149} from './autocall-4007es-trouble-log.mjs?findr_release=
 
 import {trainer as esp150} from './paradox-esprit-646-troubles.mjs?findr_release=0.43.150';
 
-export const trainers = Object.freeze([esp150,ac149,ultra148,dmp147,apex146,iq145,ats144,gw143,ade142,mir141,sk140,es139,hk138,xt137,po136,vp135,be134,aj133,sv132,ax130,vi129,ty128,hw127,ni126,si124,fm123,kf122,es121,fl120,cy119,ds118,bo117,ai116,ap115,zt114,dh113,fc112,ems111,junior110,spc109,hoch108,hik107,axis106,simplex105,careAssist,cf3000,mxpro,id3000,veritas,menvier,euroMini,id2000,i9851,mxpro4,kentec,fike,cfpAlarmSense,ts690,pearl,veritasPlus,esprit,exgo,morleyDxc,protec6100,protec6300,agility4,axisEn,sterling10,duonet,sentriOne,orisecWcp40k,net2Plus,morleyDimension,protec6500,comelit125,lightsysAir,adventXt2,castZfp,castXfp,net2Nano,zitonZp3].sort((a,b) =>
+import {trainer as vs151} from './ge-vigilant-vs2-history.mjs?findr_release=0.43.151';
+
+export const trainers = Object.freeze([vs151,esp150,ac149,ultra148,dmp147,apex146,iq145,ats144,gw143,ade142,mir141,sk140,es139,hk138,xt137,po136,vp135,be134,aj133,sv132,ax130,vi129,ty128,hw127,ni126,si124,fm123,kf122,es121,fl120,cy119,ds118,bo117,ai116,ap115,zt114,dh113,fc112,ems111,junior110,spc109,hoch108,hik107,axis106,simplex105,careAssist,cf3000,mxpro,id3000,veritas,menvier,euroMini,id2000,i9851,mxpro4,kentec,fike,cfpAlarmSense,ts690,pearl,veritasPlus,esprit,exgo,morleyDxc,protec6100,protec6300,agility4,axisEn,sterling10,duonet,sentriOne,orisecWcp40k,net2Plus,morleyDimension,protec6500,comelit125,lightsysAir,adventXt2,castZfp,castXfp,net2Nano,zitonZp3].sort((a,b) =>
   b.workflows.length-a.workflows.length || a.title.localeCompare(b.title,'en-GB')));

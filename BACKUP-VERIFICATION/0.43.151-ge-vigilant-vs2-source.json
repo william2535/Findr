@@ -1,0 +1,21 @@
+{
+  "version": "0.43.151",
+  "previousCommit": "5e869f8792c0cf9222ef826e4212d082981c8f7c",
+  "backupBranch": "backup/web-0.43.150-before-ge-vigilant-vs2",
+  "scope": "Add silver GE Security Vigilant VS2 with fictional LCD history. Original trainers unchanged.",
+  "sha256": {
+    "docs/manual-emulator-audit/ge-vigilant-vs2-evidence.md": "da94729d1037dfa2f5243e59cf5819c58c55fbffde76ab37f0566a77f7ad1242",
+    "public/app-release.json": "a1c7e1f7416f3a98815ecc0871552dffa8ef8808bdcd3281cbeb432c3796f41e",
+    "public/app/app.mjs": "050f51938b8da8f78e5195233c79e94d1b4785b1e967794dd7787a431bcc4206",
+    "public/app/index.html": "50c36c11fe816ab88a550adf848b95f0d2bdce291213f3013a75b19363032a76",
+    "public/app/panels/ge-vigilant-vs2-training.svg": "0227152d09f8438dca5bcfc168bae94f0bc2e1144cd19d7501d26c7db8c0d9e1",
+    "public/app/test-builds/ge-vigilant-vs2-history.mjs": "29f6e11e6f34d6a1329e8cc7376ed8666b3bea9004175ba5cde9243e8b018a3e",
+    "public/app/test-builds/index.html": "6cbd6bb8049c0ee60691924450da197bbc83e0ae4b57b9d707919789a7c12f73",
+    "public/app/test-builds/registry.mjs": "7ef92b666c4f722cae813413794beaf1a9834d69def1738673df2931c78a2964",
+    "public/app/test-builds/test-builds.css": "43bc96efa764feff406432ae32075c76865497ae441da06f2f3f45bef62838f1",
+    "public/app/test-builds/test-builds.mjs": "afc9fb7887bdf7baeb01b2f7ccecb39e9a02efae5309516438066916c0283f69",
+    "public/app/version.mjs": "ea10e476fbb1a5aa4720fc2f72dbdf9b2192f4cd85c7482a10d35ef0ef413d15",
+    "scripts/qa-manual-test-builds.py": "56597f51d7e69af27b46e031a297c797104c400560bf3843782e1d1eaef5b59b",
+    "tests/test-build-ge-vigilant-vs2.test.mjs": "dfdce0ed571914956b2f49b8524fb4bbad933ca22466cfd8b34352447078d947"
+  }
+}

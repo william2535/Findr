@@ -88,6 +88,7 @@ const sequence={
  'comelit-ultra-ut9270-directory':['letter-R','letter-O','visitor-0'],
  'autocall-4007es-trouble-log':['menu','trouble-log','down'],
  'paradox-esprit-646-troubles':['tbl','2nd'],
+ 'ge-vigilant-vs2-history':['menu','enter','enter','enter','enter'],
  'tynetec-advent-xt2-manager':['event-log','demo-flat-a','refresh'],
  'risco-lightsys-air':['comms-trouble'],
  'c-tec-cast-zfp':['demo-fault','faults','down','fault-detail'],
@@ -103,7 +104,7 @@ console.log(JSON.stringify(trainers.map(t=>{
  if (!differs(state)) throw Error('Exercise does not change the visible trainer: '+t.id);
  const end=t.view(state);
  const lamps=(end.indicators || []).filter(i=>i.color || i.pattern === 'flashing');
- return {id:t.id,title:t.title,category:t.category,illustration:t.illustration||null,keys,initial:t.fascia==="id2000"?start.lines[0]:start.title,result:t.fascia==="id2000"?end.lines[0]:t.fascia==="castle-euro-mini-lcd"?end.display[0]:t.fascia==="mircom-fx-2000-ds-trouble"?end.lines[2]:t.fascia==="ade-accenta-gen4-lcd-log"?end.lines[0]:t.fascia==="gamewell-fci-7100-log"?"TROUBLE RESTORED":end.title,lamps};
+ return {id:t.id,title:t.title,category:t.category,illustration:t.illustration||null,keys,initial:t.fascia==="id2000"?start.lines[0]:start.title,result:t.fascia==="id2000"?end.lines[0]:t.fascia==="castle-euro-mini-lcd"?end.display[0]:t.fascia==="mircom-fx-2000-ds-trouble"?end.lines[2]:t.fascia==="ade-accenta-gen4-lcd-log"?end.lines[0]:t.fascia==="gamewell-fci-7100-log"?"TROUBLE RESTORED":t.fascia==="ge-vigilant-vs2-history"?end.lines[2]:end.title,lamps};
 })));
 """
 
@@ -344,6 +345,17 @@ def smoke(browser, root, models, width, offline):
                 cfkey("restore").click()
                 expect(display.locator(".cf3-rows li")).to_have_count(1)
                 expect(display.locator(".cf3-detail")).to_contain_text("Fault restored")
+            if model["id"] == "ge-vigilant-vs2-history":
+                front=player.locator(".vs151-cabinet")
+                expect(display).to_contain_text("TROUBLE RESTORED")
+                assert display.evaluate("(el) => el.scrollWidth <= el.clientWidth")
+                for k in ("cancel","cancel"):
+                    front.locator('[data-key="'+k+'"]').click()
+                expect(display.locator('[aria-current="true"]')).to_contain_text("History")
+                for k in ("enter","down","enter","enter"):
+                    front.locator('[data-key="'+k+'"]').click()
+                expect(display).to_contain_text("ALARM RESTORED")
+                assert front.get_by_role("button",name="Reset",exact=True).count() == 0
             if model["id"] == "paradox-esprit-646-troubles":
                 front=player.locator(".esp150-shell")
                 expect(display.locator('[aria-current="true"]')).to_contain_text("current")

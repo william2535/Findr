@@ -2347,3 +2347,36 @@ button.iq145-tab{cursor:pointer;touch-action:manipulation}
 .esp150-aid .lcd p{margin:.3rem 0 0}
 .esp150-aid button{background:#242218;color:#ffe9a9;border:1px solid #5c4c2c;border-radius:6px;padding:.36em .55em;margin-top:.35em;font:700 .78rem system-ui;cursor:pointer}
 .esp150-aid button[hidden],.esp150-shell .leds[hidden]{display:none}
+
+/* GE Security Vigilant VS2 silver variant. */
+.vs151-cabinet{width:min(100%,27rem);position:relative;box-sizing:border-box;margin:auto;padding:clamp(1.7rem,7vw,4rem) clamp(.31rem,2.2vw,1.1rem) clamp(1.1rem,5vw,2.5rem);border:2px solid #b1b4b4;border-right-color:#686d70;border-radius:34% 34% 32% 32% / 5% 5% 5% 5%;background:linear-gradient(103deg,#d9dbda,#a2a4a4 33%,#73767a 68%,#a4a6a7);box-shadow:0 9px 24px #0009}
+.vs151-cabinet .leds[hidden]{display:none}
+.vs151-glass{margin:auto;width:100%;box-sizing:border-box;background:linear-gradient(132deg,#282a2c,#090a0b);border:1px solid #090a0b;border-radius:4px;padding:4px;box-shadow:inset 0 0 0 2px #313538}
+.vs151-cpu{border:1px solid #666c70;padding:3px;min-width:0;border-radius:3px;background:#303337}
+.vs151-top{display:grid;grid-template-columns:minmax(0,1fr) 23% 18%;gap:3px;align-items:start}
+.vs151-bezel{min-width:0;background:#1c2022;padding:2px;border-radius:3px}
+.vs151-bezel small{color:#e5e8eb;display:block;margin:1px 2px;font:800 clamp(6px,1.4vw,12px)/1 system-ui}
+.vs151-bezel .lcd{min-height:4.6em;color:#182417;background:linear-gradient(#acc3a1,#d4dec7);box-shadow:inset 0 0 3px #4d6048;border:1px solid #84977f;padding:.18em .18em;margin:0;border-radius:2px;font:800 clamp(7px,1.5vw,14px)/1.1 monospace;text-shadow:none;white-space:nowrap}
+.vs151-bezel .lcd div{padding:.05em .15em}
+.vs151-bezel .lcd [aria-current=true]{background:#395337;color:#f0f5e8}
+.vs151-dpad,.vs151-keypad{display:grid;gap:2px;grid-template-columns:repeat(3,minmax(0,1fr));min-width:0}
+.vs151-dpad :first-child,.vs151-dpad :last-child{grid-column:2}
+.vs151-dpad :nth-child(2){grid-column:1}
+.vs151-cabinet :is(button,.vs151-dpad span,.vs151-keypad span,.vs151-functions span){box-sizing:border-box;border:1px solid #85888a;background:linear-gradient(#3e4347,#25292b);color:#fff;border-radius:3px;text-align:center;display:grid;place-items:center;min-height:1.9em;padding:0;min-width:0;font:750 clamp(8px,1.5vw,14px)/1.08 system-ui,sans-serif}
+.vs151-cabinet button{cursor:pointer;touch-action:manipulation}
+.vs151-cabinet button[aria-disabled=true]{opacity:.65;cursor:default}
+.vs151-cabinet button:focus-visible{outline:2px solid #bce6ff;outline-offset:0}
+.vs151-ledbank{display:grid;gap:1px;min-width:0}
+.vs151-ledbank span{min-width:0;display:grid;grid-template-columns:1fr 4px;align-items:center;gap:2px;color:#eaeceb;font:700 clamp(4.5px,1vw,8px)/1.3 system-ui;white-space:nowrap}
+.vs151-ledbank i{width:4px;height:3px;background:#86774e;border-radius:1px}
+.vs151-ledbank i.on{background:#75dc95;box-shadow:0 0 3px #78ee91}
+.vs151-functions{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;margin:3px 0}
+.vs151-functions span{font-size:clamp(6px,1.1vw,10px);opacity:.64}
+.vs151-bottom{display:grid;grid-template-columns:1fr 1fr;gap:5px;align-items:end}
+.vs151-bottom .vs151-ledbank{width:65%;align-self:center}
+.vs151-glass.secondary{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;margin-top:.5rem;padding:clamp(.4rem,2vw,1rem) 21%}
+.vs151-glass.secondary div{display:grid;gap:2px}
+.vs151-glass.secondary i{display:block;height:clamp(3px,1vw,7px);width:100%;box-sizing:border-box;border-left:3px solid #344e3e;background:#686a69;border-top:1px solid #9da19f}
+.vs151-brand{color:#252b2d;text-align:center;margin-top:clamp(1.6rem,6vw,4rem);font:750 clamp(.62rem,1.6vw,.9rem) system-ui}
+.vs151-brand b{display:block;letter-spacing:.16em}
+.vs151-lock{position:absolute;right:-3px;top:58%;width:4px;height:11px;border-radius:2px;background:#4d5254;border:1px solid #b0b1ad}
