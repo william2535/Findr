@@ -1,0 +1,20 @@
+{
+  "version": "0.43.115",
+  "previousCommit": "1cd05a9ae4e78b7d2aa77b0a89e605f86b81e736",
+  "backupBranch": "backup/web-0.43.114-before-ampac-en54",
+  "scope": "Add read-only Ampac FireFinder PLUS EN54 fictional history trainer.",
+  "sha256": {
+    "docs/manual-emulator-audit/ampac-firefinder-plus-en54-evidence.md": "464a97088fab09731d54f661ca04bce90416efb308139158cc993e0489f50b8f",
+    "public/app-release.json": "bc58c17d49109cadbd8cb400d18e3eb17bcdde4068f441894b7f6a1b6dee5cad",
+    "public/app/app.mjs": "e0caf271b116961ca5fb20fa6c8e3c598f121b785ef5245195225d049a7ec2a4",
+    "public/app/index.html": "49eaa2b01ba426349a963a5189761b920c7b669a274f71e85d315c3b6614c139",
+    "public/app/test-builds/ampac-firefinder-plus-en54.mjs": "cf64f7b23c1465f5d21db16ee2c07e9bb509d7b39e922728f5bad9cdaffcd9cf",
+    "public/app/test-builds/index.html": "72d3dc4298c9f6b4f0343c023bf1e8dbe2fd1a5a2c4c48f743353f5a9b63f3c8",
+    "public/app/test-builds/registry.mjs": "d5d58ad1676512b8ee6e48b7ca3b5e9a53345e6972047371f9a9f450d6499eae",
+    "public/app/test-builds/test-builds.css": "8afc4cb1f91ddd194f9929f97c170efd7dc09fc16b772d3cfd8fb378902bfbae",
+    "public/app/test-builds/test-builds.mjs": "ef503c0c15b570de7ee22c4d5d6ed3852fb0c7ebe2a7fb7b4a61f75b7ec945c1",
+    "public/app/version.mjs": "2ec240fdb90d1be4d0ce38ffc787ab94cb2332a20207e0a175ed06c5d0efc85c",
+    "scripts/qa-manual-test-builds.py": "3a7a127e58f7fd52faa1414e2b4a235a92730c9b4430e6bef3c5e1661c736003",
+    "tests/test-build-ampac-firefinder-plus.test.mjs": "4031548429b4069f0a41cae63d8e2a0f23e3b36b0e825a9cfcdc900dad9add04"
+  }
+}

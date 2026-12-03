@@ -54,6 +54,7 @@ const sequence={
  'fireclass-fc501':['key-3','key-5','right'],
  'dahua-nvr2108hs-8p-s3':['maintenance','log','search'],
  'zeta-smartconnect-smart10-64':['log','down'],
+ 'ampac-firefinder-plus-en54':['digit-1','next'],
  'tynetec-advent-xt2-manager':['event-log','demo-flat-a','refresh'],
  'risco-lightsys-air':['comms-trouble'],
  'c-tec-cast-zfp':['demo-fault','faults','down','fault-detail'],
@@ -274,6 +275,18 @@ def smoke(browser, root, models, width, offline):
                 cfkey("restore").click()
                 expect(display.locator(".cf3-rows li")).to_have_count(1)
                 expect(display.locator(".cf3-detail")).to_contain_text("Fault restored")
+            if model["id"] == "ampac-firefinder-plus-en54":
+                front=player.locator(".ampac115-case")
+                expect(display.locator('[aria-current="true"]')).to_have_text("Demo mains-fault record")
+                front.locator('[data-key="previous"]').click()
+                expect(display.locator('[aria-current="true"]')).to_have_text("Demo detector missing indication")
+                expect(front.locator('[data-key="digit-5"]')).to_have_count(0)
+                assert display.evaluate("(el) => el.scrollWidth <= el.clientWidth")
+                if not offline and width in (320,1440):
+                    front.screenshot(path=f"/tmp/ampac115-{width}.png")
+                front.locator('[data-key="back"]').click()
+                front.locator('[data-key="digit-3"]').click()
+                expect(display).to_contain_text("SYSTEM LOG")
             if model["id"] == "zeta-smartconnect-smart10-64":
                 front=player.locator(".zeta114-cabinet")
                 expect(display.locator('[aria-current="true"]')).to_contain_text("status review")
