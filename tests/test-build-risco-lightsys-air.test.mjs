@@ -53,3 +53,24 @@ test('Air’s Event Log holds timestamped fictional records and does not alter p
   assert.deepEqual(view(run(log,'older')).indicators,view(initial).indicators);
   assert.equal(run(log,'inert-part','digit-2',null),log);
 });
+
+test('Air Grand Master Full and Quick walk-test results intentionally differ',()=>{
+  const initial=trainer.initialState();
+  const menu=run(initial,'practice-role:grand','newer','newer','enter','enter');
+  const full=run(menu,'enter','demo-air-zone-2','enter');
+  assert.deepEqual(view(full).display,['Full test results','Zone 02 · Hall','PIR']);
+  const quick=run(menu,'newer','enter','demo-air-zone-1','back');
+  assert.deepEqual(view(quick).display,['Quick test results','Zone 02 · Hall']);
+  assert.match(view(run(quick,'newer')).current,/Zone 03/);
+  assert.equal(run(initial,'demo-menu','newer','newer','enter').screen,'events');
+});
+
+test('Air Installer learns only one fictional spare, with Delete recognition only',()=>{
+  const installer=run(trainer.initialState(),'practice-role:installer');
+  const learned=run(installer,'enter','enter','newer','enter','enter','enter','enter','enter','demo-air-rf');
+  assert.equal(learned.spare,true);
+  assert.match(view(learned).current,/Allocated · Demo PIR/);
+  const deletion=run(installer,'enter','enter','newer','newer','enter');
+  assert.equal(view(deletion).current,'Recognition only');
+  assert.equal(run(deletion,'enter'),deletion);
+});

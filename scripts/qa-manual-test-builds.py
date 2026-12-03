@@ -359,6 +359,24 @@ def smoke(browser, root, models, width, offline):
                 expect(display).to_contain_text("15/06 09:43")
                 airkey("battery-trouble").click()
                 expect(front.locator('[data-air-lamp="0"]')).to_have_attribute("data-color","amber")
+                role=page.get_by_label("Practice access mode")
+                role.select_option("grand")
+                for key in ("newer","newer","enter","enter","enter","demo-air-zone-2","enter"):
+                    airkey(key).click()
+                expect(display).to_contain_text("Full test results")
+                expect(display).to_contain_text("Zone 02 · Hall")
+                expect(display).to_contain_text("PIR")
+                for key in ("back","newer","enter","demo-air-zone-1","back"):
+                    airkey(key).click()
+                expect(display).to_contain_text("Quick test results")
+                expect(display).to_contain_text("Zone 02 · Hall")
+                expect(display).not_to_contain_text("Zone 01")
+                role.select_option("installer")
+                for key in ("enter","enter","newer","enter","enter","enter","enter","enter","demo-air-rf"):
+                    airkey(key).click()
+                expect(display).to_contain_text("Allocated · Demo PIR")
+                expect(airkey("demo-air-rf")).to_be_hidden()
+                assert player.locator(".ag4-pair").evaluate("el=>el.scrollWidth<=el.clientWidth")
             if model["id"] == "risco-agility-4":
                 panda=player.locator(".ag4-panda")
                 def agkey(value):

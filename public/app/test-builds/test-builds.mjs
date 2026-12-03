@@ -1,4 +1,4 @@
-import {trainers} from './registry.mjs?findr_release=0.43.98';
+import {trainers} from './registry.mjs?findr_release=0.43.99';
 
 const content = document.querySelector('#content');
 const labRelease = new URL(import.meta.url).searchParams.get('findr_release') || 'unversioned';
@@ -1320,6 +1320,11 @@ function renderTrainer(t) {
       ${r8p || vr8 ? `<details class="mx-map" open><summary>Fictional LED walk test</summary><ul class="mx-tree">
         <li>Choose Authorised User and open the practice exercise. Press PROG and 06. Test a fictional zone and match its numbered LED.</li>
         <li>Press RESET once to leave testing, then again to return to Unset. This wired exercise does not add or remove devices.</li>
+        </ul></details>` : ''}
+      ${air ? `<details class="mx-map" open><summary>LightSYS Air Panda practice menus</summary><ul class="mx-tree">
+        <li><b>Grand Master → Maintenance → Walk Test:</b> Full shows triggered zones and their type; Quick shows untriggered zones. Press a mapped Panda key to end. Source: June 2024 User Manual 5IN3047 B p.80.</li>
+        <li><b>Installer → Install → Wireless Devices → Allocation → By RF → Zone:</b> allocate one fictional spare only. No actual device serials, signal or receiver. <a href="https://www.security-systems.nl/wp-content/uploads/downloads/5in3046_e_lightsys_air_full_installer_manual_en_web.pdf#page=43" target="_blank" rel="noopener noreferrer">RISCO 5IN3046 E pp.43, 150</a>.</li>
+        <li>The documented Delete submenu is shown for recognition only. The exact deletion confirmation remains unverified.</li>
         </ul></details>` : ''}
       ${axis ? `<details class="mx-map" open><summary>Axis EN source and menu map</summary><ul class="mx-tree">
         <li>View Menu 2 → PANEL → LOCAL-HARDWARE or SOFTWARE. Read-only fictional data.</li>

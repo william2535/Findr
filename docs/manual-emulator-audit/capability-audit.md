@@ -33,7 +33,8 @@ Status meanings: **functional** is a tested, offline fictional workflow; **refer
 | Texecom Veritas R8 Plus | Unset, Authorised User, Engineer recognition | Not applicable to wired exercise | PROG → 06, RESET twice ends | Exact R8 Plus INS046-8 pp.2, 7; Basic Log retained, not LCD. |
 | Castle EURO mini | Unset, Standard, Manager, Engineer recognition | Not implemented in the documented user exercise | Walk Test → select areas; auto-completes when all demo inputs register | Exact Issue 5 pp.20, 29; physical early cancellation not confirmed. |
 | Pyronix Sterling 10 LCD | Unset, Limited, Master and Engineer practice | Not implemented in the documented user exercise | FUNC → Walk Test → choose set; simulated Unset clears | RINS211-4 vintage LCD p.3; separate from ICON and no real arming. |
-| RISCO Agility 4 and LightSYS Air | Pending separately | Pending | Pending | Different enclosures, Panda variants and device setup. |
+| RISCO LightSYS Air (Panda) | Unset, User, Grand Master, Installer | One fictional RF spare allocated; Delete recognition only | Grand Master Maintenance → Walk Test → Full or Quick; keypad ends | June 2024 5IN3047 B p.80 and 5IN3046 E pp.43/150. Not Slim or Agility. |
+| RISCO Agility 4 (Panda) | Pending | Pending | Start route sourced; exact finish pending | 5IN2864 UK p.32, not LightSYS Air. |
 | Tynetec Advent XT2 Manager | Pending | Pending; different device class | Fire/intruder walk test not applicable | Manager display functions not engineer commissioning. |
 | Comelit IPNVR125A | Different CCTV roles, pending | Camera registration is a distinct exercise | Not applicable | Do not equate logs with walk test; 125A only. |
 | Paxton Net2 Plus and Nano | Different software roles, pending | Controller registration is distinct | Not applicable | Wired / wireless variants; keep local fictional log. |

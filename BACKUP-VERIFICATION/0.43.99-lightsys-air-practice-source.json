@@ -1,0 +1,19 @@
+{
+  "version": "0.43.99",
+  "previousCommit": "1018fa8f77107c310942a031bfa042c6e7aba6ec",
+  "backupBranch": "backup/web-0.43.98-before-lightsys-air-practice",
+  "scope": "RISCO LightSYS Air Panda exact Full and Quick fictional walk tests and limited virtual spare allocation.",
+  "sha256": {
+    "docs/manual-emulator-audit/capability-audit.md": "c44a52098df9d660dc32a4ed3750b323ad565ff3c1bfee0d64b028ab91b325f7",
+    "public/app-release.json": "850556fc8740ec38f9728325a5e19ce94d83a45922360dcef84218da124b4a34",
+    "public/app/app.mjs": "f599c058856b7a48adf11c32b22440d6231ab781a1b2b6d0fcbaaf01f2026621",
+    "public/app/index.html": "2cc482ba2ea7af0f6693ab88981c68f472ddfb2fda6270698f594e9e737c8404",
+    "public/app/test-builds/index.html": "38aebe0951b5d7d0a0e8f86a844c8163184ffeb7fddcf096ff43441192a2ce5d",
+    "public/app/test-builds/registry.mjs": "6e0da54b1c37bd2093f952852463a8e9dba515344d13c257337757d8694a1168",
+    "public/app/test-builds/risco-lightsys-air.mjs": "3387fee74615f8bf2fb28556eb4d23ee203f806259f2e600c1f9195ea6cf31e4",
+    "public/app/test-builds/test-builds.mjs": "04ad885883ea386a4e4f511bd901736dedea643785bc5b3adf73b361cb1ff25e",
+    "public/app/version.mjs": "77eb02946897044ff8eae839ee50cd7901beab18bceb1ec2a117d2e0b5fa8b4f",
+    "scripts/qa-manual-test-builds.py": "156aaa67d4b168dedb8da35862a5a19d44b00a4f5619f3f16cc22ec6ab1f0516",
+    "tests/test-build-risco-lightsys-air.test.mjs": "0872223131b6be04ff0adf60541adac817ca56470c6f61a7097af34a555f0acc"
+  }
+}
