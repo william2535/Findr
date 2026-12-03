@@ -1625,3 +1625,6 @@ button.cfp-key:focus-visible{outline:2px solid #fff1ab;outline-offset:1px}
 .fermax123-demo,.fermax123-photo{display:grid;justify-items:center}
 .fermax123-demo button{background:#e3eef4;color:#294662;border-color:#8ba9bb;font-size:.78rem;touch-action:manipulation}
 .fermax123-photo img{height:6rem;max-width:100%;object-fit:contain}
+
+/* Practice guide signpost for the experimental trainer pages only. */
+.trainer-practice-guide{padding-inline-start:.5rem;border-inline-start:2px solid var(--yellow);color:var(--yellow)}

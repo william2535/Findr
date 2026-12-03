@@ -1,4 +1,4 @@
-import {trainers} from './registry.mjs?findr_release=0.43.123';
+import {trainers} from './registry.mjs?findr_release=0.43.124';
 
 const content = document.querySelector('#content');
 const labRelease = new URL(import.meta.url).searchParams.get('findr_release') || 'unversioned';
@@ -1674,7 +1674,7 @@ function renderTrainer(t) {
       </div>` : ''}
       ${mx || mx4 || id3 || dx || zp || st || duo || cpa || cfp || haes || cast || xfp || pearl || pr65 || axis || twin || id2 || p63 || d20 || p61 || xt2 || m690 || s98 || r8p || vr8 || emin || sl10 || t5 || o40 || ag4 || air || pplus || pnano || exg || cf3 || ca104 || se105 || ho108 || sp109 || gf110 || em111 || fc112 || fl120 ? `<p class="eyebrow">FINDR SCENARIO CONTROLS</p><div class="demo">${buttons(true)}</div>` : ''}
       <p class="note" data-screen-note></p><button type="button" data-reset>Reset demo</button>
-    </section><div><section class="scope"><h2>What you can try</h2>
+    </section><div><section class="scope" aria-labelledby="trainer-practice-guide"><h2 class="trainer-practice-guide" id="trainer-practice-guide">What you can try</h2>
       <p><a href="${esc(t.source.url)}" target="_blank" rel="noopener noreferrer">${esc(t.source.title)}</a></p>
       <ol class="source-list">${t.workflows.map(w=>`<li><strong>${esc(w.label)}</strong><p>${esc(w.description)}</p>${workflowLink(w)}</li>`).join('')}</ol>
       ${mx ? mxproMap() : ''}

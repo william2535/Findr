@@ -61,6 +61,10 @@ function experimentalDivider() {
       <span class="emulator-experimental-toggle"><span class="emulator-experimental-show">Show experimental emulators</span><span class="emulator-experimental-hide">Hide experimental emulators</span>${icon('chevronDown')}</span>
     </summary>
     <section class="emulator-experimental-content" id="emulator-experimental-list" aria-label="Experimental emulators">
+      <p class="emulator-experimental-guide" data-experimental-guide>
+        <span>What you can do</span>
+        Open a panel and look for <strong>What you can try</strong> next to or below the controls.
+      </p>
       <p data-experimental-status role="status"></p>
       <div data-experimental-cards></div>
     </section>

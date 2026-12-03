@@ -1,0 +1,18 @@
+{
+  "version": "0.43.124",
+  "previousCommit": "72c9ca3b034234e9dbb81e174c7d8ac7c102aca6",
+  "backupBranch": "backup/web-0.43.123-before-experimental-guide",
+  "scope": "Add a concise experimental drawer guide and highlight the existing What you can try heading. No trainer or original picker behaviour changes.",
+  "sha256": {
+    "public/app-release.json": "ab11d0e77fe49e7beec8dc6dffcc96bdca7605a15156c165d76108eec5bac7de",
+    "public/app/app.mjs": "c90bb0cdca5dbfd13ed06e399779982a45290f193e4a0a2a307d6a74a1c312cd",
+    "public/app/emulator.css": "9d8d86d964e7aa541a91622fd6be468394df86423156a04e9b896eac5a25ea51",
+    "public/app/emulator.mjs": "595d944b946b2fb925223ece600fc124112b3bdb74fe1a87c798708a7ea1c08b",
+    "public/app/index.html": "83418ce1ea0be0a034511521382b0c411b4bc992ebaf0d86f068b5d3972e60a5",
+    "public/app/test-builds/index.html": "baa7858498f55780df1bd55405019373907db714a341a019da87be4bb487afaf",
+    "public/app/test-builds/test-builds.css": "1d300924e0f9d1a11741f4d671b68af090c4bc9fde5c24cfe50685cf81ecfb12",
+    "public/app/test-builds/test-builds.mjs": "6516f0bfc24b4a7de8d66a330b0b0aa7a3364a23a3ea3f0e052ec4d5bdc3e85f",
+    "public/app/version.mjs": "38011b6580fd0c27ba50b57ae70df8f106b46ecc6869f5113edb4ba3c5403ada",
+    "scripts/qa-manual-test-builds.py": "8260f2d70b7122b0f34178e284ac277ed6e3996e17bea68b2b69246904f3b56e"
+  }
+}
