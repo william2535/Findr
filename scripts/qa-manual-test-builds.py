@@ -84,6 +84,7 @@ const sequence={
  'aritech-ats1110a-log':['menu','3','1'],
  'qolsys-iq-panel-2-plus-messages':['open-center','alerts'],
  'entrotec-apex-type23':['2','7','call'],
+ 'dmp-xr550int-7872-events':['carousel-down','events','select','frst'],
  'tynetec-advent-xt2-manager':['event-log','demo-flat-a','refresh'],
  'risco-lightsys-air':['comms-trouble'],
  'c-tec-cast-zfp':['demo-fault','faults','down','fault-detail'],
@@ -340,6 +341,17 @@ def smoke(browser, root, models, width, offline):
                 cfkey("restore").click()
                 expect(display.locator(".cf3-rows li")).to_have_count(1)
                 expect(display.locator(".cf3-detail")).to_contain_text("Fault restored")
+            if model["id"] == "dmp-xr550int-7872-events":
+                front=player.locator(".dmp147-case")
+                expect(display.locator('[aria-current="true"]')).to_contain_text("SYSTEM TROUBLE")
+                assert front.locator(".dmp147-ui").evaluate("(el) => el.scrollWidth <= el.clientWidth")
+                front.get_by_role("button",name="CMD · newer",exact=True).click()
+                expect(display).to_contain_text("BATTERY CHECK")
+                front.get_by_role("button",name="Mini shield · return home",exact=True).click()
+                expect(display).to_contain_text("System ready")
+                for k in ("carousel-down","events","select","lst","back"):
+                    front.locator('[data-key="'+k+'"]').click()
+                expect(display).to_contain_text("BATTERY CHECK")
             if model["id"] == "entrotec-apex-type23":
                 front=player.locator(".apex146-case")
                 expect(display).to_contain_text("Calling flat 27")

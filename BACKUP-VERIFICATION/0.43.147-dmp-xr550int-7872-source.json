@@ -1,0 +1,21 @@
+{
+  "version": "0.43.147",
+  "previousCommit": "b3ce81c62a2ba76b469a57463c18d40934986bcf",
+  "backupBranch": "backup/web-0.43.146-before-dmp-xr550int-7872",
+  "scope": "Add black 7872-BINT touchscreen with fictional XR550INT event history. Original trainers unchanged.",
+  "sha256": {
+    "docs/manual-emulator-audit/dmp-xr550int-7872-evidence.md": "ad3f4d4874f5c8fa72df1ad604d2e93a96671f6d625185d5e39f7486a776f9f4",
+    "public/app-release.json": "345c2409b0a3d4e92783741ddddca5b376ec47560b2ac87beed70e2e6cae2389",
+    "public/app/app.mjs": "6ce5bc663664866ac9bf06a46605818ae6cc6ab2cefc3eeb1fb79b01c6275d85",
+    "public/app/index.html": "f620cc986d5019dd49ff81c676f18dcdc1fd55fe56403bd698b66ae97fcba4cb",
+    "public/app/panels/dmp-7872-bint-training.svg": "db086261a4707f4190c1ed9ecd836f8783f1abcb14559add7a9d07df88ae95f6",
+    "public/app/test-builds/dmp-xr550int-7872-events.mjs": "163ded96637926b3c77408daf786248b2d4943ecf9d93195f67dc50dc8f897b4",
+    "public/app/test-builds/index.html": "447e36716d52c1b2b9828328ac33f3599e18bdc7b0ed445b04d997f8bd52d711",
+    "public/app/test-builds/registry.mjs": "bfd0e7d7d06cae32cc5424be7a2ec8a5b3307dfc20c537a920b720fc0e52169b",
+    "public/app/test-builds/test-builds.css": "05dcaba712a15945825fdc40ce7f40ef257bb4cd5a0a62000e9ab3f25334976c",
+    "public/app/test-builds/test-builds.mjs": "1e8ddf9d20f654c9c0047f0545abcbc94e591344b9620c1ad0c97df50f021e8a",
+    "public/app/version.mjs": "6e3e7eb36f57245687a0002ec511379a50feedb6b82aec69762085ca925f3e17",
+    "scripts/qa-manual-test-builds.py": "4f7833a9ae639d42e263dc26dd3da80fef073c1c8eeac24a453f83d3caefd3d9",
+    "tests/test-build-dmp-xr550int-7872.test.mjs": "16e0fedb097bae955e16f1148cf355aaf012261370610368a2fd45342d5d4d66"
+  }
+}
