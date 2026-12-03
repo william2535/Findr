@@ -1,4 +1,4 @@
-import {trainers} from './registry.mjs?findr_release=0.43.93';
+import {trainers} from './registry.mjs?findr_release=0.43.94';
 
 const content = document.querySelector('#content');
 const labRelease = new URL(import.meta.url).searchParams.get('findr_release') || 'unversioned';
@@ -900,10 +900,10 @@ function ts690Fascia(){
     </div></div>
     <div class="m690-base"><i class="m690-screw" aria-hidden="true"></i><span class="m690-mark">MENVIER<br><b>Networker</b></span><i class="m690-screw" aria-hidden="true"></i>
       <div class="m690-grid" id="m690-keys" role="group" aria-label="Legacy A B C D keypad">
-        ${key('a','A')}${key('inert-1','1',true)}${key('inert-2','2',true)}${key('inert-3','3',true)}
+        ${key('a','A')}${key('inert-1','1',true)}${key('two','2')}${key('inert-3','3',true)}
         ${key('b','B')}${key('inert-4','4',true)}${key('inert-5','5',true)}${key('inert-6','6',true)}
         ${key('c','C')}${key('inert-7','7',true)}${key('inert-8','8',true)}${key('nine','9')}
-        ${key('inert-d','D',true)}${key('inert-ent','ENT',true)}${key('inert-0','0',true)}${key('esc','ESC')}
+        ${key('inert-d','D',true)}${key('ent','ENT')}${key('inert-0','0',true)}${key('esc','ESC')}
       </div>
       <div class="m690-closed" hidden aria-hidden="true"><b>MENVIER SECURITY</b></div>
     </div>
@@ -911,8 +911,8 @@ function ts690Fascia(){
   </div><ul class="leds" role="list" aria-label="Simulated indicators"></ul>`;
 }
 function ts690Screen(state,screen){
-  return `<p${screen.current&&state.screen!=='menu'?' aria-current="true"':''}>${esc(screen.title)}</p>
-    <p${state.screen==='menu'?' aria-current="true"':''}>${esc(screen.lines[0]||'')}${state.screen==='menu'?' 9: View Log':''}</p>`;
+  return `<p${screen.current&&!['menu','menu-one'].includes(state.screen)?' aria-current="true"':''}>${esc(screen.title)}</p>
+    <p${['menu','menu-one'].includes(state.screen)?' aria-current="true"':''}>${esc(screen.lines[0]||'')}${['menu','menu-one'].includes(state.screen)?' '+esc(screen.current):''}</p>`;
 }
 
 function scantronic9930Fascia(){
@@ -1138,9 +1138,9 @@ function ts510Fascia(){
     <div class="t5-controls">
       <div class="t5-lamps t5-upper" aria-hidden="true">${lamps(['Zone 1','Zone 2','Zone 3','Zone 4','Zone 5'],true)}</div>
       <div class="t5-lamps t5-lower" aria-hidden="true">${lamps(['POWER','TAMPER','CALL ENGR','PA','EXIT'],false)}</div>
-      <div class="t5-keypad" role="group" aria-label="Sample history keys">
+      <div class="t5-keypad" role="group" aria-label="TS510 practice keys">
         ${[1,2,3,4,5,6,7,8,9].map(n=>key('digit-'+n,n,n===9)).join('')}
-        <span class="t5-legend"><i></i>FUNCTION</span>${key('digit-0',0)}<span class="t5-legend"><i></i>UNSET</span>
+        <span class="t5-legend"><i></i>FUNCTION</span>${key('digit-0',0)}<span class="t5-legend"><i data-t5-lamp="UNSET"></i>UNSET</span>
       </div>
     </div>
     <div class="t5-stripe" aria-hidden="true"><b>MENVIER</b></div>
@@ -1266,6 +1266,8 @@ function renderTrainer(t) {
         <li>The <a href="https://www.youtube.com/watch?v=wnBTDWvjlVI" target="_blank" rel="noopener noreferrer">9651 bench clip</a> corroborates only the shared remote’s appearance. 9851 menus and records use 496694 Issue 1.</li>
       </ul></details>` : ''}
       ${m690 ? `<details class="mx-map" open><summary>Legacy TS690 Networker LCD menu map and evidence</summary><ul class="mx-tree">
+        <li><b>Standard or Master → User Menu 1 → 2:</b> use the two fictional circuit buttons, then ESC to finish the walk and ENT to review in circuit-number order. ESC exits the review.</li>
+        <li><b>Master only:</b> ENT from User Menu 1 opens the read-only User Menu 2 subexercise.</li>
         <li><b>Open read-only User Menu 2 → 9:</b> shows newest-first sample history. A/C browse, B reveals a fictional circuit label, ESC three times returns.</li>
         <li><b>AC OFF:</b> the green lamp uses a static ring to indicate the physical flash. The red Function lamp’s installation-specific setting is not assumed.</li>
         <li>The <a href="https://www.youtube.com/watch?v=KX5E4CctmMU" target="_blank" rel="noopener noreferrer">TS690 field clip</a> shows a related icon-key remote, not the lettered LCD shown on page 5. No access sequence, arming or setup is reproduced.</li>
@@ -1740,8 +1742,8 @@ function renderTrainer(t) {
     if(key){event.preventDefault();state=t.press(state,key);paint();}
   });
   if(m690)content.querySelector('.m690-shell').addEventListener('keydown',event=>{
-    if(event.altKey||event.ctrlKey||event.metaKey)return;
-    const key={a:'a',b:'b',c:'c',9:'nine',escape:'esc'}[event.key.toLowerCase()];
+    if(event.altKey||event.ctrlKey||event.metaKey||(event.key==='Enter'&&event.target.closest('button')))return;
+    const key={a:'a',b:'b',c:'c',2:'two',9:'nine',enter:'ent',escape:'esc'}[event.key.toLowerCase()];
     if(key){event.preventDefault();state=t.press(state,key);paint();}
   });
   if(p61)content.querySelector('.p61-case').addEventListener('keydown',event=>{

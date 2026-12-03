@@ -53,3 +53,16 @@ test('TS690 fold-down cover gates clicks and AC OFF exposes a no-motion flashing
   const power=screen(press(initial,'power-loss')).indicators[0];
   assert.deepEqual(power,{label:'Power',active:true,color:'green',pattern:'flashing'});
 });
+
+test('TS690 Standard tests two fictional circuits, ESC ends the walk and ENT reviews in order',()=>{
+  const start=press(trainer.initialState(),'practice-role:standard');
+  assert.equal(press(start,'open-log','ent'),start);
+  const tested=press(start,'two','demo-cct-14','demo-cct-12','esc','ent');
+  assert.equal(tested.screen,'walk-review');
+  assert.equal(screen(tested).lines[0],'CCT 12 Healthy');
+  assert.equal(screen(press(tested,'ent')).lines[0],'CCT 14 Healthy');
+  const end=press(tested,'esc','esc');
+  assert.equal(screen(end).title,'SYSTEM OPEN');
+  assert.equal(end.role,'standard');
+  assert.equal(screen(press(start,'practice-role:master','ent')).title,'User menu 2');
+});

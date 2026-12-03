@@ -1,0 +1,21 @@
+{
+  "version": "0.43.94",
+  "previousCommit": "35b9f558db3370f4a4e535cfd1a2b3177fa97ac4",
+  "backupBranch": "backup/web-0.43.93-before-menvier-practice",
+  "scope": "Documented offline Menvier TS690 Networker and TS510 walk-test exercises with separate user roles.",
+  "sha256": {
+    "docs/manual-emulator-audit/capability-audit.md": "c21651278f0c90ce3d6eb5c5ff7d1db68ae8cbd75f036eeac7fec62b9429b92f",
+    "public/app-release.json": "74b8a6bb6afe94a28281cb6d095a123e33ae0d2a8d57196acd4334452961d8fb",
+    "public/app/app.mjs": "be0a8bac552c1d038f9a76e7ba0c551e82d71c2e5ce24bc1a4b3b61bc7a2ac91",
+    "public/app/index.html": "4bbf4cea108112bb99962a85b876ec77b11c242708621b5312e0f7267542ce1f",
+    "public/app/test-builds/index.html": "7038d6c222618e4a580cef9e4048a3528b3c937af617ae8a6f8fe45fb9f7a536",
+    "public/app/test-builds/menvier-ts510.mjs": "7116d2341f6ea876eb6fb8b0014cc68a2b96841bcd11441a7d9e774af56f0c97",
+    "public/app/test-builds/menvier-ts690.mjs": "681e48bea1ccb80bc69d758b79f2dd7afa4025ad4abdb5721d93da85a3be2a3b",
+    "public/app/test-builds/registry.mjs": "d5b64aaf77288fa907d8975c050b42dd1aef736a6dd2068d40b47a712ba14f6c",
+    "public/app/test-builds/test-builds.mjs": "1ee3efe40fccad349bf0ca1d0dc1b8ba19357d08fa0c85d972688d498d703615",
+    "public/app/version.mjs": "a0f5eb0ffc3288e90aa1246a0b27c8a698540099d7a4c21ec0c1df5106d7d3a9",
+    "scripts/qa-manual-test-builds.py": "a79325e50e963ccd15b83b3260c313ef5798af15d83c16422c5db21a70ae70d4",
+    "tests/test-build-menvier-ts510.test.mjs": "4d2ab51c80c85bb29d893e6dc8e92aea3c2d17f1772cb4a0e17471f00affba09",
+    "tests/test-build-menvier-ts690.test.mjs": "3f8636856362fcf2e0326623216d044e5d3539fd13169be20bde966e906a01e1"
+  }
+}

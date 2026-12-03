@@ -26,7 +26,8 @@ Status meanings: **functional** is a tested, offline fictional workflow; **refer
 | Kentec Sigma CP-A KA11080M2 | Level 1 general, Level 2 test and Level 3 recognition | Not applicable: conventional zones | AL2 Mode t → Select → Enter, then reverse | Exact Man-1138 Issue 08 §17.12; output controls not simulated. |
 | C-TEC CFP704-2 AlarmSense | Level 1 general, Level 2 lamp exercise and Level 3 test | Not applicable: conventional zones | AL3 practice select/toggle; repeat to clear, then Escape Access | DFU7002020 pp.15–17 and DFU0000702; lamp test remains separate. |
 | Haes Esprit Apollo UI-EAP-01 Issue 1.2 | Level 1 display, Level 2 Authorised User, Level 3 Config recognition | Single-device add/remove unverified; whole-panel Learn inert | AL2 Test Settings → Zones, then On/Off starts silent test and OFF clears | Exact 18-zone Apollo, pp.42–43 and 53–55. Not Argus, Gas or a later revision. |
-| Menvier TS690 and TS510 | Pending separately | Pending | Pending | LCD Networker versus five-zone LED cabinet. |
+| Menvier TS690 | Open, Standard, Master and Engineer recognition | Not applicable to the wired circuit-walk exercise; installer mapping not implemented | User Menu 1 → 2; ESC ends, ENT browses circuit review | Issue 02 pp.15–16, 25 and 28; Master-only log; legacy LCD only. |
+| Menvier TS510 | Unset, User 1, User 2 and Engineer recognition | Not applicable to the integrated wired zone-walk exercise | User 1 → 2; zone LEDs, 0/End returns to Unset | 496525 Issue A p.9; separate display-free unit, not TS500 or remote. |
 | Scantronic 9851/9930 | Pending | Pending | Pending | Model and remote keypad must match. |
 | Texecom Veritas R8 and R8 Plus | Pending separately | No wireless/device pairing in these exercises | Pending | Distinct variants and menu levels despite similar LED remote. |
 | Castle EURO mini and Pyronix Sterling 10 LCD | Pending separately | Pending | Pending | Green LCD / older LCD only; no ICON or blue-keypad assumptions. |
