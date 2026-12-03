@@ -57,6 +57,7 @@ const sequence={
  'ampac-firefinder-plus-en54':['digit-1','next'],
  'aiphone-gt-dmb-n':['down','down'],
  'bosch-avenar-panel-8000':['maintenance','history','types','kind-fault','show'],
+ 'dedicated-micros-digital-sprite-2':['play','play'],
  'tynetec-advent-xt2-manager':['event-log','demo-flat-a','refresh'],
  'risco-lightsys-air':['comms-trouble'],
  'c-tec-cast-zfp':['demo-fault','faults','down','fault-detail'],
@@ -277,6 +278,20 @@ def smoke(browser, root, models, width, offline):
                 cfkey("restore").click()
                 expect(display.locator(".cf3-rows li")).to_have_count(1)
                 expect(display.locator(".cf3-detail")).to_contain_text("Fault restored")
+            if model["id"] == "dedicated-micros-digital-sprite-2":
+                front=player.locator(".sprite118-case")
+                front.locator('[data-key="pause"]').click()
+                expect(display).to_contain_text("PAUSED")
+                counter=display.locator(".sprite118-counter")
+                value=int(re.search(r"Frame (\d+)",counter.inner_text()).group(1))
+                front.locator('[data-key="forward"]').click()
+                expect(counter).to_have_text(f"Frame {min(24,value+1)} of 24")
+                expect(display.get_by_role("img",name="Generated test frame")).to_be_visible()
+                assert display.evaluate("(el) => el.scrollWidth <= el.clientWidth")
+                if not offline and width in (320,1440):
+                    front.screenshot(path=f"/tmp/sprite118-{width}.png")
+                front.locator('[data-key="mode"]').click()
+                expect(display).to_contain_text("Synthetic recording ready")
             if model["id"] == "bosch-avenar-panel-8000":
                 front=player.locator(".bosch117-case")
                 entries=display.get_by_role("listitem")

@@ -1,0 +1,20 @@
+{
+  "version": "0.43.118",
+  "previousCommit": "3923059fbc75841d99ddab88db1fd5118d0651d4",
+  "backupBranch": "backup/web-0.43.117-before-digital-sprite-2",
+  "scope": "Add Digital Sprite 2 fictional clip playback practice.",
+  "sha256": {
+    "docs/manual-emulator-audit/dedicated-micros-digital-sprite-2-evidence.md": "2803110b92b3b2c7a3a3642c81d99b396be0cd0814914efd41535215e0340a5e",
+    "public/app-release.json": "f4d65b233ed773656b4ac9ad3bdb607d46524e2564b4fc858a320f2b1d3f0e65",
+    "public/app/app.mjs": "bac0a06da228e0012a66b8de304ff7fde1e40f6544aa6e71a5e7904031f16dec",
+    "public/app/index.html": "f130159e76062d25add354b80fc361afada20d1f363dc61d1aae50606fbceb50",
+    "public/app/test-builds/dedicated-micros-digital-sprite-2.mjs": "b8a56a7fc230f4e7cdab35c6cc9bad4ad43885426a21f54c7b22fa39d8bba2d0",
+    "public/app/test-builds/index.html": "fe3ae1480912a73cea964e1bd11ab3beddc7ac7c8b6068de90849d4411e1560a",
+    "public/app/test-builds/registry.mjs": "27bfea6c80fb42b5729262f030e63c3ed2f8161287b1c75921257fbdd2e290c9",
+    "public/app/test-builds/test-builds.css": "4298ea3da18cc0750a41ed1209d58b4c1841b6bebf4ecfdbc24dacdbc2a0b254",
+    "public/app/test-builds/test-builds.mjs": "4ccd657169a82f18c190aa895a2cbae4cd8b5b4952de24f641f4bdfcdb809dd9",
+    "public/app/version.mjs": "b311c71510ac0a8e8a92b55809203169755c07ea63e95bcd0ca646c5eedff938",
+    "scripts/qa-manual-test-builds.py": "cc61b8d69d485d30880289eca22ba9d1be6a8f8f89a8ca3898a08ab1de7c8c3f",
+    "tests/test-build-dedicated-micros-digital-sprite-2.test.mjs": "e908e5b452f2a984b6d970dd474d0996cbd38040c7b2561bc89eb7ec5bc43a7d"
+  }
+}
