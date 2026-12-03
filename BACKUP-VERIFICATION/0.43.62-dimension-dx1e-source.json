@@ -1,0 +1,22 @@
+{
+  "version": "0.43.62",
+  "previousCommit": "07328d5b42f789548fa9754153fce1a9ff3af3bd",
+  "backupBranch": "backup/web-0.43.61-before-dimension-dx1e",
+  "scope": "Morley-IAS Dimension DX1e-20S read-only manual trainer, separate from DX ConneXion",
+  "evidence": "docs/manual-emulator-audit/morley-dimension-dx1e-evidence.md",
+  "sha256": {
+    "docs/manual-emulator-audit/morley-dimension-dx1e-evidence.md": "a0f94da1c70375c54001bd883c07fbb13b602913db30884c76570b4b8c683103",
+    "docs/manual-emulator-audit/tester-guide.md": "4bf58fd54e2d0aadfcf5d2c95f392a2cec50abc0526c60e84ec61eb7701b17f0",
+    "public/app-release.json": "aef4f1fb47e74536d78165ccc509883e247a05f9d67c707cf0c92d4200c91967",
+    "public/app/app.mjs": "c35163cef9b34e384947a9375a2ab7a7f7f2c2ec79f41c047b66548b8c74575c",
+    "public/app/index.html": "bcdba53f9a6fb75607050d256b5d24feb3806aecbff80bf0ce7db133a07682eb",
+    "public/app/test-builds/index.html": "01caf698ddae1906ef60bbcb5b94a23b605aeb5d0b368ed7179522b895672b84",
+    "public/app/test-builds/morley-dimension-dx.mjs": "648fb47107d46cffd2ef563b065f023248491da485dab232bbffa1f896e12404",
+    "public/app/test-builds/registry.mjs": "902547587cad9ac674f9e2dfeaf161bd94024c5af838b5c11534a674300fbe1d",
+    "public/app/test-builds/test-builds.css": "a837ecebbb68b0f9f38510f4f1a999eab5563d1c9a92d00ceb4c1eb4ac4a5950",
+    "public/app/test-builds/test-builds.mjs": "097b8d00c6ab975315042640227b6f7e1ce291e9ae52368ada263525676b19d8",
+    "public/app/version.mjs": "771c7f320b10f2d6ed68aae3a339ea8e02a05f9a7462940b69e6dba691369e3f",
+    "scripts/qa-manual-test-builds.py": "c490d81d86183c9d32559ae3d08f6103b34cec2eeb521d7a9cf16dcde8166bc8",
+    "tests/test-build-morley-dimension-dx.test.mjs": "cb3ac196b89c3b31409713f09787a5eb7cc3e2cc88cd051710d9d60d40da5303"
+  }
+}

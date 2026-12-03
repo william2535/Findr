@@ -116,6 +116,29 @@ def smoke(browser, root, models, width, offline):
                     expect(marker).to_have_attribute("data-color", lamp["color"])
                 if flashing:
                     expect(marker).to_have_attribute("data-flashing", "true")
+            if model["id"] == "morley-dimension-dx":
+                def dimkey(value):
+                    return player.locator(f'[data-key="{value}"]')
+                front=player.locator(".d20-case")
+                expect(front.locator(".d20-zone i")).to_have_count(20)
+                expect(dimkey("reset")).to_have_attribute("aria-disabled","true")
+                expect(display.locator('[aria-current="true"]')).to_contain_text("DEMO EAST CORRIDOR")
+                expect(front.locator('[data-d20-lamp="Fault"]')).to_have_attribute("data-active","true")
+                dimkey("demo-menu").click()
+                expect(display.locator('[aria-current="true"]')).to_have_text("5:View Mode")
+                dimkey("five").click()
+                expect(display.locator('[aria-current="true"]')).to_have_text("View Mode · 1/2")
+                dimkey("down").click()
+                expect(display.locator('[aria-current="true"]')).to_have_text("View Mode · more · 2/2")
+                dimkey("six").click()
+                expect(display.locator('[aria-current="true"]')).to_have_text("Current Alarm Count is 03")
+                expect(player.locator("[data-cursor-label]")).to_contain_text("Alarm count 03")
+                front.focus()
+                for key in ["Escape","ArrowUp","1","ArrowDown"]:
+                    page.keyboard.press(key)
+                expect(display.locator('[aria-current="true"]')).to_contain_text("L1 Sensor 012")
+                if not offline and width in (320,1440):
+                    front.screenshot(path=f"/tmp/d20-{width}.png")
             if model["id"] == "protec-6300":
                 def p63key(value):
                     return player.locator(f'[data-key="{value}"]')

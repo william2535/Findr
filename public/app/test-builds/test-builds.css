@@ -726,3 +726,39 @@ button.cfp-key:focus-visible{outline:2px solid #fff1ab;outline-offset:1px}
 .p63-case button:active:not([aria-disabled=true])::before{transform:translateY(1px);background:#1b2719}
 @container (max-width:360px){.p63-face{grid-template-columns:1fr 1fr}.p63-main{grid-column:1/-1}.p63-zone{grid-column:1}.p63-maker{grid-row:3;grid-column:1/-1}.p63-keys{grid-column:2;grid-row:2}.p63-lcd-row.p63-reading{grid-template-columns:3.1ch 3.1ch repeat(8,minmax(2ch,1fr))}}
 .p63-lcd-row.p63-reading [aria-current=true]{padding-inline:0;white-space:nowrap}
+
+/* Morley-IAS Dimension DX1e-20S: compact cream case, two banks of ten. */
+.d20-player .board{min-width:0}
+.d20-case{container-type:inline-size;position:relative;min-width:0;padding:clamp(7px,5%,30px);border:1px solid #827e68;border-radius:4px;background:linear-gradient(145deg,#f1e9ce,#d6ceb3);box-shadow:inset 0 3px #fff4d9,inset -5px -3px #aca48a,0 8px 15px #0006;color:#1f2019}
+.d20-case::before,.d20-case::after{content:'✣';position:absolute;top:37%;font-size:clamp(6px,1.65cqi,11px);color:#5f6258}.d20-case::before{left:1.1%}.d20-case::after{right:1.1%}
+.d20-face{min-width:0;border:1px solid #918d7b;border-radius:6px;padding:clamp(4px,2%,12px);background:#d0cabe}
+.d20-top{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:5px;background:#a59e8d;border:1px solid #817a6b;border-radius:4px;padding:4px}
+.d20-lock{width:clamp(11px,5cqi,25px);aspect-ratio:1;border:2px double #33372e;border-radius:50%;background:linear-gradient(90deg,#c3c7b3 47%,#33372e 48%,#33372e 54%,#c3c7b3 55%)}
+.d20-player .d20-lcd{box-sizing:border-box;min-width:0;margin:0;min-height:48px;padding:3px 5px;border:2px solid #4b5142;border-radius:2px;background:#acc579;color:#172817;font:700 clamp(9px,2.4cqi,14px)/1.23 ui-monospace,monospace;overflow-wrap:anywhere}
+.d20-lcd p{margin:1px 0}.d20-title{display:block;font-size:.76em;color:#233d22;letter-spacing:.02em}.d20-page{width:max-content;max-width:100%}
+.d20-lcd [aria-current=true]{background:#23421d;color:#fff;outline:1px solid #e7f0ce;border-radius:2px;padding-inline:2px}
+.d20-options{display:flex;flex-wrap:wrap;gap:2px 6px;padding-top:2px}
+.d20-nav,.d20-digits,.d20-controls{display:grid;gap:2px}
+.d20-nav{grid-template-columns:repeat(3,minmax(0,1fr))}.d20-nav button:nth-child(1){grid-area:1/2}.d20-nav button:nth-child(2){grid-area:2/1}.d20-nav button:nth-child(3){grid-area:2/3}.d20-nav button:nth-child(4){grid-area:3/2}
+.d20-case button[data-key]{min-width:0;min-height:0;box-sizing:border-box;margin:0;padding:0;display:grid;place-items:center;aspect-ratio:1;border:1px solid #716d5d;border-radius:2px;background:#eee8d8;box-shadow:inset 0 1px #fff8;color:#293c44;font:800 clamp(8px,3cqi,16px)/1 system-ui}
+.d20-case .d20-nav button[data-key]{width:clamp(17px,6cqi,31px);border-color:#536968}
+.d20-case button[data-key]:focus-visible{outline:2px solid #304e16;outline-offset:1px}
+.d20-case button[data-key]:active:not([aria-disabled=true]){background:#c4d4a1;box-shadow:inset 0 1px 4px #5558}
+.d20-case button[aria-disabled=true]{cursor:default;opacity:.75}
+.d20-lower{display:grid;grid-template-columns:minmax(0,.97fr) minmax(0,.47fr) minmax(0,1.1fr);gap:5px;padding-top:6px}
+.d20-status{display:grid;grid-template-columns:1fr .85fr;gap:2px;align-content:start}
+.d20-status b{padding:0 1px;background:#f4edda;overflow-wrap:anywhere;font:700 clamp(5px,1.36cqi,9px)/1.11 system-ui}
+.d20-status span{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:2px;margin-bottom:2px}
+.d20-case .d20-status button[data-key]{width:clamp(12px,5cqi,24px);font-size:clamp(5px,1.7cqi,10px)}
+.d20-digits{grid-template-columns:repeat(3,minmax(0,1fr));align-content:start}
+.d20-controls{grid-template-columns:repeat(5,minmax(0,1fr))}
+.d20-case .d20-controls button[data-key]{border-color:#3b5969}.d20-case .d20-controls button.d20-red{color:#e9ded2;background:#514940;border-color:#ac3430}
+.d20-zone{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:3px 1px;padding:4px 2px;margin-top:4px;background:#e8decc;border:1px solid #a79c87}
+.d20-zone span{display:grid;justify-items:center;font:700 clamp(5px,1.25cqi,9px)/1.22 system-ui}
+.d20-face [data-d20-lamp]{display:inline-block;width:clamp(4px,1.75cqi,9px);aspect-ratio:1;border:1px solid #8b826f;border-radius:2px;background:#bbb5a4}
+.d20-zone [data-d20-lamp]{background:#804a3e}
+.d20-face [data-d20-lamp][data-active=true]{background:#ffdb31;box-shadow:0 0 5px #ffd931}
+.d20-face [data-d20-lamp][data-color=green][data-active=true]{background:#5ae657;box-shadow:0 0 5px #5cff66}
+.d20-badge{display:table;margin:clamp(9px,5%,25px) 0 0 auto;padding:3px 6px;background:#e9e3d3;border:1px solid #a39b84;color:#1e3450;font:800 clamp(8px,2cqi,12px)/1.1 system-ui}
+.d20-badge small{display:block;color:#393b35;text-align:right}
+@container(max-width:310px){.d20-lower{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.d20-digits{grid-column:2}.d20-alarms{grid-column:1/-1;display:grid;grid-template-columns:1fr 1.4fr;gap:5px}.d20-zone{margin:0}.d20-top{grid-template-columns:minmax(0,1fr) auto}.d20-lock{display:none}}

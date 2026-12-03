@@ -41,5 +41,26 @@ test('Dimension DX is read-only, without access inputs or an actuator route',() 
     assert.equal(trainer.press(initial,k),initial);
   }
   assert.equal(trainer.image,'morley-ias-dimension-dx-series.webp');
-  assert.match(trainer.source.title,/996-148-000-4/);
+  assert.match(trainer.source.title,/996-148-000-5/);
+});
+
+test('Dimension 20S shows all eight read-only choices and the one-loop short path',()=>{
+  const first=run('demo-menu','five');
+  assert.deepEqual(trainer.view(first).options.map(([n])=>n),['1','2','3','4','5']);
+  assert.equal(trainer.view(trainer.press(first,'one')).current,'Loop 1 sensor 001');
+  assert.equal(trainer.view(run('demo-menu','five','one','down')).current,'Loop 1 sensor 012');
+  assert.match(trainer.view(trainer.press(first,'four')).lines[0],/no disablements/i);
+  assert.match(trainer.view(trainer.press(first,'five')).lines[0],/Service Due/);
+  assert.equal(trainer.press(first,'six'),first);
+});
+
+test('Dimension 20S second View page opens and returns to its active menu page',()=>{
+  const second=run('demo-menu','five','down');
+  assert.deepEqual(trainer.view(second).options.map(([n])=>n),['6','7','8']);
+  const count=trainer.press(second,'six');
+  assert.match(trainer.view(count).lines[0],/Alarm Count is 03/);
+  assert.deepEqual(trainer.press(count,'back'),second);
+  assert.match(trainer.view(run('demo-menu','five','down','seven','down')).lines[0],/CHARGER/);
+  assert.match(trainer.view(trainer.press(second,'eight')).lines[1],/Apollo/);
+  assert.equal(trainer.press(second,'enter'),second);
 });
