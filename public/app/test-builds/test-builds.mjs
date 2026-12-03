@@ -1,4 +1,4 @@
-import {trainers} from './registry.mjs?findr_release=0.43.97';
+import {trainers} from './registry.mjs?findr_release=0.43.98';
 
 const content = document.querySelector('#content');
 const labRelease = new URL(import.meta.url).searchParams.get('findr_release') || 'unversioned';
@@ -916,7 +916,7 @@ function ts690Screen(state,screen){
 }
 
 function scantronic9930Fascia(){
-  const key=(id,label,off=false)=>`<button type="button" data-key="${id}" aria-label="${esc(({older:'1 Older event',newer:'3 Newer event',five:'5 Open sample log',timestamp:'Tick Timestamp', 'exit-log':'Cross Exit log'})[id]||label)}"${off?' aria-disabled="true" tabindex="-1"':''}>${label}</button>`;
+  const key=(id,label,off=false)=>`<button type="button" data-key="${id}" aria-label="${esc(({older:'1 Older event',newer:'3 Newer event',five:'5 Open sample log',timestamp:'Tick Timestamp', 'exit-log':'Cross Exit log',nine:'9 Walk Test'})[id]||label)}"${off?' aria-disabled="true" tabindex="-1"':''}>${label}</button>`;
   const lamp=(id,label)=>`<span>${label}<i data-s98-lamp="${id}"></i></span>`;
   return `<div class="s98-shell" tabindex="0" aria-label="Interactive Scantronic 9930 LCD keypad">
     <div class="s98-top"><div class="s98-grille" aria-hidden="true"></div>
@@ -929,7 +929,7 @@ function scantronic9930Fascia(){
       <div class="s98-pad" role="group" aria-label="Remote keypad">
       ${key('older','1')}${key('inert-2','2',true)}${key('newer','3')}
       ${key('inert-4','4',true)}${key('five','5')}${key('inert-6','6',true)}
-      ${key('inert-7','7',true)}${key('inert-8','8',true)}${key('inert-9','9',true)}
+      ${key('inert-7','7',true)}${key('inert-8','8',true)}${key('nine','9')}
       ${key('exit-log','✕')}${key('inert-0','0',true)}${key('timestamp','✓')}
       </div>
     </div>
@@ -1750,7 +1750,7 @@ function renderTrainer(t) {
   });
   if(s98)content.querySelector('.s98-shell').addEventListener('keydown',event=>{
     if(event.altKey||event.ctrlKey||event.metaKey||(event.key==='Enter'&&event.target.closest('button')))return;
-    const key={1:'older',3:'newer',5:'five',Escape:'exit-log',Enter:'timestamp'}[event.key];
+    const key={1:'older',3:'newer',5:'five',9:'nine',Escape:'exit-log',Enter:'timestamp'}[event.key];
     if(key){event.preventDefault();state=t.press(state,key);paint();}
   });
   if(m690)content.querySelector('.m690-shell').addEventListener('keydown',event=>{

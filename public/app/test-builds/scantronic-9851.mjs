@@ -1,6 +1,5 @@
 // Scantronic 9851 User Guide 496694 Issue 1, PDF pp. 4, 6, 10, 27–29.
-// No access, setting or configuration path. Training starts from a demo panel
-// or a pre-opened fictional log. Key behaviour is scoped to reading that log.
+// Fictional keypad practice only. No codes, arming, installer changes or real outputs.
 const startTime = Date.UTC(2026, 11, 2, 9, 0);
 const format = new Intl.DateTimeFormat('en-GB', {
   timeZone: 'UTC', day: '2-digit', month: '2-digit', year: '2-digit',
@@ -10,7 +9,14 @@ const event = (message, step) => ({
   message, stamp: format.format(new Date(startTime + step * 120000)).replace(', ', ' '),
 });
 
+const roles=[{id:'status',label:'Unset display'},{id:'user',label:'Authorised user'},{id:'user01',label:'User 01 · main user'},{id:'engineer',label:'Engineer · recognition'}];
+const authorised=s=>s.role==='user'||s.role==='user01';
+const controlAvailable=(s,k)=>k==='demo-menu'||k==='demo-open-log'?authorised(s):
+  k==='demo-scan-zone2'||k==='demo-scan-zone5'?s.page==='walk'&&authorised(s):true;
 const controls = Object.freeze([
+  {id:'nine',label:'9 · Walk Test'},
+  {id:'demo-scan-zone2',label:'Trigger fictional zone 2',demo:true},
+  {id:'demo-scan-zone5',label:'Trigger fictional zone 5',demo:true},
   Object.freeze({id: 'five', label: '5 · View log (demo menu)'}),
   Object.freeze({id: 'older', label: '1'}),
   Object.freeze({id: 'newer', label: '3'}),
@@ -22,8 +28,8 @@ const controls = Object.freeze([
   Object.freeze({id: 'demo-mains-restored', label: 'Restore demo mains', demo: true}),
 ]);
 
-const initialState = () => ({
-  mains: 'present', page: 'status', index: 0, showTime: false,
+const initialState = (role='user') => ({
+  role,testZone:0,tested:[],mains: 'present', page: 'status', index: 0, showTime: false,
   step: 0, log: [event('System Startup', 0)],
 });
 
@@ -31,12 +37,25 @@ function setDemoMains(state, mains, message) {
   if (state.mains === mains) return state;
   const step = state.step + 1;
   return {
-    mains, page: 'status', index: 0, showTime: false, step,
+    ...state,mains, page: 'status', index: 0, showTime: false, step,
     log: [event(message, step), ...state.log].slice(0, 250),
   };
 }
 
 function press(state, key) {
+  const role=roles.find(r=>key==='practice-role:'+r.id);
+  if(role&&role.id!==state.role)return {...state,role:role.id,page:role.id==='engineer'?'engineer':'status',testZone:0,tested:[]};
+  if(!controlAvailable(state,key))return state;
+  if(state.page==='walk'){
+    if(key==='timestamp')return {...state,page:'status',testZone:0,tested:[]};
+    if(key==='demo-scan-zone2'||key==='demo-scan-zone5'){
+      const testZone=+key.slice(-1);
+      return {...state,testZone,tested:[...new Set([...state.tested,testZone])]};
+    }
+    return state;
+  }
+  if(key==='nine'&&authorised(state)&&['status','menu'].includes(state.page))return {...state,page:'walk',testZone:0,tested:[]};
+
   switch (key) {
     case 'demo-menu':
       return {...state, page: 'menu', index: 0, showTime: false};
@@ -76,8 +95,15 @@ function view(state) {
     {label: 'Service indicator', active: faulted},
     {label:'Line fault indicator',active:false},
   ];
+  if(state.role==='engineer')return {title:'Engineer · recognition',lines:['No installer operation is simulated.'],lcd:'ENGINEER',current:'',indicators,
+    note:'Use an authorised User role to practise ordinary fictional detectors.'};
+  if(state.page==='walk'){
+    const label=state.testZone?'H: Zone '+String(state.testZone).padStart(2,'0'):'Walk Test';
+    return {title:'Fictional Walk Test',lines:[label],current:label,lcd:label,indicators,
+      note:'Use the training inputs for ordinary fictional detectors. ✓ ends this test at any time.'};
+  }
   if(state.page==='menu')return {title:'Read-only log exercise',lines:['5: Read event log'],
-    current:'5: Read event log',lcd:'5: Read event log',indicators,note:'FINDR opens this practice menu directly. Only 5 opens the sample log; no code or operating commands are accepted.'};
+    current:'5: Read event log',lcd:'5: Read event log',indicators,note:'FINDR opens this practice menu directly. 5 opens the sample log; 9 opens the fictional walk test. No access code is needed for a practice role.'};
   if (state.page === 'log') {
     const log = state.log;
     const item = log[state.index];
@@ -108,7 +134,7 @@ export const trainer = Object.freeze({
   id: 'scantronic-9851',
   title: 'Scantronic 9851 / 9930 LCD keypad',
   category: 'Intruder',
-  scope: '9851 controller with legacy 9930 LCD remote. Read-only fictional power status and event log; no access or operating controls.',
+  scope: '9851 controller with legacy 9930 LCD remote. Fictional power, event log and ordinary zone walk test; no operating controls.',
   fascia:'scantronic-9851-9930',
   image: 'eaton-scantronic-9651-9751-9752-9851-9930.webp',
   packId: 'eaton-scantronic-security',
@@ -116,8 +142,9 @@ export const trainer = Object.freeze({
     title: 'Scantronic 9851 User Guide (496694, Issue 1)',
     url: 'https://eaglesecuritysolutions.co.uk/user-manual/scantronic-9851-user-guide.pdf',
   }),
-  controls,
+  roles,controlAvailable,controls,
   workflows: Object.freeze([
+    Object.freeze({label:'Walk-test ordinary fictional zones',description:'Choose an authorised user role and press 9. Trigger one of the fictional detectors; the LCD reports its zone. Press ✓ to stop, including before a detector is triggered.',pdfPage:31}),
     Object.freeze({label:'Identify the 9930 LCD keypad',description:'Locate the grille, the three indicators and the 16-character display.',pdfPage:4}),
     Object.freeze({
       label: 'Recognise a mains fault',

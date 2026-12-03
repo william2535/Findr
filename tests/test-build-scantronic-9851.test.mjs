@@ -10,9 +10,9 @@ test('the 9851 trainer uses the manufacturer-guide 9930 keypad and cites the bou
   assert.equal(trainer.id, 'scantronic-9851');
   assert.match(trainer.source.title, /496694, Issue 1/);
   assert.equal(new URL(trainer.source.url).protocol, 'https:');
-  assert.deepEqual(trainer.workflows.map(workflow => workflow.pdfPage), [4, 10, 28, 28, 29]);
-  assert.equal(trainer.controls.filter(control => control.demo).length, 4);
-  assert.deepEqual(trainer.controls.filter(control => !control.demo).map(c => c.label), ['5 · View log (demo menu)', '1', '3', '✓', '✕']);
+  assert.deepEqual(trainer.workflows.map(workflow => workflow.pdfPage), [31, 4, 10, 28, 28, 29]);
+  assert.equal(trainer.controls.filter(control => control.demo).length, 6);
+  assert.deepEqual(trainer.controls.filter(control => !control.demo).map(c => c.label), ['9 · Walk Test', '5 · View log (demo menu)', '1', '3', '✓', '✕']);
   const app = new URL('../public/app/', import.meta.url);
   const panels = JSON.parse(await readFile(new URL('data/panels.json', app)));
   const panel = panels.find(item => item.image === trainer.image);
@@ -78,4 +78,14 @@ test('9851 keypad key 5 is only recognised inside the clearly gated training men
   assert.equal(trainer.view(log).lcd,'AC Fail');
   assert.equal(trainer.view(act(log,'timestamp')).current,'02/12/26 09:02 · Event 1 of 2');
   assert.equal(trainer.view(act(log,'exit-log')).lcd,'MAINS Fail');
+});
+
+test('9851/9930 uses key 9 to test ordinary dummy zones and tick to finish or abandon',()=>{
+  const go=(...keys)=>keys.reduce(trainer.press,trainer.initialState());
+  const test=go('nine','demo-scan-zone2','demo-scan-zone5');
+  assert.deepEqual(test.tested,[2,5]);
+  assert.equal(trainer.view(test).lcd,'H: Zone 05');
+  assert.equal(trainer.press(test,'timestamp').page,'status');
+  assert.equal(go('nine','timestamp').page,'status');
+  assert.equal(go('practice-role:engineer','nine').page,'engineer');
 });

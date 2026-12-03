@@ -1,0 +1,19 @@
+{
+  "version": "0.43.98",
+  "previousCommit": "54d80e870bacc0599f884f676ec8997025fd338c",
+  "backupBranch": "backup/web-0.43.97-before-scantronic-practice",
+  "scope": "Verified Scantronic 9851 with 9930 remote: fictional ordinary zone walk, test exit and access roles.",
+  "sha256": {
+    "docs/manual-emulator-audit/capability-audit.md": "af7098d8c6b1ff3c13c7fe39f98e711a1cffa070413fb067eb7299838caaed35",
+    "public/app-release.json": "1710398c31b505f25e421e0de5318e990cf075511b3993f8b08ad1314f536ac0",
+    "public/app/app.mjs": "fa66e352f63057ebfc4a40b224310db5a05de1516af79ba663cd7961b2b0d142",
+    "public/app/index.html": "18dcdfaf371f62a7ffbd524b88ce279645dc11b358ec4070ac6295dca7b86330",
+    "public/app/test-builds/index.html": "2be9f222afab6029e4652a6a36869938339b1c01d10b0adbebb183d34f52b33b",
+    "public/app/test-builds/registry.mjs": "45c493f6d55eacc839f4d09e7d661361ad6e94cec8f37148093486e8d23f9eef",
+    "public/app/test-builds/scantronic-9851.mjs": "dfbf71aad4cf6cc6d119691566f83549eb05091e1def4507b2006b37fa4bd262",
+    "public/app/test-builds/test-builds.mjs": "164d09b5f4bead0d0c3d77bc056cebeef72c41bee0d7fec017e581bfcbfd71e2",
+    "public/app/version.mjs": "58faaf765a7771fea1d99872ac676ed1defafc1b1efd4d0a83a3d5f4cadb26e2",
+    "scripts/qa-manual-test-builds.py": "6dbd08ef61b1938f89a5be5ddf88d531df340ab339e761bb53ffb16e2b9f6151",
+    "tests/test-build-scantronic-9851.test.mjs": "af62e521af5cd0144d3ed66020bfc8773d839d3b65894696f148d68a747c08b3"
+  }
+}
