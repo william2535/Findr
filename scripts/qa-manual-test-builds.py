@@ -91,6 +91,7 @@ const sequence={
  'ge-vigilant-vs2-history':['menu','enter','enter','enter','enter'],
  'honeywell-l5000-messages':['messages','sample-0'],
  'paxton10-video-playback':['seek-motion'],
+ 'cdvi-atrium-a22-events':['events','detailed-view','filter-access','event-104','inspect'],
  'tynetec-advent-xt2-manager':['event-log','demo-flat-a','refresh'],
  'risco-lightsys-air':['comms-trouble'],
  'c-tec-cast-zfp':['demo-fault','faults','down','fault-detail'],
@@ -347,6 +348,18 @@ def smoke(browser, root, models, width, offline):
                 cfkey("restore").click()
                 expect(display.locator(".cf3-rows li")).to_have_count(1)
                 expect(display.locator(".cf3-detail")).to_contain_text("Fault restored")
+            if model["id"] == "cdvi-atrium-a22-events":
+                front=player.locator(".cd154-shell")
+                expect(display).to_contain_text("Battery absent")
+                expect(display).to_contain_text("Sequence number")
+                front.get_by_role("button",name="OK",exact=True).click()
+                expect(display.get_by_role("button",name="Access granted",exact=True)).to_have_count(0)
+                expect(display.get_by_role("button",name="Battery absent",exact=True)).to_have_attribute("aria-pressed","true")
+                display.get_by_role("button",name="Filter Access",exact=True).click()
+                display.get_by_role("button",name="Access granted",exact=True).dblclick()
+                expect(display).to_contain_text("Event Details")
+                expect(display).to_contain_text("Demo lobby")
+                assert front.evaluate("(el) => el.scrollWidth <= el.clientWidth")
             if model["id"] == "paxton10-video-playback":
                 front=player.locator(".pa153-shell")
                 expect(display).to_contain_text("Recorded video")

@@ -2464,3 +2464,46 @@ button.iq145-tab{cursor:pointer;touch-action:manipulation}
 .pa153-bands input::-moz-range-track{background:transparent}
 .pa153-bands input::-moz-range-progress{background:transparent}
 .pa153-bands input::-moz-range-thumb{width:5px;height:1.05rem;border:1px solid #fff;border-radius:1px;background:#295625}
+
+/* ATRIUM V7 desktop Events table and detail groups. */
+.cd154-player{grid-template-columns:minmax(0,1fr)}
+.cd154-shell{width:min(100%,48rem);margin:auto;box-sizing:border-box;border:2px solid #8f9aac;border-radius:5px;overflow:hidden;box-shadow:0 8px 18px #0007}
+.cd154-shell .leds[hidden]{display:none}
+.cd154-shell .lcd{margin:0;min-height:0;padding:0;border:0;border-radius:0;background:#e5e8ed;color:#17273f;font:650 clamp(9px,1.5vw,15px)/1.2 system-ui;text-shadow:none;box-shadow:none}
+.cd154-title{display:flex;justify-content:space-between;align-items:center;gap:4px;padding:.4em .55em;background:linear-gradient(#dce3ef,#abb8cc);border-bottom:1px solid #8e9cb3;color:#263b58}
+.cd154-title b{font-size:1.2em;letter-spacing:.07em}
+.cd154-title small{font-size:.78em}
+.cd154-tabs{display:flex;gap:3px;align-items:center;padding:.3em .5em;background:#c6d0df}
+.cd154-tabs span{font-size:.82em;color:#45556b;padding:.2em}
+.cd154-ui button{font:inherit;border:1px solid #8a98b1;border-radius:4px;background:linear-gradient(#fcfdff,#d4deec);padding:.3em .5em;cursor:pointer;touch-action:manipulation;color:#213a59;min-width:0;min-height:2.15em}
+.cd154-ui button[aria-pressed=true]{background:#a8c4e6;border-color:#4b75a1;color:#142d4b}
+.cd154-ui button[aria-disabled=true]{opacity:.56;cursor:default}
+.cd154-ui button:focus-visible{outline:2px solid #294c80;outline-offset:0;position:relative;z-index:1}
+.cd154-dashboard,.cd154-events{padding:.45em .55em}
+.cd154-dashboard{min-height:7em}
+.cd154-dashboard p{margin:.5em 0}
+.cd154-events>strong,.cd154-dashboard>strong{color:#214b78}
+.cd154-ribbon{display:flex;flex-wrap:wrap;gap:2px;padding:.35em .15em;background:#cbd5e4;margin:.26em 0}
+.cd154-dot{display:inline-block;width:.53em;height:.53em;border-radius:2px;background:#5a8cb4;margin-right:.25em}
+.cd154-dot.troubles{background:#d8a94f}.cd154-dot.alarms{background:#cf6563}.cd154-dot.lockdown{background:#cfaf40}.cd154-dot.others{background:#808f9f}
+.cd154-columns,.cd154-table button{display:grid;grid-template-columns:.72fr 1.17fr 1fr 1fr;gap:.25em;text-align:left;align-items:center;box-sizing:border-box}
+.cd154-columns{padding:.3em .35em;background:#9daec3;color:#19273b;font-size:.74em}
+.cd154-table{display:grid;border:1px solid #9aaac3}
+.cd154-table button{width:100%;min-height:1.95em;border:0;border-radius:0;border-bottom:1px solid #a9b8cc;background:#ebeff7;font-size:.86em;padding:.26em .32em;color:#24334a}
+.cd154-table button:nth-child(even){background:#d8e2ee}
+.cd154-table button[data-cd154-cat=troubles]{background:#f6d98d}
+.cd154-table button[data-cd154-cat=security]{background:#c2dded}
+.cd154-table button[aria-pressed=true]{outline:2px solid #2b6095;outline-offset:-2px;background:#a6cbf1}
+.cd154-table time{white-space:nowrap}
+.cd154-table p{padding:.5em}
+.cd154-count{margin-top:.4em;color:#42566d;font-size:.84em}
+.cd154-details{margin:.55em;border:1px solid #8996af;border-radius:3px;background:#f8fafc}
+.cd154-details h3{font:800 1em system-ui;color:#203b5c;background:linear-gradient(#e1e7f1,#b9c6da);padding:.38em;margin:0}
+.cd154-fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.3em;padding:.6em}
+.cd154-fields fieldset{min-width:0;border:1px solid #9daac0;padding:.4em;margin:0}
+.cd154-fields legend{padding:0 .15em}
+.cd154-fields dl{margin:0;display:grid;gap:.25em}
+.cd154-fields dt{color:#4b5a70;font-size:.8em}
+.cd154-fields dd{margin:0;border:1px solid #d6dfed;background:white;padding:.27em}
+.cd154-foot{text-align:right;padding:.35em .5em}
+@media(max-width:430px){.cd154-columns,.cd154-table button{grid-template-columns:.66fr .98fr 1fr}.cd154-columns span:last-child,.cd154-table button small{display:none}.cd154-fields{grid-template-columns:minmax(0,1fr)}.cd154-tabs span:last-child{display:none}}

@@ -1,0 +1,21 @@
+{
+  "version": "0.43.154",
+  "previousCommit": "9868c49942a2c16301c4e98b05ea0eddaabc9438",
+  "backupBranch": "backup/web-0.43.153-before-cdvi-a22",
+  "scope": "Add CDVI ATRIUM A22 fictional event filters and read-only details. Original trainers unchanged.",
+  "sha256": {
+    "docs/manual-emulator-audit/cdvi-a22-evidence.md": "dc0917f31f543e0e6469c092cb14696318ccba475d182c7989044df34ad5adf1",
+    "public/app-release.json": "abcc29e957459392b4b191a2f460eb76b4d368876e6fa9d283a1b47ec8f62a00",
+    "public/app/app.mjs": "ab30b8a76387dce7685f40c88859974502bcbb8c6b7a965b9611a099bd14bb42",
+    "public/app/index.html": "700456b03ca8540259606b9a7c9833936d618a33df104b037e57027717688a81",
+    "public/app/panels/cdvi-a22-events-training.svg": "99bcd3da945c9231fcd8757bca978f038b0bf3cf910ef9c895106bc15bbdae11",
+    "public/app/test-builds/cdvi-atrium-a22-events.mjs": "d1efb4abd24ea9b9276d98cb2a3b74e0854d1338f98c66ef5dba934ffd27722c",
+    "public/app/test-builds/index.html": "13990fe10195beb47cafdc631d90cda9f4d55d49f4fe10681687825b82a1daae",
+    "public/app/test-builds/registry.mjs": "9f5c37d1a629c2a1c7088d496bd38128cb68a2d5066d45bc765447ce18f3d005",
+    "public/app/test-builds/test-builds.css": "7a7712906ad70650ce823afaee41e0b204f99451a67166b43f61f977de54d8fc",
+    "public/app/test-builds/test-builds.mjs": "16f74849ef41c65b1198486d94916dbfdb0d48fa2d8af968a7f5744e46b94831",
+    "public/app/version.mjs": "49f3ab7a3db1fd2a7930547c055f71a44de08fad2426eae72ef23dafca4973d1",
+    "scripts/qa-manual-test-builds.py": "fff5e347038cd292139eb95aded8d3c25108c7326e32a1a100c398407a4f4130",
+    "tests/test-build-cdvi-a22.test.mjs": "f236b80083a3d3e87972cadca430822e6a7825bef28f2119b5c3b69482dbb4a6"
+  }
+}
