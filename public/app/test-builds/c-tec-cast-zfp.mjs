@@ -19,7 +19,13 @@ const active={
 const scene={ 'demo-normal':'none','demo-fault':'faults','demo-fire':'alarm','demo-disable':'disables','demo-test':'tests' };
 const roles=[{id:'al1',label:'Level 1 · General user'},{id:'al2',label:'Level 2 · Authorised user'},{id:'al3',label:'Level 3 · Engineer'}];
 const zones=[{id:1,name:'Demo reception',device:'Demo reception smoke detector'},{id:2,name:'Demo workshop',device:'Demo workshop call point'}];
-const initialState=(level=1)=>({screen:'status',scenario:'none',cursor:0,level,role:'al'+level,from:'',selected:'',lamps:false,onTest:[],tested:[]});
+const fixtures=[
+  {id:1,zone:1,address:'017',device:zones[0].device},
+  {id:2,zone:2,address:'018',device:zones[1].device},
+  {id:3,zone:1,address:'019',device:'Demo spare heat detector'},
+];
+const inventory=s=>fixtures.filter(f=>f.id!==3||s.hasSpare);
+const initialState=(level=1)=>({screen:'status',scenario:'none',cursor:0,level,role:'al'+level,from:'',selected:'',lamps:false,onTest:[],tested:[],hasSpare:false,findNew:false,loopPicked:false,deviceOrigin:"engineering",deviceNotice:""});
 const menuFor=level=>'menu'+level;
 const controlAvailable=(s,key)=>key==='open-al2'?s.level===1:key==='exit-al2'?s.level===2:true;
 const change=(s,screen,extra)=>({...s,screen,cursor:0,lamps:false,...extra});
@@ -33,11 +39,21 @@ const al1=[select('reference-al2','Access Level 2',true),select('reference-al3',
 const al2=[select('reference-al3','Access Level 3',true),select('display-log','Display Event Log'),select('reference-disable','Disablement Functions',true),
   select('counter','Alarm Counter'),select('reference-date','Set Time/Date',true),select('reference-code','Change AL2 Code',true)];
 const logMenu=[select('event-log','Show Event Log'),select('alarm-log','Show Alarm Log')];
-const al3=[select('engineering','Engineering Functions'),select('commissioning','Commissioning Functions',true),select('engineering-event','Event Log Functions',true),select('engineering-disable','Disablement Functions',true)];
-const engineering=[select('device-manager','Device Manager',true),select('walk-test','Walk Test'),select('clear-tests','Clear All Tests')];
+const al3=[select('engineering','Engineering Functions'),select('commissioning','Commissioning Functions'),select('engineering-event','Event Log Functions',true),select('engineering-disable','Disablement Functions',true)];
+const engineering=[select('device-manager','Device Manager'),select('walk-test','Walk Test'),select('clear-tests','Clear All Tests')];
 const options=s=>s.screen==='menu1'?al1:s.screen==='menu2'?al2:s.screen==='menu3'?al3:
-  s.screen==='engineering'?engineering:s.screen==='log-menu'?logMenu:[];
-const startRole=(s,level,screen)=>change(initialState(level),screen,{scenario:s.scenario});
+  s.screen==='engineering'?engineering:s.screen==='log-menu'?logMenu:
+  s.screen==='commissioning'?[select('auto-address','Auto Address')]:
+  s.screen==='auto-address'?[{...select('pick-loop',(s.loopPicked?'☑ ':'☐ ')+'Loop 1'),pressed:s.loopPicked},
+    {...select('find-new',(s.findNew?'☑ ':'☐ ')+'Find New Devices'),pressed:s.findNew},
+    {...select('confirm-find','GO!'),disabled:!s.findNew||!s.loopPicked||s.hasSpare}]:
+  ['confirm-find','confirm-find-again'].includes(s.screen)?[select('find-no','✕ Cancel'),select('find-yes','✓ Confirm')]:
+  s.screen==='device-manager'?[select('show-loop','Loop 1')]:
+  s.screen==='show-loop'?inventory(s).map(f=>select('address-'+f.id,f.address+' · '+f.device)):
+  s.screen==='address-spare'?[select('edit-delete','Edit/Del Device')]:
+  s.screen==='edit-delete'?[select('delete-spare','Remove demo detector')]:
+  s.screen==='delete-spare'?[select('delete-yes','Confirm removal in simulator')]:[];
+const startRole=(s,level,screen)=>change(initialState(level),screen,{scenario:s.scenario,hasSpare:s.hasSpare});
 function press(s,key){
   const role=roles.findIndex(r=>key==='practice-role:'+r.id)+1;
   if(role)return role===s.level?s:startRole(s,role,menuFor(role));
@@ -50,8 +66,8 @@ function press(s,key){
   if(s.level===3&&s.screen==='walk-test'){
     const zone=zones.find(z=>key==='zone-'+z.id);
     if(zone)return {...s,selected:key,onTest:s.onTest.includes(zone.id)?s.onTest.filter(id=>id!==zone.id):[...s.onTest,zone.id],
-      tested:s.tested.filter(id=>id!==zone.id)};
-    const fixture=zones.find(z=>key==='fixture-'+z.id&&s.onTest.includes(z.id));
+      tested:s.tested.filter(id=>!fixtures.some(f=>f.id===id&&f.zone===zone.id))};
+    const fixture=inventory(s).find(f=>key==='fixture-'+f.id&&s.onTest.includes(f.zone));
     if(fixture&&!s.tested.includes(fixture.id))return {...s,selected:key,tested:[...s.tested,fixture.id]};
   }
   if(key==='lamp-expired'&&s.screen==='versions')return {...s,lamps:false};
@@ -63,6 +79,14 @@ function press(s,key){
     if(s.screen==='counter')return change(s,s.from,{selected:'counter'});
     if(s.screen==='walk-results')return change(s,'walk-test');
     if(s.screen==='walk-test')return change(s,'engineering',{selected:'walk-test'});
+    if(s.screen==='commissioning')return change(s,'menu3',{selected:'commissioning'});
+    if(s.screen==='auto-address')return change(s,'commissioning',{selected:'auto-address'});
+    if(['confirm-find','confirm-find-again'].includes(s.screen))return change(s,'auto-address',{selected:'confirm-find'});
+    if(s.screen==='device-manager')return change(s,s.deviceOrigin,{selected:s.deviceOrigin==='commissioning'?'auto-address':'device-manager',deviceNotice:''});
+    if(s.screen==='show-loop')return change(s,'device-manager',{selected:'show-loop'});
+    if(s.screen==='address-info'||s.screen==='address-spare')return change(s,'show-loop',{selected:s.deviceChoice});
+    if(s.screen==='edit-delete')return change(s,'address-spare',{selected:'edit-delete'});
+    if(s.screen==='delete-spare')return change(s,'edit-delete',{selected:'delete-spare'});
     if(s.screen==='engineering')return change(s,'menu3',{selected:'engineering'});
     if(s.screen==='versions')return change(s,'menu1',{selected:'lamp-test'});
     return change(s,'status',{selected:''});
@@ -71,6 +95,16 @@ function press(s,key){
   if(key==='fire-detail'&&s.screen==='alarm')return {...s,screen:'fire-detail'};
   const choice=options(s).find(o=>o.id===key);
   if(choice){
+    if(choice.disabled)return s;
+    if(key==='auto-address')return change(s,key,{findNew:false,loopPicked:false,selected:''});
+    if(key==='find-new')return {...s,findNew:!s.findNew,selected:key};
+    if(key==='pick-loop')return {...s,loopPicked:!s.loopPicked,selected:key};
+    if(key==='find-no')return change(s,'auto-address',{selected:'confirm-find'});
+    if(key==='find-yes')return s.screen==='confirm-find'?change(s,'confirm-find-again'):
+      change(s,'device-manager',{hasSpare:true,deviceOrigin:'commissioning',selected:'show-loop',deviceNotice:'One fictional detector added at address 019. Existing devices unchanged.'});
+    if(key==='device-manager')return change(s,key,{deviceOrigin:'engineering',deviceNotice:'',selected:'show-loop'});
+    if(s.screen==='show-loop'&&key.startsWith('address-'))return change(s,key==='address-3'?'address-spare':'address-info',{deviceChoice:key});
+    if(key==='delete-yes')return change(s,'show-loop',{hasSpare:false,tested:s.tested.filter(id=>id!==3),deviceNotice:'Fictional address 019 removed.'});
     if(choice.reference)return {...s,selected:key};
     if(key==='clear-tests')return s.onTest.length?change(s,'engineering',{onTest:[],tested:[],selected:'clear-tests'}):s;
     if(key==='lamp-test')return change(s,'versions',{lamps:true});
@@ -95,18 +129,33 @@ function view(s){
     level:s.level,activeTestCount:s.onTest.length,note:'Fictional training panel. No connection to real equipment.',...extra});
   if(s.screen==='walk-test'){
     const menu=zones.map(z=>select('zone-'+z.id,'Zone '+z.id+' · '+z.name+' · '+(s.onTest.includes(z.id)?'ON TEST':'NORMAL')));
-    for(const z of zones.filter(z=>s.onTest.includes(z.id)))menu.push(select('fixture-'+z.id,
+    for(const z of inventory(s).filter(f=>s.onTest.includes(f.zone)))menu.push(select('fixture-'+z.id,
       s.tested.includes(z.id)?'Tested: '+z.device:'Simulate: '+z.device));
     return render('Walk Test',menu.map(o=>o.label),{menu,selected:s.selected,note:'Fictional zones and devices only. Toggle a test zone back to NORMAL, or leave this screen and use Clear All Tests.'});
   }
   if(s.screen==='walk-results'){
-    const lines=s.onTest.flatMap(id=>{const z=zones.find(z=>z.id===id);return ['Zone '+id+' · ON TEST',...(s.tested.includes(id)?[]:[z.device+' · still to test'])];});
+    const lines=s.onTest.flatMap(id=>{const z=zones.find(z=>z.id===id);return ['Zone '+id+' · ON TEST',...inventory(s).filter(f=>f.zone===z.id&&!s.tested.includes(f.id)).map(f=>f.device+' · still to test')];});
     return render('Tests',lines,{current:lines[0]});
   }
+  if(s.screen==='address-info'){
+    const f=inventory(s).find(f=>'address-'+f.id===s.deviceChoice);
+    return render('Loop device',[f.address+' · '+f.device,'Starter fixture · read only']);
+  }
+  const deviceNotes={
+    'auto-address':s.hasSpare?'The demo spare is already present.':'This exercise only supports Find New Devices; existing records cannot be overwritten.',
+    'confirm-find':'Confirm finding new devices on fictional Loop 1.',
+    'confirm-find-again':'Confirm adding the new demo fixture while preserving existing fictional records.',
+    'device-manager':s.deviceNotice||'Choose the fictional loop to check its device records.',
+    'show-loop':s.deviceNotice||'Select a fictional address.',
+    'edit-delete':'Only the practice spare can be removed.',
+    'delete-spare':'This confirmation belongs to FINDR. Only the fictional spare record will change.',
+  };
   const menu=options(s);
-  if(menu.length)return render({menu1:'Access Level 1',menu2:'Access Level 2',menu3:'Access Level 3',engineering:'Engineering Functions', 'log-menu':'Event Log'}[s.screen],
+  if(menu.length)return render({menu1:'Access Level 1',menu2:'Access Level 2',menu3:'Access Level 3',engineering:'Engineering Functions', 'log-menu':'Event Log',
+    commissioning:'Commissioning Functions','auto-address':'Auto Address','confirm-find':'Find New Devices','confirm-find-again':'Find New Devices · Confirm',
+    'device-manager':'Device Manager','show-loop':'Loop 1 · Devices','address-spare':'019 · Demo spare heat detector','edit-delete':'Edit/Del Device','delete-spare':'Remove demo detector'}[s.screen],
     menu.map(o=>o.label),{menu:menu.map(o=>o.id==='clear-tests'?{...o,disabled:!s.onTest.length}:o),current:menu.find(o=>o.id===s.selected)?.label||'',selected:s.selected,
-      note:menu.some(o=>o.reference&&o.id===s.selected)?'Documented label, reference only. This trainer does not open access prompts or change settings.':undefined});
+      note:menu.some(o=>o.reference&&o.id===s.selected)?'Documented label, reference only. This trainer does not open access prompts or change settings.':deviceNotes[s.screen]});
   if(s.screen==='status')return render({alarm:'Alarm present',faults:'Fault present',disables:'Disablement present',tests:'Test present'}[s.scenario]||'Normal',
     ['CAST ZFP · Training panel','14:29:28   03/12/26']);
   if(s.screen==='versions')return render('Firmware versions',['Application: sample only','Bootloader: sample only'],
@@ -129,12 +178,13 @@ function view(s){
 
 export const trainer={
   id:'c-tec-cast-zfp',title:'C-TEC CAST ZFP',category:'Fire',fascia:'cast-zfp',
-  scope:'Standard cabinet with Z41/CA CAST touchscreen (DFU5030050 Rev 3). Practise three access levels, read-only reports and a fictional engineer walk test. Not Apollo ZFP or CAST XFP.',
+  scope:'Standard cabinet with Z41/CA CAST touchscreen (DFU5030050 Rev 3). Practise three access levels, read-only reports and a fictional engineer walk test and device changes. Not Apollo ZFP or CAST XFP.',
   image:'c-tec-zfp-cast.webp',packId:'c-tec-fire',
   source:{title:'C-TEC CAST ZFP User Manual & Log Book · DFU5030050 Rev 3',url:source},
   roles,controlAvailable,
   sources:[
     {title:'C-TEC CAST ZFP Engineer Manual · DFU5030000 Rev 5, §§8.3, 8.5.6–8.5.7',url:'https://c-tec.com/download/cast-zfp-engineer-manual/'},
+    {title:'C-TEC Technical · Find New Devices (CAST ZFP)',url:'https://c-techelp.zendesk.com/hc/en-gb/articles/6082372831135-Find-new-device-function-on-a-ZFP-CAST-panel'},
     {title:'C-TEC CAST ZFP resources and manuals',url:'https://c-tec.com/info/cast-zfp-docs/'},
     {title:'C-TEC Z41/CA touchscreen specifications',url:'https://c-tec.com/product/addressable-fire-systems/c-tec-cast/zfp-1-8-loop-fire-panels/zfp-touchscreen-control-module-cast-protocol/'},
     {title:'C-TEC field photos: CAST ZFP at Leigh Sports Village',url:'https://c-tec.com/news/case-studies/cast-zfp-scores-at-sports-village/'},
@@ -154,6 +204,7 @@ export const trainer={
     {label:'Lamps Test and firmware display',description:'Open Menu → Lamps Test. The panel indicators light briefly, while the firmware view remains available to inspect.',pdfPage:14},
     {label:'Read the two alarm counters',description:'Open Menu → View Alarm Counter. Counts since last clear and since installation are shown separately.',pdfPage:15},
     {label:'Compare event and alarm logs',description:'Open the read-only AL2 demo → Display Event Log. Switch between mixed entries and alarm entries and see the selected filter when you return.',pdfPage:18},
+    {label:'Add or remove the spare demo detector',description:'In Level 3 try Commissioning Functions → Auto Address → Find New Devices. Confirm twice for the fictional loop. Then open its new address in Device Manager and choose Edit/Del Device to remove the practice spare.',pdfPage:48,sourceUrl:'https://c-tec.com/download?wpdmdl=12958#page=48'},
     {label:'Start and end a practice walk test',description:'Choose Level 3 Engineer → Engineering Functions → Walk Test. Toggle a fictional zone ON TEST and simulate a detector. Toggle it back to NORMAL or return to Engineering Functions and select Clear All Tests.',pdfPage:40,sourceUrl:'https://c-tec.com/download?wpdmdl=12958#page=40'},
   ],
   initialState,press,view,

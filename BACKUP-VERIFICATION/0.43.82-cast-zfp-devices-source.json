@@ -1,0 +1,19 @@
+{
+  "version": "0.43.82",
+  "previousCommit": "65ae37b6f92e3d3472a8f23e520f3bd775c17fac",
+  "backupBranch": "backup/web-0.43.81-before-cast-zfp-devices",
+  "scope": "CAST ZFP fictional spare add/remove and linked walk-test fixture; no original trainer changes",
+  "sha256": {
+    "docs/manual-emulator-audit/capability-audit.md": "41379fa73a2cbc8591709ab820bd77e2ba1fb17c88bd9da469b6506bc7bf1796",
+    "public/app-release.json": "b41b9adc13c2131f123aa3732080743a03b77e0908274b2c120569cd2a16cd7e",
+    "public/app/app.mjs": "3355eaaa5e7261283ac9e8944cc10067c1fe4954f14b3d49a8826f023ba73c66",
+    "public/app/index.html": "c61b92c802432050207da07c6edf638cf6f1a7992d3e17663378c78047e6a757",
+    "public/app/test-builds/c-tec-cast-zfp.mjs": "30bc0c4d0bc292d6fbe0474b26cf9fd9f8355861b9b3ed539a5560061af801b9",
+    "public/app/test-builds/index.html": "ca27a59157cc02134523c84841848431b3aa4d5046783f462d2e41b60178d65c",
+    "public/app/test-builds/registry.mjs": "cf774a91701d0c50f5692238638dfb82f7ba8bc3e00624e5f6d7933b57c8eec0",
+    "public/app/test-builds/test-builds.mjs": "25351b9e935cbc0fae283363812ef6c10aba67258851aa27863e69845a4d1f41",
+    "public/app/version.mjs": "688bdd8d32874ccdb4bcb6637e836a28c80d5ae007448f842fc343b23140ec82",
+    "scripts/qa-manual-test-builds.py": "7b7d96a1cc962c884664582fc2326085609f67ba9cfd65d15d8994fa3ef76df4",
+    "tests/test-build-c-tec-cast-zfp.test.mjs": "966d0cd78e27be3b4eed829d6932782de2355b761f185eb54d598aa835a562f1"
+  }
+}

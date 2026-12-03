@@ -1,4 +1,4 @@
-import {trainers} from './registry.mjs?findr_release=0.43.81';
+import {trainers} from './registry.mjs?findr_release=0.43.82';
 
 const content = document.querySelector('#content');
 const labRelease = new URL(import.meta.url).searchParams.get('findr_release') || 'unversioned';
@@ -501,7 +501,7 @@ function castZfpScreen(screen){
       (currentTab(id)?'aria-current="true" ':'')+(total?'':'aria-disabled="true"'));
   }).join('');
   const lines=screen.menu?`<div class="cast-zfp-menu cast-zfp-${screen.screen}">${screen.menu.map(o=>key(o.id,o.label,
-    o.id===screen.selected?'cast-chosen':'',(o.id===screen.selected?'aria-current="true" ':'')+(o.disabled?'disabled':''))).join('')}</div>`
+    o.id===screen.selected?'cast-chosen':'',(o.id===screen.selected?'aria-current="true" ':'')+(o.disabled?'disabled ':'')+(typeof o.pressed==='boolean'?'aria-pressed="'+o.pressed+'"':''))).join('')}</div>`
     :screen.records?`<div class="cast-zfp-records">${screen.records.map((r,i)=>`<div${i===0?' class="cast-chosen" aria-current="true"':''}>
       <strong>${esc(r.kind)} · ${esc(r.time)}</strong><span>${screen.position+i+1} / ${screen.total}</span><p>${esc(r.message)}</p></div>`).join('')}</div>`
     :screen.entryAction?key(screen.entryAction,screen.lines.join(' · '),'cast-zfp-card cast-chosen','aria-current="true"')
@@ -524,13 +524,14 @@ function castZfpAudit(t){
       ['Sounder controls, reset, time/date, access code, printer and supervisory controls','§§7.2–7.6, 7.10–7.13','Not simulated']]],
     ['Engineering (AL3)', 'https://c-tec.com/download/cast-zfp-engineer-manual/',[
       ['Engineering Functions → Walk Test / Clear All Tests','§§8.5.6–8.5.7','Playable with fictional detectors only'],
-      ['Device Manager and system details','§8.5','Reference only'],
-      ['Commissioning Functions, Event Log Functions, Disablement Functions','§§8.6–8.8','Not simulated']]],
+      ['Device Manager → Edit/Del Device','§8.5.1.4','Playable for a fictional spare detector only'],
+      ['Commissioning Functions → Auto Address → Find New Devices','§8.6.2','Playable as an offline fixture exercise; no other commissioning commands'],
+      ['Event Log Functions and Disablement Functions','§§8.7–8.8','Not simulated']]],
   ];
   return `<details class="mx-map" open><summary>CAST ZFP menu and settings audit</summary>
     <p>The § numbers below are manual section references, not numbers to enter on the touchscreen. Counts, zone numbers, panel/loop/address and log positions are fictional readings. The CAST guide does not show a numbered operator command menu.</p>
     ${blocks.map(([title,base,ids])=>`<h3>${title}</h3><ul class="mx-tree">${refs(ids,base)}</ul>`).join('')}
-    <p>Printer, supervisory and other fitted options may change what a real installation shows. This build does not simulate disarming, configuration, access prompts or alarm outputs.</p>
+    <p>Printer, supervisory and other fitted options may change what a real installation shows. This build does not simulate live configuration, access prompts or alarm outputs.</p>
     <ul class="mx-tree">${t.sources.map(s=>`<li><a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.title)}</a></li>`).join('')}</ul>
   </details>`;
 }

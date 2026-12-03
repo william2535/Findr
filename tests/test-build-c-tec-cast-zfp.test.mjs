@@ -126,3 +126,32 @@ test('ZFP engineering walk test tracks only fictional active zones and ends clea
   assert.equal(view(settled).indicators.find(i=>i.label==='Test').active,false);
   assert.equal(view(use(started,'practice-role:al1')).activeTestCount,0);
 });
+
+test('only the engineer can find a fictional spare, and it takes two confirmations',()=>{
+  const base=use(initialState(),'practice-role:al2','commissioning','auto-address','find-yes');
+  assert.equal(base.hasSpare,false);
+  const setup=use(base,'practice-role:al3','commissioning','auto-address');
+  assert.equal(press(setup,'confirm-find'),setup);
+  const first=use(setup,'find-new','pick-loop','confirm-find','find-yes');
+  assert.equal(first.hasSpare,false);
+  const stored=use(first,'find-yes','show-loop');
+  assert.deepEqual(view(stored).menu.map(x=>x.id),['address-1','address-2','address-3']);
+  const test=use(stored,'menu','engineering','walk-test','zone-1','fixture-3');
+  assert.deepEqual(test.tested,[3]);
+  assert.equal(use(test,'zone-1').tested.length,0);
+  const roleRoundTrip=use(stored,'practice-role:al1','practice-role:al3','engineering','device-manager','show-loop');
+  assert.equal(roleRoundTrip.hasSpare,true);
+  const noDuplicate=use(roleRoundTrip,'menu','commissioning','auto-address','find-new','pick-loop');
+  assert.equal(press(noDuplicate,'confirm-find'),noDuplicate);
+});
+
+test('removing the spare updates the loop list without touching starter records',()=>{
+  const prep=use(initialState(),'practice-role:al3','commissioning','auto-address','find-new','pick-loop','confirm-find','find-yes','find-yes','show-loop');
+  const fixed=use(prep,'address-1');
+  assert.equal(press(fixed,'edit-delete'),fixed);
+  const pending=use(prep,'address-3','edit-delete','delete-spare');
+  assert.equal(use(pending,'back','back').hasSpare,true);
+  const removed=press(pending,'delete-yes');
+  assert.equal(removed.hasSpare,false);
+  assert.deepEqual(view(removed).menu.map(x=>x.id),['address-1','address-2']);
+});
