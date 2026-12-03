@@ -58,6 +58,7 @@ const sequence={
  'aiphone-gt-dmb-n':['down','down'],
  'bosch-avenar-panel-8000':['maintenance','history','types','kind-fault','show'],
  'dedicated-micros-digital-sprite-2':['play','play'],
+ 'cygnus-smartnet-sn-cie20-a':['tab-faults'],
  'tynetec-advent-xt2-manager':['event-log','demo-flat-a','refresh'],
  'risco-lightsys-air':['comms-trouble'],
  'c-tec-cast-zfp':['demo-fault','faults','down','fault-detail'],
@@ -278,6 +279,22 @@ def smoke(browser, root, models, width, offline):
                 cfkey("restore").click()
                 expect(display.locator(".cf3-rows li")).to_have_count(1)
                 expect(display.locator(".cf3-detail")).to_contain_text("Fault restored")
+            if model["id"] == "cygnus-smartnet-sn-cie20-a":
+                front=player.locator(".cygnus119-case")
+                entries=display.get_by_role("listitem")
+                expect(entries).to_have_count(2)
+                expect(display.locator('[aria-current="true"]')).to_contain_text("Faults")
+                front.locator('[data-key="tab-other"]').click()
+                expect(entries).to_have_count(1)
+                expect(entries.first).to_contain_text("low-battery")
+                expect(display.locator('[aria-current="true"]')).to_contain_text("Other Events")
+                assert display.evaluate("(el) => el.scrollWidth <= el.clientWidth")
+                expect(front.get_by_role("link",name="Recall notice for affected real panels")).to_be_visible()
+                if not offline and width in (320,1440):
+                    front.screenshot(path=f"/tmp/cygnus119-{width}.png")
+                front.locator('[data-key="tab-on-test"]').click()
+                expect(entries).to_have_count(0)
+                expect(display).to_contain_text("No sample on test")
             if model["id"] == "dedicated-micros-digital-sprite-2":
                 front=player.locator(".sprite118-case")
                 front.locator('[data-key="pause"]').click()
