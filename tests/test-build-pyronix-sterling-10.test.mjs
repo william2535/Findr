@@ -9,7 +9,7 @@ test('the trainer uses the Sterling 10 LCD cabinet asset and exact archived guid
   assert.equal(trainer.id, 'pyronix-sterling-10');
   assert.match(trainer.source.title, /LCD.*RINS211-4/);
   assert.equal(new URL(trainer.source.url).protocol, 'https:');
-  assert.deepEqual(trainer.workflows.map(workflow => workflow.pdfPage), [4, 2, 2, 2]);
+  assert.deepEqual(trainer.workflows.map(workflow => workflow.pdfPage), [3, 4, 2, 2, 2]);
   assert.deepEqual(trainer.controls.filter(control => !control.demo).map(x => x.id), ['up', 'down', 'func', 'cover']);
   const app = new URL('../public/app/', import.meta.url);
   const panels = JSON.parse(await readFile(new URL('data/panels.json', app)));
@@ -66,4 +66,17 @@ test('covered and unsupported keys leave the fictional log unchanged', () => {
   assert.ok(covered.covered);
   assert.equal(run(covered, 'up', 'down', 'func', 'inert-pa', 'inert-set'), covered);
   assert.deepEqual(run(covered, 'cover'), log);
+});
+
+test('Sterling LCD Master and Engineer can walk-test fictional sets and Unset clears',()=>{
+  const initial=trainer.initialState();
+  const limited=run(initial,'practice-role:limited','func','down','func');
+  assert.equal(limited.screen,'status');
+  for(const role of ['master','engineer']){
+    const active=run(initial,'practice-role:'+role,'func','down','func','down','func','demo-sterling-arm','demo-sterling-zone');
+    assert.deepEqual(trainer.view(active).display,['SYSTEM ARMED','F DOOR']);
+    const stopped=run(active,'demo-sterling-unset');
+    assert.equal(stopped.screen,'status');
+    assert.equal(stopped.triggered,false);
+  }
 });

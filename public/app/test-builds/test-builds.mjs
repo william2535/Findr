@@ -1,4 +1,4 @@
-import {trainers} from './registry.mjs?findr_release=0.43.95';
+import {trainers} from './registry.mjs?findr_release=0.43.96';
 
 const content = document.querySelector('#content');
 const labRelease = new URL(import.meta.url).searchParams.get('findr_release') || 'unversioned';
@@ -1157,7 +1157,7 @@ function sterlingFascia() {
     <div class="sl10-bezel"><div class="lcd sl10-lcd" role="status" aria-live="polite" aria-atomic="true"></div><b>STERLING</b></div>
     <div id="sl10-keys" class="sl10-keys" role="group" aria-label="Sterling keypad controls">
       ${key('inert-pa','P.A.','P.A., display only',true)}${[1,2,3,4].map(number).join('')}${key('inert-set','SET','SET, display only',true)}
-      ${key('inert-fire','Fire','Fire, display only',true)}${[5,6,7,8].map(number).join('')}${key('func','FUNC','FUNC / ENTER: close event log')}
+      ${key('inert-fire','Fire','Fire, display only',true)}${[5,6,7,8].map(number).join('')}${key('func','FUNC','FUNC / ENTER: select option or leave log')}
       <span></span>${[9,0].map(number).join('')}${key('up','▲','Up: older entry')}${key('down','▼','Down: newer entry')}<span></span>
     </div>
     <div class="sl10-lid"><button type="button" data-key="cover" aria-controls="sl10-keys" aria-expanded="true">Close keypad cover</button></div>
@@ -1177,7 +1177,7 @@ function euroMiniFascia(){
       <div class="emin-screen"><b>Castle</b><div class="lcd emin-lcd" role="status" aria-live="polite" aria-atomic="true"></div><i aria-hidden="true"></i></div>
       <div id="emin-keys" class="emin-keys" role="group" aria-label="Castle keypad covered controls">
         <div class="emin-digits">${[1,2,3,4,5,6,7,8,9].map(digit).join('')}${key('no','NO')}${digit(0)}${key('yes','YES')}</div>
-        <div class="emin-areas">${key('inert-a','A',true)}${key('b','B')}${key('c','C')}${key('d','D')}</div>
+        <div class="emin-areas">${key('a','A')}${key('b','B')}${key('c','C')}${key('d','D')}</div>
       </div><div class="emin-front-lid" hidden aria-hidden="true">EURO mini</div>
     </div>
     <div class="emin-lid"><button type="button" data-key="cover" aria-controls="emin-keys" aria-expanded="true">Close keypad cover</button></div>
@@ -1311,6 +1311,12 @@ function renderTrainer(t) {
         <li><b>Supervisor demo:</b> 5 → Enter opens View Logs. The four documented filters use fictional records. No operational controls are enabled.</li>
         <li><a href="https://www.youtube.com/watch?v=JyPfNotKBsU" target="_blank" rel="noopener noreferrer">Original pro demonstration (two-zone example)</a> supports the fascia family only. The eight-zone layout and menu flow use the original V2.00 manual.</li>
       </ul></details>` : ''}
+      ${emin ? `<details class="mx-map" open><summary>EURO mini area walk test</summary><ul class="mx-tree">
+        <li>Standard or Manager can open Walk Test. Select A–D, press YES, then trigger all the fictional detectors selected for that area. The test completes automatically.</li>
+        <li>Reset Demo restarts the fictional quiz at any time. This is not a claim about a separate physical cancellation shortcut.</li></ul></details>` : ''}
+      ${sl10 ? `<details class="mx-map" open><summary>Sterling 10 LCD walk test</summary><ul class="mx-tree">
+        <li>Master and Engineer can enter via FUNC and the down arrow to WALK TEST. Choose the fictional set and use the local practice control to finish its countdown.</li>
+        <li>The fictional Unset action ends the test, matching the older LCD guide. No credentials, real arming, alarm sound, or ICON controls.</li></ul></details>` : ''}
       ${r8p || vr8 ? `<details class="mx-map" open><summary>Fictional LED walk test</summary><ul class="mx-tree">
         <li>Choose Authorised User and open the practice exercise. Press PROG and 06. Test a fictional zone and match its numbered LED.</li>
         <li>Press RESET once to leave testing, then again to return to Unset. This wired exercise does not add or remove devices.</li>
@@ -1734,7 +1740,7 @@ function renderTrainer(t) {
   });
   if(emin)content.querySelector('.emin-shell').addEventListener('keydown',event=>{
     if(event.altKey||event.ctrlKey||event.metaKey||(event.key==='Enter'&&event.target.closest('button')))return;
-    const key={b:'b',c:'c',d:'d',enter:'yes',escape:'no'}[event.key.toLowerCase()];
+    const key={a:'a',b:'b',c:'c',d:'d',enter:'yes',escape:'no'}[event.key.toLowerCase()];
     if(key){event.preventDefault();state=t.press(state,key);paint();}
   });
   if(r8p||vr8)content.querySelector('.r8p-shell').addEventListener('keydown',event=>{

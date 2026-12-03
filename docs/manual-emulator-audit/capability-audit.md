@@ -31,7 +31,8 @@ Status meanings: **functional** is a tested, offline fictional workflow; **refer
 | Scantronic 9851/9930 | Pending | Pending | Pending | Model and remote keypad must match. |
 | Texecom Veritas R8 | Unset, Authorised User, Engineer recognition | Not applicable to wired exercise | PROG → 06, RESET twice ends | Exact standard R8 INS036-5 p.7; LED remote and fold cover. |
 | Texecom Veritas R8 Plus | Unset, Authorised User, Engineer recognition | Not applicable to wired exercise | PROG → 06, RESET twice ends | Exact R8 Plus INS046-8 pp.2, 7; Basic Log retained, not LCD. |
-| Castle EURO mini and Pyronix Sterling 10 LCD | Pending separately | Pending | Pending | Green LCD / older LCD only; no ICON or blue-keypad assumptions. |
+| Castle EURO mini | Unset, Standard, Manager, Engineer recognition | Not implemented in the documented user exercise | Walk Test → select areas; auto-completes when all demo inputs register | Exact Issue 5 pp.20, 29; physical early cancellation not confirmed. |
+| Pyronix Sterling 10 LCD | Unset, Limited, Master and Engineer practice | Not implemented in the documented user exercise | FUNC → Walk Test → choose set; simulated Unset clears | RINS211-4 vintage LCD p.3; separate from ICON and no real arming. |
 | RISCO Agility 4 and LightSYS Air | Pending separately | Pending | Pending | Different enclosures, Panda variants and device setup. |
 | Tynetec Advent XT2 Manager | Pending | Pending; different device class | Fire/intruder walk test not applicable | Manager display functions not engineer commissioning. |
 | Comelit IPNVR125A | Different CCTV roles, pending | Camera registration is a distinct exercise | Not applicable | Do not equate logs with walk test; 125A only. |

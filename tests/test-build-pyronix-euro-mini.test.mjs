@@ -49,3 +49,16 @@ test('Castle cover gates keys and alert versus fault distinguishes visible lamp 
   assert.deepEqual(press(closed,'cover'),review);
   assert.equal(press(review,'inert-1'),review);
 });
+
+test('EURO mini completes only after all fictional detectors for the chosen areas',()=>{
+  const go=(...keys)=>keys.reduce(trainer.press,trainer.initialState());
+  const standard=go('practice-role:standard','no','no','yes','a','d','yes','demo-euro-a0','demo-euro-a1');
+  assert.equal(standard.screen,'walk-live');
+  assert.deepEqual(standard.pending,['d0','d1']);
+  assert.equal(trainer.press(standard,'demo-euro-b0'),standard);
+  const ended=['demo-euro-d1','demo-euro-d0'].reduce(trainer.press,standard);
+  assert.equal(ended.screen,'walk-complete');
+  assert.equal(trainer.view(ended).display[1],'Completed');
+  const manager=go('practice-role:standard','practice-role:manager');
+  assert.equal(trainer.view(manager).title,'SET DATE & TIME?');
+});

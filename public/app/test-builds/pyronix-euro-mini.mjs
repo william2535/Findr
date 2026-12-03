@@ -1,6 +1,11 @@
 const url = 'https://safeguardfs.co.uk/manuals/euro.pdf';
 const colors={Alert:'amber',Alarm:'red',Tamper:'red',Fault:'amber',Unset:'green'};
-const initialState=()=>({screen:'idle',index:0,details:false,coverOpen:true});
+const roles=[{id:'idle',label:'Unset display'},{id:'standard',label:'Standard user'},{id:'manager',label:'Manager'},{id:'engineer',label:'Engineer · recognition'}];
+const fixtures={a:['Front Door','Hall PIR'],b:['Workshop Door','Workshop PIR'],c:['Office Door','Office PIR'],d:['Stores Door','Stores PIR']};
+const authorised=s=>s.role==='manager'||s.role==='standard';
+const controlAvailable=(s,k)=>k==='start-log'?authorised(s):
+  typeof k==='string'&&k.startsWith('demo-euro-')?s.screen==='walk-live'&&s.pending.includes(k.slice(10)):true;
+const initialState=(role='manager')=>({role,areas:[],pending:[],screen:'idle',index:0,details:false,coverOpen:true});
 const lamps = ['Alert', 'Alarm', 'Tamper', 'Fault', 'Unset'];
 // All log content, timestamps and metadata in this fixture are fictional.
 const records = [
@@ -21,12 +26,15 @@ export const trainer = {
   id: 'pyronix-euro-mini',
   title: 'Pyronix / Castle EURO mini',
   category: 'Intruder',
-  scope: 'Castle EURO mini with the green LCD remote shown on the Issue 5 cover. Fictional status and read-only Panel Log.',
+  scope: 'Castle EURO mini with the green LCD remote shown on the Issue 5 cover. Fictional status, read-only Panel Log and area walk tests.',
   fascia:'castle-euro-mini-lcd',
   image: 'pyronix-euro-mini.webp',
   packId: 'pyronix-security',
   source: { title:'Castle Care-Tech EURO mini User Guide · RINS1209 Issue 5 (archived copy)', url },
+  roles,controlAvailable,
   controls: [
+    {id:'a',label:'A'},
+    ...Object.entries(fixtures).flatMap(([area,names])=>names.map((name,i)=>({id:'demo-euro-'+area+i,label:'Trigger fictional '+name,demo:true}))),
     { id:'cover', label:'Open or close keypad cover' },
     { id:'yes', label:'YES' }, { id:'no', label:'NO' }, { id:'b', label:'B' },
     { id:'c', label:'C' }, { id:'d', label:'D' },
@@ -37,6 +45,7 @@ export const trainer = {
     { id:'start-log', label:'Open authorised log exercise', demo:true },
   ],
   workflows: [
+    {label:'Walk-test fictional areas',description:'Choose Standard or Manager, open WALK TEST?, select one or more of A–D and press YES. Trigger the selected area’s fictional detectors. The panel reports completion when none remain.',pdfPage:29},
     { label:'Recognise the display and fascia', description:'Compare the catalogue image and display with the user guide’s reference keypad. Other Euro panels can share a similar keypad.', pdfPage:4 },
     { label:'Distinguish Alert from Fault', description:'Compare the two fictional information scenarios. A static ring in FINDR represents the documented flashing Alert indication.', pdfPage:6 },
     { label:'Open and browse Panel Log', description:'Start inside the authorised demo at REVIEW LOG?. Press YES to reach Panel Log and YES again to open it. B and D browse the fictional events.', pdfPage:31 },
@@ -44,11 +53,34 @@ export const trainer = {
   ],
   initialState,
   press(state,key) {
+    const role=roles.find(r=>key==='practice-role:'+r.id);
+    if(role&&role.id!==state.role)return {...initialState(role.id),coverOpen:state.coverOpen,
+       screen:role.id==='manager'?'manager-menu':role.id==='standard'?'change-code':role.id==='engineer'?'engineer':'idle'};
+    if(!controlAvailable(state,key))return state;
+    if(typeof key==='string'&&key.startsWith('demo-euro-')){
+      const pending=state.pending.filter(id=>id!==key.slice(10));
+      return {...state,pending,screen:pending.length?'walk-live':'walk-complete'};
+    }
+
     if (['idle','alert','fault','alarm-info','start-log'].includes(key)) {
-      return {...initialState(),screen:key==='start-log'?'review-log':key};
+      return {...initialState(state.role),screen:key==='start-log'?'review-log':key};
     }
     if(key==='cover') return {...state,coverOpen:!state.coverOpen};
     if(!state.coverOpen) return state;
+    if(state.screen==='manager-menu'||state.screen==='change-code'){
+      if(key==='no')return {...state,screen:state.screen==='manager-menu'?'change-code':'review-log'};
+      return state;
+    }
+    if(state.screen==='review-log'&&key==='no'&&authorised(state))return {...state,screen:'walk-menu'};
+    if(state.screen==='walk-menu'&&key==='yes')return {...state,screen:'walk-areas',areas:[]};
+    if(state.screen==='walk-menu'&&key==='no')return {...state,screen:'idle'};
+    if(state.screen==='walk-areas'){
+      if(key==='no')return {...state,screen:'walk-menu'};
+      if(Object.hasOwn(fixtures,key))return {...state,areas:state.areas.includes(key)?state.areas.filter(x=>x!==key):[...state.areas,key]};
+      if(key==='yes'&&state.areas.length)return {...state,screen:'walk-live',pending:state.areas.flatMap(a=>fixtures[a].map((_,i)=>a+i))};
+      return state;
+    }
+    if(state.screen==='walk-complete'&&key==='no')return {...state,screen:'walk-menu'};
     if (state.screen==='review-log' && key==='yes') return { ...state, screen:'panel-log' };
     if (state.screen==='panel-log' && key==='yes') return { ...state, screen:'events', index:0, details:false };
     if (state.screen==='events') {
@@ -59,10 +91,23 @@ export const trainer = {
         return { ...state, index, details:false };
       }
     }
-    if (key==='no'&&['review-log','panel-log'].includes(state.screen)) return initialState();
+    if (key==='no'&&['review-log','panel-log'].includes(state.screen)) return initialState(state.role);
     return state;
   },
   view(state) {
+    const next=state.pending[0];
+    const special={
+      'manager-menu':['SET DATE & TIME?','Recognition only · NO next'],
+      'change-code':['CHANGE CODE(S)?','Recognition only · NO next'],
+      'engineer':['Engineer · recognition','Installer setup not available in this exercise.'],
+      'walk-menu':['WALK TEST?','YES Select · NO Skip'],
+      'walk-areas':['Choose Area(s)',state.areas.length?'Areas: '+state.areas.join(' ').toUpperCase():'A–D: demo areas'],
+      'walk-live':['Walk Test Zone',next?fixtures[next[0]][Number(next[1])]:''],
+      'walk-complete':['Walk Test','Completed'],
+    }[state.screen];
+    if(special)return {title:special[0],display:special,lines:special,current:special[1],selectedRow:1,
+      indicators:lamps.map(label=>({label,active:false,color:colors[label]})),
+      note:state.screen==='walk-live'?'Trigger the selected area’s two fictional detectors. The test finishes automatically. Reset Demo closes only this local exercise.':'All areas and devices shown here are fictional.'};
     const record = records[state.index] || records[0];
     const view = state.screen==='events'
       ? { title:state.details?'Event context':'Panel Log', lines:state.details?[record.area,record.user]:[record.time,record.event], active:[],

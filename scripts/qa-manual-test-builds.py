@@ -150,12 +150,24 @@ def smoke(browser, root, models, width, offline):
                 expect(display.locator('[aria-current="true"]')).to_have_text("Power Fail")
                 slkey("view-fault").click()
                 expect(display).to_contain_text("MAINS (AC)")
+                role=page.get_by_label("Practice access mode")
+                role.select_option("limited")
+                slkey("func").click()
+                expect(display).to_contain_text("SYSTEM DISARMED")
+                expect(slkey("demo-sterling-arm")).to_be_hidden()
+                role.select_option("master")
+                for key in ("func","down","func","down","func","demo-sterling-arm","demo-sterling-zone"):
+                    slkey(key).click()
+                expect(display).to_contain_text("SYSTEM ARMED")
+                expect(display).to_contain_text("F DOOR")
+                slkey("demo-sterling-unset").click()
+                expect(display).to_contain_text("SYSTEM DISARMED")
             if model["id"] == "pyronix-euro-mini":
                 def ek(value):
                     return player.locator(f'[data-key="{value}"]')
                 front=player.locator(".emin-shell")
                 expect(front.locator(".emin-keys button")).to_have_count(16)
-                expect(ek("inert-a")).to_have_attribute("aria-disabled","true")
+                expect(ek("a")).to_be_visible()
                 ek("c").click()
                 expect(display.locator('[aria-current="true"]')).to_contain_text("Area:")
                 expect(player.locator("[data-cursor-label]")).to_contain_text("User:")
@@ -175,6 +187,19 @@ def smoke(browser, root, models, width, offline):
                 ek("fault").click()
                 expect(front.locator('[data-emin-lamp="Fault"]')).to_have_attribute("data-active","true")
                 expect(front.locator('[data-emin-lamp="Fault"]')).to_have_attribute("data-flashing","false")
+                role=page.get_by_label("Practice access mode")
+                role.select_option("engineer")
+                expect(ek("start-log")).to_be_hidden()
+                role.select_option("standard")
+                for key in ("no","no","yes","a","d","yes"):
+                    ek(key).click()
+                expect(display).to_contain_text("Front Door")
+                expect(ek("demo-euro-b0")).to_be_hidden()
+                for key in ("demo-euro-a0","demo-euro-a1","demo-euro-d0","demo-euro-d1"):
+                    ek(key).click()
+                expect(display).to_contain_text("Completed")
+                ek("no").click()
+                expect(display).to_contain_text("WALK TEST?")
             if model["id"] == "advanced-exgo":
                 front=player.locator(".exgo-case")
                 def exkey(value):

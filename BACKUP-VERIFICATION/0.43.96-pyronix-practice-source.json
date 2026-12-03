@@ -1,0 +1,21 @@
+{
+  "version": "0.43.96",
+  "previousCommit": "61549f295db5d89f11e3f5a1b9c23763a34f8e1d",
+  "backupBranch": "backup/web-0.43.95-before-pyronix-practice",
+  "scope": "Castle EURO mini area walk and vintage Sterling LCD test/Unset fictional workflows with accurate role splits.",
+  "sha256": {
+    "docs/manual-emulator-audit/capability-audit.md": "8d350c826803143685e2ca0c7ce6696163f53f970797e64880dba9efc1b104d5",
+    "public/app-release.json": "f0bc374e5c851b0244b4acf45c5d11ce31ec73abb499375d66fb0ff4aeb69f91",
+    "public/app/app.mjs": "a98fae8359c1087647827a0b863bd8c27cbf7acbd8461b39942fcd66e6d9259a",
+    "public/app/index.html": "03e4a83b1a4a157fe20db9e694e0586a1397afd779f9108d5a6640d9b60032d8",
+    "public/app/test-builds/index.html": "cad19caac6069bf66b6f02bae55e41fa67e95a2b484219a5034425483d3e3aa5",
+    "public/app/test-builds/pyronix-euro-mini.mjs": "c7b598bfb648d8b9dfa2816604622a3b88fd00458e7d8c1ac795e6ffef4ef45e",
+    "public/app/test-builds/pyronix-sterling-10.mjs": "bcc41a3c8273a9bbfe2c4c4b86ecbe36dd20df09afe7dfc2ab14c99befdb4265",
+    "public/app/test-builds/registry.mjs": "5008bc9b30bb524ecf9d27633270b99b8df422b72f9ddd02ac8ff74abc03acbb",
+    "public/app/test-builds/test-builds.mjs": "962678d2be22c5a7ed49efcd0e147644411a777426071c45408c9b7abec8267f",
+    "public/app/version.mjs": "f51273a051a239449010635a081e5b0a253651511c0e518e06e972b3a6ea4b84",
+    "scripts/qa-manual-test-builds.py": "53d3cd40067765e45bb334e8824308a914c0b38fd711c9fd90b475d1874c1e9c",
+    "tests/test-build-pyronix-euro-mini.test.mjs": "08e1955aabefb8870153d55e04082f1c3fb2603d67e3c05d91f57fab76703618",
+    "tests/test-build-pyronix-sterling-10.test.mjs": "f0094114b7786a29320ef250291b7a42604090a52449ece167cc3111c25b5e09"
+  }
+}
