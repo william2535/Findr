@@ -2265,3 +2265,49 @@ button.iq145-tab{cursor:pointer;touch-action:manipulation}
 .ultra148-ring span{color:#f2fff7;font-size:.78em}
 .ultra148-calling button{width:50%;background:#3e2328;color:#ff9eaa;min-height:2.3em}
 .ultra148-case button:focus-visible{outline:2px solid #9affc3;outline-offset:0;z-index:1}
+
+/* Autocall 4007ES platinum cabinet and documented 4.3-inch display. */
+.ac149-cabinet{width:min(100%,39rem);position:relative;box-sizing:border-box;margin:auto;padding:clamp(.5rem,2.9vw,1.4rem) clamp(.35rem,1.8vw,1.2rem);border:2px solid #b8b9b7;border-bottom-color:#666b6b;border-right-color:#858988;border-radius:4px;box-shadow:0 10px 22px #000b;background:linear-gradient(128deg,#cbcdca,#999c98 47%,#b6b9b4)}
+.ac149-vents{margin:.15rem auto clamp(.55rem,2vw,1.2rem);width:84%;height:clamp(6px,1.1vw,10px);background:repeating-linear-gradient(90deg,#424643 0 1px,#b4b7af 1px 4px);border-radius:2px}
+.ac149-vents.lower{margin:clamp(2.1rem,8vw,6.1rem) auto .15rem}
+.ac149-hardware{width:min(92%,30rem);margin:auto;background:linear-gradient(#202224,#0e0f11);border-radius:6px;box-sizing:border-box;box-shadow:0 1px 3px #444;border:1px solid #050505;padding:5px}
+.ac149-interface{display:grid;grid-template-columns:5% minmax(0,1fr) 19%;gap:3px;align-items:start}
+.ac149-grille{aspect-ratio:1;margin-top:120%;border-radius:50%;background:radial-gradient(#4e5152 25%,transparent 35%) 0 0/3px 3px}
+.ac149-console{background:#31414f;border-radius:4px;padding:4px;min-width:0}
+.ac149-options{display:grid;gap:3px;padding:5px 0}
+.ac149-options i{height:clamp(4px,1.3vw,9px);border:1px solid #587788;border-radius:2px;background:#b9dbe9}
+.ac149-hardware .lcd{padding:0;min-height:0;border-radius:2px;color:#1a2732;text-shadow:none;background:#e8eded;border:1px solid #4a5356;font:600 clamp(8px,1.5vw,14px)/1.15 system-ui,sans-serif;box-shadow:none}
+.ac149-standby,.ac149-ui{min-height:clamp(132px,28vw,229px)}
+.ac149-standby{display:grid;justify-items:center;align-content:center;gap:.55em;background:#e3e8eb}
+.ac149-standby b{font-size:1.3em;letter-spacing:.08em;color:#a7132b}
+.ac149-ui header{display:flex;justify-content:space-between;gap:2px;padding:.4em;background:linear-gradient(#97c4ec,#76abde);color:#15263a}
+.ac149-ui header small{font-size:.7em;white-space:nowrap}
+.ac149-hardware :is(button,.ac149-menu span){background:linear-gradient(#778a94,#3b4a58);color:white;border:1px solid #384752;border-radius:4px;text-align:center;padding:.26em;font:inherit}
+.ac149-hardware button{min-height:2.55em;cursor:pointer;touch-action:manipulation}
+.ac149-hardware button[aria-disabled=true]{opacity:.54;cursor:default}
+.ac149-hardware button:focus-visible{outline:2px solid #3067a9;outline-offset:1px}
+.ac149-menu{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;padding:3px}
+.ac149-menu :is(span,button){display:grid;place-items:center;min-height:2.9em;font-size:.80em;overflow-wrap:anywhere}
+.ac149-menu span{opacity:.58}
+.ac149-menu button{background:linear-gradient(#3c76a9,#234c7c)}
+.ac149-history{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px;padding:3px}
+.ac149-history ol{display:grid;gap:2px;list-style:none;margin:0;padding:0}
+.ac149-history li{border:1px solid #6286a2;border-radius:4px;background:#fff;display:grid;gap:2px;padding:.32em .35em;font-size:.86em}
+.ac149-history li small{font-size:.74em;color:#2e4a65}
+.ac149-history li[aria-current=true]{background:#a7caed;border-color:#32639b;color:#102945}
+.ac149-arrows{display:flex;flex-direction:column;gap:3px}
+.ac149-footer{padding:2px 4px;display:flex;justify-content:end}
+.ac149-footer button,.ac149-arrows button{min-width:2.1em}
+.ac149-lamps{list-style:none;margin:2px 0 0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:2px}
+.ac149-lamps li{display:grid;justify-items:center;color:#ffda75;background:#242631;line-height:1.1;font-size:clamp(7px,1vw,11px);border-radius:2px}
+.ac149-lamps li i{width:.45em;height:.45em;border-radius:50%;background:#575456}
+.ac149-lamps li:last-child{color:#7fd795}.ac149-lamps li:last-child i{background:#79d995}
+.ac149-hardware footer{display:flex;justify-content:space-between;gap:1px;white-space:nowrap;align-items:center;padding:.55em 2px .1em;color:#e1e7e9;border-top:1px solid #424346;font-size:clamp(7px,1vw,12px)}
+.ac149-keyhole{position:absolute;right:2.6%;top:54%;width:5px;height:5px;border:1px solid #444;border-radius:50%;background:#8c8c82}
+
+.ac149-cabinet .leds[hidden]{display:none}
+.ac149-hardware .lcd{margin:0}
+.ac149-ui header{box-sizing:border-box;margin:0;width:100%;max-width:none}
+.ac149-ui header small{color:#203951}
+.ac149-menu :is(span,button){overflow-wrap:normal}
+@media(max-width:430px){.ac149-menu{grid-template-columns:repeat(2,minmax(0,1fr))}.ac149-menu :is(span,button){min-height:2.45em;font-size:.87em}}

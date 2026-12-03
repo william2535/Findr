@@ -1,0 +1,21 @@
+{
+  "version": "0.43.149",
+  "previousCommit": "54d2415fd609db00a7974a2833beb07dd14a0124",
+  "backupBranch": "backup/web-0.43.148-before-autocall-4007es",
+  "scope": "Add platinum Autocall 4007ES touchscreen with fictional read-only trouble history. Original trainers unchanged.",
+  "sha256": {
+    "docs/manual-emulator-audit/autocall-4007es-evidence.md": "6898408def13b42cfcdacdb1ea6c15b405094617dc5dd8bc3ca93c2792bec7d3",
+    "public/app-release.json": "3ac43265093207900bd8a30add9551c63bbc51b259c60a80e73469f8f786f369",
+    "public/app/app.mjs": "8baeca47f607e2f82695bb1b00e075713438a4148eb8f3894e9d651ab7875701",
+    "public/app/index.html": "609de3df558566377a636c5c7b92d9efe71fd21298f69f186254592d7cb78e16",
+    "public/app/panels/autocall-4007es-training.svg": "b4a538d4cf3ca269b949156b45f090800cd0c5cfd4cdd5363f0a9e3d4d003fb5",
+    "public/app/test-builds/autocall-4007es-trouble-log.mjs": "cd78a01729ccb069fbab19838e9b7e6f6b546d8f5c03045f0df45f8f2a6b4580",
+    "public/app/test-builds/index.html": "2995de9d557237de47de99ae7cc9753a387e36ea9f60e6685bbc94096b6c5ec5",
+    "public/app/test-builds/registry.mjs": "74dcb734888b8d0f9d7890eb9d4a6b9ab93e1f864c2038e6b75a5183f687f211",
+    "public/app/test-builds/test-builds.css": "eb290077ab66d589e899f8bdef149eaf3de42bb8070436b9a9c90c844a575330",
+    "public/app/test-builds/test-builds.mjs": "045ee3e88cdece2f66493a9a3d752d9e94b8e31f276662eba23e78886ac7ec46",
+    "public/app/version.mjs": "2b6ea67d91db97a59641c9a6b4971ee30b168de85c82ba9333623e79260a2fd0",
+    "scripts/qa-manual-test-builds.py": "4ca2d7a55d94b8f0458ea55ce6760f355312d8cdd4f65ec382c0fe20e236fc96",
+    "tests/test-build-autocall-4007es.test.mjs": "4df11114d873b73453b39740b22a2da1ec592bbd2ee42105e5c856fb96de5d65"
+  }
+}

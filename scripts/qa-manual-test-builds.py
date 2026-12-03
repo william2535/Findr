@@ -86,6 +86,7 @@ const sequence={
  'entrotec-apex-type23':['2','7','call'],
  'dmp-xr550int-7872-events':['carousel-down','events','select','frst'],
  'comelit-ultra-ut9270-directory':['letter-R','letter-O','visitor-0'],
+ 'autocall-4007es-trouble-log':['menu','trouble-log','down'],
  'tynetec-advent-xt2-manager':['event-log','demo-flat-a','refresh'],
  'risco-lightsys-air':['comms-trouble'],
  'c-tec-cast-zfp':['demo-fault','faults','down','fault-detail'],
@@ -342,6 +343,15 @@ def smoke(browser, root, models, width, offline):
                 cfkey("restore").click()
                 expect(display.locator(".cf3-rows li")).to_have_count(1)
                 expect(display.locator(".cf3-detail")).to_contain_text("Fault restored")
+            if model["id"] == "autocall-4007es-trouble-log":
+                front=player.locator(".ac149-cabinet")
+                expect(display.locator('[aria-current="true"]')).to_contain_text("No answer")
+                front.get_by_role("button",name="Scroll up",exact=True).click()
+                expect(display.locator('[aria-current="true"]')).to_contain_text("Fault restored")
+                assert front.locator(".lcd").evaluate("(el) => el.scrollWidth <= el.clientWidth")
+                assert front.get_by_role("button",name="Clear",exact=True).count() == 0
+                front.get_by_role("button",name="Return",exact=True).click()
+                expect(display).to_contain_text("Main Menu")
             if model["id"] == "comelit-ultra-ut9270-directory":
                 front=player.locator(".ultra148-case")
                 expect(display.locator('[aria-current="true"]')).to_contain_text("Calling")
