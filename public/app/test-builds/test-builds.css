@@ -1946,3 +1946,22 @@ button.cfp-key:focus-visible{outline:2px solid #fff1ab;outline-offset:1px}
 .xts137-scene{overflow:hidden;background:#23313a}.xts137-scene svg{display:block;width:100%;aspect-ratio:2.3}
 .xts137-transport{justify-content:center;color:#f8fbfc}.xts137-transport span{font-variant-numeric:tabular-nums}
 .xts137-name{text-align:center;color:#c9d6df;margin-top:4px;font:600 10px system-ui}
+
+/* White RKP-Touch exterior used with the SecureWave SW-10270. */
+.hkc138-player .board{display:block}
+.hkc138-case{max-width:400px;margin:auto;min-width:0}
+.hkc138-panel{padding:10px 11px;border-radius:13px;border:1px solid #dfe6e7;background:linear-gradient(150deg,#f9fbfc,#d9dee1);box-shadow:inset 0 0 0 2px #bfcbcf,0 6px 19px #0006}
+.hkc138-top{display:grid;grid-template-columns:minmax(0,1fr) 15%;gap:4px;align-items:center;margin:3px auto 6px}
+.hkc138-top .lcd{min-width:0;min-height:46px;display:grid;align-content:center;gap:3px;padding:4px;border:1px solid #0f202d;border-radius:3px;background:#263c50;color:#e9f4ff;font:700 clamp(9px,2.8vw,13px)/1.13 monospace}
+.hkc138-top .lcd strong{color:#fff;overflow-wrap:anywhere}.hkc138-top .lcd small{color:#d4ecff;font:inherit}
+.hkc138-icons{color:#25577f;text-align:center;font:700 11px/1.05 system-ui}
+.hkc138-body{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(40px,.8fr) minmax(32px,.75fr);gap:2px;align-items:center}
+.hkc138-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px}
+.hkc138-functions{display:grid;gap:2px}.hkc138-grid>span,.hkc138-grid button,.hkc138-functions>span,.hkc138-functions button{display:grid;place-content:center;padding:1px;min-width:0;min-height:44px;box-sizing:border-box;background:transparent;color:#225884;border:1px solid transparent;border-radius:5px;text-align:center;font:700 12px/1.1 system-ui}
+.hkc138-body button{border-color:#89aabe;background:#e4edf2}.hkc138-body button:hover{background:#d2e4ed}
+.hkc138-functions>span,.hkc138-functions button,.hkc138-grid small{color:#204d74;font-size:8px}
+.hkc138-body button:focus-visible{outline:2px solid #2268a0;outline-offset:1px}
+.hkc138-name{display:grid;justify-items:center;gap:3px;background:#294979;color:white;border-radius:3px;padding:6px 3px;font:bold clamp(9px,3vw,15px) system-ui}
+.hkc138-name small{color:#e7f6ff;font-size:7px}
+.hkc138-browse{display:flex;justify-content:center;gap:4px;margin-top:6px}.hkc138-browse[hidden]{display:none}
+.hkc138-browse button{min-height:44px;padding:3px 8px;border:1px solid #496e8a;color:#e6f5ff;background:#233648;border-radius:6px;font:600 11px system-ui}

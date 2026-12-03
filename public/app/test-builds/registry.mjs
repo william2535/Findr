@@ -102,5 +102,7 @@ import {trainer as po136} from './potter-pfc-6006.mjs?findr_release=0.43.136';
 
 import {trainer as xt137} from './came-bpt-xts-7ip.mjs?findr_release=0.43.137';
 
-export const trainers = Object.freeze([xt137,po136,vp135,be134,aj133,sv132,ax130,vi129,ty128,hw127,ni126,si124,fm123,kf122,es121,fl120,cy119,ds118,bo117,ai116,ap115,zt114,dh113,fc112,ems111,junior110,spc109,hoch108,hik107,axis106,simplex105,careAssist,cf3000,mxpro,id3000,veritas,menvier,euroMini,id2000,i9851,mxpro4,kentec,fike,cfpAlarmSense,ts690,pearl,veritasPlus,esprit,exgo,morleyDxc,protec6100,protec6300,agility4,axisEn,sterling10,duonet,sentriOne,orisecWcp40k,net2Plus,morleyDimension,protec6500,comelit125,lightsysAir,adventXt2,castZfp,castXfp,net2Nano,zitonZp3].sort((a,b) =>
+import {trainer as hk138} from './hkc-securewave-10270-touch.mjs?findr_release=0.43.138';
+
+export const trainers = Object.freeze([hk138,xt137,po136,vp135,be134,aj133,sv132,ax130,vi129,ty128,hw127,ni126,si124,fm123,kf122,es121,fl120,cy119,ds118,bo117,ai116,ap115,zt114,dh113,fc112,ems111,junior110,spc109,hoch108,hik107,axis106,simplex105,careAssist,cf3000,mxpro,id3000,veritas,menvier,euroMini,id2000,i9851,mxpro4,kentec,fike,cfpAlarmSense,ts690,pearl,veritasPlus,esprit,exgo,morleyDxc,protec6100,protec6300,agility4,axisEn,sterling10,duonet,sentriOne,orisecWcp40k,net2Plus,morleyDimension,protec6500,comelit125,lightsysAir,adventXt2,castZfp,castXfp,net2Nano,zitonZp3].sort((a,b) =>
   b.workflows.length-a.workflows.length || a.title.localeCompare(b.title,'en-GB')));

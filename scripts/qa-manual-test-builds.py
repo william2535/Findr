@@ -75,6 +75,7 @@ const sequence={
  'visonic-powermax-pro':['demo-trouble','info','info'],
  'potter-pfc-6006':['enter','one','left'],
  'came-bpt-xts-7ip':['calls'],
+ 'hkc-securewave-10270-touch':['yes','older'],
  'tynetec-advent-xt2-manager':['event-log','demo-flat-a','refresh'],
  'risco-lightsys-air':['comms-trouble'],
  'c-tec-cast-zfp':['demo-fault','faults','down','fault-detail'],
@@ -331,6 +332,25 @@ def smoke(browser, root, models, width, offline):
                 cfkey("restore").click()
                 expect(display.locator(".cf3-rows li")).to_have_count(1)
                 expect(display.locator(".cf3-detail")).to_contain_text("Fault restored")
+            if model["id"] == "hkc-securewave-10270-touch":
+                front=player.locator(".hkc138-case")
+                expect(display).to_contain_text("Demo supply fault")
+                role=page.locator("[data-lab-role]")
+                role.select_option("manager")
+                expect(display).to_contain_text("Set Date & Time")
+                front.get_by_role("button",name="Rec Yes",exact=True).click()
+                expect(display).to_contain_text("Set Date & Time")
+                front.get_by_role("button",name="Hash Next",exact=True).click()
+                expect(display).to_contain_text("View Eng. Log ?")
+                if not offline and width in (320,1440):
+                    front.screenshot(path=f"/tmp/hkc138-{width}.png")
+                front.get_by_role("button",name="Rec Yes",exact=True).click()
+                front.get_by_role("button",name="Older sample",exact=True).click()
+                front.get_by_role("button",name="Older sample",exact=True).click()
+                expect(display).to_contain_text("Demo maintenance note")
+                role.select_option("user")
+                expect(display).to_contain_text("View User Log ?")
+                assert front.evaluate("(el) => el.scrollWidth <= el.clientWidth")
             if model["id"] == "came-bpt-xts-7ip":
                 front=player.locator(".xts137-case")
                 expect(display.locator(".xts137-row.missed")).to_have_count(2)

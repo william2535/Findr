@@ -1,0 +1,21 @@
+{
+  "version": "0.43.138",
+  "previousCommit": "94e0ad24b55452497676249acab9a4aa138b6b1f",
+  "backupBranch": "backup/web-0.43.137-before-hkc-securewave-10270-touch",
+  "scope": "Add separate HKC SW-10270 white touch keypad read-only logs. Preserve original Quantum 70 and all packs.",
+  "sha256": {
+    "docs/manual-emulator-audit/hkc-securewave-10270-touch-evidence.md": "0b95ef9796660fc5f537c024a13431f43bd7fbd90cb7147ed7a997c6eef1179c",
+    "public/app-release.json": "0c3eee61d17d9d8a539b54bfa43b3cad8f7f5b26f326d12d73ba3005faf969f3",
+    "public/app/app.mjs": "ea573bd469ff8781adad20ec240c4592981e8636d1ed151fd4d9ef8e3ac1983a",
+    "public/app/index.html": "c65cbb41da5d38057744d94891f601dc303f5f95a9e606a515b69a4d031fb121",
+    "public/app/panels/hkc-securewave-10270-touch-training.svg": "a3992a4081d6909191a0fdea36ed4140a17150f61db7f8454de1004a6639cdde",
+    "public/app/test-builds/hkc-securewave-10270-touch.mjs": "a0ceffd20cdc2e4780d1e5a30809b851e87ef2c2fe0c77cbbdedf81e47b35022",
+    "public/app/test-builds/index.html": "d6465538da368d53607fd38f1c5a15aa94034a8a1f6753282a4216a13c2122d7",
+    "public/app/test-builds/registry.mjs": "7dc7dd1f82dfdb4ca4f4dd1a29afa3dc08f2d9c8d397d85259a237a125be45bf",
+    "public/app/test-builds/test-builds.css": "0ee80a57e52144b47a10fae1f123280fd3e63aa0097e3a795a7a3cfff55a14c9",
+    "public/app/test-builds/test-builds.mjs": "0683dc25c329dfa963b3a510d4a49779c6dc7a08157e4061d6c2d1dfea4bfea2",
+    "public/app/version.mjs": "4a561032e245986ab6cdac87383605cdbffc4c37fb3396ff8d06347964213f32",
+    "scripts/qa-manual-test-builds.py": "6509e77a6437c90ccbc6e30306171740f2c2bada77084a5c4b6c849349b621d6",
+    "tests/test-build-hkc-securewave-10270-touch.test.mjs": "9a39bcd3f2bd3bb159effc8dfb1c167c28b68d488a1f7eb37fedc76aefc97070"
+  }
+}
