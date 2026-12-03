@@ -1549,3 +1549,22 @@ button.cfp-key:focus-visible{outline:2px solid #fff1ab;outline-offset:1px}
 
 .cygnus119-notice{margin:0;text-align:center;font-size:.72rem}
 .cygnus119-notice a{color:#fff6bd}
+
+/* Fire-Lite ES-200X read-only status excerpt. */
+.firelite120-case{display:grid;grid-template-columns:minmax(0,1fr);gap:.45rem;position:relative;padding:clamp(.45rem,2vw,1.1rem);background:linear-gradient(120deg,#a94840,#84342f);border:2px solid #b06c63;border-radius:.34rem;color:#ebf2f4}
+.firelite120-bezel{min-width:0;display:grid;grid-template-columns:minmax(0,1fr);gap:.45rem;padding:.4rem;background:#2d4858;border:1px solid #7695a6;border-radius:.4rem}
+.firelite120-brand,.firelite120-footer{display:flex;flex-wrap:wrap;gap:.25rem;align-items:center;justify-content:space-between;font:750 .68rem/1.2 system-ui}
+.firelite120-lcdframe{min-width:0;background:#232f35;border:1px solid #9b9f95;border-radius:.2rem;padding:.34rem}
+.firelite120-player .firelite120-lcd{min-width:0;display:grid;grid-template-columns:minmax(0,1fr);gap:.12rem;margin:0;padding:.4rem;min-height:5.8rem;background:#b1d68b;color:#173a26;border:1px solid #88a365;font:700 .69rem/1.25 ui-monospace,monospace}
+.firelite120-lcd [aria-current=true]{background:#244b2c;color:#e5f7cc}
+.firelite120-front{display:grid;grid-template-columns:minmax(0,1fr);gap:.3rem}
+.firelite120-indicators{display:flex;flex-wrap:wrap;justify-content:center;gap:.4rem;font:700 .6rem/1 system-ui}
+.firelite120-indicators i{display:inline-block;width:.34rem;height:.34rem;border-radius:50%;margin-right:.1rem;border:1px solid #a3b6a9;background:#4eaa74}
+.firelite120-indicators [data-firelite120-trouble]{background:#5c6164}
+.firelite120-indicators [data-firelite120-trouble][data-active=true]{background:#ffc668}
+.firelite120-keypad{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.2rem}
+.firelite120-case button{min-height:44px;touch-action:manipulation;padding:.2rem .4rem;border-radius:.34rem;background:#344551;color:#f5f8fb;border:1px solid #899ba7;font:750 .74rem/1.2 system-ui}
+.firelite120-case button:focus-visible{outline:2px solid #ffff91;outline-offset:1px}
+.firelite120-lock{position:absolute;right:.16rem;top:48%;width:.35rem;height:.35rem;border-radius:50%;background:#ece0c1}
+.firelite120-photo{display:grid;justify-items:center}
+.firelite120-photo img{max-width:100%;height:6rem;object-fit:contain}

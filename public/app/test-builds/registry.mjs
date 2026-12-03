@@ -70,5 +70,7 @@ import {trainer as ds118} from './dedicated-micros-digital-sprite-2.mjs?findr_re
 
 import {trainer as cy119} from './cygnus-smartnet-sn-cie20-a.mjs?findr_release=0.43.119';
 
-export const trainers = Object.freeze([cy119,ds118,bo117,ai116,ap115,zt114,dh113,fc112,ems111,junior110,spc109,hoch108,hik107,axis106,simplex105,careAssist,cf3000,mxpro,id3000,veritas,menvier,euroMini,id2000,i9851,mxpro4,kentec,fike,cfpAlarmSense,ts690,pearl,veritasPlus,esprit,exgo,morleyDxc,protec6100,protec6300,agility4,axisEn,sterling10,duonet,sentriOne,orisecWcp40k,net2Plus,morleyDimension,protec6500,comelit125,lightsysAir,adventXt2,castZfp,castXfp,net2Nano,zitonZp3].sort((a,b) =>
+import {trainer as fl120} from './fire-lite-es-200x.mjs?findr_release=0.43.120';
+
+export const trainers = Object.freeze([fl120,cy119,ds118,bo117,ai116,ap115,zt114,dh113,fc112,ems111,junior110,spc109,hoch108,hik107,axis106,simplex105,careAssist,cf3000,mxpro,id3000,veritas,menvier,euroMini,id2000,i9851,mxpro4,kentec,fike,cfpAlarmSense,ts690,pearl,veritasPlus,esprit,exgo,morleyDxc,protec6100,protec6300,agility4,axisEn,sterling10,duonet,sentriOne,orisecWcp40k,net2Plus,morleyDimension,protec6500,comelit125,lightsysAir,adventXt2,castZfp,castXfp,net2Nano,zitonZp3].sort((a,b) =>
   b.workflows.length-a.workflows.length || a.title.localeCompare(b.title,'en-GB')));

@@ -1,0 +1,22 @@
+{
+  "version": "0.43.120",
+  "previousCommit": "97392673a3fab0bab72867a5bb1311a0c6b060da",
+  "backupBranch": "backup/web-0.43.119-before-fire-lite-es200x",
+  "scope": "Add Fire-Lite ES-200X local read-only point practice; prefer exact illustrations in experimental drawer only.",
+  "sha256": {
+    "docs/manual-emulator-audit/fire-lite-es-200x-evidence.md": "e15244c779c0c4614e0e599e93ed1f6b46af56142ef66fa471b0f2bb048f6cf2",
+    "public/app-release.json": "e9532517ba672a7fe8492f51d6ab5a46fa09d859e6c9923828680b635a13245f",
+    "public/app/app.mjs": "b0a0fa4990efc7724f33e8a961ac0f9d86377fd641f6e8f84f19d9cdf348ff97",
+    "public/app/emulator.mjs": "dc04b9de789726990c50b34a9dd6074446a06445aad479f940643b1527c61b7c",
+    "public/app/index.html": "fcf22127d732862f4862d5ed7ef3b0c986ccba528114433a4bf5eee698f4ee0a",
+    "public/app/panels/fire-lite-es-200x-training.svg": "d24db39d01f0ccd947776c53447cf1cddd96dbc2fc7e2585ea744164162a6af3",
+    "public/app/test-builds/fire-lite-es-200x.mjs": "b530ed59c06d87f63913abe3f779b4becf0a97a05770f1b2a7938796627b3132",
+    "public/app/test-builds/index.html": "0688931397bbf4a4c1537ff92deb439e00d0f8507b64c33b00ae5a4d24dde76d",
+    "public/app/test-builds/registry.mjs": "4b3e30a06d2ad5de691299bf568f737fba1e74cf42aa0babb36671e3b7e520bc",
+    "public/app/test-builds/test-builds.css": "94a1a9c28d40cc38a57aa0aef6b0f15bf4850aefa11bac6e99c3d925d70273b0",
+    "public/app/test-builds/test-builds.mjs": "57c81d5fa481a26e35681a079ce74a105dba03e6a8e182847adae8e58d9fa0b3",
+    "public/app/version.mjs": "21b5f090d161f15b4591b1ead55f5607bedd955872491f4409d872edc5e7d86d",
+    "scripts/qa-manual-test-builds.py": "8eeb6bcab1edb82e8b56528550ea8444bca80adc1f16f5beb6f2af735bf6343a",
+    "tests/test-build-firelite-es-200x.test.mjs": "0eb0716fb545b4e9210cc675fc1aee7a289854a8cc45ea644366533d03ac5531"
+  }
+}

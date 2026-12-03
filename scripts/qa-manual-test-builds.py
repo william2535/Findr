@@ -59,6 +59,7 @@ const sequence={
  'bosch-avenar-panel-8000':['maintenance','history','types','kind-fault','show'],
  'dedicated-micros-digital-sprite-2':['play','play'],
  'cygnus-smartnet-sn-cie20-a':['tab-faults'],
+ 'fire-lite-es-200x':['mode','digit-1','digit-1','digit-1','digit-0','digit-4','digit-1'],
  'tynetec-advent-xt2-manager':['event-log','demo-flat-a','refresh'],
  'risco-lightsys-air':['comms-trouble'],
  'c-tec-cast-zfp':['demo-fault','faults','down','fault-detail'],
@@ -74,7 +75,7 @@ console.log(JSON.stringify(trainers.map(t=>{
  if (!differs(state)) throw Error('Exercise does not change the visible trainer: '+t.id);
  const end=t.view(state);
  const lamps=(end.indicators || []).filter(i=>i.color || i.pattern === 'flashing');
- return {id:t.id,title:t.title,category:t.category,keys,initial:t.fascia==="id2000"?start.lines[0]:start.title,result:t.fascia==="id2000"?end.lines[0]:t.fascia==="castle-euro-mini-lcd"?end.display[0]:end.title,lamps};
+ return {id:t.id,title:t.title,category:t.category,illustration:t.illustration||null,keys,initial:t.fascia==="id2000"?start.lines[0]:start.title,result:t.fascia==="id2000"?end.lines[0]:t.fascia==="castle-euro-mini-lcd"?end.display[0]:end.title,lamps};
 })));
 """
 
@@ -118,6 +119,16 @@ def smoke(browser, root, models, width, offline):
         expect(links).to_have_count(len(models))
         assert set(links.evaluate_all("items=>items.map(a=>a.hash.slice(7))")) == {m['id'] for m in models}
         assert disclosure.evaluate("el => el.scrollWidth<=el.clientWidth")
+        for model in models:
+            if not model["illustration"]:
+                continue
+            im=disclosure.locator('.emulator-experimental-card[href="./test-builds/index.html#build/'+model["id"]+'"] img')
+            expect(im).to_have_attribute("src","./panels/"+model["illustration"])
+            im.scroll_into_view_if_needed()
+            expect(im).to_be_visible()
+            im.evaluate("el => el.decode()")
+            assert im.evaluate("el => el.complete && el.naturalWidth > 0"), model["id"]
+
         expect(page.locator(".emulator-profile-card")).to_have_count(16)
         if not offline and width == 390:
             disclosure.locator('.emulator-experimental-card').first.screenshot(path='/tmp/findr-experimental-card-390.png')
@@ -279,6 +290,17 @@ def smoke(browser, root, models, width, offline):
                 cfkey("restore").click()
                 expect(display.locator(".cf3-rows li")).to_have_count(1)
                 expect(display.locator(".cf3-detail")).to_contain_text("Fault restored")
+            if model["id"] == "fire-lite-es-200x":
+                front=player.locator(".firelite120-case")
+                expect(display.locator('[aria-current="true"]')).to_have_text("NORMAL SMOKE(PHOTO)")
+                expect(display).to_contain_text("1D041")
+                assert display.evaluate("(el) => el.scrollWidth <= el.clientWidth")
+                if not offline and width in (320,1440):
+                    front.screenshot(path=f"/tmp/firelite120-{width}.png")
+                player.locator('[data-key="demo-trouble"]').click()
+                expect(display).to_contain_text("SYSTEM TROUBLE")
+                expect(front.locator("[data-firelite120-trouble]")).to_have_attribute("data-active","true")
+                expect(display).not_to_contain_text("1D041")
             if model["id"] == "cygnus-smartnet-sn-cie20-a":
                 front=player.locator(".cygnus119-case")
                 entries=display.get_by_role("listitem")

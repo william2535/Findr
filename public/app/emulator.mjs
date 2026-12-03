@@ -83,7 +83,7 @@ function attachExperimentalDivider(root) {
       status.textContent = trainers.length + ' experimental emulators · Test builds in progress';
       cards.innerHTML = `<ul class="emulator-experimental-grid" role="list">${trainers.map(trainer =>
         `<li><a class="emulator-experimental-card" href="${experimentalLab}#build/${encodeURIComponent(trainer.id)}">
-          <img src="./panels/${encodeURIComponent(trainer.image)}" alt="" loading="lazy" decoding="async" width="58" height="44">
+          <img src="./panels/${encodeURIComponent(trainer.illustration || trainer.image)}" alt="" loading="lazy" decoding="async" width="58" height="44">
           <span><span class="emulator-experimental-category">${esc(trainer.category)}</span><strong>${esc(trainer.title)}</strong></span>${icon('arrow')}
         </a></li>`).join('')}</ul>`;
       loaded = true;

@@ -1,0 +1,5 @@
+# Fire-Lite ES-200X evidence
+
+- [Honeywell ES-200X product page](https://buildings.honeywell.com/us/en/products/by-category/fire-life-safety/control-panels/fire-alarm-control-panels/es-200x-fire-alarm-control-panel-with-communicator) has the exact front-facing image. An original SVG illustrates the red ES-200X cabinet and dark/green front; the existing crosslink image is an earlier model in the series and is not displayed as the ES-200X.
+- [Fire-Lite P/N LS10131-000FL-E:D, pp.114–115](https://prod-edam.honeywell.com/content/dam/honeywell-edam/hbt/en-us/documents/manuals-and-guides/reference-guides/LS10131-000FL-E.pdf#page=114) specifies Read Status, the System Point Detector/Module distinction, three-digit point entry, result format, and leaving the read view when a new trouble occurs. Exact synthetic reports use practice examples 041 and 052; no equipment connection, access credentials, settings, or outputs.
+- Only one read-only menu branch is implemented. Page layout is enlarged for touchscreen practice. No exact working physical simulator or video was independently verified.

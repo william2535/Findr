@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="270" height="320" viewBox="0 0 270 320">
+<title>Training illustration of the Fire-Lite ES-200X cabinet</title>
+<rect x="20" y="15" width="230" height="291" rx="2" fill="#a8332d" stroke="#e55f56" stroke-width="2"/>
+<path d="M24 21h221m-221 279h221" stroke="#652b29" stroke-width="3" stroke-dasharray="2 3"/>
+<path d="M89 79l12-5h66l13 5v104l-13 5h-66l-12-5z" fill="#274859" stroke="#6e8790"/>
+<rect x="100" y="92" width="69" height="73" rx="2" fill="#24303a"/>
+<rect x="108" y="106" width="52" height="21" fill="#92b974" stroke="#18392a"/>
+<path d="M112 112h37m-37 4h35m-35 4h32" stroke="#254139"/>
+<path d="M104 133h60" stroke="#e0d7c0" stroke-width="5" stroke-dasharray="11 4"/>
+<path d="M119 144h31m-31 7h31m-31 7h31" stroke="#7c8e9a" stroke-width="5" stroke-dasharray="7 2"/>
+<circle cx="232" cy="160" r="5" fill="#c3bdaa" stroke="#605f58"/>
+</svg>
