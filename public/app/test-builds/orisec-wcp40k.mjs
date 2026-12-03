@@ -1,4 +1,5 @@
 const url='https://arrowesecurity.co.uk/wp-content/uploads/2024/08/ORISEC-W-CP-40E-W-CP-40K-W-CP-40T-User-Guide.pdf';
+const engineerManual='https://www.direktronik.se/globalassets/_product-images--pdf/5.-overvakning/5.3-perimeterskydd/01.-rorelsesensorer-a50/w-cp-40-installation-2.pdf';
 const filters=['All Events','Alarms','Tampers','Faults','Open & Close','Tests','Restore','Custom'];
 const records=[
   {title:'Zone 02 Fault Restore', name:'Demo storeroom', date:'Area A · 12 Sep 10:28', type:'Restore', number:4},
@@ -16,13 +17,14 @@ const status = {
   ready: {title:'User-menu status example', lines:['The authorised user menu is selected and the system is ready.'], color:'green'},
   active: {title:'Active-zone status example', lines:['One or more fictional zones are active.'], color:'yellow'},
 };
-const roles=Object.freeze([{id:'user',label:'User'},{id:'manager',label:'Manager'},{id:'master',label:'Master'}].map(Object.freeze));
+const roles=Object.freeze([{id:'user',label:'User'},{id:'manager',label:'Manager'},{id:'master',label:'Master'},{id:'engineer',label:'Engineer'}].map(Object.freeze));
 const privileged=state=>state.role==='manager'||state.role==='master';
 const practiceZones=['Demo corridor','Demo workshop'];
-const initialState=(role='manager')=>({role,screen:'normal',filter:0,index:0,selected:0,fromMenu:false,fromRoot:false,tested:[]});
-const entriesForRole=state=>privileged(state)?['System Event Logs','System tests']:['View status'];
+const initialState=(role='manager',learned=false)=>({role,learned,screen:'normal',filter:0,index:0,selected:0,fromMenu:false,fromRoot:false,tested:[]});
+const entriesForRole=state=>state.role==='engineer'?['Setup Wireless Zones']:privileged(state)?['System Event Logs','System tests']:['View status'];
 const simButtons=['open-root','open-menu','open-log','demo-zone-1','demo-zone-2'];
-const controlAvailable=(state,key)=>!simButtons.includes(key)||key==='open-root'||(
+const canLearn=state=>state.role==='engineer'&&state.screen==='wireless-id'&&state.wirelessField===1&&state.learnMode===0&&!state.learned;
+const controlAvailable=(state,key)=>key==='demo-learn-wireless'?canLearn(state):!simButtons.includes(key)||key==='open-root'||(
   privileged(state)&&(key==='open-menu'||key==='open-log'||state.screen==='walk-test'));
 const entries = (filter,screen='log')=>{
   if(screen==='chime') return chimes;
@@ -38,6 +40,7 @@ export const trainer = {
   image:'orisec-w-cp-40k-w-cp-40t-w-cp-40e.webp',packId:'orisec-security',
   source:{title:'Orisec W-CP-40E, W-CP-40K & W-CP-40T User Guide · INS092 (2018, archived copy)',url},
   roles, controlAvailable,
+  sources:[{title:'Orisec W-CP-40 Wireless Control Panel Installation Manual · exact W-CP-40K, pp.17, 70',url:engineerManual}],
   controls:[
     {id:'up',label:'↑'},{id:'down',label:'↓'},{id:'left',label:'←'},{id:'right',label:'→'},{id:'back',label:'Back'},{id:'enter',label:'Enter'},
     {id:'normal',label:'Show normal status',demo:true},
@@ -46,6 +49,7 @@ export const trainer = {
     {id:'open-root',label:'Open selected access menu',demo:true},
     {id:'demo-zone-1',label:'Simulate corridor detector',demo:true},
     {id:'demo-zone-2',label:'Simulate workshop detector',demo:true},
+    {id:'demo-learn-wireless',label:'Learn the fictional wireless detector',demo:true},
     {id:'open-menu',label:'Open sample System Event Logs menu',demo:true},
     {id:'open-log',label:'Open sample event log directly',demo:true},
   ],
@@ -64,17 +68,26 @@ export const trainer = {
   press(state,key) {
     if (typeof key==='string'&&key.startsWith('practice-role:')) {
       const role=key.slice(14);
-      return roles.some(item=>item.id===role)&&role!==state.role ? {...initialState(role),screen:'role-menu'} : state;
+      return roles.some(item=>item.id===role)&&role!==state.role ? {...initialState(role,state.learned),screen:'role-menu'} : state;
     }
     if (!controlAvailable(state,key)) return state;
-    if (Object.hasOwn(status,key)) return {...initialState(state.role),screen:key};
-    if (key==='open-root') return {...initialState(state.role),screen:'role-menu'};
-    if (key==='open-log') return {...initialState(state.role),screen:'log'};
-    if (key==='open-menu') return {...initialState(state.role),screen:'menu'};
+    if (Object.hasOwn(status,key)) return {...initialState(state.role,state.learned),screen:key};
+    if (key==='open-root') return {...initialState(state.role,state.learned),screen:'role-menu'};
+    if (key==='open-log') return {...initialState(state.role,state.learned),screen:'log'};
+    if (key==='open-menu') return {...initialState(state.role,state.learned),screen:'menu'};
+    if (state.role==='engineer'&&state.screen==='wireless-id'){
+      if(key==='back')return {...state,screen:'role-menu',selected:0};
+      if(key==='down'||key==='up')return {...state,wirelessField:key==='down'?1:0};
+      if(state.wirelessField===1){
+        if(key==='left'||key==='right')return {...state,learnMode:limit(state.learnMode+(key==='right'?1:-1),2)};
+      }
+      if(key==='demo-learn-wireless'&&state.wirelessField===1&&canLearn(state))return {...state,learned:true,learnMode:2};
+      return state;
+    }
     if (state.screen==='role-menu') {
-      if (key==='back') return initialState(state.role);
+      if (key==='back') return initialState(state.role,state.learned);
       if (key==='up'||key==='down') return {...state,selected:limit(state.selected+(key==='down'?1:-1),entriesForRole(state).length-1)};
-      if (key==='enter'||key==='right') return privileged(state)?{...state,screen:state.selected===1?'test-menu':'menu',selected:0,fromRoot:true}:initialState(state.role);
+      if (key==='enter'||key==='right') return state.role==='engineer'?{...state,screen:'wireless-id',wirelessField:0,learnMode:state.learned?2:0}:privileged(state)?{...state,screen:state.selected===1?'test-menu':'menu',selected:0,fromRoot:true}:initialState(state.role,state.learned);
       return state;
     }
     if (state.screen==='test-menu'&&privileged(state)) {
@@ -90,7 +103,7 @@ export const trainer = {
       return state;
     }
     if (state.screen==='menu') {
-      if (key==='back') return state.fromRoot?{...state,screen:'role-menu',selected:0}:initialState(state.role);
+      if (key==='back') return state.fromRoot?{...state,screen:'role-menu',selected:0}:initialState(state.role,state.learned);
       if (key==='up'||key==='down')
         return {...state,selected:limit(state.selected+(key==='down'?1:-1),views.length-1)};
       if (key==='enter')
@@ -98,18 +111,25 @@ export const trainer = {
       return state;
     }
     if (!['log','mandatory','chime'].includes(state.screen)) return state;
-    if (key==='back') return state.fromMenu ? {...state,screen:'menu',filter:0,index:0} : initialState(state.role);
+    if (key==='back') return state.fromMenu ? {...state,screen:'menu',filter:0,index:0} : initialState(state.role,state.learned);
     if (state.screen==='chime' && (key==='left'||key==='right')) return state;
     if (key==='left'||key==='right') return {...state,filter:limit(state.filter+(key==='right'?1:-1),filters.length-1),index:0};
     if (key==='up'||key==='down') return {...state,index:limit(state.index+(key==='up'?1:-1),entries(state.filter,state.screen).length-1)};
     return state;
   },
   view(state) {
+    if(state.screen==='wireless-id'){
+      const mode=['Learn','Auto Learn','Status'][state.learnMode];
+      return {title:'Setup Wireless Zones',lines:['Z 05: Demo spare',state.learned?'ID: DEMO-05':'ID:',state.learned?'Fictional PIR learned':'no device learnt...',mode],
+        display:['Z 05: Demo spare',state.learned?'ID: DEMO-05':'ID:',state.learned?'Fictional PIR learned':'no device learnt...',mode],
+        selected:state.wirelessField-1,current:state.wirelessField===1?'ID field · '+mode:'Zone 05 · Demo spare',
+        note:'Down selects the ID field. Only Learn can add the fictional detector. Auto Learn and single-device removal are not simulated.'};
+    }
     if(state.screen==='role-menu'||state.screen==='test-menu'){
       const lines=state.screen==='test-menu'?['Walk test zones']:entriesForRole(state);
       const title=state.screen==='test-menu'?'System tests':roles.find(r=>r.id===state.role).label+' menu';
       return {title,lines,current:lines[state.selected],selected:state.selected,display:[title,...lines],
-        note:'FINDR access selector opens a practice menu without a code. Device enrolment and removal are not yet verified for this trainer.'};
+        note:'FINDR access selector opens a practice menu without a code. The Engineer menu has a separate fictional wireless Learn exercise.'};
     }
     if(state.screen==='walk-test'){
       const status=state.tested.includes(state.selected)?'Tested':'Not yet tested';

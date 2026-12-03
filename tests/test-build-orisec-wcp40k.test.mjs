@@ -71,5 +71,26 @@ test('practice roles change the available menu and gate the model-specific walk 
   const master=press(tested,'practice-role:master');
   assert.equal(view(master).title,'Master menu');
   assert.deepEqual(master.tested,[]);
-  assert.equal(press(master,'practice-role:engineer'),master);
+  assert.equal(press(master,'practice-role:unknown'),master);
+});
+
+test('Engineer wireless practice is separate and requires the documented ID field',()=>{
+  const {initialState,press,view,controlAvailable}=trainer;
+  const use=(s,...keys)=>keys.reduce(press,s);
+  const manager=initialState();
+  assert.equal(press(manager,'demo-learn-wireless'),manager);
+  const root=use(manager,'practice-role:engineer');
+  assert.equal(view(root).current,'Setup Wireless Zones');
+  const zone=press(root,'enter');
+  assert.equal(zone.learned,false);
+  assert.equal(controlAvailable(zone,'demo-learn-wireless'),false);
+  const learn=press(zone,'down');
+  assert.equal(controlAvailable(learn,'demo-learn-wireless'),true);
+  const status=use(learn,'right','right');
+  assert.equal(controlAvailable(status,'demo-learn-wireless'),false);
+  const learned=press(learn,'demo-learn-wireless');
+  assert.equal(learned.learned,true);
+  assert.equal(view(learned).display[1],'ID: DEMO-05');
+  assert.equal(use(learned,'practice-role:user','practice-role:engineer','enter').learned,true);
+  assert.equal(press(learned,'delete-device'),learned);
 });

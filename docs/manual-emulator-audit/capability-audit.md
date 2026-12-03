@@ -6,10 +6,10 @@ Status meanings: **functional** is a tested, offline fictional workflow; **refer
 
 | Model/variant | Access modes | Add/remove demo device | Start/end demo walk test | Main evidence issue |
 | --- | --- | --- | --- | --- |
-| Orisec W-CP-40K | User, Manager, Master implemented | Pending exact engineer variant | Implemented for Manager/Master | Original CP family is a separate variant; don't copy its engineer menu. |
+| Orisec W-CP-40K | User, Manager, Master and Engineer implemented | Add one fictional wireless spare; removal unverified | Implemented for Manager/Master | W-CP-40 installation manual pp.17 and 70 confirm Engineer → Setup Wireless Zones. Do not copy removal from INS008. |
 | MxPro5 MX-5404 | Level 1, Level 2 and Level 3 implemented | AL3 one fictional spare via Auto Learn; no bulk actions | TEST → ZONES → WITHOUT SOUNDERS; FINISHED TEST | Advanced 680-166 §§3.1, 3.13.1 and 680-165 §§3.2–3.3.3. Training fixtures only. |
 | CAST ZFP | AL1 General user, AL2 Authorised user, AL3 Engineer implemented | Implemented in AL3 for one fictional spare; existing fixtures never change | Implemented for AL3, including Clear All Tests | DFU5030000 Rev 5 §§8.5.1.4, 8.5.6–8.5.7 and 8.6.2; removal confirmation is a simulator control. |
-| CAST XFP502/CA | Pending | Pending | Pending | Use CAST, not Apollo-compatible XFP. |
+| CAST XFP502/CA | Level 1, 2 and 3 implemented | AL3 can add a spare with Replace/Add Device; single removal unverified | AL3 toggles Normal operation/Walk Test Mode; AL1/2 can view | Exact DFU5010020 Rev 5 pp.2, 27, 42; not Apollo or 16-zone. |
 | Advanced MxPro4 MX4200 | Pending | Pending | Pending | Do not attach MxPro5 commissioning behaviour. |
 | Advanced Axis EN | Pending | Pending | Pending | Legacy UK versus current variants. |
 | NOTIFIER ID3000, ID2000 and Pearl | Pending separately | Pending | Pending | Different generations and authorised menus. |

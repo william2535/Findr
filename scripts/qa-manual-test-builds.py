@@ -367,6 +367,21 @@ def smoke(browser, root, models, width, offline):
                 role.select_option("master")
                 expect(display).to_contain_text("Master menu")
                 expect(o40key("demo-zone-1")).to_be_hidden()
+                role.select_option("engineer")
+                expect(display.locator('[aria-current="true"]')).to_have_text("Setup Wireless Zones")
+                o40key("enter").click()
+                expect(o40key("demo-learn-wireless")).to_be_hidden()
+                o40key("down").click()
+                expect(display.locator('[aria-current="true"]')).to_contain_text("ID:")
+                o40key("demo-learn-wireless").click()
+                expect(display).to_contain_text("Fictional PIR learned")
+                if not offline and width == 320:
+                    context.grant_permissions(["clipboard-read","clipboard-write"])
+                    page.get_by_role("button",name="Copy test note").click()
+                    expect(page.get_by_text("Test note copied.",exact=True)).to_be_visible()
+                    assert "Practice role: Engineer" in page.evaluate("navigator.clipboard.readText()")
+                role.select_option("user")
+                expect(o40key("demo-learn-wireless")).to_be_hidden()
             if model["id"] == "menvier-ts510":
                 front=player.locator(".t5-cabinet")
                 def t5key(value):
@@ -740,6 +755,26 @@ def smoke(browser, root, models, width, offline):
                 expect(display).to_contain_text("Event 498")
                 xkey("back").click()
                 expect(display.locator('[aria-current=true]')).to_have_text("Display Event History")
+                role=page.get_by_label("Practice access mode")
+                role.select_option("al3")
+                for k in ("down","accept","accept","accept","accept","down","accept","accept","demo-fixture"):
+                    xkey(k).click()
+                expect(display).to_contain_text("Demo detector tested")
+                expect(front.locator('[data-xfp-lamp="Test"]')).to_have_attribute("data-active","true")
+                role.select_option("al1")
+                for k in ("down","down","accept"):
+                    xkey(k).click()
+                expect(display).to_contain_text("Zone 1")
+                role.select_option("al3")
+                for k in ("down","accept","accept","accept","accept","up","accept"):
+                    xkey(k).click()
+                expect(front.locator('[data-xfp-lamp="Test"]')).to_have_attribute("data-active","false")
+                role.select_option("al2")
+                role.select_option("al3")
+                for k in ("accept","down","accept","down","accept","accept","accept","demo-fit"):
+                    xkey(k).click()
+                expect(display).to_contain_text("Demo device added")
+                expect(display).to_contain_text("024")
                 assert front.evaluate("(el) => el.scrollWidth <= el.clientWidth")
                 if not offline and width in (320,1440):
                     front.screenshot(path=f"/tmp/xfp-{width}.png")
@@ -803,6 +838,11 @@ def smoke(browser, root, models, width, offline):
                 expect(display).to_contain_text("Device Manager")
                 zkey("show-loop").click()
                 expect(zkey("address-3")).to_contain_text("019")
+                for example in ("demo-normal","demo-fault"):
+                    zkey(example).click()
+                    for k in ("menu","engineering","device-manager","show-loop"):
+                        zkey(k).click()
+                    expect(zkey("address-3")).to_contain_text("019")
                 zkey("address-3").click()
                 zkey("edit-delete").click()
                 zkey("delete-spare").click()

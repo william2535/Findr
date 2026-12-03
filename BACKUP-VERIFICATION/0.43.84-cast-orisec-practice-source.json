@@ -1,0 +1,24 @@
+{
+  "version": "0.43.84",
+  "previousCommit": "184d8e12bb848f32f691bf137bc5c9061798a9cc",
+  "backupBranch": "backup/web-0.43.83-before-cast-orisec-practice",
+  "scope": "Exact Orisec W-CP-40K Engineer Learn demo; CAST XFP502/CA levels/test/device add; preserve ZFP demo inventory; test note role; no original trainer changes",
+  "sha256": {
+    "docs/manual-emulator-audit/capability-audit.md": "4224bae9143c9eb8e86482bf42a0dd05135ef14556ef29a4c862b507a36be426",
+    "docs/manual-emulator-audit/orisec-wcp40k-evidence.md": "0a70d8367ab56d4fc678727c2f0915378155a56e1969b82796b2d6ab61f9e4f1",
+    "public/app-release.json": "9692495257d9495206790c309d923169a430297622f0bc6ebbafc4ee4c196cb8",
+    "public/app/app.mjs": "97343cc092aaab026568b9583e286185f51eeb815d317078705a99b7fb34aabe",
+    "public/app/index.html": "cb1ef6e96411492e42706b74a1af00020834bbeb9cbe25d6bd93bff9a951cf08",
+    "public/app/test-builds/c-tec-cast-xfp.mjs": "f2ec072315375199b33a62d011238d33bcdd57353570242d2201cfff8fe2048e",
+    "public/app/test-builds/c-tec-cast-zfp.mjs": "7e0c38e06d5790f37c6ef1af130dbd96db72bca03d716abdb059550945bfb8d3",
+    "public/app/test-builds/index.html": "c88bd7d7639c311f9fd8fd205656fc6bf1df970b1773101d50614e8eaf5cb378",
+    "public/app/test-builds/orisec-wcp40k.mjs": "1eaca4f45180334e96899180705da446c314280932f6f202a28ccc77a106b263",
+    "public/app/test-builds/registry.mjs": "e58631ad52a7a58f0ed54b22614408b4ee27e2b5d12ca50eb2e75965bb1d0993",
+    "public/app/test-builds/test-builds.mjs": "2c39d2593e79908fc451b6caf08739c9f9c3ea429805d8f7e8df8bdb9a57f82d",
+    "public/app/version.mjs": "828e0a6530eea50a1630f6322335dd19ca67bcd781eaee1a3036a8be1b8cb358",
+    "scripts/qa-manual-test-builds.py": "373262679391ddb95966f66294e295efe210b4e9a4f40997897fcf7e16723978",
+    "tests/test-build-c-tec-cast-xfp.test.mjs": "179d309c710e58b424f4614264cd728c240c337b3eaaccc9096508ce185cc9ef",
+    "tests/test-build-c-tec-cast-zfp.test.mjs": "d15523347161651d72e5f760a3e92fe0110ac023e918e155ff2378a9ddb038e1",
+    "tests/test-build-orisec-wcp40k.test.mjs": "411f1055df57f791e5127bc77f45596ccc82d59b34929259cf7e32ba5a2e24eb"
+  }
+}

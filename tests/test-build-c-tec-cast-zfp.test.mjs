@@ -155,3 +155,12 @@ test('removing the spare updates the loop list without touching starter records'
   assert.equal(removed.hasSpare,false);
   assert.deepEqual(view(removed).menu.map(x=>x.id),['address-1','address-2']);
 });
+
+test('Switching status examples preserves the spare; Reset demo clears it',()=>{
+  const stored=use(initialState(),'practice-role:al3','commissioning','auto-address','find-new','pick-loop','confirm-find','find-yes','find-yes');
+  const normal=use(stored,'demo-normal','menu','engineering','device-manager','show-loop');
+  const fault=use(normal,'demo-fault','menu','engineering','device-manager','show-loop');
+  for(const state of [normal,fault])assert.deepEqual(view(state).menu.map(o=>o.id),['address-1','address-2','address-3']);
+  const reset=use(initialState(),'practice-role:al3','engineering','device-manager','show-loop');
+  assert.deepEqual(view(reset).menu.map(o=>o.id),['address-1','address-2']);
+});

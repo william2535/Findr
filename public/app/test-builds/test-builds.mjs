@@ -1,4 +1,4 @@
-import {trainers} from './registry.mjs?findr_release=0.43.83';
+import {trainers} from './registry.mjs?findr_release=0.43.84';
 
 const content = document.querySelector('#content');
 const labRelease = new URL(import.meta.url).searchParams.get('findr_release') || 'unversioned';
@@ -1313,6 +1313,8 @@ function renderTrainer(t) {
         <li><a href="https://buildings.honeywell.com/gb/en/products/by-category/control-panels/fire-control-panels/fire-alarm-control-panels/pearl-intelligent-fire-alarm-panel" target="_blank" rel="noopener noreferrer">Honeywell Pearl family showcase</a> and <a href="https://www.youtube.com/watch?v=VRqYK0R7Vp4" target="_blank" rel="noopener noreferrer">NACA Pearl demo</a> are visual context. The two-loop manual verifies the model and menus.</li>
       </ul></details>` : ''}
       ${xfp ? `<details class="mx-map" open><summary>CAST XFP menu map and sources</summary><ul class="mx-tree">
+        <li><b>Level 3 → Engineer Functions → Walk Test.</b> Choose the silent option, select a demo zone, then use scroll and Accept to set Walk Test Mode. Reverse to Normal operation to clear that zone; Escape only leaves the screen. Levels 1 and 2 can read active tests. <a href="https://c-tec.com/download?wpdmdl=12854#page=42">Engineer manual p. 42</a>.</li>
+        <li><b>Level 3 → Commissioning Functions → Address Functions → Replace/Add Device.</b> Use the fictional vacant address. Exact single-device removal is not verified for this variant. <a href="https://c-tec.com/download?wpdmdl=12854#page=27">Engineer manual p. 27</a>.</li>
         <li><b>Menu:</b> only active-event entries appear. Lamp Test and Display Alarm Counter are available without access simulation.</li>
         <li><b>AL2 demo → Event Log Functions → Display Event History.</b> Print, reset, configuration and access labels are reference only.</li>
         <li><a href="https://c-tec.com/info/xfp-cast-resources/" target="_blank" rel="noopener noreferrer">C-TEC CAST XFP guides and training videos</a>. Video frames corroborate the panel family; DFU5020000 and the exact catalogue photo define this variant.</li>
@@ -1774,7 +1776,8 @@ function renderTrainer(t) {
   const input = content.querySelector('[data-feedback]'), copied=content.querySelector('[data-copy-status]');
   content.querySelector('[data-copy]').addEventListener('click',async ()=>{
     const screen=t.view(state);
-    const text=[`FINDR test build: ${t.title}`,`Web build: ${labRelease}`,`Manual: ${t.source.title}`,`Screen: ${screen.title} · ${screen.lines.join(' / ')}`,
+    const role=t.roles?.find(r=>r.id===state.role)?.label;
+    const text=[`FINDR test build: ${t.title}`,`Web build: ${labRelease}`,`Manual: ${t.source.title}`,...(role?[`Practice role: ${role}`]:[]),`Screen: ${screen.title} · ${screen.lines.join(' / ')}`,
       `Page: ${location.href}`, `Tester notes: ${input.value.trim() || '[Describe the steps and what differed]'}`].join('\n');
     try {await navigator.clipboard.writeText(text);copied.textContent='Test note copied.';}
     catch {input.value=text;input.focus();input.select();copied.textContent='Select and copy the test note from the box.';}

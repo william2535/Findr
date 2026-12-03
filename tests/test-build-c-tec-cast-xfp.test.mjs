@@ -28,3 +28,26 @@ test('lamps light briefly and return with the option still highlighted',()=>{
   assert.equal(view(lamp).indicators.filter(i=>i.active).length,43);
   assert.equal(view(press(lamp,'lamp-expire')).current,'Lamp Test');
 });
+
+test('AL3 alone changes fictional zone test state; observers can read it',()=>{
+  const {initialState,press,view}=trainer;
+  const use=(s,...keys)=>keys.reduce(press,s);
+  const one=use(initialState(),'practice-role:al3','down','accept','accept','accept','accept','down','accept');
+  assert.deepEqual(one.onTest,[1]);
+  assert.equal(view(one).indicators.find(i=>i.label==='Test').active,true);
+  const observer=use(one,'practice-role:al1','down','down','accept');
+  assert.equal(view(observer).title,'Display Zones in Test');
+  const clear=use(observer,'practice-role:al3','down','accept','accept','accept','accept','up','accept');
+  assert.deepEqual(clear.onTest,[]);
+  assert.equal(view(clear).indicators.find(i=>i.label==='Test').active,false);
+});
+
+test('only a vacant fictional spare is added via Replace/Add Device',()=>{
+  const {initialState,press,view}=trainer;
+  const use=(s,...keys)=>keys.reduce(press,s);
+  const waiting=use(initialState(),'practice-role:al3','accept','down','accept','down','accept','accept','accept');
+  assert.equal(waiting.spare,false);
+  const added=press(waiting,'demo-fit');
+  assert.equal(view(added).title,'Demo device added');
+  assert.equal(press(added,'demo-fault').spare,true);
+});

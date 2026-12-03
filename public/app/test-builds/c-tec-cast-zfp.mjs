@@ -57,7 +57,7 @@ const startRole=(s,level,screen)=>change(initialState(level),screen,{scenario:s.
 function press(s,key){
   const role=roles.findIndex(r=>key==='practice-role:'+r.id)+1;
   if(role)return role===s.level?s:startRole(s,role,menuFor(role));
-  if(Object.hasOwn(scene,key))return {...initialState(s.level),scenario:scene[key]};
+  if(Object.hasOwn(scene,key))return {...initialState(s.level),scenario:scene[key],hasSpare:s.hasSpare};
   if(key==='open-al2'&&s.level===1)return startRole(s,2,'menu2');
   if(key==='open-log'&&s.level===2)return change(s,'log-menu',{selected:'',from:'menu2'});
   if(key==='menu')return change(s,menuFor(s.level),{selected:'',from:''});
