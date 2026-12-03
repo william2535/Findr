@@ -794,3 +794,55 @@ button.cfp-key:focus-visible{outline:2px solid #fff1ab;outline-offset:1px}
 .p61-badge{display:table;margin:7px auto;padding:2px 8px;border:1px solid #7b8983;border-radius:2px;background:#b5bbb2;color:#263939;font:italic 900 clamp(11px,3cqi,18px)/1 system-ui}
 .p61-lock{display:block;box-sizing:border-box;width:clamp(9px,3cqi,15px);aspect-ratio:1;margin:auto;border:2px double #9aa29b;border-radius:50%;background:#253130}
 .p61-zones small{color:inherit;font-size:clamp(6px,1.75cqi,10px)}
+
+/* Legrand/Tynetec Advent XT2 Manager’s Display, FM0817-6 pp. 5–7. */
+.xt2-player{display:block}
+.xt2-player .board{min-width:0;margin-bottom:12px}
+.xt2-shell{container-type:inline-size;min-width:0;max-width:960px;position:relative;margin-inline:auto;padding:clamp(7px,2.5%,22px);background:#202223;border:1px solid #525652;border-radius:12px;box-shadow:inset 0 2px #686967,0 8px 20px #000a}
+.xt2-shell::before{content:'';position:absolute;width:4px;height:4px;border-radius:50%;background:#353d49;top:3px;left:calc(50% - 2px)}
+.xt2-player .xt2-screen{display:block;min-width:0;min-height:0;padding:0;margin:0;overflow:hidden;border:1px solid #050706;border-radius:3px;background:#eaeaea;color:#222526;box-shadow:none;font:500 clamp(10px,2.5cqi,14px)/1.25 system-ui;letter-spacing:0}
+.xt2-screen :is(b,small,p,span,time){color:inherit}
+.xt2-bar{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:3px;background:#f7f7f7;border-bottom:1px solid #cbd2d4;padding:4px}
+.xt2-brand{font-weight:950;letter-spacing:-.045em;color:#aa1320!important;font-size:clamp(12px,3.3cqi,24px);padding-left:3px}
+.xt2-bar time{text-align:center;font-size:clamp(7px,1.7cqi,11px)}
+.xt2-screen button[data-key]{box-sizing:border-box;margin:0;min-width:0;font:inherit;background:#f8f8f8;color:#253039;border:1px solid #849198;border-radius:3px;padding:4px 6px;overflow-wrap:anywhere;cursor:pointer}
+.xt2-screen button[aria-disabled=true]{cursor:default;opacity:.72}
+.xt2-screen button[data-key]:focus-visible,.xt2-screen :is(input,select):focus-visible{outline:2px solid #015da4;outline-offset:1px}
+.xt2-screen button[data-key]:active:not([aria-disabled=true]){background:#d4eaff}
+.xt2-bar .xt2-settings{background:#414d55!important;color:#fff!important}
+.xt2-view-title{color:#2c434c;font-size:clamp(11px,2.9cqi,18px);margin:0;padding:5px 7px}
+.xt2-view-title[aria-current=true]{border-left:3px solid #236294}
+.xt2-home{min-height:clamp(156px,44cqi,325px);display:grid;align-content:space-between}
+.xt2-tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(4px,3.5cqi,24px);margin:3px auto;padding-inline:8px;width:min(88%,600px)}
+.xt2-tiles button[data-key]{display:grid;justify-items:center;align-content:center;min-height:clamp(57px,14.5cqi,105px);box-shadow:0 1px 4px #4b61666b;padding:3px}
+.xt2-tiles svg,.xt2-flats svg,.xt2-flat-detail svg{width:clamp(19px,5.6cqi,42px);height:auto;color:#6c7278}
+.xt2-tiles span{text-align:center}
+.xt2-pills{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:clamp(4px,1.6cqi,16px);padding:8px 6px}
+.xt2-pill{border-radius:20px;background:#127831;color:#fff;padding:4px 8px;font-size:clamp(9px,2.2cqi,13px);box-shadow:0 2px 4px #5557}
+.xt2-pill.xt2-grey{background:#686e73}.xt2-pill.xt2-red{background:#aa2130}
+.xt2-mode{display:grid;justify-items:center;font-size:clamp(6px,1.5cqi,10px)}
+.xt2-mode i{display:block;position:relative;width:80%;height:9px;background:#6bc986;border-radius:20px}.xt2-mode i::before{position:absolute;content:'';width:13px;height:13px;top:-2px;left:0;background:#223137;border-radius:50%}
+.xt2-event{display:grid;grid-template-columns:minmax(118px,27%) minmax(0,1fr);gap:6px;padding:0 7px 8px}
+.xt2-filter{display:grid;align-content:start;gap:5px;padding:4px;background:#d9e0e2;border:1px solid #a0a9ac;border-radius:3px}
+.xt2-filter label{display:grid;gap:1px;min-width:0}
+.xt2-filter input,.xt2-filter select{box-sizing:border-box;min-width:0;width:100%;padding:2px;border:1px solid #849198;border-radius:2px;background:#fff;color:#243036;font:inherit}
+.xt2-actions{display:flex;gap:3px;flex-wrap:wrap}
+.xt2-screen .xt2-pending{outline:2px solid #26598b}
+.xt2-summary{padding:3px 5px;margin:0 0 3px;background:#d3e7f4;border-left:3px solid #236294}
+.xt2-screen table{width:100%;border-collapse:collapse;margin:0;background:#fff}
+.xt2-screen :is(th,td){padding:3px 4px;text-align:left;overflow-wrap:anywhere;border:1px solid #ccd2d4}
+.xt2-screen th{background:#d4d9db;color:#24363d}.xt2-screen td small{display:block;font-weight:800}
+.xt2-records,.xt2-call-table{min-width:0}
+.xt2-call-table{padding:0 7px}.xt2-legend{display:flex;gap:8px;padding:8px}.xt2-legend span{padding:2px 4px;border-radius:2px}
+.xt2-new{background:#ff686e}.xt2-accepted{background:#ffeb61}
+.xt2-call-table tr[aria-current=true]{outline:2px solid #174f86;outline-offset:-2px}
+.xt2-range,.xt2-flats{display:grid;gap:5px;padding:0 7px 7px}
+.xt2-range{grid-template-columns:repeat(2,minmax(0,1fr));max-width:250px}
+.xt2-range button.xt2-range-warning{border-color:#b82930}.xt2-range button[aria-pressed=true]{outline:2px solid #175b90;outline-offset:-3px;background:#e8f4ff}
+.xt2-flats{grid-template-columns:repeat(4,minmax(0,1fr))}
+.xt2-flats button[data-key],.xt2-flat-detail{display:grid;justify-items:center;align-content:start;gap:3px;text-align:center}
+.xt2-flats button[data-key]{padding:5px 2px}.xt2-flats small{font-size:.8em}
+.xt2-flat-detail{margin:6px auto 12px;padding:10px;max-width:360px;background:#f8f8f8;border:1px solid #849198;border-radius:3px}
+.xt2-screen [data-tone=grey] svg{color:#555d65}.xt2-screen [data-tone=green] svg{color:#16763d}
+.xt2-screen [data-tone=red] svg{color:#b52432}.xt2-screen [data-tone=yellow] svg{color:#946200}.xt2-screen [data-tone=blue] svg{color:#16578f}
+@container (max-width:400px){.xt2-tiles{width:97%;gap:4px}.xt2-event{grid-template-columns:minmax(0,1fr)}.xt2-filter{grid-template-columns:repeat(2,minmax(0,1fr))}.xt2-flats{grid-template-columns:repeat(2,minmax(0,1fr))}}

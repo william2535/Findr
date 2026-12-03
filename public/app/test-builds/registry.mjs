@@ -29,7 +29,7 @@ import {trainer as morleyDimension} from './morley-dimension-dx.mjs?findr_releas
 import {trainer as protec6500} from './protec-6500.mjs?findr_release=0.43.57';
 import {trainer as comelit125} from './comelit-ipnvr125a.mjs';
 import {trainer as lightsysAir} from './risco-lightsys-air.mjs';
-import {trainer as adventXt2} from './tynetec-advent-xt2-manager.mjs';
+import {trainer as adventXt2} from './tynetec-advent-xt2-manager.mjs?findr_release=0.43.64';
 import {trainer as castZfp} from './c-tec-cast-zfp.mjs?findr_release=0.43.54';
 import {trainer as net2Nano} from './paxton-net2-nano.mjs';
 import {trainer as zitonZp3} from './ziton-zp3.mjs?findr_release=0.43.47';

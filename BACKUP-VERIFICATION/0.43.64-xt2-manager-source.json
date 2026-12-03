@@ -1,0 +1,22 @@
+{
+  "version": "0.43.64",
+  "previousCommit": "a683d94cb11cd2167e044fa0c57dbdc8a20e653a",
+  "backupBranch": "backup/web-0.43.63-before-xt2-manager",
+  "scope": "Tynetec Advent XT2 Manager\u2019s Display only; fictional read-only touch routes",
+  "evidence": "docs/manual-emulator-audit/tynetec-xt2-manager-evidence.md",
+  "sha256": {
+    "docs/manual-emulator-audit/tester-guide.md": "270cd1c7bfb5431b800bfdea110af6eabbbef93561c6e519f0263692baa7ee27",
+    "docs/manual-emulator-audit/tynetec-xt2-manager-evidence.md": "ed1247c3b9b84b702cefaac90684f0895ddc3be6287f7d68c093b484056c59b9",
+    "public/app-release.json": "49f3ffa8da37cc937fc0aa68e9a485bd9cc43706eb1be0f3d7632224169577b2",
+    "public/app/app.mjs": "52b7e68d7f6e498d3c3e1884558e27117379f32517acb9ee5402405a29aa9352",
+    "public/app/index.html": "f623ed95bbbf1f3b66ba36e4274504ba6f88ff27569142c74fa7f6a7067ac8c8",
+    "public/app/test-builds/index.html": "a412f4019847aa8ed14859d82c4854c41c8e3f6fee4ae88637673e054cc06cf6",
+    "public/app/test-builds/registry.mjs": "6dea63b29de8d636c3fefeaf69d7a827150a30502595a9648042cc1d9209c5ab",
+    "public/app/test-builds/test-builds.css": "4123f958560e4469e4b908feb573224ab8056145d774bab705cb1eca386651dd",
+    "public/app/test-builds/test-builds.mjs": "1c3b6329f8c221e0e56de2e374c37fb18381ac3eb3e45b119277fc3f48585aee",
+    "public/app/test-builds/tynetec-advent-xt2-manager.mjs": "d8a76546d4282fa99abe6243818bf8ffb6a2036f0705b926216ea712ba65c5f4",
+    "public/app/version.mjs": "0ffb9a62a355d4a6a5982c28b9eb6417e830dcb175b31d700386641b8087e0cd",
+    "scripts/qa-manual-test-builds.py": "8ca046805e2353fa21dfd0cb9cb8f23bb5342e761ced4a48ff37d61c50690a71",
+    "tests/test-build-tynetec-advent-xt2-manager.test.mjs": "983c30b8c271b1fcc42a5d5a1bb7e0429d5d99326e9e989ce3f528496629b241"
+  }
+}

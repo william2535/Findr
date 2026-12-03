@@ -1,4 +1,4 @@
-import {trainers} from './registry.mjs?findr_release=0.43.63';
+import {trainers} from './registry.mjs?findr_release=0.43.64';
 
 const content = document.querySelector('#content');
 const labRelease = new URL(import.meta.url).searchParams.get('findr_release') || 'unversioned';
@@ -820,8 +820,70 @@ function protec6100Screen(screen){
   return `<span class="p61-screen-title">${esc(screen.title)}</span>`+screen.lines.map((line,i)=>`<p${screen.selectedRow===i?' aria-current="true"':''}>${esc(line)}</p>`).join('');
 }
 
+function xt2ManagerFascia(){
+  return `<div class="xt2-shell" aria-label="Interactive Legrand Manager’s Display Panel">
+    <div class="lcd xt2-screen" aria-label="Manager’s Display"></div>
+    <span class="xt2-stand" aria-hidden="true"></span>
+  </div><ul class="leds" role="list" aria-label="Simulated indicators"></ul>`;
+}
+function xt2ManagerScreen(state,screen){
+  const icons={
+    calls:'<path d="M6 17h12l-2-3v-4a4 4 0 0 0-8 0v4Zm5 3h2M4 8l1-2m14 0 1 2"/>',
+    events:'<rect x="4" y="6" width="16" height="14" rx="2"/><path d="M8 4v4m8-4v4M4 11h16m-11 4h1m3 0h1m3 0h1m-9 2h1m3 0h1"/>',
+    flats:'<path d="m3 12 9-8 9 8-2 2-2-2v8H7v-8l-2 2Zm8 8v-6h3v6"/>',
+    notice:'<rect x="4" y="5" width="16" height="14" rx="1"/><path d="M8 9h3v5H8zm6 0h3m-3 3h3m-3 3h3"/>',
+  };
+  const icon=id=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icons[id]}</svg>`;
+  const key=(id,label,cls='',off=false)=>`<button type="button" class="${cls}" data-key="${id}"${off?' aria-disabled="true" tabindex="-1"':''}>${label}</button>`;
+  const external=state.screen==='home';
+  const header=`<header class="xt2-bar">${external?'<span class="xt2-brand">legrand</span>':key('home',state.screen==='flat-detail'?'‹ Back to Flat Status':'‹ Back to Homepage')}
+    <time>05 December 2026 · 09:35</time>${key('settings','⚙ Settings','xt2-settings',true)}</header>`;
+  const heading=`<h2 class="xt2-view-title" tabindex="-1"${state.screen==='events'||state.screen==='calls'&&screen.selectedCall!==null?'':' aria-current="true"'}>${esc(screen.title)}</h2>`;
+  if(external){
+    const offline=state.example==='offline';
+    return header+`<div class="xt2-home">${heading}<div class="xt2-tiles">
+      ${key('alarm-status',icon('calls')+'<span>Alarm Status</span>','',offline)}
+      ${key('event-log',icon('events')+'<span>Event Log</span>','',offline)}
+      ${key('flat-status',icon('flats')+'<span>Flat Status</span>','',offline)}
+      ${key('notice',icon('notice')+'<span>Notice Board</span>','',true)}
+    </div><div class="xt2-pills"><strong class="xt2-pill ${offline?'xt2-grey':state.example==='calls'?'xt2-red':''}">${esc(screen.lines[0])}</strong>
+      ${offline?'':'<strong class="xt2-pill">System OK</strong>'}
+      <span class="xt2-mode" aria-label="Onsite mode, recognition only"><i></i>Onsite&nbsp; Offsite&nbsp; Mobile</span></div></div>`;
+  }
+  if(state.screen==='events'){
+    const f=screen.filters;
+    const select=(value,options)=>options.map(([id,n])=>`<option value="${esc(id)}"${value===id?' selected':''}>${esc(n)}</option>`).join('');
+    return header+heading+`<div class="xt2-event"><div class="xt2-filter" role="group" aria-label="Event log filters">
+      <label>From:<input type="date" min="2026-12-01" max="2026-12-31" data-xt2-filter="from" value="${esc(f.from)}"></label>
+      <label>To:<input type="date" min="2026-12-01" max="2026-12-31" data-xt2-filter="to" value="${esc(f.to)}"></label>
+      <label>Flat ID<select data-xt2-filter="flat">${select(screen.draftFlat||'',[['','All demo flats'],['Demo Flat A','Demo Flat A'],['Demo Flat B','Demo Flat B']])}</select></label>
+      <label>Filter Sensor<select data-xt2-filter="sensor">${select(f.sensor,[['','None'],['Smoke alarm','Smoke alarm']])}</select></label>
+      <label>Filter Extra<select data-xt2-filter="extra">${select(f.extra,[['','None'],['Activity','Activity']])}</select></label>
+      <div class="xt2-actions">${key('clear-filter','Clear Filter')}${key('refresh','Refresh',screen.pending?'xt2-pending':'')}</div>
+    </div><div class="xt2-records">
+      <p class="xt2-summary" role="status" aria-current="true">${esc(screen.current)}</p>
+      <table aria-label="Fictional event records"><thead><tr><th>Date</th><th>Time</th><th>ID</th><th>Description</th></tr></thead><tbody>
+      ${screen.rows.map(r=>`<tr><td>${esc(r.date)}</td><td>${esc(r.time)}</td><td>${esc(r.flat)}</td><td>${esc(r.text)}</td></tr>`).join('')||'<tr><td colspan="4">No sample events match</td></tr>'}
+      </tbody></table></div></div>`;
+  }
+  if(state.screen==='calls'){
+    return header+heading+`<div class="xt2-call-table"><table aria-label="Fictional alarm calls"><thead><tr><th>Flat / ID</th><th>Alarm Event Description</th><th>Time</th></tr></thead><tbody>
+      ${screen.rows.map((r,i)=>`<tr class="${i===0?'xt2-new':'xt2-accepted'}"${screen.selectedCall===i?' aria-current="true"':''}>
+        <td>${key('call-'+i,esc(r.flat))}</td><td>${esc(r.text)}<small>${esc(r.status)}</small></td><td>${esc(r.time)}</td></tr>`).join('')||'<tr><td colspan="3">No calls in progress</td></tr>'}
+      </tbody></table></div><div class="xt2-legend"><span class="xt2-new">New event</span><span class="xt2-accepted">Accepted</span></div>`;
+  }
+  if(state.screen==='flat-detail'){
+    return header+heading+`<div class="xt2-flat-detail" data-tone="${screen.selected.tone}">${icon('flats')}<strong>${esc(screen.selected.name)}</strong><span>${esc(screen.selected.status)}</span></div>`;
+  }
+  return header+heading+`<div class="xt2-range" role="group" aria-label="Flat range">
+    ${[0,1].map(i=>`<button type="button" data-key="range-${i}" aria-pressed="${screen.range===i}" class="xt2-range-warning">${i*8+1}–${i*8+8}</button>`).join('')}
+  </div><div class="xt2-flats">${screen.flats.map((f,i)=>`<button type="button" data-key="flat-${i}" data-tone="${f.tone}" aria-label="More information: ${esc(f.name)}">
+    <b>${esc(f.name)}</b>${icon('flats')}<span>${esc(f.status)}</span><small>More information ⓘ</small></button>`).join('')}</div>`;
+}
+
 function renderTrainer(t) {
   let state = t.initialState(), lampTimeout;
+  const xt2 = t.fascia === 'tynetec-xt2-display';
   const p61 = t.fascia === 'protec-6100-uk';
   const d20 = t.fascia === 'morley-dimension-20s';
   const p63 = t.fascia === 'protec-6300-rev6';
@@ -846,17 +908,17 @@ function renderTrainer(t) {
   content.innerHTML = `<div class="nav"><a class="button" href="#builds">← All test builds</a><a class="button" href="${packPath(t.packId)}">Open manual pack</a></div>
     <p class="eyebrow">OFFLINE TRAINING · ${esc(t.category.toUpperCase())}</p><h1>${esc(t.title)}</h1>
     <p class="intro">${esc(t.scope)}</p>
-    <div class="player${mx?' mx-player':id3?' id3-player':dx?' dx-player':zp?' zp3-player':st?' sentri-player':mx4?' mx4-player':duo?' duo-player':cpa?' cpa-player':cfp?' cfp-player':haes?' haes-player':cast?' cast-zfp-player':xfp?' xfp-player':pearl?' pearl-player':pr65?' pr65-player':axis?' axis-en-player':twin?' tf-player':id2?' id2-player':p63?' p63-player':d20?' d20-player':p61?' p61-player':''}"><section class="board${mx?' mx-board':''}" aria-label="Practice panel">
-      ${mx ? mxproFascia() : id3 ? id3000Fascia() : dx ? morleyFascia() : zp ? zp3Fascia() : st ? sentriFascia() : mx4 ? mx4Fascia() : duo ? duonetFascia() : cpa ? cpaFascia() : cfp ? cfpFascia() : haes ? haesFascia() : cast ? castZfpFascia() : xfp ? castXfpFascia() : pearl ? pearlFascia() : pr65 ? protec6500Fascia() : axis ? axisEnFascia() : twin ? twinflexFascia() : id2 ? id2000Fascia() : p63 ? protec6300Fascia() : d20 ? dimension20Fascia() : p61 ? protec6100Fascia() : `${modelPhoto(t).replace('<img','<img class="fascia"')}
+    <div class="player${mx?' mx-player':id3?' id3-player':dx?' dx-player':zp?' zp3-player':st?' sentri-player':mx4?' mx4-player':duo?' duo-player':cpa?' cpa-player':cfp?' cfp-player':haes?' haes-player':cast?' cast-zfp-player':xfp?' xfp-player':pearl?' pearl-player':pr65?' pr65-player':axis?' axis-en-player':twin?' tf-player':id2?' id2-player':p63?' p63-player':d20?' d20-player':p61?' p61-player':xt2?' xt2-player':''}"><section class="board${mx?' mx-board':''}" aria-label="Practice panel">
+      ${mx ? mxproFascia() : id3 ? id3000Fascia() : dx ? morleyFascia() : zp ? zp3Fascia() : st ? sentriFascia() : mx4 ? mx4Fascia() : duo ? duonetFascia() : cpa ? cpaFascia() : cfp ? cfpFascia() : haes ? haesFascia() : cast ? castZfpFascia() : xfp ? castXfpFascia() : pearl ? pearlFascia() : pr65 ? protec6500Fascia() : axis ? axisEnFascia() : twin ? twinflexFascia() : id2 ? id2000Fascia() : p63 ? protec6300Fascia() : d20 ? dimension20Fascia() : p61 ? protec6100Fascia() : xt2 ? xt2ManagerFascia() : `${modelPhoto(t).replace('<img','<img class="fascia"')}
       <div class="lcd" role="status" aria-live="polite" aria-atomic="true"></div>
       <ul class="leds" role="list" aria-label="Simulated indicators"></ul>
       ${buttons(false)?`<p class="eyebrow">SUPPORTED PANEL KEYS</p><div class="keys">${buttons(false)}</div>`:''}
       ${buttons(true)?`<p class="eyebrow">FINDR SCENARIO CONTROLS</p><div class="demo">${buttons(true)}</div>`:''}`}
-      ${mx || id3 || dx || zp || st || mx4 || duo || cpa || haes || cast || xfp || pearl || pr65 || axis || twin || id2 || p63 || d20 || p61 ? '<p class="mx-cursor-label" data-cursor-label aria-hidden="true"></p>' : ''}
+      ${mx || id3 || dx || zp || st || mx4 || duo || cpa || haes || cast || xfp || pearl || pr65 || axis || twin || id2 || p63 || d20 || p61 || xt2 ? '<p class="mx-cursor-label" data-cursor-label aria-hidden="true"></p>' : ''}
       ${haes ? `<div class="haes-touch" role="group" aria-label="Larger Apollo navigation buttons">
         ${t.controls.filter(k=>!k.demo).map(k=>`<button type="button" data-haes-key="${esc(k.id)}">${esc(k.label)}</button>`).join('')}
       </div>` : ''}
-      ${id3 || dx || zp || st || duo || cpa || cfp || haes || cast || xfp || pearl || pr65 || twin || id2 || p63 || d20 || p61 ? `<p class="eyebrow">FINDR SCENARIO CONTROLS</p><div class="demo">${buttons(true)}</div>` : ''}
+      ${id3 || dx || zp || st || duo || cpa || cfp || haes || cast || xfp || pearl || pr65 || twin || id2 || p63 || d20 || p61 || xt2 ? `<p class="eyebrow">FINDR SCENARIO CONTROLS</p><div class="demo">${buttons(true)}</div>` : ''}
       <p class="note" data-screen-note></p><button type="button" data-reset>Reset demo</button>
     </section><div><section class="scope"><h2>What you can try</h2>
       <p><a href="${esc(t.source.url)}" target="_blank" rel="noopener noreferrer">${esc(t.source.title)}</a></p>
@@ -865,6 +927,11 @@ function renderTrainer(t) {
       ${mx4 ? mx4Map(t) : ''}
       ${duo ? duonetMap() : ''}
       ${cast ? castZfpAudit(t) : ''}
+      ${xt2 ? `<details class="mx-map" open><summary>XT2 touchscreen sources and supported views</summary><ul class="mx-tree">
+        <li><b>Alarm Status</b> compares new vs accepted fictional calls. Nothing can answer, end or route a call.</li>
+        <li><b>Event Log</b> applies draft date, flat and event filters only on Refresh. <b>Flat Status</b> compares two groups of eight sample flats.</li>
+        <li><a href="https://www.tynetec.co.uk/wp-content/uploads/2021/03/XT2-Managers-Panel-V3-Update.mp4" target="_blank" rel="noopener noreferrer">Legrand V3 showcase</a> verifies visual details; FM0817-6 defines the training subset.</li>
+      </ul></details>` : ''}
       ${p61 ? `<details class="mx-map" open><summary>Protec 6100 menu map and evidence</summary><ul class="mx-tree">
         <li><b>Open read-only user menu.</b> Left/Right highlights the choice, Enter opens faults, disablement status, alarm count or the two logs.</li>
         <li><b>Fire overview:</b> view the first and latest zone and use Enter to browse the sample addresses.</li>
@@ -958,8 +1025,13 @@ function renderTrainer(t) {
     }).join('');
     const matrix = mx && screen.matrix ? `<div class="mx-menu" style="--mx-columns:${screen.matrix[0].length}">${screen.matrix.flatMap((row,r)=>row.map((label,c)=>
       `<span${r===screen.selected[0]&&c===screen.selected[1]?' class="mx-selected" aria-current="true"':''}>${esc(label || '')}</span>`)).join('')}</div>` : textRows;
+    const focusXt2=xt2 && lcd.contains(document.activeElement)?{key:document.activeElement.dataset.key,filter:document.activeElement.dataset.xt2Filter}:null;
     const focusedCastKey=(cast||pr65)&&lcd.contains(document.activeElement)?document.activeElement.dataset.key:null;
-    lcd.innerHTML = p61 ? protec6100Screen(screen) : d20 ? dimension20Screen(screen) : p63 ? protec6300Screen(screen) : id2 ? id2000Screen(screen) : twin ? twinflexScreen(screen) : axis ? axisEnScreen(screen) : pr65 ? protec6500Screen(screen) : pearl ? pearlScreen(screen) : xfp ? castXfpScreen(screen) : cast ? castZfpScreen(screen) : id3 ? id3000Screen(screen) : zp ? zp3Screen(screen) : st ? sentriScreen(screen) : mx4 ? mx4Display(screen) : duo ? duonetScreen(screen) : haes ? haesScreen(screen) : `<strong>${esc(screen.title)}</strong>${dx?morleyRows(screen):cpa?screen.lines.map((line,i)=>`<p${i===0&&screen.current?' aria-current="true"':''}>${esc(line)}</p>`).join(''):matrix}`;
+    lcd.innerHTML = xt2 ? xt2ManagerScreen(state,screen) : p61 ? protec6100Screen(screen) : d20 ? dimension20Screen(screen) : p63 ? protec6300Screen(screen) : id2 ? id2000Screen(screen) : twin ? twinflexScreen(screen) : axis ? axisEnScreen(screen) : pr65 ? protec6500Screen(screen) : pearl ? pearlScreen(screen) : xfp ? castXfpScreen(screen) : cast ? castZfpScreen(screen) : id3 ? id3000Screen(screen) : zp ? zp3Screen(screen) : st ? sentriScreen(screen) : mx4 ? mx4Display(screen) : duo ? duonetScreen(screen) : haes ? haesScreen(screen) : `<strong>${esc(screen.title)}</strong>${dx?morleyRows(screen):cpa?screen.lines.map((line,i)=>`<p${i===0&&screen.current?' aria-current="true"':''}>${esc(line)}</p>`).join(''):matrix}`;
+    if(focusXt2){
+      const target=[...lcd.querySelectorAll('[data-key],[data-xt2-filter]')].find(el=>focusXt2.key&&el.dataset.key===focusXt2.key||focusXt2.filter&&el.dataset.xt2Filter===focusXt2.filter);
+      (target||lcd.querySelector('.xt2-view-title'))?.focus({preventScroll:true});
+    }
     if(focusedCastKey){
       (Array.from(lcd.querySelectorAll('[data-key]')).find(el=>el.dataset.key===focusedCastKey)||
         lcd.querySelector('.cast-zfp-title, .pr65-body > strong')).focus({preventScroll:true});
@@ -968,7 +1040,7 @@ function renderTrainer(t) {
       : screen.rows?.[screen.selectedRow] || '';
     if (dx) cursorLabel=screen.matrix ? screen.matrix[screen.selected[0]][screen.selected[1]]
       : screen.rows?.[screen.selectedRow] || screen.current || '';
-    if (zp || st || mx4 || duo || cpa || haes || cast || xfp || pearl || pr65 || axis || twin || id2 || p63 || d20 || p61) cursorLabel=screen.current || '';
+    if (zp || st || mx4 || duo || cpa || haes || cast || xfp || pearl || pr65 || axis || twin || id2 || p63 || d20 || p61 || xt2) cursorLabel=screen.current || '';
     if (st) {
       for (const [key,label] of [['menu-select',screen.legend[0]],['quit',screen.legend[1]]]) {
         const btn=content.querySelector(`[data-key="${key}"]`);
@@ -976,7 +1048,7 @@ function renderTrainer(t) {
         btn.setAttribute('aria-disabled',String(!label));
       }
     }
-    if (mx || id3 || dx || zp || st || mx4 || duo || cpa || haes || cast || xfp || pearl || pr65 || axis || twin || id2 || p63 || d20 || p61) content.querySelector('[data-cursor-label]').textContent = cursorLabel
+    if (mx || id3 || dx || zp || st || mx4 || duo || cpa || haes || cast || xfp || pearl || pr65 || axis || twin || id2 || p63 || d20 || p61 || xt2) content.querySelector('[data-cursor-label]').textContent = cursorLabel
       ? 'Highlighted: ' + cursorLabel : 'Screen: ' + screen.title;
     const indicators=screen.indicators || [];
     if(p61) for(const lamp of content.querySelectorAll('[data-p61-lamp]')){
@@ -1116,6 +1188,10 @@ function renderTrainer(t) {
     }
     else if (haes && key?.dataset.haesKey) { state=t.press(state,key.dataset.haesKey);paint(); }
     else if (key?.hasAttribute('data-reset')) { state=t.initialState();paint(); }
+  });
+  if(xt2)lcd.addEventListener('change',event=>{
+    const field=event.target.dataset.xt2Filter;
+    if(field){const next=t.press(state,field+'='+event.target.value);if(next!==state){state=next;paint();}}
   });
   if(pr65)lcd.addEventListener('change',event=>{
     if(event.target.matches('[data-pr65-date]')){

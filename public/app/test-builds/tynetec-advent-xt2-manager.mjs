@@ -3,64 +3,108 @@
 const url = 'https://www.tynetec.co.uk/wp-content/uploads/2026/01/FM0817-6-Managers-Panel-User-Manual.pdf';
 const events = [
   { date: '05/12/26', time: '09:34', flat: 'Demo Flat A', text: 'Activity stop' },
-  { date: '05/12/26', time: '09:18', flat: 'Demo Flat B', text: 'Activity start' },
+  { date: '05/12/26', time: '09:18', flat: 'Demo Flat B', text: 'Smoke alarm' },
   { date: '05/12/26', time: '08:52', flat: 'Demo Flat A', text: 'Activity start' },
 ];
-const initialState = () => ({ screen: 'home', example: 'normal', draftFlat: null, appliedFlat: null });
+const filters = () => ({ from:'', to:'', sensor:'', extra:'' });
+const eventMeta=[['2026-12-05','', 'Activity'],['2026-12-05','Smoke alarm',''],['2026-12-05','','Activity']];
+const callRows=[
+  {flat:'Demo Flat A',text:'Intercom alarm',time:'09:34:08',status:'New event'},
+  {flat:'Demo Flat B',text:'Smoke alarm',time:'09:30:02',status:'Accepted'},
+];
+const flatNames=['Demo Flat A','Demo Flat B','Demo Flat C','Demo Flat D','Demo Flat E','Demo Flat F','Demo Flat G','Demo Flat H'];
+const statusNames=['Normal','I’m OK acknowledged','No activity','Away','Intruder mode','Normal','I’m OK acknowledged','Normal'];
+const flatStatus=(state,i)=>state.range?statusNames[(i+3)%statusNames.length]:statusNames[i];
+const makeFlats=state=>flatNames.map((name,i)=>({id:state.range*8+i+1,name:state.range?'Demo Flat '+(state.range*8+i+1):name,
+  status:flatStatus(state,i),tone:({Normal:'grey','I’m OK acknowledged':'green','No activity':'red',Away:'yellow','Intruder mode':'blue'})[flatStatus(state,i)]}));
+const initialState = () => ({ screen: 'home', example: 'normal', draftFlat: null, appliedFlat: null, draft:filters(), applied:filters(), range:0, flat:null, selectedCall:null });
 
 function press(state, key) {
-  if (key === 'demo-normal') return initialState();
-  if (key === 'demo-offline') return { ...initialState(), example: 'offline' };
-  if (key === 'home') return { ...state, screen: 'home' };
-  if (state.example !== 'normal') return state;
-  if (key === 'event-log' && state.screen === 'home') return { ...state, screen: 'events', draftFlat: null, appliedFlat: null };
-  if (state.screen !== 'events') return state;
-  if (key === 'demo-flat-a') return { ...state, draftFlat: 'Demo Flat A' };
-  if (key === 'refresh') return { ...state, appliedFlat: state.draftFlat };
-  if (key === 'clear-filter') return { ...state, draftFlat: null, appliedFlat: null };
+  if (key==='demo-normal') return initialState();
+  if (key==='demo-offline') return {...initialState(),example:'offline'};
+  if (key==='demo-calls') return {...initialState(),example:'calls'};
+  if (key==='home') return {...state,screen:state.screen==='flat-detail'?'flats':'home',flat:null};
+  if (state.example==='offline') return state;
+  if (state.screen==='home') {
+    if(key==='event-log') return {...initialState(),example:state.example,screen:'events'};
+    if(key==='alarm-status') return {...state,screen:'calls',selectedCall:null};
+    if(key==='flat-status') return {...state,screen:'flats',range:0,flat:null};
+    return state;
+  }
+  if(state.screen==='calls'&&/^call-[01]$/.test(key)&&state.example==='calls'){
+    return {...state,selectedCall:Number(key.at(-1))};
+  }
+  if(state.screen==='flats'&&/^range-[01]$/.test(key)){
+    return {...state,range:Number(key.at(-1)),flat:null};
+  }
+  if(state.screen==='flats'&&/^flat-[0-7]$/.test(key)){
+    return {...state,screen:'flat-detail',flat:Number(key.at(-1))};
+  }
+  if (state.screen!=='events') return state;
+  if (key==='demo-flat-a') return {...state,draftFlat:'Demo Flat A'};
+  if (key==='refresh') return {...state,appliedFlat:state.draftFlat,applied:{...state.draft}};
+  if (key==='clear-filter') return {...state,draftFlat:null,appliedFlat:null,draft:filters(),applied:filters()};
+  const [_,field,value]=/^(from|to|sensor|extra|flat)=(.*)$/.exec(key)||[];
+  if(field==='flat'&&['',...flatNames.slice(0,2)].includes(value)) return {...state,draftFlat:value||null};
+  const dateOk=typeof value==='string'&&(!value||/^2026-12-(0[1-9]|[12]\d|3[01])$/.test(value));
+  if(((field==='from'||field==='to')&&dateOk)||(field==='sensor'&&['','Smoke alarm'].includes(value))||(field==='extra'&&['','Activity'].includes(value))){
+    return {...state,draft:{...state.draft,[field]:value}};
+  }
   return state;
 }
 
 function view(state) {
-  const note = 'Offline recognition exercise. No connection to a care system, no personal records, and no calling, monitoring, or configuration controls.';
-  if (state?.example === 'offline') {
-    return { title: 'Homepage · offline example', lines: ['Offline', 'The real home screen uses a grey Offline label when the display panel is not connected.'], note };
+  const note='Fictional offline training. No resident records, actual calls or system controls.';
+  if(state.example==='offline'){
+    return {title:'Homepage · offline example',lines:['Offline','Display not connected'],note,current:'Offline'};
   }
-  if (state?.screen === 'events') {
-    const visible = events.filter(record => !state.appliedFlat || state.appliedFlat === record.flat);
-    return {
-      title: 'Event Log · fictional activity',
-      lines: [
-        'Flat ID: ' + (state.draftFlat || 'All demo flats') + (state.draftFlat !== state.appliedFlat ? ' · not yet refreshed' : ''),
-        ...visible.map(row => row.date + ' ' + row.time + ' · ' + row.flat + ' · ' + row.text),
-      ],
-      note: note + ' FINDR offers one sample Flat ID instead of a dropdown. Use Refresh to apply the draft filter.',
-    };
+  if(state.screen==='events'){
+    const {from,to,sensor,extra}=state.applied;
+    const rows=events.filter((event,i)=>{
+      const [date,sensorType,eventType]=eventMeta[i];
+      return (!state.appliedFlat||state.appliedFlat===event.flat)&&(!from||from<=date)&&(!to||to>=date)&&(!sensor||sensor===sensorType)&&(!extra||extra===eventType);
+    });
+    const pending=state.draftFlat!==state.appliedFlat||Object.keys(state.draft).some(k=>state.draft[k]!==state.applied[k]);
+    return {title:'Event Log · fictional activity',rows,filters:state.draft,draftFlat:state.draftFlat,pending,
+      lines:['Flat ID: '+(state.draftFlat||'All demo flats')+(pending?' · not yet refreshed':''),
+        ...rows.map(row=>row.date+' '+row.time+' · '+row.flat+' · '+row.text)],
+      current:pending?'Filters not yet applied':rows.length+' sample events',note:note+' Refresh applies the draft; Clear Filter restores the full list.'};
   }
-  return {
-    title: 'Homepage · normal example',
-    lines: ['No Calls', 'System OK'],
-    indicators: [
-      { label: 'No Calls', active: true, color: 'green' },
-      { label: 'System OK', active: true, color: 'green' },
-    ],
-    note,
-  };
+  if(state.screen==='calls'){
+    const rows=state.example==='calls'?callRows:[];
+    const selected=rows[state.selectedCall];
+    return {title:'Alarm Status',rows,selectedCall:state.selectedCall,lines:rows.length?rows.map(r=>r.flat+' · '+r.status):['No calls in progress'],
+      current:selected?selected.flat+' · '+selected.status:'Alarm Status',note:note+' Red is a new event; yellow is an already accepted example. These rows never answer or end a call.'};
+  }
+  if(state.screen==='flats'||state.screen==='flat-detail'){
+    const flats=makeFlats(state);
+    const selected=flats[state.flat];
+    return {title:selected?'Flat details':'Flat Status',flats,selected,range:state.range,lines:selected?[selected.name,selected.status]:flats.map(f=>f.name+' · '+f.status),
+      current:selected?selected.name+' · '+selected.status:'Flats '+(state.range*8+1)+'–'+(state.range*8+8),
+      note:note+' House colours are repeated in text. Red range borders mark a sample flat with no activity.'};
+  }
+  const calls=state.example==='calls';
+  return {title:calls?'Homepage · sample calls':'Homepage · normal example',lines:[calls?'Call Exists':'No Calls','System OK'],note,
+    indicators:[{label:calls?'Call Exists':'No Calls',active:true,color:calls?'red':'green'},{label:'System OK',active:true,color:'green'}]};
 }
 
 export const trainer = {
   id: 'tynetec-advent-xt2-manager',
   title: 'Tynetec Advent XT2 Manager’s Display Panel',
   category: 'Warden call',
-  scope: 'XT2 touchscreen Manager’s Display Panel matched to FM0817-6, not the earlier XT or the XT2 controller. Fictional home status and event browsing only.',
+  scope: 'XT2 touchscreen Manager’s Display Panel matched to FM0817-6, not the earlier XT or the XT2 controller. Fictional Alarm Status, Event Log and Flat Status. No care system connection.',
+  fascia:'tynetec-xt2-display',
   image: 'tynetec-xt2-manager.webp',
   packId: 'tynetec-warden-call',
   source: { title: 'Legrand Care/Tynetec Manager’s Display Panel User Manual · FM0817-6', url },
   controls: [
+    { id: 'alarm-status', label: 'Alarm Status' },
+    { id: 'flat-status', label: 'Flat Status' },
     { id: 'event-log', label: 'Event Log' },
     { id: 'refresh', label: 'Refresh' },
     { id: 'clear-filter', label: 'Clear Filter' },
     { id: 'home', label: 'Back to Homepage' },
+    { id: 'demo-calls', label: 'Show sample calls', demo: true },
     { id: 'demo-normal', label: 'Show normal homepage', demo: true },
     { id: 'demo-offline', label: 'Show offline homepage', demo: true },
     { id: 'demo-flat-a', label: 'Select demo Flat A', demo: true },
@@ -68,6 +112,7 @@ export const trainer = {
   workflows: [
     { label: 'Recognise normal status', description: 'Find the No Calls and System OK labels shown on the touchscreen homepage.', pdfPage: 5 },
     { label: 'Recognise disconnected status', description: 'Compare the illustrative Offline label with the normal example.', pdfPage: 5 },
+    { label: 'Read alarm and flat status', description: 'Compare new and accepted sample calls, then browse two groups of fictional flats.', pdfPage: 7 },
     { label: 'Browse a fictional event list', description: 'Open Event Log and compare the date, time, Flat ID and description fields before returning home.', pdfPage: 6 },
     { label: 'Try a sample Flat ID filter', description: 'Choose demo Flat A, refresh the list to apply it, then clear the filter to restore the full sample.', pdfPage: 6 },
   ],

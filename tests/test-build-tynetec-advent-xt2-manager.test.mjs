@@ -30,3 +30,34 @@ test('XT2 fictional event filter stays pending until refresh, then resets', () =
   assert.strictEqual(trainer.press(applied, 'settings'), applied);
   assert.strictEqual(trainer.press(applied, 'clear-call'), applied);
 });
+
+const run = (...keys) => keys.reduce(trainer.press,trainer.initialState());
+
+test('XT2 filters apply as a batch, support empty results, and never change source records',()=>{
+  const draft=run('event-log','flat=Demo Flat B','sensor=Smoke alarm','from=2026-12-05','to=2026-12-05');
+  assert.equal(trainer.view(draft).rows.length,3);
+  assert.equal(trainer.view(draft).pending,true);
+  const applied=trainer.press(draft,'refresh');
+  assert.equal(trainer.view(applied).pending,false);
+  assert.deepEqual(trainer.view(applied).rows.map(r=>r.flat),['Demo Flat B']);
+  const empty=run('event-log','from=2026-12-06','refresh');
+  assert.equal(trainer.view(empty).rows.length,0);
+  assert.deepEqual(trainer.press(empty,'clear-filter'),run('event-log'));
+});
+
+test('XT2 alarm list and range detail remain fictional and non-operative',()=>{
+  const calls=run('demo-calls','alarm-status');
+  assert.deepEqual(trainer.view(calls).rows.map(r=>r.status),['New event','Accepted']);
+  const selected=trainer.press(calls,'call-1');
+  assert.equal(trainer.view(selected).current,'Demo Flat B · Accepted');
+  assert.equal(trainer.press(selected,'clear-call'),selected);
+  assert.equal(trainer.press(selected,'answer'),selected);
+  assert.equal(trainer.view(run('alarm-status')).rows.length,0);
+  const range=run('flat-status','range-1');
+  assert.equal(trainer.view(range).flats.length,8);
+  assert.equal(trainer.view(range).current,'Flats 9–16');
+  const details=trainer.press(range,'flat-1');
+  assert.equal(trainer.view(details).selected.id,10);
+  assert.equal(trainer.press(details,'home').screen,'flats');
+  assert.equal(trainer.press(details,'home').range,1);
+});

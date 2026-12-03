@@ -50,3 +50,6 @@ Choose **Read-only menu exercise → 5 → ↓ → 6** to read the fictional ala
 
 ### Protec Algo-Tec 6100 (UK, Issue 5)
 Choose **Open read-only user menu**, browse left/right to **View Alarm Count** and press **Enter**. Press Enter to return to the selected option, then move right to **View Fire Event Log**. Event 001 is newest. Press left for older sample entries. Under **Show two-zone fire**, Enter opens the sample device details. The centre blue key is read-only; there is no code or panel control simulation.
+
+### Tynetec Advent XT2 Manager’s Display Panel
+Open **Event Log**, change **Flat ID** to **Demo Flat B**, then tap **Refresh**. The list stays put until Refresh, then shows one sample smoke-alarm entry. **Clear Filter** restores the list. **Show sample calls → Alarm Status** compares red new and yellow already-accepted calls without answering them. **Flat Status → 9–16 → More information** opens a fictional flat. Settings, Notice Board and the mode slider are not interactive.

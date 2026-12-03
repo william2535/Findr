@@ -116,6 +116,38 @@ def smoke(browser, root, models, width, offline):
                     expect(marker).to_have_attribute("data-color", lamp["color"])
                 if flashing:
                     expect(marker).to_have_attribute("data-flashing", "true")
+            if model["id"] == "tynetec-advent-xt2-manager":
+                def xtkey(value):
+                    return player.locator(f'[data-key="{value}"]')
+                panel=player.locator(".xt2-shell")
+                expect(display.locator("tbody tr")).to_have_count(2)
+                expect(xtkey("settings")).to_have_attribute("aria-disabled","true")
+                display.locator('[data-xt2-filter="flat"]').select_option("Demo Flat B")
+                expect(display.locator('[aria-current="true"]')).to_have_text("Filters not yet applied")
+                expect(display.locator("tbody tr")).to_have_count(2)
+                xtkey("refresh").click()
+                expect(display.locator("tbody tr")).to_have_count(1)
+                expect(display.locator("tbody tr")).to_contain_text("Smoke alarm")
+                if not offline and width==1440:
+                    panel.screenshot(path=f"/tmp/xt2-event-{width}.png")
+                xtkey("demo-calls").click()
+                xtkey("alarm-status").click()
+                expect(display.locator("tbody tr")).to_have_count(2)
+                xtkey("call-1").click()
+                expect(display.locator('[aria-current="true"]')).to_contain_text("Accepted")
+                xtkey("home").click()
+                xtkey("flat-status").click()
+                xtkey("range-1").click()
+                expect(xtkey("range-1")).to_have_attribute("aria-pressed","true")
+                expect(display.locator(".xt2-flats button")).to_have_count(8)
+                xtkey("flat-1").click()
+                expect(display.locator(".xt2-flat-detail")).to_contain_text("Demo Flat 10")
+                expect(player.locator("[data-cursor-label]")).to_contain_text("Demo Flat 10")
+                xtkey("demo-normal").click()
+                if not offline and width in (320,1440):
+                    panel.screenshot(path=f"/tmp/xt2-{width}.png")
+                xtkey("demo-offline").click()
+                expect(xtkey("event-log")).to_have_attribute("aria-disabled","true")
             if model["id"] == "protec-6100":
                 def p61key(value):
                     return player.locator(f'[data-key="{value}"]')
