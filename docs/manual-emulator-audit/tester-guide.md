@@ -1,6 +1,6 @@
 # FINDR manual-based test builds: tester checklist
 
-Open [the test lab](https://william2535.github.io/Findr/app/test-builds/index.html), or use **Manual-based test builds** at the bottom of Emulators. This is separate from the original picker. Start with a fresh demo using **Reset demo**.
+Open [Emulators](https://william2535.github.io/Findr/app/#emulator), then tap **Show experimental emulators** in the divider under the original panels. You can also open [the Test Lab directly](https://william2535.github.io/Findr/app/test-builds/index.html). Start with **Reset demo**. See the [original 35-trainer audit](capability-audit.md) for model-specific limits and steps we could not verify.
 
 Pick a panel you know and check one route. Note any difference in the fascia, label, highlighted selection, or what a key does.
 
@@ -97,7 +97,16 @@ Choose **Show: Net2Air activity shown**. The light beside **Net2Air** is blue wh
 Press **Next sample** twice, then **▼** to highlight the second fictional fault. Choose **Open sample fault history**, press **▲** for an earlier record, then **Return to the sample status**. The second fault should still be highlighted. Only the read-only navigation arrows respond on the illustrated panel.
 
 ### W-CP-40K practice modes and walk test
-Switch to **User mode** and check that System tests and the event-log shortcuts are unavailable. Switch to **Manager mode**, scroll to **System tests → Walk test zones**, and simulate each demo detector. **Back** ends the test. Opening it again starts the counter at zero. No engineer enrol/remove sequence is claimed for this variant yet.
+Switch to **User mode** and check that System tests and the event-log shortcuts are unavailable. Switch to **Manager mode**, scroll to **System tests → Walk test zones**, and simulate each demo detector. **Back** ends the test. Opening it again starts the counter at zero. In **Engineer mode**, open **Setup Wireless Zones**, go to the demo ID slot, and use the sample learn button to add one fictional PIR. Removing it on this exact variant is still unverified.
 
 ### Eaton Cooper CF3000 (UK touchscreen)
 Choose **Show two sample faults**, tap **Faults 2**, and use **▼** to select the store room in Zone 7. In **Open sample View Log**, choose **Fault → Oldest** to highlight the north lobby first. **Restore** narrows the demo list to the incoming restore sample. Changing the history query does not change the panel's status.
+
+### More experimental trainers
+
+- [Tunstall CareAssist](https://william2535.github.io/Findr/app/test-builds/#build/tunstall-careassist): open sample Alarm History → View Locally. Next demo field reveals Demo lounge. Right moves to the next record.
+- [Simplex 4100ES colour touchscreen](https://william2535.github.io/Findr/app/test-builds/#build/simplex-4100es): load fictional trouble and supervisory activity. Check TRBL 2, then Menu → Trouble Log for its reference label.
+- [AXIS A1001](https://william2535.github.io/Findr/app/test-builds/#build/axis-a1001): filter the Event Log to the lobby and card topic. Apply filters should narrow four rows to one. Expand the remaining row.
+- [Hikvision iDS-7208HQHI-K2/4S](https://william2535.github.io/Findr/app/test-builds/#build/hikvision-ids7208hqhi-k2-4s): Camera 3 has no sample recording for the starting date. Choose 2 December and the 10:45–10:53 range, then move the timeline to 10:46.
+- [Hochiki FireNET Plus 1127](https://william2535.github.io/Findr/app/test-builds/#build/hochiki-firenet-plus): select read-only Level 3 and open the sample Trouble history. The second record should show 2 of 2. Exit returns to Trouble.
+- [Vanderbilt SPC Comfort keypad](https://william2535.github.io/Findr/app/test-builds/#build/acre-vanderbilt-spc-comfort-keypad): switch to User mode, select Event Log and choose the 2 December demo date. Next demo event shows 14:41 while the newest event stays at 15:05 on the bottom line.

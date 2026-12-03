@@ -48,6 +48,7 @@ const sequence={
  'axis-a1001':['event-log'],
  'hikvision-ids7208hqhi-k2-4s':['playback','clip-0'],
  'hochiki-firenet-plus':['demo-trouble'],
+ 'acre-vanderbilt-spc-comfort-keypad':['demo-status'],
  'tynetec-advent-xt2-manager':['event-log','demo-flat-a','refresh'],
  'risco-lightsys-air':['comms-trouble'],
  'c-tec-cast-zfp':['demo-fault','faults','down','fault-detail'],
@@ -266,6 +267,24 @@ def smoke(browser, root, models, width, offline):
                 cfkey("restore").click()
                 expect(display.locator(".cf3-rows li")).to_have_count(1)
                 expect(display.locator(".cf3-detail")).to_contain_text("Fault restored")
+            if model["id"] == "acre-vanderbilt-spc-comfort-keypad":
+                front=player.locator(".spc109-case")
+                role=page.get_by_label("Practice access mode")
+                front.get_by_role("button",name="Select").click()
+                expect(display).to_contain_text("Fictional keypad status")
+                role.select_option("user")
+                expect(display.locator('[aria-current="true"]')).to_have_text("EVENT LOG")
+                front.get_by_role("button",name="Select").click()
+                page.get_by_role("button",name="Demo date: 2 December").click()
+                page.get_by_role("button",name="Next demo event").click()
+                expect(display.locator('[aria-current="true"]')).to_contain_text("14:41")
+                expect(display).to_contain_text("Most recent: 15:05")
+                assert display.evaluate("(el) => el.scrollWidth <= el.clientWidth")
+                if not offline and width in (320,1440):
+                    front.screenshot(path=f"/tmp/spc-comfort-{width}.png")
+                role.select_option("status")
+                expect(display).to_contain_text("SPC Comfort standby")
+                expect(page.get_by_role("button",name="Next demo event")).to_be_hidden()
             if model["id"] == "hochiki-firenet-plus":
                 front=player.locator(".hoch108-case")
                 def hk(key):

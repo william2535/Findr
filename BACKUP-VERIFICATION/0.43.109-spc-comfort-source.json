@@ -1,0 +1,21 @@
+{
+  "version": "0.43.109",
+  "previousCommit": "665ce72bc029a3f7203ca2e3d1c640367ad4996b",
+  "backupBranch": "backup/web-0.43.108-before-spc-comfort",
+  "scope": "SPC Comfort keypad offline event history and synced, verified tester checklist.",
+  "sha256": {
+    "docs/manual-emulator-audit/spc-comfort-evidence.md": "5d3ff3071df8d28a6e8624d2fa11eb1e8ee4544c9ca5b2215802eac3a3b7f702",
+    "docs/manual-emulator-audit/tester-guide.md": "30817f359df625a035673d7aa20205bcbd48469deddeebc888d9908634432ec9",
+    "public/app-release.json": "9ec2c46ca8dc026f0f292750d15c892b6da55f4a2413e50e1f3447f1ddbdbcc4",
+    "public/app/app.mjs": "83b9364dbbb723052569e4565ee32f1f8b3ddea3fadfc0a34701dc37f0f5bf5e",
+    "public/app/index.html": "411a5514834ad27065e09de62f1ec8aacc80fd672366e32524c274558c5fc726",
+    "public/app/test-builds/acre-vanderbilt-spc-comfort-keypad.mjs": "a60acb5bb410515912f106d15119b9d7c81f688c821c6a13f7ced6d5f9bd67fb",
+    "public/app/test-builds/index.html": "f5c7bc94ca3991d493e90420f6188e32e800d125d4520c599a57eac161718456",
+    "public/app/test-builds/registry.mjs": "565bde9916724e0801c0347bfcbb763cd88aca18f40334e6bfd4f7f1cabab6bf",
+    "public/app/test-builds/test-builds.css": "4dafaa43427674ca84f1008ab29e239fe50f9dda0d98dee9cdab4f8a7c53c419",
+    "public/app/test-builds/test-builds.mjs": "7b0052c45d8c690baebc1d403e0f93838159525ee8a06733d8b6e5624a672bf0",
+    "public/app/version.mjs": "a1cf7bbda046d530a7c74bc8040d1c325cf313184062d8ea59df687134cc63ac",
+    "scripts/qa-manual-test-builds.py": "c8c5407c7fdd1da04116e432933356510072ebecfc0cbd722a8a3351d262ce64",
+    "tests/test-build-acre-vanderbilt-spc-comfort-keypad.test.mjs": "531b8cc72babd75d6257d4de1a72aa32c5a339ca4779091990e1acf737ddb4bf"
+  }
+}
