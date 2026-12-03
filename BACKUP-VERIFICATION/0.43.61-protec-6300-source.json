@@ -1,0 +1,22 @@
+{
+  "version": "0.43.61",
+  "previousCommit": "045b6fc74a5ef45837ec065aed48683c6872be98",
+  "backupBranch": "backup/web-0.43.60-before-protec6300",
+  "scope": "Protec Algo-Tec 6300 Rev 6 read-only manual trainer; separate from original emulators",
+  "evidence": "docs/manual-emulator-audit/protec-6300-evidence.md",
+  "sha256": {
+    "docs/manual-emulator-audit/protec-6300-evidence.md": "e91b5e8361c6d0f874139feb500da7cb524f6fa0befbb901115e24aee6127388",
+    "docs/manual-emulator-audit/tester-guide.md": "bb14c8220d1e57b19c656c46aac4d383af1c6c2b6be0a240e7eec2049ca87b05",
+    "public/app-release.json": "347e5efe5354aae5c947b6bfa6dd75954b03aef9dffca34aa80cbe1ad1d59312",
+    "public/app/app.mjs": "04e3f0dde89baefc270bf8a80fa301b2b03f74ac9c148b9613d7e7931dd85c4d",
+    "public/app/index.html": "ff65e9668a39383b54adbd871274ab63f6c9ac401db31af60aaaa3a9fd2038da",
+    "public/app/test-builds/index.html": "7624675031f6a6d800cf5b408a46f6ca625590aaa21630036329fdcb148bcc84",
+    "public/app/test-builds/protec-6300.mjs": "c2bcaa8392a72e4eca0f63034a0afdfe6341f2653d7eb673ad4a7d3e4b7e783b",
+    "public/app/test-builds/registry.mjs": "de834f5aa7f92f0d69fc596a7e85d56e7ab172d52faa55af552548c8f6678146",
+    "public/app/test-builds/test-builds.css": "19a00f55a1677b5087663c53e76797373a90454a89a5f9c5bf7bc46ff552b637",
+    "public/app/test-builds/test-builds.mjs": "80d021f16e9d75e8d957a35c832992a230b5782283c9a725e5b241c3c7802ba6",
+    "public/app/version.mjs": "0f1bd05a1f2a2d81ec782568d8eb1743a9e0b99219bc4cc69ca9200084c6a27a",
+    "scripts/qa-manual-test-builds.py": "6f060e374dcc7fc69c54dd756dc99cd153d1d75110ade302f2fa151ea109e8b3",
+    "tests/test-build-protec-6300.test.mjs": "3c8d6be931a940123565c547619bdbed35c63c2c966ff33937953125b03f7aab"
+  }
+}

@@ -116,6 +116,32 @@ def smoke(browser, root, models, width, offline):
                     expect(marker).to_have_attribute("data-color", lamp["color"])
                 if flashing:
                     expect(marker).to_have_attribute("data-flashing", "true")
+            if model["id"] == "protec-6300":
+                def p63key(value):
+                    return player.locator(f'[data-key="{value}"]')
+                front=player.locator(".p63-case")
+                expect(front.locator(".p63-zone div i")).to_have_count(32)
+                expect(p63key("inert-sound")).to_have_attribute("aria-disabled","true")
+                player.get_by_role("button", name="Reset demo").click()
+                for key in ["menu","previous","previous","select","select"]:
+                    p63key(key).click()
+                expect(display.locator('[aria-current="true"]')).to_have_text("RESET EVENT COUNTS? NO")
+                p63key("next").click()
+                expect(display.locator('[aria-current="true"]')).to_have_text("RESET EVENT COUNTS? NO")
+                for key in ["select","select","select"]:
+                    p63key(key).click()
+                expect(display.locator('[aria-current="true"]')).to_have_text("Training room")
+                front.focus()
+                for key in ["Escape","ArrowRight","Enter","ArrowRight","Enter","ArrowRight"]:
+                    page.keyboard.press(key)
+                expect(display.locator('[aria-current="true"]')).to_have_text("ADD")
+                expect(player.locator("[data-cursor-label]")).to_contain_text("Addresses 09 to 16")
+                reading=display.locator(".p63-reading").first
+                box=reading.bounding_box()
+                assert box["x"] + box["width"] <= width, box
+                assert reading.evaluate("el=>el.scrollWidth <= el.clientWidth + 1"), width
+                if not offline and width in (320,1440):
+                    front.screenshot(path=f"/tmp/p63-{width}.png")
             if model["id"] == "notifier-id2000":
                 def id2key(value):
                     return player.locator(f'[data-key="{value}"]')
@@ -567,7 +593,8 @@ def smoke(browser, root, models, width, offline):
         page.get_by_role("searchbox").fill("Advanced")
         expect(page.locator(".pack-list li:visible")).to_have_count(1)
         page.get_by_role("link", name="Back to Emulators").click()
-        expect(page.locator(".emulator-profile-card")).to_have_count(16)
+        expect(page).to_have_url(root + "#emulator")
+        expect(page.locator(".emulator-profile-card")).to_have_count(16, timeout=17000)
         assert not failures, failures
         print(width, "offline" if offline else "online", len(models), "trainer interactions, 86 packs and original picker passed", flush=True)
     finally:

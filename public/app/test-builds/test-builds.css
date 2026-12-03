@@ -698,3 +698,31 @@ button.cfp-key:focus-visible{outline:2px solid #fff1ab;outline-offset:1px}
 .id2-status b{padding:1px 2px;overflow-wrap:anywhere}
 .id2-brand{display:table;margin:7px auto 0;padding:2px 6px;color:#151819;background:#e9eae5;font-size:clamp(8px,1.8cqi,12px);letter-spacing:.05em}
 @container (max-width: 330px){.id2-operate{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:4px}.id2-main{padding-top:0}.id2-case button[data-key]{font-size:12px}}
+
+/* Protec Algo-Tec 6300 Rev 6, exposed 3-over-4 keypad */
+.p63-player .board{min-width:0}
+.p63-case{container-type:inline-size;min-width:0;padding:clamp(5px,3%,20px);background:linear-gradient(135deg,#505452,#303534);border:2px solid #1c2020;border-radius:4px;box-shadow:inset 0 0 0 2px #656a66,0 8px 16px #0008}
+.p63-face{min-width:0;display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:clamp(5px,2%,18px);background:#b1b3ac;color:#171c1a;padding:clamp(7px,4%,23px);border:1px solid #767c76;box-shadow:inset 0 0 3px #3335}
+.p63-player .p63-lcd{box-sizing:border-box;min-width:0;min-height:64px;margin:0 0 10px;padding:4px 6px;border:3px solid #384034;border-radius:2px;background:#a9cc66;color:#152710;box-shadow:inset 0 2px 6px #37534175;font:700 clamp(9px,2.3cqi,13px)/1.22 ui-monospace,monospace;overflow-wrap:anywhere}
+.p63-lcd p{margin:1px 0}.p63-screen-title{display:block;font-size:.77em;color:#284021;letter-spacing:.04em;margin-bottom:3px}
+.p63-lcd [aria-current=true]{background:#19361a;color:#fff;outline:1px solid #f3ffc3;border-radius:2px;padding-inline:2px}
+.p63-lcd-row{display:flex;flex-wrap:wrap;column-gap:5px}.p63-lcd-row.p63-reading{display:grid;grid-template-columns:3.1ch 3.1ch repeat(8,minmax(2ch,1fr));column-gap:1px}
+.p63-lamps{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px 2px}
+.p63-lamps div,.p63-zone div span{display:grid;justify-items:center;align-content:end;gap:2px;text-align:center;font:700 clamp(6px,1.45cqi,9px)/1.06 system-ui}
+.p63-face [data-p63-lamp]{display:inline-block;width:clamp(5px,2cqi,11px);aspect-ratio:1;border-radius:50%;background:#dddcd2;border:1px solid #555b50;box-shadow:inset 0 -1px 2px #5558}
+.p63-face [data-p63-lamp][data-active=true]{background:#ffce42;box-shadow:0 0 5px #ffad00}
+.p63-face [data-p63-lamp][data-active=true][data-color=green]{background:#c3ff3c;box-shadow:0 0 5px #b8f525}
+.p63-zone>b{display:flex;justify-content:space-between;align-items:center;font-size:clamp(7px,2cqi,10px)}
+.p63-zone small{display:block;text-align:center;font-size:clamp(6px,1.5cqi,10px);margin:3px 0}
+.p63-zone>div{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:2px}
+.p63-zone div span{font-size:clamp(5px,1.25cqi,8px)}
+.p63-maker{align-self:end;font-size:clamp(8px,2cqi,12px);font-weight:700}.p63-maker span{display:block;font-weight:900;font-style:italic;margin-top:5px}
+.p63-keys{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;min-width:0}
+.p63-case button[data-key]{box-sizing:border-box;width:100%;min-width:0;min-height:0;padding:1px;margin:0;display:grid;justify-items:center;align-content:end;gap:1px;font:700 clamp(6px,1.5cqi,10px)/1.04 system-ui;color:#141714;background:none;border:0;border-radius:2px;overflow-wrap:anywhere}
+.p63-case button::before{content:'';width:90%;aspect-ratio:1;max-width:39px;background:repeating-linear-gradient(135deg,#343a38 0 2px,#2a2f2d 2px 3px);border:2px solid #181d1a;border-radius:2px;box-shadow:inset 0 0 0 1px #666}
+.p63-case button[data-key=select]::before{background:#434945}.p63-case button[data-key=inert-sound]::before{background:#c52623}
+.p63-case button[aria-disabled=true]{opacity:.73;cursor:default}
+.p63-case button:focus-visible{outline:3px solid #436300;outline-offset:0}
+.p63-case button:active:not([aria-disabled=true])::before{transform:translateY(1px);background:#1b2719}
+@container (max-width:360px){.p63-face{grid-template-columns:1fr 1fr}.p63-main{grid-column:1/-1}.p63-zone{grid-column:1}.p63-maker{grid-row:3;grid-column:1/-1}.p63-keys{grid-column:2;grid-row:2}.p63-lcd-row.p63-reading{grid-template-columns:3.1ch 3.1ch repeat(8,minmax(2ch,1fr))}}
+.p63-lcd-row.p63-reading [aria-current=true]{padding-inline:0;white-space:nowrap}

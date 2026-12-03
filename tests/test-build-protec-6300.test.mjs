@@ -34,3 +34,31 @@ test('6300 event log reads newest first and toggles address versus location with
   assert.strictEqual(trainer.press(log, 'silence'), log);
   assert.equal(trainer.press(log, 'menu').screen, 'advanced');
 });
+
+const send = (...keys) => keys.reduce(trainer.press,trainer.initialState());
+const adv=['menu','previous','previous','select'];
+test('6300 real 4.54 keypad reaches the no-reset history and never changes counters',()=>{
+  const count=send(...adv,'select');
+  assert.match(trainer.view(count).current,/NO$/);
+  assert.equal(trainer.press(count,'next'),count);
+  const recent=send(...adv,'select','select','select');
+  assert.match(trainer.view(recent).lines[0],/EVENT 01 of 03/);
+  const faultOnly=send('demo-log','menu','select','select','next','select');
+  assert.match(trainer.view(faultOnly).lines[0],/EVENT 01\* of 02/);
+  assert.equal(trainer.press(faultOnly,'inert-sound'),faultOnly);
+  const menu=send(...adv,'previous','select');
+  assert.equal(menu.screen,'advanced');
+});
+
+test('6300 analogue and text views move the selected field in documented order',()=>{
+  const analogue=send(...adv,'next','select','next','select','next','select','next','select','next');
+  const view=trainer.view(analogue);
+  assert.equal(view.current,'Time average T01');
+  assert.equal(view.displayRows[0][0].text,'LP2');
+  assert.equal(view.displayRows[0][2].text,'09');
+  assert.equal(view.displayRows[1][0].text,'Ch2');
+  assert.equal(trainer.view(trainer.press(analogue,'select')).current,'Loop 2');
+  const text=send(...adv,'next','next','select','next','select','next');
+  assert.equal(trainer.view(text).current,'Address 02');
+  assert.equal(trainer.view(text).lines[1],'Demo office');
+});

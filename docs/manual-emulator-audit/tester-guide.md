@@ -41,3 +41,6 @@ All 86 packs are listed in **Manual pack coverage**. That is the review queue, n
 
 ### NOTIFIER ID2000 (UK Issue 4)
 From the normal display, press **2 → 1 → ✓**. The date highlights first; press **✓** again and the time highlights instead. Press **×** to cancel the search. For the fictional Zone 2 sensor reading, reset the demo and press **2 → 0 → 0 → 0 → 2 → ✓ → ▲ → ✓ → ✓**. The reading is 31%. The separately loaded sample fault lights the amber Zone 4 row. Number 5 shows the sample alarm count; the greyed physical controls are recognition-only.
+
+### Protec Algo-Tec 6300 (Rev 6, software 4.54)
+From normal, press **Menu → Previous → Previous → Silence Alarms** to select Advanced Options. The centre key only selects read-only screens in FINDR. Select **Display Event Log**, leave reset on **No**, then select **All Events**. Next browses older entries; select toggles location text. Back in Advanced Options, step to **Read Analogue Data** and check that select cycles **Loop → ADD → Ch → T** and each field highlights. The manufacturer gives a different key layout for other releases.
