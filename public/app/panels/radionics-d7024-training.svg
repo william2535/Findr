@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 350 382" role="img" aria-labelledby="t"><title id="t">Radionics D7024 built-in training keypad</title>
+<defs><linearGradient id="body" x2="1" y2="1"><stop stop-color="#4c5049"/><stop offset="1" stop-color="#20241e"/></linearGradient><linearGradient id="lcd" x2="0" y2="1"><stop stop-color="#d1df9a"/><stop offset="1" stop-color="#a7bd72"/></linearGradient></defs>
+<rect x="10" y="9" width="330" height="364" rx="8" fill="url(#body)" stroke="#5a6056" stroke-width="4"/>
+<text x="31" y="44" fill="#ebeee5" font-family="system-ui" font-size="20" font-weight="800">radionics</text><text x="265" y="43" fill="#d1d9cc" font-family="system-ui" font-size="14">D7024</text>
+<g fill="#dce5d8" font-family="system-ui" font-size="12" font-weight="750"><text x="111" y="73">Power</text><text x="111" y="94">Alarm</text><text x="222" y="73">Trouble</text><text x="222" y="94">Silenced</text></g>
+<rect x="96" y="65" width="8" height="8" fill="#88d87f"/><g fill="#696d63"><path d="M96 86h8v8h-8zm110-21h8v8h-8zm0 21h8v8h-8z"/></g>
+<rect x="58" y="113" width="235" height="62" rx="4" fill="url(#lcd)" stroke="#889967" stroke-width="3"/>
+<text x="74" y="139" fill="#263c20" font-family="monospace" font-size="15" font-weight="800">03/03 PWR RSTR</text>
+<text x="74" y="160" fill="#263c20" font-family="monospace" font-size="15">7-BACK 9-FORWARD</text>
+<g fill="#323732" stroke="#b5bcb0"><path d="M40 190h42v31H40zm51 0h42v31H91zm51 0h42v31h-42zm51 0h48v31h-48zM40 228h42v31H40zm51 0h42v31H91zm51 0h42v31h-42zm51 0h48v31h-48zM40 266h42v31H40zm51 0h42v31H91zm51 0h42v31h-42zm51 0h48v31h-48zM40 304h42v31H40zm51 0h42v31H91zm51 0h42v31h-42zm51 0h48v31h-48zM250 190h62v69h-62zm0 76h62v69h-62z"/></g>
+<g fill="#fff" font-family="system-ui" font-size="13" text-anchor="middle"><text x="61" y="210">1</text><text x="112" y="210">2</text><text x="163" y="210">3</text><text x="217" y="210">Drill</text><text x="61" y="249">4</text><text x="112" y="249">5</text><text x="163" y="249">6</text><text x="217" y="249" font-size="10">Disable</text><text x="61" y="286">7</text><text x="112" y="286">8</text><text x="163" y="286">9</text><text x="217" y="286">Test</text><text x="61" y="325">*</text><text x="112" y="325">0</text><text x="163" y="325">#</text><text x="217" y="325" font-size="10">History</text><text x="281" y="226">Silence</text><text x="281" y="303">Reset</text></g>
+</svg>

@@ -1,0 +1,7 @@
+# Radionics D7024 built-in LCD · read-only history
+- [Radionics D7024 operating instructions, p.1](https://cdn.thefirepanel.com/docs/radionics/Radionics%20-%20D7024%20Fire%20Control%20Panel%20Operating%20Instructions.pdf#page=1), visually inspected: internal 2×16 LCD, four status lamps, number grid, separate History key. This is the built-in keypad, not D7033 and not an assumption about enclosure finish.
+- [Bosch D7024 guide 31499J §5.2.8 p.23](https://www.manualslib.com/manual/2519812/Bosch-D7024.html?page=23) corroborates History's newest-first detail, alternating bottom timestamp and a 7-Back/9-Forward reminder every four seconds, and Clear as the menu exit. Same D7024 face and function, with Bosch branding on this manual edition.
+- [Bosch-branded D7024 demonstration](https://www.youtube.com/watch?v=4GjvLTz_wnI) thumbnail visually inspected for the matching panel face, not its test sequence. The diagram and manual remain primary for appearance/behavior; video playback not verified.
+- Fictional maintenance evidence only, no code, addressing, configuration, resetting, acknowledging, outputs, clear-history commands, or real hardware.
+
+- [Radionics 1997 Reference Guide, PDF p.17](https://cdn.thefirepanel.com/docs/radionics/Radionics%20-%20D7024%20Reference%20Guide%20Fire%20Control.pdf#page=17) confirms the original History display and 7/9 navigation. This simulator follows the later 31499J manual for the timed prompt; earlier display timing is not assumed identical.

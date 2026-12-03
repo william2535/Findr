@@ -1,0 +1,21 @@
+{
+  "version": "0.43.157",
+  "previousCommit": "8f036e03d2cbba07eafb69b5ba3350602c5180b1",
+  "backupBranch": "backup/web-0.43.156-before-radionics-d7024",
+  "scope": "Add Radionics D7024 fictional keypad event review and timed reminder. Original trainers unchanged.",
+  "sha256": {
+    "docs/manual-emulator-audit/radionics-d7024-evidence.md": "42c2377939a86d13176ed7150090c2461b209eb518b15cb579a3c0e9eea8dd00",
+    "public/app-release.json": "51819e446160eb428695e7baab36a998d3f16acc1570f107a28c0334952a279d",
+    "public/app/app.mjs": "4471341a0107d72de478d29b20b055abe71e4a2ed10a8a32dc0e3424d3f7741d",
+    "public/app/index.html": "c10d8dc81860514c2ff37ade695a8e16f67e5a33baeaa78c7c9943acb2a22425",
+    "public/app/panels/radionics-d7024-training.svg": "c136eb961cd96ce8a1acab9d2a5a273723c6d709aa35d172512755ecfd56b822",
+    "public/app/test-builds/index.html": "c6b3e7eb8975489903d99972008522b6ffc4fa1572c4f1e696ecca0f09c02fea",
+    "public/app/test-builds/radionics-d7024-history.mjs": "af5a85dd570fd754290f522d4dc37329d160e9d1d06fbcaa5401bf00ca83eb19",
+    "public/app/test-builds/registry.mjs": "32d266da06a6cd2175b0ae9fe5294f9419291c067c74352aa736363a323beac8",
+    "public/app/test-builds/test-builds.css": "e97e9da272c1b901bf49c60fe16384b5c45fa5a384c986c2e2149771a6b5a758",
+    "public/app/test-builds/test-builds.mjs": "168156f78dc24a1f23ad175465feb922fe14b7c1fe496c61d5e9686dac82a039",
+    "public/app/version.mjs": "a35231211c95f34171c5b44f8be45369dcb5774a7bb7725e398a585e673ea53d",
+    "scripts/qa-manual-test-builds.py": "1191a3a17712fd650f4bd90f88339d718443b05710b1b727c0fc678412c9832e",
+    "tests/test-build-radionics-d7024.test.mjs": "083bb7e41973037e10409da72df42b1eb3660873e9d643d711f452b9ab354146"
+  }
+}

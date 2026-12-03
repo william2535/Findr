@@ -94,6 +94,7 @@ const sequence={
  'cdvi-atrium-a22-events':['events','detailed-view','filter-access','event-104','inspect'],
  'faraday-mpc6000-history':['m4','m4','m4','m2'],
  'abacus-72-lcd-log':['3','1'],
+ 'radionics-d7024-history':['history','nine'],
  'tynetec-advent-xt2-manager':['event-log','demo-flat-a','refresh'],
  'risco-lightsys-air':['comms-trouble'],
  'c-tec-cast-zfp':['demo-fault','faults','down','fault-detail'],
@@ -350,6 +351,15 @@ def smoke(browser, root, models, width, offline):
                 cfkey("restore").click()
                 expect(display.locator(".cf3-rows li")).to_have_count(1)
                 expect(display.locator(".cf3-detail")).to_contain_text("Fault restored")
+            if model["id"] == "radionics-d7024-history":
+                front=player.locator(".rad157-face")
+                expect(display).to_contain_text("LOCAL TRBL")
+                front.get_by_role("button",name="7 · Back",exact=True).click()
+                expect(display).to_contain_text("PWR RSTR")
+                expect(display).to_contain_text("7-BACK 9-FORWARD",timeout=6700)
+                front.get_by_role("button",name="* / Clear (exit view)",exact=True).click()
+                expect(display).to_contain_text("SYSTEM NORMAL")
+                assert display.evaluate("(el) => el.scrollWidth <= el.clientWidth")
             if model["id"] == "abacus-72-lcd-log":
                 front=player.locator(".aba156-case")
                 expect(display).to_contain_text("04 Nite")
