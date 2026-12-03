@@ -1,0 +1,20 @@
+{
+  "version": "0.43.111",
+  "previousCommit": "45ca73eea26592eb5d6af8ab629a625da24ac6c7",
+  "backupBranch": "backup/web-0.43.110-before-smartcell",
+  "scope": "Add one EMS SmartCell local Current Faults and Event History trainer.",
+  "sha256": {
+    "docs/manual-emulator-audit/smartcell-evidence.md": "782ad79b4d334273bd693d204f3deb3c75e424c846590ce13a8475058e8671be",
+    "public/app-release.json": "1ac1f1202485f9bb00f7856e420d6592d9884839f687d4212b4832b92fda661a",
+    "public/app/app.mjs": "a7ceb0dd934961b78b3c202d5353f5e5b23a0a428441b035d90f7f28c1f3d892",
+    "public/app/index.html": "f7357fd3bff418ae02433dcba711c32c847acc841ad950dc95e7ef79323cf630",
+    "public/app/test-builds/ems-smartcell-control-panel.mjs": "1cffc6f4b7bb737450f0ef8fe6cfb53542562c331643e7841f5dfe88f70ba58e",
+    "public/app/test-builds/index.html": "a363a8a9d067191f16ed4c0590ba4772249b3edd040bb46125191ec2c6134867",
+    "public/app/test-builds/registry.mjs": "eb01cd7e8571a55f90b94466c5cd9e67b746911a0b7978b51afbfa8269dcc725",
+    "public/app/test-builds/test-builds.css": "8c9d62f9be98772471bd8a2de6d58b0f3afaf9b75b4f16792d6021020c58930f",
+    "public/app/test-builds/test-builds.mjs": "9e286917bbe65bc4f6203e17b3332c982260300e24b5b78df0dd4bd572a2825b",
+    "public/app/version.mjs": "9229e16163fc430e9f4c23bd9bca679d02938ed1212e37106da1bb880f1dbdf9",
+    "scripts/qa-manual-test-builds.py": "303d340ffe15398099ad56c59e1ab0eba3fca6bebbfd14b97ecf690bd484f19a",
+    "tests/test-build-ems-smartcell-control-panel.test.mjs": "f5acdbd4a61582509cce00f9cc8bce6a09865fe73c237b3a95af7cef49bed04d"
+  }
+}

@@ -50,6 +50,7 @@ const sequence={
  'hochiki-firenet-plus':['demo-trouble'],
  'acre-vanderbilt-spc-comfort-keypad':['demo-status'],
  'global-fire-junior-v4':['demo-trouble'],
+ 'ems-smartcell-control-panel':['demo-faults','two','three'],
  'tynetec-advent-xt2-manager':['event-log','demo-flat-a','refresh'],
  'risco-lightsys-air':['comms-trouble'],
  'c-tec-cast-zfp':['demo-fault','faults','down','fault-detail'],
@@ -268,6 +269,27 @@ def smoke(browser, root, models, width, offline):
                 cfkey("restore").click()
                 expect(display.locator(".cf3-rows li")).to_have_count(1)
                 expect(display.locator(".cf3-detail")).to_contain_text("Fault restored")
+            if model["id"] == "ems-smartcell-control-panel":
+                front=player.locator(".ems111-case")
+                role=page.get_by_label("Practice access mode")
+                def emsk(k):
+                    return front.locator('[data-key="'+k+'"]')
+                expect(display.locator('[aria-current="true"]')).to_have_text("Z02 A01 · FAULT")
+                expect(front.locator("[data-ems111-fault]")).to_have_attribute("data-active","true")
+                role.select_option("level2")
+                expect(front.locator("[data-ems111-fault]")).to_have_attribute("data-active","false")
+                for key in ("select","select","three","three"):
+                    emsk(key).click()
+                expect(display.locator('[aria-current="true"]')).to_have_text("Fault 002")
+                if not offline and width in (320,1440):
+                    front.screenshot(path=f"/tmp/ems-smartcell-{width}.png")
+                emsk("select").click()
+                expect(display.locator('[aria-current="true"]')).to_have_text("Z02 A04 · FAULT")
+                emsk("three").click()
+                expect(display.locator('[aria-current="true"]')).to_have_text("Z02 A01 · FAULT")
+                emsk("four").click()
+                expect(display.locator('[aria-current="true"]')).to_have_text("Fault 002")
+                assert display.evaluate("(el) => el.scrollWidth <= el.clientWidth")
             if model["id"] == "global-fire-junior-v4":
                 front=player.locator(".gfe110-case")
                 role=page.get_by_label("Practice access mode")

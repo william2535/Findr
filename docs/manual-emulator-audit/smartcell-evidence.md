@@ -1,0 +1,6 @@
+# EMS SmartCell wireless control panel
+
+- [EMS TSD113-0001-99 Issue 5, pp.9–12](https://pim.firesecurityproducts.com/sites/default/files/product_downloads/2024/user_manual/tsd113-0001-99_smartcell_control_panel_user_guide_issue_5.pdf#page=9) shows the fault display and indicates that General Fault is yellow and Power green. The catalogue photograph anchors the dark inner fascia, silver sides, 16-position Fire and Information banks, and navigation pad.
+- [EMS programming guide TSD155-0001-99 Issue 3, p.19](https://www.firequeen.co.uk/wp-content/uploads/2022/06/EMS-SmartCell-Programming-Guide.pdf#page=19) confirms the Level 1 current-event selection with button 2 and scrolling with 1 and 3. The practice exercise covers only current faults.
+- [EMS user guide p.17](https://pim.firesecurityproducts.com/sites/default/files/product_downloads/2024/user_manual/tsd113-0001-99_smartcell_control_panel_user_guide_issue_5.pdf#page=17) confirms Level 2 View System Status → Event History, type counts, the sample record layout, and 4 returning to the filter. Newest-first ordering is documented on p.19.
+- The local role selector does not reproduce access to real equipment. Only status and fictional records are simulated. Buffer clearing, outputs, test or setup, silence, resets, and alarm controls do not operate. Not EMS FireCell or FirePoint.
