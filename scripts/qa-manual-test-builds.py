@@ -87,6 +87,7 @@ const sequence={
  'dmp-xr550int-7872-events':['carousel-down','events','select','frst'],
  'comelit-ultra-ut9270-directory':['letter-R','letter-O','visitor-0'],
  'autocall-4007es-trouble-log':['menu','trouble-log','down'],
+ 'paradox-esprit-646-troubles':['tbl','2nd'],
  'tynetec-advent-xt2-manager':['event-log','demo-flat-a','refresh'],
  'risco-lightsys-air':['comms-trouble'],
  'c-tec-cast-zfp':['demo-fault','faults','down','fault-detail'],
@@ -343,6 +344,16 @@ def smoke(browser, root, models, width, offline):
                 cfkey("restore").click()
                 expect(display.locator(".cf3-rows li")).to_have_count(1)
                 expect(display.locator(".cf3-detail")).to_contain_text("Fault restored")
+            if model["id"] == "paradox-esprit-646-troubles":
+                front=player.locator(".esp150-shell")
+                expect(display.locator('[aria-current="true"]')).to_contain_text("current")
+                expect(front.locator('[data-keycap="1"]')).to_have_attribute("data-lit","true")
+                expect(front.locator('[data-keycap="3"]')).to_have_attribute("data-lit","false")
+                assert front.locator(".esp150-case").evaluate("(el) => el.scrollWidth <= el.clientWidth")
+                front.get_by_role("button",name="Exit practice view",exact=True).click()
+                front.get_by_role("button",name="TBL · trouble display",exact=True).click()
+                expect(front.locator('[data-keycap="3"]')).to_have_attribute("data-lit","true")
+                assert front.get_by_role("button",name="Clear",exact=True).count() == 0
             if model["id"] == "autocall-4007es-trouble-log":
                 front=player.locator(".ac149-cabinet")
                 expect(display.locator('[aria-current="true"]')).to_contain_text("No answer")

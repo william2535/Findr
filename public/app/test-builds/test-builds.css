@@ -2311,3 +2311,39 @@ button.iq145-tab{cursor:pointer;touch-action:manipulation}
 .ac149-ui header small{color:#203951}
 .ac149-menu :is(span,button){overflow-wrap:normal}
 @media(max-width:430px){.ac149-menu{grid-template-columns:repeat(2,minmax(0,1fr))}.ac149-menu :is(span,button){min-height:2.45em;font-size:.87em}}
+
+/* Paradox Esprit 646, vertical cover-open fascia. */
+.esp150-shell{width:min(100%,21rem);margin:auto}
+.esp150-case{width:min(100%,15.6rem);margin:auto;box-sizing:border-box;border:2px solid #c8ccc7;border-right-color:#8c918c;border-bottom-color:#777d78;border-radius:12% 12% 4% 4% / 4% 4% 2% 2%;background:linear-gradient(151deg,#f7f8f5,#d8dad7);padding:.64rem .7rem .5rem;box-shadow:0 9px 22px #000b}
+.esp150-lamps{display:flex;gap:.75em;justify-content:center;align-items:end;color:#56615e;margin-bottom:.9rem}
+.esp150-lamps [role=listitem]{display:grid;justify-items:center;gap:2px;font:800 .73rem/1 system-ui}
+.esp150-lamps i{height:.31rem;width:.51rem;border-radius:50%;background:#8d392f}
+.esp150-lamps span:first-child i{background:#e5a545;box-shadow:0 0 5px #df9a38}
+.esp150-lamps span:nth-child(2) i{background:#55ad70;box-shadow:0 0 5px #50b36f}
+.esp150-pinhole{width:5px;height:4px;background:#222b29;border-radius:50%;margin:0 .15em .13em}
+.esp150-well{margin:0 auto;width:96%;border:1px solid #c7cbc4;border-bottom-color:#a8ada6;border-right-color:#a8ada6;padding:.44em .32em .24em;background:#eef0ed;box-shadow:inset 0 1px 3px #fff;box-sizing:border-box}
+.esp150-keys{display:grid;grid-template-columns:.81fr 1fr 1fr 1fr;gap:4px}
+.esp150-keys :is(button,span),.esp150-lower span{min-width:0;min-height:2.26em;border:1px solid #8b4e58;border-radius:42%;background:linear-gradient(#c98088,#a9515e);color:#24151a;display:grid;align-content:center;justify-items:center;text-align:center;padding:1px;font:900 clamp(.64rem,2.8vw,.9rem)/1.05 system-ui,sans-serif;box-sizing:border-box}
+.esp150-keys small{font-size:.52em;letter-spacing:-.04em}
+.esp150-keys button{cursor:pointer;touch-action:manipulation}
+.esp150-keys button[aria-disabled=true]{cursor:default;filter:saturate(.7)}
+.esp150-keys [data-lit=true]{background:radial-gradient(#ffdad0,#f88977 60%,#bd4c45);border-color:#a23833;color:#471518;box-shadow:0 0 5px #fa6c59}
+.esp150-keys [data-flash=true]{animation:esp150-pulse 1.1s infinite alternate}
+@keyframes esp150-pulse{to{filter:brightness(1.31)}}
+@media(prefers-reduced-motion:reduce){.esp150-keys [data-flash=true]{animation:none}}
+.esp150-keys button:focus-visible{outline:2px solid #193c64;outline-offset:1px}
+.esp150-lower{display:flex;justify-content:space-evenly;margin:.42rem auto}
+.esp150-lower span{font-size:.56rem;min-height:1.45em;padding:0 .55em}
+.esp150-lower span:first-child{background:#abd0d7;border-color:#658997}
+.esp150-markers{border:1px solid #b9beba;text-align:center;color:#557382;font:800 .58rem system-ui}
+.esp150-markers i{margin:0 .4em;font-style:normal}
+.esp150-markers i:last-child{color:#923b3b}
+.esp150-brand{text-align:center;color:#616968;font:800 .65rem system-ui;letter-spacing:.20em;margin-top:.4rem}
+.esp150-brand span{font-weight:600;letter-spacing:0;margin-left:.36rem}
+.esp150-aid{margin:.7rem auto 0;width:min(100%,17rem)}
+.esp150-aid .lcd{background:#161512;color:#fff0bd;border-color:#47402d;box-shadow:none;min-height:0;font:600 .82rem/1.25 system-ui;padding:.56rem .63rem;margin:0}
+.esp150-aid .lcd strong{color:#ffe18e}
+.esp150-aid .lcd ul{padding:0;list-style:none;margin:.32rem 0 0}
+.esp150-aid .lcd p{margin:.3rem 0 0}
+.esp150-aid button{background:#242218;color:#ffe9a9;border:1px solid #5c4c2c;border-radius:6px;padding:.36em .55em;margin-top:.35em;font:700 .78rem system-ui;cursor:pointer}
+.esp150-aid button[hidden],.esp150-shell .leds[hidden]{display:none}

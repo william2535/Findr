@@ -1,0 +1,21 @@
+{
+  "version": "0.43.150",
+  "previousCommit": "d302cc39a9a4f30e3f47192ad8b478dc10b90fa0",
+  "backupBranch": "backup/web-0.43.149-before-paradox-esprit-646",
+  "scope": "Add Paradox Esprit 646 keypad with fictional memory and current trouble views. Original trainers unchanged.",
+  "sha256": {
+    "docs/manual-emulator-audit/paradox-esprit-646-evidence.md": "c49b757758d8def942eae86ecb16ca0de995069167b8fefa529daaad92b01870",
+    "public/app-release.json": "2b100d7c6a388320523ffcf63e292ee0713fc147d9830e7be4369a3eea47235e",
+    "public/app/app.mjs": "58302b30fd69213f1b7c3adb1b15667b71d42da6f1fed489882d68093288a46a",
+    "public/app/index.html": "38eada30d625d96179bda541c8e0ff26da326d3b59fd1cfe5877eb4db667e7f0",
+    "public/app/panels/paradox-esprit-646-training.svg": "d17cd4411a5ee78d19a7f10d8f936c8a15076ccc89784cdec2e01a496e357d05",
+    "public/app/test-builds/index.html": "de801d625ed52f63381fee8820c9a3a62e2cb23c7c3f45c049030c31b0bbc658",
+    "public/app/test-builds/paradox-esprit-646-troubles.mjs": "450fa59514d08fdfa77f208077414365c40916a290faba1346705d1897f75d6a",
+    "public/app/test-builds/registry.mjs": "78348a698bc2917c767fd3353b3a9bbb0d2f582f2ac3054b0e588b35065e3374",
+    "public/app/test-builds/test-builds.css": "37b9d83ddf9289cfe4fa52afe6d6357d7dbd08d73faee6e02def103a11da15f6",
+    "public/app/test-builds/test-builds.mjs": "693c17e79c102183a32211b6efd643d04fc5d3abec733dc319b7e5c89b76d7e3",
+    "public/app/version.mjs": "85584f8136210fe53bbf2b1d5e34ede84179362759976d18a3a5bb7f3a517ad1",
+    "scripts/qa-manual-test-builds.py": "1764b99db272ef418f8e4a160345c14d066c7037cd82dfd036e1253953b7cd9f",
+    "tests/test-build-paradox-esprit-646.test.mjs": "7dea3e9fd04ab720bf6198d4f0a3814104e6e3a6a50bf2adbc5531a59b5635f9"
+  }
+}
