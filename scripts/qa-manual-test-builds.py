@@ -46,6 +46,7 @@ const sequence={
  'tunstall-careassist':['demo-history','select','right'],
  'simplex-4100es':['demo-events','menu','reference-3'],
  'axis-a1001':['event-log'],
+ 'hikvision-ids7208hqhi-k2-4s':['playback','clip-0'],
  'tynetec-advent-xt2-manager':['event-log','demo-flat-a','refresh'],
  'risco-lightsys-air':['comms-trouble'],
  'c-tec-cast-zfp':['demo-fault','faults','down','fault-detail'],
@@ -264,6 +265,23 @@ def smoke(browser, root, models, width, offline):
                 cfkey("restore").click()
                 expect(display.locator(".cf3-rows li")).to_have_count(1)
                 expect(display.locator(".cf3-detail")).to_contain_text("Fault restored")
+            if model["id"] == "hikvision-ids7208hqhi-k2-4s":
+                front=player.locator(".hik107-case")
+                expect(display.locator(".hik107-preview")).to_contain_text("Synthetic preview frame")
+                expect(display.locator(".hik107-preview time")).to_have_text("10:10")
+                display.get_by_label("Camera").select_option("3")
+                expect(display.locator(".hik107-preview")).to_contain_text("No sample recording at this time")
+                expect(display).to_contain_text("No sample recordings for this date and camera")
+                display.get_by_label("Date").select_option("02")
+                display.get_by_role("button",name="10:45 to 10:53").click()
+                expect(display.locator(".hik107-preview time")).to_have_text("10:45")
+                expect(display.locator(".hik107-preview")).to_contain_text("Synthetic preview frame")
+                display.get_by_label("Practice timeline").press("ArrowRight")
+                expect(display.locator(".hik107-preview time")).to_have_text("10:46")
+                expect(display.get_by_role("button",name="Export")).to_have_count(0)
+                assert display.evaluate("(el) => el.scrollWidth <= el.clientWidth")
+                if not offline and width in (320,1440):
+                    front.screenshot(path=f"/tmp/hikvision-hqhi-{width}.png")
             if model["id"] == "axis-a1001":
                 front=player.locator(".axis106-case")
                 expect(display.locator(".axis106-row")).to_have_count(4)

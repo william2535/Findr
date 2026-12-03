@@ -1,0 +1,20 @@
+{
+  "version": "0.43.107",
+  "previousCommit": "b7f1cd066f86e27c72d87017a701dee9a0adf35e",
+  "backupBranch": "backup/web-0.43.106-before-hikvision-playback",
+  "scope": "Add exact Hikvision iDS-7208HQHI-K2/4S offline synthetic Playback exercise.",
+  "sha256": {
+    "docs/manual-emulator-audit/hikvision-ids7208hqhi-k2-4s-evidence.md": "8ea7e181328a6e0d63d0a3180c63d934ac299ab357d8d87eac2b323a4d89d2cd",
+    "public/app-release.json": "9064283a5c0327edd9b372e946d8b66c9ef84f0224a15e0af729624084e86bda",
+    "public/app/app.mjs": "476dd23bef5b95634d8f80cb7108fbc7741b48d7b80c4ad1c322cefffef8ae9a",
+    "public/app/index.html": "ccb8d3425181df7a24823ad134153511bbf855808452c91fe849bcf26c4514bc",
+    "public/app/test-builds/hikvision-ids7208hqhi-k2-4s.mjs": "77e6c6cc7b58af547a850a51d6577d12e2849b6439e40487949b9bb6c375b1cf",
+    "public/app/test-builds/index.html": "d0f35faeff3720ecafe2bde84dee35bbe9bead7b07be7e247124dd70fea068b8",
+    "public/app/test-builds/registry.mjs": "96c200f8ed722faa87cf57d42b3f0adf55adea96e01ffbb2c3e49ac68986b561",
+    "public/app/test-builds/test-builds.css": "f86e87fe953d1b61cc334fa7fb169b9bf04acaa784887fefea443b9180f35529",
+    "public/app/test-builds/test-builds.mjs": "84e6e595416fc18a75226415aa0e8f985e4aee7910f7c04299675c0c54b9e4b6",
+    "public/app/version.mjs": "977a3ac7e69f2c184997b0c06f383e524ff6e95c2824d05c410791b325833f75",
+    "scripts/qa-manual-test-builds.py": "e82ec8eab7a91f601e64addca46d5e4bbabcc1fd1fca6707001354bc80ec1804",
+    "tests/test-build-hikvision-ids7208hqhi-k2-4s.test.mjs": "96767cc65da71f1f9a207ada269cff61af460d360be3bcf9ee5cf5e5a9214070"
+  }
+}
