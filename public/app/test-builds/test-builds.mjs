@@ -1,4 +1,4 @@
-import {trainers} from './registry.mjs?findr_release=0.43.100';
+import {trainers} from './registry.mjs?findr_release=0.43.101';
 
 const content = document.querySelector('#content');
 const labRelease = new URL(import.meta.url).searchParams.get('findr_release') || 'unversioned';
@@ -847,7 +847,7 @@ function xt2ManagerScreen(state,screen){
   const key=(id,label,cls='',off=false)=>`<button type="button" class="${cls}" data-key="${id}"${off?' aria-disabled="true" tabindex="-1"':''}>${label}</button>`;
   const external=state.screen==='home';
   const header=`<header class="xt2-bar">${external?'<span class="xt2-brand">legrand</span>':key('home',state.screen==='flat-detail'?'‹ Back to Flat Status':'‹ Back to Homepage')}
-    <time>05 December 2026 · 09:35</time>${key('settings','⚙ Settings','xt2-settings',true)}</header>`;
+    <time>05 December 2026 · 09:35</time>${key('settings','⚙ Settings','xt2-settings',state.role==='user'||state.example==='offline'||!external)}</header>`;
   const heading=`<h2 class="xt2-view-title" tabindex="-1"${state.screen==='events'||state.screen==='calls'&&screen.selectedCall!==null?'':' aria-current="true"'}>${esc(screen.title)}</h2>`;
   if(external){
     const offline=state.example==='offline';
@@ -859,6 +859,19 @@ function xt2ManagerScreen(state,screen){
     </div><div class="xt2-pills"><strong class="xt2-pill ${offline?'xt2-grey':state.example==='calls'?'xt2-red':''}">${esc(screen.lines[0])}</strong>
       ${offline?'':'<strong class="xt2-pill">System OK</strong>'}
       <span class="xt2-mode" aria-label="Onsite mode, recognition only"><i></i>Onsite&nbsp; Offsite&nbsp; Mobile</span></div></div>`;
+  }
+  if(state.screen==='settings'){
+    return header+heading+`<div class="xt2-home"><div class="xt2-tiles">${key('configure-flats','Configure Flats')}
+      ${key('network-reference','Network','',state.role!=='engineer')}</div><p>Manager configures the fictional display label. Network is Engineer reference only.</p></div>`;
+  }
+  if(state.screen==='network-reference')return header+heading+`<div class="xt2-home"><p>Network is an Engineer tab. Address fields are not reproduced.</p>${key('close-settings','Close')}</div>`;
+  if(state.screen==='configure'){
+    return header+heading+`<div class="xt2-call-table"><table aria-label="Fictional Configure Flats">
+      <thead><tr><th>XT2 Node</th><th>Flat Label</th><th>XT2 Flat ID</th></tr></thead>
+      <tbody><tr${state.editing?' aria-current="true"':''}><td>1</td><td>${key('edit-flat-label',esc(state.demoLabel))}</td><td>Demo 001</td></tr></tbody></table></div>
+      ${state.editing?`<div class="xt2-home"><p>Flat Label: <strong>${esc(state.draftLabel)}</strong></p><div class="xt2-actions">
+        ${key('label-demo-lobby','Use Demo Lobby')}${key('label-demo-flat','Use Demo Flat A')}${key('save-flat-label','Save')}</div></div>`:''}
+      <div class="xt2-actions">${key('close-settings','Close')}</div>`;
   }
   if(state.screen==='events'){
     const f=screen.filters;
@@ -1068,10 +1081,19 @@ function comelit125Fascia(){
 
 function comelit125Screen(state,screen){
   const panes=[['device-log','Device Log'],['stream','Stream Info.'],['storage','HDD Setting']];
+  if(state.role==='admin')panes.push(['channels','IP Channel Setting']);
   const nav=panes.map(([id,label])=>`<button type="button" data-key="${id}"${state.screen===id?' aria-current="page"':''}>${label}</button>`).join('');
   const select=(id,options,value)=>`<select data-co125-field="${id}">${options.map(([key,label])=>`<option value="${key}"${key===value?' selected':''}>${label}</option>`).join('')}</select>`;
   const dt=id=>`<input type="datetime-local" data-co125-field="${id}" value="${esc(state[id])}">`;
-  const results=state.screen==='device-log'?`<div class="co125-fields">
+  const ch=screen.channelEditor;
+  const results=ch?`<div class="co125-readout"><h3>Channel menu</h3>
+    <button type="button" data-key="ipc-channel-select" aria-pressed="${ch.channelSelected}"${ch.camera?'':' disabled'}>CH 3 · ${ch.camera?'Fictional workshop camera':'Empty'}</button>
+    <button type="button" data-key="ipc-delete"${ch.camera&&ch.channelSelected?'':' disabled'}>Delete</button>
+    <h3>Search menu</h3><button type="button" data-key="ipc-search">Search</button>
+    ${ch.found?`<button type="button" data-key="ipc-found-select" aria-pressed="${ch.searchSelected}"${ch.camera?' disabled':''}>Fictional workshop camera</button>
+      <button type="button" data-key="ipc-save"${ch.searchSelected?'':' disabled'}>Save</button>`:''}
+    <p role="status">${ch.searchSelected?'Demo camera marked for CH 3; select Save.':ch.camera?'Fictional camera registered.':'No camera is connected.'}</p></div>`
+    :state.screen==='device-log'?`<div class="co125-fields">
       <label>Main Type of Log${select('type',Object.entries(screen.types),state.filter)}</label>
       <label>Sub Type${select('sub',state.filter==='exception'?[['all','All'],['video','Video lost']]:[['all','All']],state.sub)}</label>
       <label>From${dt('from')}</label><label>To${dt('to')}</label>

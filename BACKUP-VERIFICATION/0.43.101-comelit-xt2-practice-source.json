@@ -1,0 +1,21 @@
+{
+  "version": "0.43.101",
+  "previousCommit": "26204707e32a88db9e0e32921c3d26eb5074e19a",
+  "backupBranch": "backup/web-0.43.100-before-comelit-xt2-practice",
+  "scope": "Separate fictional Comelit and Tynetec practice exercises, with role boundaries and no device connectivity.",
+  "sha256": {
+    "docs/manual-emulator-audit/capability-audit.md": "989effdc540b4e0dbe8737ab97c5e02619ccbb3b176601395270a0b90ded6448",
+    "public/app-release.json": "e6184719a2e846df60d4d934a9ed213029b5597d34c746f78d80f831632cdbe6",
+    "public/app/app.mjs": "b86e8269159c2495b52d0de5d07d8cbc1d6b051d642287db814f3301f76c0ee0",
+    "public/app/index.html": "6e2ba517f16031ae0603ef1ef89c2c74e88cd57e3a8f21e50977812120c45331",
+    "public/app/test-builds/comelit-ipnvr125a.mjs": "d5d7be83b0547a13919f27277edd3a2a84df09af591cafbe62a6894369b76d15",
+    "public/app/test-builds/index.html": "6106015c649b796add873403c6b4f2020d890439c8ad962baa931d452468f7ae",
+    "public/app/test-builds/registry.mjs": "cf49f734bd20c34347ec51c80e2c15c559b34418d18dcb726d70ad4781a9684b",
+    "public/app/test-builds/test-builds.mjs": "71aea782fbaed63b697b2c3f790fabbb9013427843d6ddf19d3aaf7202f6a270",
+    "public/app/test-builds/tynetec-advent-xt2-manager.mjs": "61cbd5cab8148d2616e03c376ecbcd7e42eccb3c27bc067753942220bf0c7523",
+    "public/app/version.mjs": "13466c81e9ebd019db708cb89ac40f8633d2211a2c51d155ad5fd7e60e1cedf6",
+    "scripts/qa-manual-test-builds.py": "41ecda5688e17ebbca96bc56706884525629c68d2a990cbddec052617701da44",
+    "tests/test-build-comelit-ipnvr125a.test.mjs": "288ee6b3ebcc22484e69cb764e031300ba1300cb1022a6997ee0dbc827de40b4",
+    "tests/test-build-tynetec-advent-xt2-manager.test.mjs": "dca169fd00126e0dd0515ea65896d18b41eded5daeab68fe49050aff28e81a3b"
+  }
+}

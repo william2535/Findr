@@ -359,6 +359,16 @@ def smoke(browser, root, models, width, offline):
                 expect(display).to_contain_text("1,920 kb/s")
                 display.get_by_role("button",name="HDD Setting",exact=True).click()
                 expect(display).to_contain_text("Free Space: 122,880 MB")
+                role=page.get_by_label("Practice access mode")
+                expect(display.locator('nav [data-key="channels"]')).to_have_count(0)
+                role.select_option("admin")
+                display.locator('nav [data-key="channels"]').click()
+                for key in ("ipc-search","ipc-found-select","ipc-save"):
+                    display.locator(f'[data-key="{key}"]').click()
+                expect(display.locator('[data-key="ipc-channel-select"]')).to_contain_text("Fictional workshop camera")
+                for key in ("ipc-channel-select","ipc-delete"):
+                    display.locator(f'[data-key="{key}"]').click()
+                expect(display.locator('[data-key="ipc-channel-select"]')).to_contain_text("Empty")
             if model["id"] == "risco-lightsys-air":
                 front=player.locator(".air-cabinet")
                 panda=player.locator(".ag4-panda")
@@ -725,6 +735,22 @@ def smoke(browser, root, models, width, offline):
                     panel.screenshot(path=f"/tmp/xt2-{width}.png")
                 xtkey("demo-offline").click()
                 expect(xtkey("event-log")).to_have_attribute("aria-disabled","true")
+                xtkey("demo-normal").click()
+                role=page.get_by_label("Practice access mode")
+                role.select_option("manager")
+                xtkey("settings").click()
+                expect(xtkey("network-reference")).to_have_attribute("aria-disabled","true")
+                for key in ("configure-flats","edit-flat-label","label-demo-lobby"):
+                    xtkey(key).click()
+                expect(display).to_contain_text("Flat Label: Demo Lobby")
+                xtkey("save-flat-label").click()
+                xtkey("home").click()
+                xtkey("flat-status").click()
+                expect(display.locator(".xt2-flats").first).to_contain_text("Demo Lobby")
+                role.select_option("engineer")
+                xtkey("settings").click()
+                xtkey("network-reference").click()
+                expect(display).to_contain_text("Address fields are not reproduced")
             if model["id"] == "protec-6100":
                 def p61key(value):
                     return player.locator(f'[data-key="{value}"]')

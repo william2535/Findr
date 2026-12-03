@@ -61,3 +61,15 @@ test('XT2 alarm list and range detail remain fictional and non-operative',()=>{
   assert.equal(trainer.press(details,'home').screen,'flats');
   assert.equal(trainer.press(details,'home').range,1);
 });
+
+test('XT2 Manager can save one display label; only Engineer can see Network reference',()=>{
+  assert.equal(run('settings').screen,'home');
+  const manager=run('practice-role:manager','settings');
+  assert.equal(trainer.press(manager,'network-reference'),manager);
+  const draft=['configure-flats','edit-flat-label','label-demo-lobby'].reduce(trainer.press,manager);
+  assert.equal(draft.demoLabel,'Demo Flat A');
+  const saved=['save-flat-label','home','flat-status'].reduce(trainer.press,draft);
+  assert.equal(trainer.view(saved).flats[0].name,'Demo Lobby');
+  const engineer=['practice-role:engineer','settings','network-reference'].reduce(trainer.press,saved);
+  assert.match(trainer.view(engineer).title,/Engineer reference/);
+});

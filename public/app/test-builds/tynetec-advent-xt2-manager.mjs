@@ -15,18 +15,39 @@ const callRows=[
 const flatNames=['Demo Flat A','Demo Flat B','Demo Flat C','Demo Flat D','Demo Flat E','Demo Flat F','Demo Flat G','Demo Flat H'];
 const statusNames=['Normal','I’m OK acknowledged','No activity','Away','Intruder mode','Normal','I’m OK acknowledged','Normal'];
 const flatStatus=(state,i)=>state.range?statusNames[(i+3)%statusNames.length]:statusNames[i];
-const makeFlats=state=>flatNames.map((name,i)=>({id:state.range*8+i+1,name:state.range?'Demo Flat '+(state.range*8+i+1):name,
+const makeFlats=state=>flatNames.map((name,i)=>({id:state.range*8+i+1,name:state.range?'Demo Flat '+(state.range*8+i+1):i===0?state.demoLabel:name,
   status:flatStatus(state,i),tone:({Normal:'grey','I’m OK acknowledged':'green','No activity':'red',Away:'yellow','Intruder mode':'blue'})[flatStatus(state,i)]}));
-const initialState = () => ({ screen: 'home', example: 'normal', draftFlat: null, appliedFlat: null, draft:filters(), applied:filters(), range:0, flat:null, selectedCall:null });
+const roles=[{id:'user',label:'User'},{id:'manager',label:'Manager'},{id:'engineer',label:'Engineer'}];
+const canEdit=s=>s.role==='manager'||s.role==='engineer';
+const createSample=(s,screen='home')=>({...initialState(s.role),demoLabel:s.demoLabel,screen});
+const initialState = (role='user') => ({role,demoLabel:'Demo Flat A',draftLabel:'',editing:false,screen: 'home', example: 'normal', draftFlat: null, appliedFlat: null, draft:filters(), applied:filters(), range:0, flat:null, selectedCall:null });
 
 function press(state, key) {
-  if (key==='demo-normal') return initialState();
-  if (key==='demo-offline') return {...initialState(),example:'offline'};
-  if (key==='demo-calls') return {...initialState(),example:'calls'};
+  const role=roles.find(r=>key==='practice-role:'+r.id);
+  if(role&&role.id!==state.role)return {...createSample(state),role:role.id,example:state.example};
+  if (key==='demo-normal') return createSample(state);
+  if (key==='demo-offline') return {...createSample(state),example:'offline'};
+  if (key==='demo-calls') return {...createSample(state),example:'calls'};
   if (key==='home') return {...state,screen:state.screen==='flat-detail'?'flats':'home',flat:null};
   if (state.example==='offline') return state;
+  if(state.screen==='home'&&key==='settings'&&canEdit(state))return {...state,screen:'settings',editing:false};
+  if(state.screen==='settings'&&canEdit(state)){
+    if(key==='configure-flats')return {...state,screen:'configure',editing:false};
+    if(key==='network-reference'&&state.role==='engineer')return {...state,screen:'network-reference'};
+    return state;
+  }
+  if(state.screen==='configure'&&canEdit(state)){
+    if(key==='edit-flat-label')return {...state,editing:true,draftLabel:state.demoLabel};
+    if(key==='label-demo-lobby'&&state.editing)return {...state,draftLabel:'Demo Lobby'};
+    if(key==='label-demo-flat'&&state.editing)return {...state,draftLabel:'Demo Flat A'};
+    if(key==='save-flat-label'&&state.editing)return {...state,demoLabel:state.draftLabel,editing:false};
+    if(key==='close-settings')return {...state,screen:'settings',editing:false};
+    return state;
+  }
+  if(state.screen==='network-reference'&&key==='close-settings')return {...state,screen:'settings'};
+
   if (state.screen==='home') {
-    if(key==='event-log') return {...initialState(),example:state.example,screen:'events'};
+    if(key==='event-log') return {...createSample(state,'events'),example:state.example};
     if(key==='alarm-status') return {...state,screen:'calls',selectedCall:null};
     if(key==='flat-status') return {...state,screen:'flats',range:0,flat:null};
     return state;
@@ -57,6 +78,11 @@ function view(state) {
   const note='Fictional offline training. No resident records, actual calls or system controls.';
   if(state.example==='offline'){
     return {title:'Homepage · offline example',lines:['Offline','Display not connected'],note,current:'Offline'};
+  }
+  if(['settings','configure','network-reference'].includes(state.screen)){
+    const label=state.screen==='settings'?'Settings':state.screen==='configure'?'Configure Flats':'Network · Engineer reference';
+    return {title:label,lines:state.screen==='configure'?[state.demoLabel]:state.screen==='network-reference'?['Engineer-only screen · no IP fields are editable']:[],
+      current:state.screen==='configure'?state.demoLabel:label,note:note+' Only a supplied fictional label can be edited. No network, call-routing or resident data can change.'};
   }
   if(state.screen==='events'){
     const {from,to,sensor,extra}=state.applied;
@@ -92,12 +118,16 @@ export const trainer = {
   id: 'tynetec-advent-xt2-manager',
   title: 'Tynetec Advent XT2 Manager’s Display Panel',
   category: 'Warden call',
-  scope: 'XT2 touchscreen Manager’s Display Panel matched to FM0817-6, not the earlier XT or the XT2 controller. Fictional Alarm Status, Event Log and Flat Status. No care system connection.',
+  scope: 'XT2 touchscreen Manager’s Display Panel matched to FM0817-6, not the earlier XT or the XT2 controller. Fictional Alarm Status, Event Log, Flat Status and a Manager/Engineer display label exercise. No care system connection.',
   fascia:'tynetec-xt2-display',
   image: 'tynetec-xt2-manager.webp',
   packId: 'tynetec-warden-call',
   source: { title: 'Legrand Care/Tynetec Manager’s Display Panel User Manual · FM0817-6', url },
+  roles,
   controls: [
+    {id:'settings',label:'Settings'},
+    {id:'configure-flats',label:'Configure Flats'},
+    {id:'network-reference',label:'Network · read-only reference'},
     { id: 'alarm-status', label: 'Alarm Status' },
     { id: 'flat-status', label: 'Flat Status' },
     { id: 'event-log', label: 'Event Log' },
@@ -110,6 +140,7 @@ export const trainer = {
     { id: 'demo-flat-a', label: 'Select demo Flat A', demo: true },
   ],
   workflows: [
+    {label:'Change a fictional display label',description:'In Manager mode open Settings and Configure Flats. Select the built-in sample row, choose a demo label and save. Compare the Flat Status display. This does not enrol or remove devices.',pdfPage:14},
     { label: 'Recognise normal status', description: 'Find the No Calls and System OK labels shown on the touchscreen homepage.', pdfPage: 5 },
     { label: 'Recognise disconnected status', description: 'Compare the illustrative Offline label with the normal example.', pdfPage: 5 },
     { label: 'Read alarm and flat status', description: 'Compare new and accepted sample calls, then browse two groups of fictional flats.', pdfPage: 7 },

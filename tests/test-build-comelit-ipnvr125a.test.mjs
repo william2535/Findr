@@ -10,7 +10,7 @@ test('exact IPNVR125A fascia and manufacturer guide with only simulation control
   assert.equal(trainer.packId,'comelit-cctv');
   assert.ok(existsSync(new URL('../public/app/panels/'+trainer.image,import.meta.url)));
   assert.match(trainer.source.title,/MT_IPNVR_100_EN_9ED/);
-  assert.deepEqual(trainer.workflows.map(x=>x.pdfPage),[43,33,34,34]);
+  assert.deepEqual(trainer.workflows.map(x=>x.pdfPage),[7,10,43,33,34,34]);
   assert.ok(trainer.controls.every(x=>x.demo===true));
   assert.match(trainer.view(start()).lines.join(' '),/POWER and LINK/);
 });
@@ -61,4 +61,16 @@ test('empty or reversed ranges do not mutate the sample log',()=>{
   assert.equal(trainer.view(empty).rows.length,0);
   assert.equal(run(empty,'from=bad','setup','restart','export','reset'),empty);
   assert.equal(trainer.view(run(wrong,'device-log')).rows.length,4);
+});
+
+test('IPNVR125A Administrator adds and deletes only a selected fictional camera',()=>{
+  const go=(...keys)=>keys.reduce(trainer.press,trainer.initialState());
+  assert.equal(go('channels').screen,'overview');
+  const draft=go('practice-role:admin','channels','ipc-search','ipc-found-select');
+  assert.equal(trainer.view(draft).channelEditor.camera,false);
+  const saved=trainer.press(draft,'ipc-save');
+  assert.equal(trainer.view(saved).channelEditor.camera,true);
+  assert.equal(trainer.press(saved,'ipc-delete'),saved);
+  const cleared=['ipc-channel-select','ipc-delete'].reduce(trainer.press,saved);
+  assert.equal(trainer.view(cleared).channelEditor.camera,false);
 });
