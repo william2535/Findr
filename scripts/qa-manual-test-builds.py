@@ -55,6 +55,7 @@ const sequence={
  'dahua-nvr2108hs-8p-s3':['maintenance','log','search'],
  'zeta-smartconnect-smart10-64':['log','down'],
  'ampac-firefinder-plus-en54':['digit-1','next'],
+ 'aiphone-gt-dmb-n':['down','down'],
  'tynetec-advent-xt2-manager':['event-log','demo-flat-a','refresh'],
  'risco-lightsys-air':['comms-trouble'],
  'c-tec-cast-zfp':['demo-fault','faults','down','fault-detail'],
@@ -275,6 +276,21 @@ def smoke(browser, root, models, width, offline):
                 cfkey("restore").click()
                 expect(display.locator(".cf3-rows li")).to_have_count(1)
                 expect(display.locator(".cf3-detail")).to_contain_text("Fault restored")
+            if model["id"] == "aiphone-gt-dmb-n":
+                front=player.locator(".aip116-case")
+                expect(display.locator('[aria-current="true"]')).to_have_text("DEMO MEETING ROOM")
+                front.locator('[data-key="cancel"]').click()
+                expect(display).to_contain_text("SELECT UNIT")
+                for digit in "205":
+                    front.locator(f'[data-key="digit-{digit}"]').click()
+                expect(display.locator('[aria-current="true"]')).to_have_text("DEMO WORKSHOP")
+                expect(front.locator('[data-key="call"]')).to_have_count(0)
+                assert display.evaluate("(el) => el.scrollWidth <= el.clientWidth")
+                if not offline and width in (320,1440):
+                    front.screenshot(path=f"/tmp/aiphone116-{width}.png")
+                front.locator('[data-key="cancel"]').click()
+                front.locator('[data-key="digit-9"]').click()
+                expect(display).to_contain_text("NO SAMPLE MATCH")
             if model["id"] == "ampac-firefinder-plus-en54":
                 front=player.locator(".ampac115-case")
                 expect(display.locator('[aria-current="true"]')).to_have_text("Demo mains-fault record")

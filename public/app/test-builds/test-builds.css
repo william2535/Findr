@@ -1458,3 +1458,21 @@ button.cfp-key:focus-visible{outline:2px solid #fff1ab;outline-offset:1px}
 .ampac115-photo{display:grid;justify-items:center}
 .ampac115-photo img{max-width:100%;max-height:6rem;object-fit:contain}
 @media(max-width:380px){.ampac115-bezel{grid-template-columns:minmax(0,1fr)}.ampac115-signals{display:none}}
+
+/* Aiphone GT-DMB-N one documented Unit List standby configuration. */
+.aip116-case{display:grid;grid-template-columns:minmax(0,1fr);gap:.45rem;max-width:21rem;margin-inline:auto;padding:clamp(.4rem,2.2vw,1.15rem);border-radius:.35rem;border:2px solid #92999f;background:linear-gradient(100deg,#e2e6e9,#aeb6bc 38%,#dbe1e5 73%,#a4adaf);color:#23303b}
+.aip116-brand{display:flex;justify-content:space-between;gap:.25rem;flex-wrap:wrap;font:750 .72rem/1.2 system-ui}
+.aip116-lens{height:2.8rem;width:2.8rem;justify-self:center;display:grid;place-items:center;border-radius:50%;border:2px solid #596671;background:#bec5cc}
+.aip116-lens i{width:1rem;height:1rem;border-radius:50%;background:radial-gradient(circle at 35% 30%,#6ea4d0,#202732 48%);border:1px solid #74818a}
+.aip116-panel{min-width:0;display:grid;grid-template-columns:minmax(0,1fr);gap:.34rem;background:#313d48;border-radius:.35rem;padding:.32rem}
+.aip116-player .aip116-lcd{margin:0;min-height:5.9rem;padding:.5rem;background:#244779;color:#e4f3ff;border-color:#8baddd;font:700 .74rem/1.32 ui-monospace,monospace}
+.aip116-lcd p{margin:.15rem 0}
+.aip116-lcd [aria-current=true]{background:#badaff;color:#142a46;padding-inline:.12rem}
+.aip116-speaker{display:block;width:2.2rem;height:.8rem;background:radial-gradient(circle,#85919d 1px,transparent 1.5px) 0 0 / 5px 5px}
+.aip116-pad{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.2rem;min-width:0}
+.aip116-pad :is(button,span){display:grid;place-items:center;touch-action:manipulation;min-height:44px;border:1px solid #707b83;border-radius:.24rem;background:#f1f5f8;color:#263644;font:700 .94rem/1 system-ui;padding:0}
+.aip116-pad span{opacity:.48}
+.aip116-pad button:focus-visible{outline:2px solid #153e79;outline-offset:1px}
+.aip116-case>small{color:#223647;text-align:center}
+.aip116-photo{display:grid;justify-items:center}
+.aip116-photo img{width:auto;max-width:100%;max-height:6rem;object-fit:contain}

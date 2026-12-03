@@ -1,0 +1,21 @@
+{
+  "version": "0.43.116",
+  "previousCommit": "94289b1fe1ffd3b8f1afcef20506639e2f0afb89",
+  "backupBranch": "backup/web-0.43.115-before-aiphone-gtdmbn",
+  "scope": "Add a read-only Aiphone GT-DMB-N fictional Unit List trainer.",
+  "sha256": {
+    "docs/manual-emulator-audit/aiphone-gt-dmb-n-evidence.md": "1d2cf8586a51156aaa26698e57624eea0974ce5e6b4eeb92b4e972c918c8d71e",
+    "public/app-release.json": "f7bee47f52737c3271609e132966864b87c42c67d7c546e589fe9cdc28224eeb",
+    "public/app/app.mjs": "c82c072e3e004a79daebb885952c8f08c6d071b84da5472750197298c83ecc57",
+    "public/app/index.html": "1b65a15f08a4d0789d89f2b705666b5ef723bc4b84e0492adbe7dce0af84ffd0",
+    "public/app/panels/aiphone-gt-dmb-n-training.svg": "76023eccc798ec9c26d746585b41fb01225335ab7b843c5f0ccc6a142596514a",
+    "public/app/test-builds/aiphone-gt-dmb-n.mjs": "be9c765152ecedc7f917785b3c2c37425e9ffcb0d55e6298ea2274e07e654a09",
+    "public/app/test-builds/index.html": "bbb8747cc8766448dee09bba49f37641f55185243d288df4e8219f9b7b331979",
+    "public/app/test-builds/registry.mjs": "bb23031beb7fac51b919a245c78db182b8637b8d6ab87d8da5c5c3a4d424bb92",
+    "public/app/test-builds/test-builds.css": "ade122075c8dd5d59ad0ca1b30c21bbc414668342e35420dda56960193dc32b7",
+    "public/app/test-builds/test-builds.mjs": "3aadbc7844c714683829c46ecb10039903b55a84a1b39cc4610018c63680ad5d",
+    "public/app/version.mjs": "ed6f5121561b1c79b1fd908318a5d9866c4c260331afce92708f652b6b2e9d15",
+    "scripts/qa-manual-test-builds.py": "aeaf4118271240302f6c275ff00311c118ee66711f2146ca3f6056ecc8d0de71",
+    "tests/test-build-aiphone-gt-dmb-n.test.mjs": "9fc4cb73dd78ddda0727992617d82311ac220c391397d8300d405d3cb144e3a8"
+  }
+}

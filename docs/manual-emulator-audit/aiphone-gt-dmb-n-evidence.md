@@ -1,0 +1,5 @@
+# Aiphone GT-DMB-N evidence
+
+- [Exact manufacturer product page](https://www.aiphone.com/products/gt-dmb-n/) and [Aiphone GT Entrance and Guard Operation Manual p.7](https://www.aiphone.com/wp-content/uploads/GT-Entrance-Guard-Operation-Manual.pdf#page=7) show the camera ring, display above speaker, number pad, and separate Up, Down and Cancel buttons. The model uses an original illustration of the documented GT-DMB-N. It does not reuse the pack photo of the visually similar older GT-DM as an exact rendering.
+- [Manufacturer manual pp.12–13](https://www.aiphone.com/wp-content/uploads/GT-Entrance-Guard-Operation-Manual.pdf#page=13) distinguishes configurable standby arrangements. This trainer represents only the illustrated Unit List configuration. Using the arrows shows unit number/name; the numeric pad finds a sample unit; Cancel restores standby. It has a fixed synthetic directory and no call, credential, camera, reader, door controls or real data.
+- No physical unit or exact operating video has been verified. No behavior was inferred from generic videos or a different GT generation.
