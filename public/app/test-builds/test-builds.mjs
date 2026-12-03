@@ -1,4 +1,4 @@
-import {trainers} from './registry.mjs?findr_release=0.43.49';
+import {trainers} from './registry.mjs?findr_release=0.43.50';
 
 const content = document.querySelector('#content');
 document.querySelector('.skip').addEventListener('click',event=>{
@@ -319,9 +319,52 @@ function mx4Map(t){
       <li>Other choices and the inactive keys are shown for recognition only. All sample events and equipment labels are fictional.</li>
     </ul></details>`;
 }
+function duonetFascia(){
+  const key=(id,mark,name,letter='')=>`<button type="button" data-key="${id}" aria-label="${name}">${mark}${letter?`<small>${letter}</small>`:''}</button>`;
+  const lamp=(name,label=name)=>`<span class="duo-lamp" data-duo-lamp="${name}"><i></i>${label}</span>`;
+  const systems=['SYSTEM FAULT','POWER FAULT','EARTH FAULT','LOOP','SOUNDER','FIRE OUTPUT','ZONE',
+    'FAULT OUTPUT','DAY','ROUTINE SERVICE','TECH ALARM','CONFIRMATION','DELAY','ALARMS','BUZZER SILENCED'];
+  return `<div class="duo-case" aria-label="Interactive Fike Duonet V3 front">
+    <div class="duo-face">
+      <div class="duo-general" aria-hidden="true">${['FIRE','FAULT','DISABLED','TEST','POWER'].map(name=>lamp(name)).join('')}</div>
+      <div class="lcd duo-lcd" role="status" aria-live="polite" aria-atomic="true"></div>
+      <div class="duo-zonebox" aria-hidden="true"><b>zones</b><div class="duo-zones">
+        ${Array.from({length:128},(_,i)=>`<span class="duo-zone" data-duo-lamp="Zone ${i+1}">${i+1}</span>`).join('')}
+      </div></div>
+      <div class="duo-fire-controls" aria-label="Alarm controls for recognition only">
+        <b>fire alarm controls</b><div><span>silence alarms</span><span>reset system</span><span>sound alarms</span><span>silence buzzer</span>
+        ${lamp('CONTROLS ENABLED','enable controls')}<span class="duo-lock" aria-hidden="true">Ⅰ</span></div>
+      </div>
+      <div class="duo-system">
+        <div class="duo-system-lamps" aria-hidden="true"><b>system indication</b>${systems.map(name=>lamp(name)).join('')}</div>
+        <div class="duo-nav"><b>system controls</b><div class="duo-arrows" role="group" aria-label="Directional controls">
+          ${key('up','▲','Up')}<span aria-hidden="true">‹</span>${key('enter','Enter','Enter')}<span aria-hidden="true">›</span>${key('down','▼','Down')}
+        </div><div class="duo-numberpad" role="group" aria-label="Menu option numbers">
+          ${['','ABC','DEF','GHI','JKL','MNO','PQRS','TUV','WXYZ'].map((letters,i)=>key('digit-'+(i+1),i+1,'Option '+(i+1),letters)).join('')}
+          ${key('esc','*','Escape','ESC')}<span>0</span><span>#</span>
+        </div></div>
+      </div>
+    </div>
+    <div class="duo-door" aria-hidden="true"><span></span></div><strong class="duo-badge" aria-hidden="true">Fike</strong>
+  </div><ul class="leds duo-readout" role="list" aria-label="Simulated indicator states"></ul>`;
+}
+function duonetScreen(screen){
+  const menu=Number.isInteger(screen.selectedRow);
+  return `<div class="duo-lcd-top"><span>V3.00 · PANEL 01</span><span>${screen.supervisor?'SUPR':'NORM'}</span></div>
+    <strong>${esc(screen.title)}</strong><div class="duo-lcd-rows">
+    ${screen.lines.map((line,i)=>`<p${menu&&i===screen.selectedRow?' class="duo-selected" aria-current="true"':''}>${esc(line)}</p>`).join('')}</div>`;
+}
+function duonetMap(){
+  return `<details class="mx-map" open><summary>Duonet V3 menu map</summary><ul class="mx-tree">
+    <li>Open the fictional <b>Supervisor demo</b>. Choose <b>3. View Logs → 2. Current Faults</b> after loading a fault sample.</li>
+    <li><b>3. View Logs → 5. Event Logs</b> shows the log filters. All Events, Fire Event and Fault Event are playable.</li>
+    <li>Arrows move the highlight. Number keys highlight the numbered choice; Enter opens it. Esc returns.</li>
+    <li>The training button opens a read-only view. It does not model access, alarm operations, or live equipment.</li>
+  </ul></details>`;
+}
 function renderTrainer(t) {
   let state = t.initialState();
-  const mx4 = t.fascia === 'mxpro4', mx = t.fascia === 'mxpro5', id3 = t.fascia === 'id3000', dx = t.fascia === 'morley-dxc1', zp = t.fascia === 'ziton-zp3', st = t.fascia === 'gent-sentri-one';
+  const duo = t.fascia === 'fike-duonet', mx4 = t.fascia === 'mxpro4', mx = t.fascia === 'mxpro5', id3 = t.fascia === 'id3000', dx = t.fascia === 'morley-dxc1', zp = t.fascia === 'ziton-zp3', st = t.fascia === 'gent-sentri-one';
   const workflowLink = w => {
     // Digital copies with numbered HTML pages can link directly to the manual page.
     const source = new URL(t.source.url);
@@ -341,20 +384,21 @@ function renderTrainer(t) {
   content.innerHTML = `<div class="nav"><a class="button" href="#builds">← All test builds</a><a class="button" href="${packPath(t.packId)}">Open manual pack</a></div>
     <p class="eyebrow">OFFLINE TRAINING · ${esc(t.category.toUpperCase())}</p><h1>${esc(t.title)}</h1>
     <p class="intro">${esc(t.scope)}</p>
-    <div class="player${mx?' mx-player':id3?' id3-player':dx?' dx-player':zp?' zp3-player':st?' sentri-player':mx4?' mx4-player':''}"><section class="board${mx?' mx-board':''}" aria-label="Practice panel">
-      ${mx ? mxproFascia() : id3 ? id3000Fascia() : dx ? morleyFascia() : zp ? zp3Fascia() : st ? sentriFascia() : mx4 ? mx4Fascia() : `${modelPhoto(t).replace('<img','<img class="fascia"')}
+    <div class="player${mx?' mx-player':id3?' id3-player':dx?' dx-player':zp?' zp3-player':st?' sentri-player':mx4?' mx4-player':duo?' duo-player':''}"><section class="board${mx?' mx-board':''}" aria-label="Practice panel">
+      ${mx ? mxproFascia() : id3 ? id3000Fascia() : dx ? morleyFascia() : zp ? zp3Fascia() : st ? sentriFascia() : mx4 ? mx4Fascia() : duo ? duonetFascia() : `${modelPhoto(t).replace('<img','<img class="fascia"')}
       <div class="lcd" role="status" aria-live="polite" aria-atomic="true"></div>
       <ul class="leds" role="list" aria-label="Simulated indicators"></ul>
       ${buttons(false)?`<p class="eyebrow">SUPPORTED PANEL KEYS</p><div class="keys">${buttons(false)}</div>`:''}
       ${buttons(true)?`<p class="eyebrow">FINDR SCENARIO CONTROLS</p><div class="demo">${buttons(true)}</div>`:''}`}
-      ${mx || id3 || dx || zp || st || mx4 ? '<p class="mx-cursor-label" data-cursor-label aria-hidden="true"></p>' : ''}
-      ${id3 || dx || zp || st ? `<p class="eyebrow">FINDR SCENARIO CONTROLS</p><div class="demo">${buttons(true)}</div>` : ''}
+      ${mx || id3 || dx || zp || st || mx4 || duo ? '<p class="mx-cursor-label" data-cursor-label aria-hidden="true"></p>' : ''}
+      ${id3 || dx || zp || st || duo ? `<p class="eyebrow">FINDR SCENARIO CONTROLS</p><div class="demo">${buttons(true)}</div>` : ''}
       <p class="note" data-screen-note></p><button type="button" data-reset>Reset demo</button>
     </section><div><section class="scope"><h2>What you can try</h2>
       <p><a href="${esc(t.source.url)}" target="_blank" rel="noopener noreferrer">${esc(t.source.title)}</a></p>
       <ol class="source-list">${t.workflows.map(w=>`<li><strong>${esc(w.label)}</strong><p>${esc(w.description)}</p>${workflowLink(w)}</li>`).join('')}</ol>
       ${mx ? mxproMap() : ''}
       ${mx4 ? mx4Map(t) : ''}
+      ${duo ? duonetMap() : ''}
       ${dx ? morleyMenuMap(t) : ''}
       ${zp ? zp3Map(t) : ''}
       ${st ? sentriMap(t) : ''}
@@ -384,12 +428,12 @@ function renderTrainer(t) {
     }).join('');
     const matrix = mx && screen.matrix ? `<div class="mx-menu" style="--mx-columns:${screen.matrix[0].length}">${screen.matrix.flatMap((row,r)=>row.map((label,c)=>
       `<span${r===screen.selected[0]&&c===screen.selected[1]?' class="mx-selected" aria-current="true"':''}>${esc(label || '')}</span>`)).join('')}</div>` : textRows;
-    lcd.innerHTML = id3 ? id3000Screen(screen) : zp ? zp3Screen(screen) : st ? sentriScreen(screen) : mx4 ? mx4Display(screen) : `<strong>${esc(screen.title)}</strong>${dx?morleyRows(screen):matrix}`;
+    lcd.innerHTML = id3 ? id3000Screen(screen) : zp ? zp3Screen(screen) : st ? sentriScreen(screen) : mx4 ? mx4Display(screen) : duo ? duonetScreen(screen) : `<strong>${esc(screen.title)}</strong>${dx?morleyRows(screen):matrix}`;
     if (id3) cursorLabel = screen.fields ? screen.fieldLabel + ' ' + screen.fields[screen.selectedField]
       : screen.rows?.[screen.selectedRow] || '';
     if (dx) cursorLabel=screen.matrix ? screen.matrix[screen.selected[0]][screen.selected[1]]
       : screen.rows?.[screen.selectedRow] || screen.current || '';
-    if (zp || st || mx4) cursorLabel=screen.current || '';
+    if (zp || st || mx4 || duo) cursorLabel=screen.current || '';
     if (st) {
       for (const [key,label] of [['menu-select',screen.legend[0]],['quit',screen.legend[1]]]) {
         const btn=content.querySelector(`[data-key="${key}"]`);
@@ -397,9 +441,18 @@ function renderTrainer(t) {
         btn.setAttribute('aria-disabled',String(!label));
       }
     }
-    if (mx || id3 || dx || zp || st || mx4) content.querySelector('[data-cursor-label]').textContent = cursorLabel
+    if (mx || id3 || dx || zp || st || mx4 || duo) content.querySelector('[data-cursor-label]').textContent = cursorLabel
       ? 'Highlighted: ' + cursorLabel : 'Screen: ' + screen.title;
     const indicators=screen.indicators || [];
+    if(duo){
+      const bank=new Map(indicators.map(item=>[item.label,item]));
+      for(const lamp of content.querySelectorAll('[data-duo-lamp]')){
+        const item=bank.get(lamp.dataset.duoLamp);
+        lamp.dataset.active=String(Boolean(item?.active));
+        lamp.dataset.color=item?.color||'';
+        lamp.dataset.flashing=String(item?.active&&item.pattern==='flashing');
+      }
+    }
     leds.innerHTML = (st?[indicators[1],indicators[0],indicators[2]]:indicators).map(indicatorMarker).join('');
     leds.hidden = !screen.indicators?.length;
     const flashNote = screen.indicators?.some(item=>item.active && item.pattern === 'flashing')

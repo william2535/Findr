@@ -7,12 +7,47 @@ const events=[
   ['16 Nov 2026 · 09:12','Power fault · Sample mains supply'],
 ];
 const lamps=[['FIRE','red'],['FAULT','yellow'],['POWER','green'],['Zone 7','red'],['LOOP','yellow'],['POWER FAULT','yellow']];
-const initialState=()=>({scene:'normal',cursor:0});
+// Issue 5, pp. 9, 14–15: V3 Supervisor menu; no simulation of gaining access.
+const menus={
+  supervisor:['Delay On / Off','Test Display','View Logs','Disable / Enable','Set Time & Date','Test Modes','Day / Night Mode','Find Device'],
+  logs:['Current Warnings','Current Faults','Current Disablements','Current Tests','Event Logs'],
+  filters:['All Events','By Event Type','By Device Type','By Loop No – Device No','By Date','Network Events'],
+  types:['User Action','Panel Event','Fire Event','Fault Event'],
+};
+const parents={logs:['supervisor',2],filters:['logs',4],types:['filters',1],active:['logs',1],
+  all:['filters',0],fires:['types',2],faults:['types',3]};
+const activeFaults={
+  'loop-fault':[['Loop 1','Training device fault']],
+  'mains-fault':[['Panel 01','Mains supply failed']],
+  'battery-fault':[['Panel 01','Standby supply fault']],
+};
+const initialState=()=>({scene:'normal',cursor:0,screen:null,feedback:''});
+const records=state=>state.screen==='active'?(activeFaults[state.scene]||[]):state.screen==='fires'?[events[1]]:
+  state.screen==='faults'?[events[0],events[2]]:events;
 function press(state,key){
-  if(sceneKeys.has(key))return {scene:key,cursor:0};
-  if(state?.scene!=='event-log'||!['up','down'].includes(key))return state;
-  const cursor=Math.min(events.length-1,Math.max(0,state.cursor+(key==='down'?1:-1)));
-  return cursor===state.cursor?state:{...state,cursor};
+  if(sceneKeys.has(key))return {scene:key,cursor:0,screen:null,feedback:''};
+  if(key==='supervisor-demo')return {...state,scene:state.scene==='event-log'?'normal':state.scene,screen:'supervisor',cursor:0,feedback:''};
+  const screen=state.screen, menu=menus[screen];
+  if(key==='esc'&&(screen||state.scene==='event-log')){
+    const [parent,cursor]=parents[screen]||[null,0];
+    return {...state,screen:parent,cursor,scene:state.scene==='event-log'?'normal':state.scene,feedback:''};
+  }
+  if(menu){
+    const digit=/^digit-([1-9])$/.exec(key);
+    if(digit && +digit[1]<=menu.length)return {...state,cursor:+digit[1]-1,feedback:''};
+    if(key==='enter'){
+      const destinations={
+        supervisor:{2:'logs'}, logs:{1:'active',4:'filters'},
+        filters:{0:'all',1:'types'}, types:{2:'fires',3:'faults'},
+      };
+      const next=destinations[screen]?.[state.cursor];
+      return next?{...state,screen:next,cursor:0,feedback:''}:{...state,feedback:'This option is shown for recognition only.'};
+    }
+    if(key!=='up'&&key!=='down')return state;
+  }else if(!(screen||state.scene==='event-log')||!['up','down'].includes(key))return state;
+  const count=menu?.length??records(state).length;
+  const cursor=Math.max(0,Math.min(count-1,state.cursor+(key==='down'?1:-1)));
+  return cursor===state.cursor?state:{...state,cursor,feedback:''};
 }
 function status(title,lines,active,flashing=[]){
   return {
@@ -21,7 +56,7 @@ function status(title,lines,active,flashing=[]){
     note:'Illustrative screen and fictional sample data. A flashing label describes the documented lamp state; the training display is not the physical panel.',
   };
 }
-function view(state){
+function scenario(state){
   switch(state?.scene){
     case 'zone-fire':
       return status('Sample fire indication',['Zone 7 · Sample office','FIRE is steady red. Zone 7 flashes red in this example.'],['POWER','FIRE','Zone 7'],['Zone 7']);
@@ -40,13 +75,32 @@ function view(state){
       return status('Normal indications',['POWER steady green.','This shows panel power is present from mains or standby batteries.'],['POWER']);
   }
 }
+function view(state){
+  const base=scenario(state), menu=menus[state.screen];
+  if(!state.screen) return base;
+  const indicators=[...(base.indicators||[]),{label:'CONTROLS ENABLED',active:true,color:'yellow',pattern:'flashing'}];
+  const titles={supervisor:'Supervisor menu',logs:'View Logs',filters:'Event Logs',types:'By Event Type',
+    active:'Current Faults',all:'All Events',fires:'Fire Event',faults:'Fault Event'};
+  if(menu){
+    return {title:titles[state.screen],lines:menu.map((label,i)=>(i+1)+'. '+label),selectedRow:state.cursor,
+      current:menu[state.cursor],indicators,supervisor:true,note:state.feedback||
+        'Use ↑ / ↓ or the option number to highlight a choice, then Enter. Esc returns.'};
+  }
+  const entries=records(state);
+  return {title:titles[state.screen],lines:entries.length?['Entry '+(state.cursor+1)+' of '+entries.length,...entries[state.cursor]]:
+    ['No current faults in this sample.'],indicators,supervisor:true,
+    note:'Use ↑ / ↓ to browse fictional records. Esc returns to the selected menu option.'};
+}
 export const trainer={
   id:'fike-duonet',title:'Fike Duonet',category:'Fire',
-  scope:'Fike Duonet control panel from V2.00 (26-0810 Issue 5). Not a Quadnet or repeater. Fictional status recognition and read-only sample history.',
+  scope:'Fike Duonet V3 main-panel trainer (26-0810 Issue 5). Manual-based front and read-only Supervisor logs, using fictional data. Not a Quadnet or repeater.',
+  fascia:'fike-duonet',
   image:'fike-duonet.webp',packId:'fike-fire',
   source:{title:'Fike Duonet Control Panel User Guide · 26-0810 Issue 5',url},
   controls:[
-    {id:'up',label:'↑ Up'}, {id:'down',label:'↓ Down'},
+    {id:'up',label:'↑ Up'}, {id:'down',label:'↓ Down'}, {id:'enter',label:'Enter'}, {id:'esc',label:'Esc'},
+    ...Array.from({length:9},(_,i)=>({id:'digit-'+(i+1),label:String(i+1)})),
+    {id:'supervisor-demo',label:'Open Supervisor demo',demo:true},
     {id:'normal',label:'Show normal status',demo:true},
     {id:'zone-fire',label:'Show zone fire indication',demo:true},
     {id:'loop-fault',label:'Show loop fault',demo:true},
@@ -59,7 +113,8 @@ export const trainer={
     {label:'Read a sample zone fire indication',description:'Compare the steady general fire lamp and the flashing numbered red zone lamp.',pdfPage:19},
     {label:'Recognise a sample loop or device fault',description:'Find the blinking loop indicator alongside general fault.',pdfPage:19},
     {label:'Compare mains and standby supply faults',description:'Notice the flashing or steady yellow Power Fault state in the two fictional examples.',pdfPage:19},
-    {label:'Scroll fictional event history',description:'Open the sample log and use the physical Up and Down navigation functions represented in the trainer.',pdfPage:15},
+        {label:'View Current Faults',description:'Load a sample fault, open Supervisor demo, then choose View Logs → Current Faults.',pdfPage:15},
+    {label:'Browse and filter Event Logs',description:'Open Supervisor demo → View Logs → Event Logs. Choose All Events or filter by Fire Event or Fault Event; browse with ↑ / ↓.',pdfPage:14},
   ],
   initialState,press,view,
 };

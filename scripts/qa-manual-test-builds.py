@@ -111,6 +111,31 @@ def smoke(browser, root, models, width, offline):
                     expect(marker).to_have_attribute("data-color", lamp["color"])
                 if flashing:
                     expect(marker).to_have_attribute("data-flashing", "true")
+            if model["id"] == "fike-duonet":
+                def dkey(value):
+                    return player.locator(f'[data-key="{value}"]')
+                expect(player.locator(".duo-case")).to_be_visible()
+                expect(player.locator(".duo-zone")).to_have_count(128)
+                dkey("zone-fire").click()
+                expect(player.locator('[data-duo-lamp="Zone 7"]')).to_have_attribute("data-flashing","true")
+                dkey("loop-fault").click()
+                dkey("supervisor-demo").click()
+                chosen=display.locator("[aria-current='true']")
+                dkey("digit-3").click()
+                expect(chosen).to_have_text("3. View Logs")
+                expect(chosen).to_have_css("background-color","rgb(23, 46, 51)")
+                dkey("enter").click()
+                dkey("down").click()
+                expect(chosen).to_have_text("2. Current Faults")
+                expect(player.locator("[data-cursor-label]")).to_have_text("Highlighted: Current Faults")
+                dkey("enter").click()
+                expect(display).to_contain_text("Training device fault")
+                dkey("esc").click()
+                expect(chosen).to_have_text("2. Current Faults")
+                for key in ("digit-5","enter","digit-2","enter","digit-3","enter"):
+                    dkey(key).click()
+                expect(display).to_contain_text("Fire event · Zone 7")
+                assert display.evaluate("(el) => el.scrollWidth <= el.clientWidth")
             if model["id"] == "mxpro4":
                 def mx4key(value):
                     return player.locator(f'[data-key="{value}"]')

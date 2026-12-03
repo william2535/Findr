@@ -275,3 +275,38 @@ input,textarea{width:100%;min-height:44px;padding:.65rem;border:1px solid #6e6b5
 .mx4-lock{display:block;margin:.65rem .15rem 0 auto;width:.8rem;height:.8rem;border-radius:50%;border:2px ridge #cec3aa;background:#796c54;box-shadow:inset -3px 0 0 #9e8e70}
 @container (max-width: 27rem){.mx4-bezel{grid-template-columns:minmax(0,1fr) minmax(7.2rem,.66fr);grid-template-areas:"lcd lcd" "lamps keys" "plate keys";align-items:start}.mx4-keys{align-self:start}.mx4-plate{width:max-content;max-width:100%;margin:0}.mx4-leds.leds{grid-template-columns:1fr;grid-template-rows:none;grid-auto-flow:row}}
 @container (max-width: 19rem){.mx4-bezel{padding:.38rem;gap:.42rem}.mx4-indicators{grid-template-columns:minmax(0,1fr)}.mx4-matrix span{padding-inline:0}.mx4-lcd.lcd{padding:.3rem}}
+
+/* Duonet V3, with the physical groups kept in the order shown in Fike 26-0810. */
+.duo-case{max-width:38rem;margin-inline:auto;display:grid;grid-template-columns:minmax(0,1fr) clamp(1rem,6vw,4rem);position:relative;padding:clamp(.45rem,2.5vw,1.4rem) clamp(.38rem,2.4vw,1.4rem) 1.5rem;min-width:0;border:1px solid #3b4248;border-radius:.25rem;background:linear-gradient(108deg,#1d2227,#0b0d10);box-shadow:inset 0 2px 4px #747c843e,0 .5rem 1.3rem #0009;color:#dee3e6}
+.duo-face{min-width:0;display:grid;gap:.38rem;padding:clamp(.35rem,2vw,.7rem);border:2px ridge #424950;border-radius:.4rem;background:#171b21}
+.duo-door{border-left:1px solid #41484f;display:grid;align-items:center;justify-content:center;margin-left:clamp(.2rem,2vw,.9rem)}
+.duo-door span{display:block;width:.62rem;height:.62rem;border:2px ridge #a4a7ad;border-radius:50%;background:#414951}
+.duo-badge{position:absolute;bottom:.16rem;right:.55rem;color:#eaeaea;font:900 .76rem system-ui}
+.duo-general{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.15rem}
+.duo-lamp{display:flex;align-items:center;gap:.23rem;color:#ebedf0;font:700 clamp(.46rem,1.8vw,.64rem)/1.06 system-ui}
+.duo-general .duo-lamp{flex-direction:column;align-items:flex-start}.duo-lamp i{width:.53rem;height:.53rem;border:1px solid #72777d;flex:none;border-radius:50%;background:#282c31}
+.duo-case [data-active="true"] i,.duo-zone[data-active="true"]{background:#f9d949}
+.duo-case [data-active="true"][data-color="green"] i{background:#69f087}
+.duo-case [data-active="true"][data-color="red"] i,.duo-zone[data-active="true"]{background:#fc4a4a;color:#090909}
+.duo-case [data-flashing="true"] i,.duo-zone[data-flashing="true"]{outline:1px dashed #fff;outline-offset:1px}
+.duo-lcd.lcd{background:#aec6c8;color:#102628;min-width:0;min-height:12.2rem;margin:0;padding:.4rem;border:3px inset #56656a;border-radius:.16rem;font:clamp(.62rem,2.6vw,.84rem)/1.23 ui-monospace,monospace}
+.duo-lcd-top{display:flex;justify-content:space-between;gap:.3rem;font-size:.8em;border-bottom:1px solid #43575b;margin-bottom:.26rem;padding-bottom:.17rem}
+.duo-lcd-rows p{margin:0;padding:.07rem .15rem;overflow-wrap:anywhere}
+.duo-lcd .duo-selected{background:#172e33;color:#f1fcff;border-radius:.07rem;font-weight:800}
+.duo-zonebox,.duo-fire-controls,.duo-system-lamps,.duo-nav{border:1px solid #454b52;padding:.18rem .27rem}.duo-face b{display:block;font-size:.61rem;line-height:1.13;margin-bottom:.22rem}
+.duo-zones{display:grid;grid-template-columns:repeat(16,minmax(0,1fr));gap:.1rem .05rem}
+.duo-zone{display:grid;place-items:center;background:#262b30;color:#cbd0d3;border-radius:.08rem;min-width:0;font:700 clamp(.35rem,1.5vw,.58rem)/1.23 ui-monospace,monospace}
+.duo-fire-controls>div{display:grid;align-items:center;grid-template-columns:repeat(5,minmax(0,1fr)) .55fr;gap:.15rem}
+.duo-fire-controls>div>span:not(.duo-lamp){display:grid;place-items:center;min-height:1.45rem;padding:.12rem;border:1px solid #ac777c;background:#713238;color:#fff;border-radius:1rem;text-align:center;font:700 clamp(.4rem,1.7vw,.6rem)/1.04 system-ui}
+.duo-fire-controls>div>.duo-lamp{flex-direction:column;text-align:center}.duo-fire-controls>div>span.duo-lock:not(.duo-lamp){background:#303740;border-color:#727d86}
+.duo-system{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:.35rem}
+.duo-system-lamps{display:grid;align-content:start;gap:.24rem}.duo-system-lamps .duo-lamp{text-transform:lowercase;overflow-wrap:anywhere}
+.duo-arrows,.duo-numberpad{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.14rem;max-width:13rem;margin:.13rem auto}
+.duo-arrows{grid-template-areas:". up ." "left enter right" ". down .";background:#2c3239;border-radius:47%}
+.duo-arrows [data-key="up"]{grid-area:up}.duo-arrows [data-key="enter"]{grid-area:enter}.duo-arrows [data-key="down"]{grid-area:down}
+.duo-arrows span:first-of-type{grid-area:left}.duo-arrows span:last-of-type{grid-area:right}
+.duo-nav button,.duo-nav span{min-width:0;min-height:2.32rem;padding:.1rem;display:grid;place-content:center;text-align:center;background:linear-gradient(#3e474f,#23282e);color:#f6f7f9;border:1px solid #727880;border-radius:50%;font:750 clamp(.58rem,2vw,.76rem)/1 system-ui;box-shadow:inset 0 1px #ffffff21}
+.duo-nav span{color:#8b9196}.duo-nav button small{font-size:.49rem;color:#c6ccd3;margin-top:.13rem}
+.duo-nav button:focus-visible{outline:2px solid #ffdb4e;outline-offset:1px}.duo-arrows [data-key="enter"]{min-width:2.38rem}
+.duo-readout.leds{margin:.65rem 0 .2rem}
+@media(max-width:420px){.duo-case{grid-template-columns:minmax(0,1fr) .68rem}.duo-door{margin-left:.13rem}.duo-door span{width:.36rem;height:.36rem}.duo-zonebox,.duo-fire-controls,.duo-system-lamps,.duo-nav{padding:.14rem}}

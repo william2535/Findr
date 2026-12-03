@@ -12,6 +12,8 @@ Pick a panel you know and check one route. Note any difference in the fascia, la
 
 - [Advanced MxPro 4 MX4200](https://william2535.github.io/Findr/app/test-builds/index.html#build/mxpro4): open Menu → VIEW → LOG, use ↓ to highlight FIRE EVENTS ONLY, and select. Check Esc returns with LOG highlighted.
 
+- [Fike Duonet V3](https://william2535.github.io/Findr/app/test-builds/index.html#build/fike-duonet): load the sample loop fault, open Supervisor demo and choose View Logs → Current Faults. Esc should return with Current Faults highlighted.
+
 Other playable trainers remain available, including the Veritas R8 and Menvier TS510 recognition scenarios.
 
 After each test, try the back link. On mobile check for any clipped controls or unreadable text. Once the main app reports ready offline, test opening the lab from Emulators without a connection. The linked PDFs themselves may still need internet access.

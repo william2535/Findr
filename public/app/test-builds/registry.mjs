@@ -21,7 +21,7 @@ import {trainer as protec6300} from './protec-6300.mjs';
 import {trainer as agility4} from './risco-agility-4.mjs';
 import {trainer as axisEn} from './advanced-axis-en.mjs';
 import {trainer as sterling10} from './pyronix-sterling-10.mjs';
-import {trainer as duonet} from './fike-duonet.mjs';
+import {trainer as duonet} from './fike-duonet.mjs?findr_release=0.43.50';
 import {trainer as sentriOne} from './gent-sentri-one.mjs?findr_release=0.43.48';
 import {trainer as orisecWcp40k} from './orisec-wcp40k.mjs';
 import {trainer as net2Plus} from './paxton-net2-plus.mjs';
