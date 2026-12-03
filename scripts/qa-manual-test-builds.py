@@ -70,6 +70,7 @@ const sequence={
  'videx-6256':['demo-call','handset','brightness-right'],
  'axis-s3008-mk-ii':['playback','next'],
  'samsung-svr960c':['search','down','down','down','enter','search'],
+ 'ajax-hub-2-jeweller':['devices','hub'],
  'tynetec-advent-xt2-manager':['event-log','demo-flat-a','refresh'],
  'risco-lightsys-air':['comms-trouble'],
  'c-tec-cast-zfp':['demo-fault','faults','down','fault-detail'],
@@ -326,6 +327,22 @@ def smoke(browser, root, models, width, offline):
                 cfkey("restore").click()
                 expect(display.locator(".cf3-rows li")).to_have_count(1)
                 expect(display.locator(".cf3-detail")).to_contain_text("Fault restored")
+            if model["id"] == "ajax-hub-2-jeweller":
+                front=player.locator(".ajax133-case")
+                expect(display).to_contain_text("100%")
+                expect(display.locator(".ajax133-fault")).to_have_count(0)
+                front.get_by_role("button",name="External power sample",exact=True).click()
+                expect(display.locator(".ajax133-fault")).to_contain_text("Disconnected")
+                expect(front.get_by_role("button",name="External power sample",exact=True)).to_have_attribute("aria-pressed","true")
+                if not offline and width in (320,1440):
+                    front.screenshot(path=f"/tmp/ajax133-{width}.png")
+                front.get_by_role("button",name="Open malfunctions",exact=True).click()
+                expect(display).to_contain_text("Malfunction")
+                front.get_by_role("button",name="Back",exact=True).click()
+                expect(display.locator(".ajax133-fault")).to_contain_text("External power")
+                front.get_by_role("button",name="Normal sample",exact=True).click()
+                expect(display.locator(".ajax133-fault")).to_have_count(0)
+                assert front.evaluate("(el) => el.scrollWidth <= el.clientWidth")
             if model["id"] == "samsung-svr960c":
                 front=player.locator(".svr132-case")
                 expect(display.locator(".svr132-frames button")).to_have_count(16)

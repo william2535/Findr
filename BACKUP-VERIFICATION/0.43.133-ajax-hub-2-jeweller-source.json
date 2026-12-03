@@ -1,0 +1,21 @@
+{
+  "version": "0.43.133",
+  "previousCommit": "d1b5b35c901532ad0755606a45a43aa0d101a2be",
+  "backupBranch": "backup/web-0.43.132-before-ajax-hub-2-jeweller",
+  "scope": "Add Ajax Hub 2 Jeweller read-only fictional app states. Preserve existing trainers, search, and packs.",
+  "sha256": {
+    "docs/manual-emulator-audit/ajax-hub-2-jeweller-evidence.md": "37189cd5e46fc05e28687c83dfe556e1066b845b52cd6f63a0b6109eeea49d19",
+    "public/app-release.json": "4d107d3705c17224dc258260c73a77c06b3432da583b83cbdcaab3f37d22d5a5",
+    "public/app/app.mjs": "e44b8ae9c6ca4c888be9f991c42603daa477f843e2d187b3369d6bdec630eb02",
+    "public/app/index.html": "b7b69a06b7eab4ae4221b09e7710dea763a4b8286f0202aa9ab455d0fd7e2fbd",
+    "public/app/panels/ajax-hub-2-jeweller-training.svg": "85d6fc2f04fecd1f82b4b1c82d888b30ce8807502d6f7333baa876cec02345a5",
+    "public/app/test-builds/ajax-hub-2-jeweller.mjs": "bca12b6c4505631deedfd5d2757f75a646e2e2a69025ad1644ddbedc0689a728",
+    "public/app/test-builds/index.html": "8115b7c843925c4a75043bfc0473daa95d26901c61031e61916a71e18351a211",
+    "public/app/test-builds/registry.mjs": "ff445b53d9f5ee9c8e2ba5aabcf83db85993416571d77e022aa0be6064c74d62",
+    "public/app/test-builds/test-builds.css": "b7534a1be348329f482019a59aeb897456aa15dd449331d9d66d7b2c59e7265e",
+    "public/app/test-builds/test-builds.mjs": "d89c850d7dbfa822392dcd82c3fd212dd70cc1f2e025deb3d116b50fa8424ea1",
+    "public/app/version.mjs": "fd1fced6420d7257ce8246cfb85ecb4201043ba425659e7368b3598e6c0dedb7",
+    "scripts/qa-manual-test-builds.py": "5861e95d0036be403549bffa74684958e9f8b783eade3d8ddfaa89c677661d78",
+    "tests/test-build-ajax-hub-2-jeweller.test.mjs": "43ac28d38fe1ac44b523cea4dd25c24c59e8e5771000c3a54e85b32627887cba"
+  }
+}

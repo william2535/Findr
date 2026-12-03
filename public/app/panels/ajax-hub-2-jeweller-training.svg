@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 360" width="420" height="360">
+<title>Ajax Hub 2 with a simulated device states screen</title>
+<defs><linearGradient id="hub" x2="1" y2="1"><stop stop-color="#3c4147"/><stop offset="1" stop-color="#181c20"/></linearGradient></defs>
+<rect x="32" y="129" width="158" height="158" rx="40" fill="url(#hub)" stroke="#59636a" stroke-width="2"/>
+<text x="111" y="214" text-anchor="middle" fill="#e7eef2" font-family="sans-serif" font-size="18" font-weight="700">AJAX</text>
+<rect x="162" y="33" width="208" height="287" rx="23" fill="#202830" stroke="#687b7e" stroke-width="2"/>
+<rect x="171" y="43" width="190" height="267" rx="15" fill="#f5f7f8"/>
+<text x="266" y="67" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="700" fill="#27353c">Hub 2</text>
+<rect x="239" y="79" width="55" height="55" rx="13" fill="url(#hub)"/>
+<text x="266" y="110" text-anchor="middle" font-family="sans-serif" font-size="9" font-weight="700" fill="#edf4f6">AJAX</text>
+<path d="M181 153h170m-170 29h170m-170 29h170m-170 29h170m-170 29h170" stroke="#d2dde2"/>
+<rect x="181" y="182" width="170" height="29" fill="#ffe3e8"/>
+<g font-family="sans-serif" font-size="10" fill="#26363b"><text x="190" y="171">Battery charge</text><text x="334" y="171" text-anchor="end">85%</text><text x="190" y="200" fill="#7b1828">External power</text><text x="342" y="200" text-anchor="end" fill="#7b1828">Disconnected</text><text x="190" y="229">Connection</text><text x="342" y="229" text-anchor="end">Online</text><text x="190" y="257">Ethernet</text><text x="342" y="257" text-anchor="end">Connected</text></g>
+<rect x="225" y="279" width="83" height="19" rx="7" fill="#d9ece7"/>
+<text x="266" y="292" text-anchor="middle" fill="#284c47" font-family="sans-serif" font-size="12">Devices</text>
+</svg>
