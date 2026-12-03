@@ -73,7 +73,7 @@ test('single-loop devices open at Loop 1 and keep the choice when details close'
 
 test('mutating Actions are reference-only and never collect codes',()=>{
   const menu=use(initialState(),'select','digit-5');
-  for(const code of [1,2,3,5,6,7]){
+  for(const code of [2,3,5,6,7]){
     const result=press(menu,'digit-'+code);
     assert.equal(result.screen,'actions');
     assert.equal(result.reference,true);
@@ -81,4 +81,22 @@ test('mutating Actions are reference-only and never collect codes',()=>{
   }
   assert.equal(press(menu,'password'),menu);
   assert.equal(use(menu,'digit-4','digit-6').screen,'alarm-count');
+});
+
+test('DXc1 Level 2 starts and clears a silent demo walk test via OK',()=>{
+  const start=use(initialState(),'practice-role:al1','digit-5');
+  assert.equal(start.screen,'panel-menu');
+  const tested=use(start,'practice-role:al2','digit-1','digit-4','right','right','up','select','demo-detector');
+  assert.deepEqual(tested.testedZones,[1]);
+  assert.equal(view(tested).indicators.find(i=>i.label==='Test').active,true);
+  const cleared=use(tested,'right','right','up','select');
+  assert.deepEqual(cleared.testedZones,[]);
+  assert.equal(view(cleared).indicators.find(i=>i.label==='Test').active,false);
+});
+
+test('DXc1 Engineer one-loop Learn adds or removes the fictional spare',()=>{
+  const added=use(initialState(),'practice-role:al3','two','demo-spare','two','select');
+  assert.match(view(added).lines[1],/Added:1 Removed:0/);
+  const removed=use(added,'back','demo-spare','two','select');
+  assert.match(view(removed).lines[1],/Added:0 Removed:1/);
 });

@@ -1,4 +1,4 @@
-import {trainers} from './registry.mjs?findr_release=0.43.86';
+import {trainers} from './registry.mjs?findr_release=0.43.87';
 
 const content = document.querySelector('#content');
 const labRelease = new URL(import.meta.url).searchParams.get('findr_release') || 'unversioned';
@@ -192,7 +192,9 @@ function morleyMenuMap(t){
         <li><b>1: Devices</b> opens Loop 1 directly on the DXc1. Select a demo address to read its details.</li>
         <li><b>2: Log</b> starts with the latest entry. <b>3: Faults</b> starts with the first active fault.</li>
         <li><b>4: Disabled</b> shows the status only. <b>6: Alarm Count</b> displays the fictional count.</li></ul></li>
-      <li>Remaining labels are for recognition only. The trainer uses no access codes and never connects to equipment.</li></ul></details>`;
+      <li><b>Level 2 → 1: Run Test → 4: Zones.</b> Edit the fictional zone range and state, then OK. Choose NOT IN TEST and confirm to clear.</li>
+      <li><b>Level 3 → 2: Loop → 2: Learn.</b> Confirm the single fictional loop and check Added/Removed counts. <a href="https://www.acornfiresecurity.com/index.php?filename=Morley+DX+Product+Manual.pdf&amp;route=extension%2Fmodule%2Fdocument%2Fdownload#page=44">DX ConneXion product manual</a>.</li>
+      <li>Remaining labels are for recognition only. No access codes or connection to equipment.</li></ul></details>`;
 }
 function morleyRows(screen){
   const selected=' class="dx-selected" aria-current="true"';
@@ -772,7 +774,7 @@ function dimension20Fascia(){
         </div>
         <div class="d20-digits" role="group" aria-label="Number keys">
           ${['one','two','three','four','five','six','seven','eight','nine'].map((id,i)=>key(id,String(i+1),String(i+1),i===8)).join('')}
-          ${key('back','×','Cancel')}${key('zero','0','0 recognition only',true)}${key('enter','✓','Enter recognition only',true)}
+          ${key('back','×','Cancel')}${key('zero','0','0 recognition only',true)}${key('enter','✓','Confirm')}
         </div>
         <div class="d20-alarms">
           <div class="d20-controls" aria-label="Recognition-only controls">
@@ -787,7 +789,7 @@ function dimension20Fascia(){
 }
 function dimension20Screen(screen){
   const name=`<span class="d20-title${screen.page?' d20-page':''}"${screen.page?' aria-current="true"':''}>${esc(screen.title)}${screen.page?' · '+screen.page+'/2':''}</span>`;
-  if(screen.options) return name+`<div class="d20-options">${screen.options.map(([n,label])=>`<span${!screen.page?' aria-current="true"':''}>${n}:${esc(label)}</span>`).join('')}</div>`;
+  if(screen.options) return name+`<div class="d20-options">${screen.options.map(([n,label],i)=>`<span${!screen.page&&(screen.selectedOption?n===screen.selectedOption:i===0)?' aria-current="true"':''}>${n}:${esc(label)}</span>`).join('')}</div>`;
   return name+screen.lines.map((line,i)=>`<p${screen.selectedRow===i?' aria-current="true"':''}>${esc(line)}</p>`).join('');
 }
 
@@ -1274,7 +1276,8 @@ function renderTrainer(t) {
         <li><b>Fire overview:</b> view the first and latest zone and use Enter to browse the sample addresses.</li>
         <li><a href="https://www.protec.co.uk/wp-content/uploads/2025/05/The-6100-Addressable-Solution.pdf#page=21" target="_blank" rel="noopener noreferrer">UK fascia showcase</a> and <a href="https://www.youtube.com/watch?v=5RPgIRPHxSE" target="_blank" rel="noopener noreferrer">Bosch Polska bench demo</a> confirm appearance. Issue 5 defines the UK user menu; the demo does not simulate codes or system controls.</li>
       </ul></details>` : ''}
-      ${d20 ? `<details class="mx-map" open><summary>Dimension DX1e-20S menu map and evidence</summary><ul class="mx-tree">
+      ${d20 ? `<details class="mx-map" open><summary>Dimension DX1e-20S menu map and evidence</summary><ul class="mx-tree"><li><b>Level 2 → 2: Test → 3: Zones.</b> Set up the fictional zone with arrows and ✓. To clear, select Stop All Zone Tests and confirm with ✓.</li>
+        <li><b>Level 3 → 3: Loop → 2: Learn.</b> Confirm the demo fixture with ✓. Added/Removed reports the fictional spare change. <a href="https://fireandelectrical.co.uk/wp-content/uploads/2018/07/DX-1-2-Loop-Product-Manual.pdf#page=64">Dimension product manual p.64</a>.</li>
         <li><b>Read-only menu exercise → 5 View.</b> Page one: Devices, Log, Faults, Disablements and Service Info. Page two: Alarm Count, Voltages and Version.</li>
         <li><b>Zone fault sample:</b> right arrow opens the point, then its text. X returns to the summary. No access or operational controls.</li>
         <li><a href="https://prod-edam.honeywell.com/content/dam/honeywell-edam/hbt/en-us/documents/literature-and-specs/datasheets/morley-ias-uk/hba-fire-DX1e-Component-Spares.pdf?download=false" target="_blank" rel="noopener noreferrer">Honeywell compact fascia photo</a>. The manual's larger panel has extra zone banks; this build has twenty.</li>
@@ -1724,8 +1727,8 @@ function renderTrainer(t) {
     if(key){event.preventDefault();state=t.press(state,key);paint();}
   });
   if(d20)content.querySelector('.d20-case').addEventListener('keydown',event=>{
-    if(event.altKey||event.ctrlKey||event.metaKey)return;
-    const key={ArrowUp:'up',ArrowDown:'down',ArrowLeft:'left',ArrowRight:'right',Escape:'back',x:'back',
+    if(event.altKey||event.ctrlKey||event.metaKey||(event.key==='Enter'&&event.target.closest('button')))return;
+    const key={ArrowUp:'up',ArrowDown:'down',ArrowLeft:'left',ArrowRight:'right',Enter:'enter',Escape:'back',x:'back',
       1:'one',2:'two',3:'three',4:'four',5:'five',6:'six',7:'seven',8:'eight'}[event.key];
     if(key){event.preventDefault();state=t.press(state,key);paint();}
   });

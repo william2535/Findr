@@ -581,6 +581,25 @@ def smoke(browser, root, models, width, offline):
                 for key in ["Escape","ArrowUp","1","ArrowDown"]:
                     page.keyboard.press(key)
                 expect(display.locator('[aria-current="true"]')).to_contain_text("L1 Sensor 012")
+                role=page.get_by_label("Practice access mode")
+                role.select_option("al1")
+                dimkey("two").click()
+                expect(display).not_to_contain_text("Set-up Zone Tests")
+                role.select_option("al2")
+                for k in ("two","three","one","right","enter","demo-detector"):
+                    dimkey(k).click()
+                expect(display).to_contain_text("Demo detector tested.")
+                expect(front.locator('[data-d20-lamp="Test"]')).to_have_attribute("data-active","true")
+                for k in ("back","two","enter"):
+                    dimkey(k).click()
+                expect(front.locator('[data-d20-lamp="Test"]')).to_have_attribute("data-active","false")
+                role.select_option("al3")
+                for k in ("three","demo-spare","two","enter"):
+                    dimkey(k).click()
+                expect(display).to_contain_text("Added:001 Removed:000")
+                for k in ("back","demo-spare","two","enter"):
+                    dimkey(k).click()
+                expect(display).to_contain_text("Added:000 Removed:001")
                 if not offline and width in (320,1440):
                     front.screenshot(path=f"/tmp/d20-{width}.png")
             if model["id"] == "protec-6300":
@@ -1122,6 +1141,25 @@ def smoke(browser, root, models, width, offline):
                 dx_key("back").click()
                 expect(selected).to_have_text("1: Devices")
                 expect(page.get_by_text("DXc1 menu map", exact=True)).to_be_visible()
+                role=page.get_by_label("Practice access mode")
+                role.select_option("al1")
+                dx_key("digit-5").click()
+                expect(display).not_to_contain_text("1: Run Test")
+                role.select_option("al2")
+                for k in ("digit-1","digit-4","right","right","up","select","demo-detector"):
+                    dx_key(k).click()
+                expect(display).to_contain_text("In test: 1")
+                expect(display).to_contain_text("Demo detector tested.")
+                for k in ("right","right","up","select"):
+                    dx_key(k).click()
+                expect(display).to_contain_text("No zones in test")
+                role.select_option("al3")
+                for k in ("two","demo-spare","two","select"):
+                    dx_key(k).click()
+                expect(display).to_contain_text("Added:1 Removed:0")
+                for k in ("back","demo-spare","two","select"):
+                    dx_key(k).click()
+                expect(display).to_contain_text("Added:0 Removed:1")
             if model["id"] == "notifier-id3000":
                 expect(player.locator(".id3-enclosure")).to_be_visible()
                 expect(player.locator(".id3-digits button")).to_have_count(12)

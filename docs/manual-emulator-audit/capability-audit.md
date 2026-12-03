@@ -13,7 +13,8 @@ Status meanings: **functional** is a tested, offline fictional workflow; **refer
 | Advanced MxPro4 MX4200 | Level 1, 2 and 3 implemented | AL3 learns/forgets one fictional spare | AL2 TEST → ZONES; FINISHED TEST clears | Separate 680-015-10A §§3.1, 3.10 and 680-014-13 pp.28–37. |
 | Advanced Axis EN | Pending | Pending | Pending | Legacy UK versus current variants. |
 | NOTIFIER ID3000, ID2000 and Pearl | Pending separately | Pending | Pending | Different generations and authorised menus. |
-| Morley DXc1 and Dimension DX1e-20S | Pending separately | Pending | Pending | Distinct platforms; no inherited role behaviours. |
+| Morley DXc1 ConneXion | Level 1, 2 and 3 implemented | AL3 Loop → Learn adds/removes one fictional spare | AL2 1 Run Test → 4 Zones; choose NOT IN TEST to clear | 996-202-600-3 Rev03 and 996-203 Rev02; separate DXc controls. |
+| Morley Dimension DX1e-20S | Level 1, 2 and 3 implemented | AL3 3 Loop → 2 Learn adds/removes one fictional spare | AL2 2 Test → 3 Zones, separate Stop All | 996-148-000-5 Rev05 and 996-147-000-4 Rev04; not ConneXion. |
 | Protec 6100, 6300 and 6500 | Pending separately | Pending | Pending | 6500 Tests log filter is not walk test; legacy revision differences. |
 | Ziton ZP3, SMS SenTRI ONE, Fike Duonet V3 | Pending separately | Pending | Pending | Exact available level operations and exit path. |
 | Fike original TWINFLEXpro V2.00 | Normal, User, Supervisor; Engineer recognition only | Not applicable: conventional zones | Supervisor Silent Test; 1.START / 2.END for selected zone | 26-1028 pp.17, 19–21; no Audible/System or bulk tests. |

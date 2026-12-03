@@ -6,7 +6,7 @@ const run = (...keys) => keys.reduce(trainer.press,trainer.initialState());
 
 test('Dimension DX1e-20S fault display drills down from the zone into point and location',() => {
   const zone=run('demo-fault');
-  assert.deepEqual(trainer.view(zone).indicators.map(item=>item.active),[true,false,true]);
+  assert.deepEqual(trainer.view(zone).indicators.map(item=>item.active),[true,false,true,false]);
   assert.match(trainer.view(zone).lines[0],/ZONE 04 1\/2/);
   assert.match(trainer.view(run('demo-fault','down')).lines[0],/ZONE 02 2\/2/);
   assert.match(trainer.view(run('demo-fault','right')).lines[0],/Z04 L1 A019 OPT/);
@@ -63,4 +63,19 @@ test('Dimension 20S second View page opens and returns to its active menu page',
   assert.match(trainer.view(run('demo-menu','five','down','seven','down')).lines[0],/CHARGER/);
   assert.match(trainer.view(trainer.press(second,'eight')).lines[1],/Apollo/);
   assert.equal(trainer.press(second,'enter'),second);
+});
+
+test('Dimension uses its own Set-up Zone Tests and Stop All Zone Tests path',()=>{
+  const test=run('practice-role:al2','two','three','one','right','enter','demo-detector');
+  assert.match(trainer.view(test).lines[0],/NO SOUNDERS/);
+  assert.deepEqual(test.tested,[1]);
+  const stop=['back','two','enter'].reduce(trainer.press,test);
+  assert.equal(trainer.view(stop).indicators.find(i=>i.label==='Test').active,false);
+});
+
+test('Dimension Learn confirms with tick and counts a fictional add or removal',()=>{
+  const add=run('practice-role:al3','three','demo-spare','two','enter');
+  assert.match(trainer.view(add).lines[0],/Added:001 Removed:000/);
+  const remove=['back','demo-spare','two','enter'].reduce(trainer.press,add);
+  assert.match(trainer.view(remove).lines[0],/Added:000 Removed:001/);
 });

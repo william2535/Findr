@@ -1,0 +1,21 @@
+{
+  "version": "0.43.87",
+  "previousCommit": "ac5c9197d182c6fac4602f996a1b02baa5283aa3",
+  "backupBranch": "backup/web-0.43.86-before-morley-practice",
+  "scope": "Separate DXc1 and Dimension DX1e-20S Lab roles, silent walk tests and fictional single-loop inventory only",
+  "sha256": {
+    "docs/manual-emulator-audit/capability-audit.md": "59b06f007bb898d848b37999b6ae90d393073efc3108fe9966b47cf79d6220a3",
+    "public/app-release.json": "c7378c7913a835a1a4fae8403b3bff830e2ccc4b099474fc9b1bef45a3f7a2df",
+    "public/app/app.mjs": "196dcc6fb99c251f30e864f95ce5a4fa8c6b0c6bcd25927b403b55290a6c61ff",
+    "public/app/index.html": "665948c5c6230af8cc9aaa9a45ef21ba638c8d1b86edba5eb7abf5266ff79d20",
+    "public/app/test-builds/index.html": "bc01ca5f12491ef5cade7bd1dda16ac36e9b53b9407b585470355ea418e7382d",
+    "public/app/test-builds/morley-dimension-dx.mjs": "4dfbfb1839e2ef082a7abe6f5e2c7336892e5df950defceabba92672ee6f9163",
+    "public/app/test-builds/morley-dx-connexion.mjs": "bca0e75190c58773a268d8d73f313c2f48d7cb81ac515cf0271ff5f0cd832e61",
+    "public/app/test-builds/registry.mjs": "a23e8537a4e0b8a640ef4b3291f5970035569ff8614d27d7db754887a00dc730",
+    "public/app/test-builds/test-builds.mjs": "90fa650f213b0ea4b4069800da8018acc5a2cd11bdae3bd93f77197e5458f879",
+    "public/app/version.mjs": "fcc30391d2fc76e4c61dbe9558db023a6e40d728bf26674b0d8da2ec92052b9c",
+    "scripts/qa-manual-test-builds.py": "3c776b35ef8b99a77d92e4c9a0ae58f4e5402bba0d3dde3f37af512d2a942176",
+    "tests/test-build-morley-dimension-dx.test.mjs": "6c198f02cd334e37ae0616ec13ea7690487465425befbe261d214c8fb54ffd7c",
+    "tests/test-build-morley-dx-connexion.test.mjs": "1ff985af05fab235ebae9c431695af0b59011c79c866b2f2c4b0b6e0e2c3f730"
+  }
+}
