@@ -81,6 +81,7 @@ const sequence={
  'mircom-fx-2000-ds':['trouble-queue'],
  'ade-accenta-gen4-lcd':['prog','chime','1'],
  'gamewell-fci-7100-log':['menu','6','1'],
+ 'aritech-ats1110a-log':['menu','3','1'],
  'tynetec-advent-xt2-manager':['event-log','demo-flat-a','refresh'],
  'risco-lightsys-air':['comms-trouble'],
  'c-tec-cast-zfp':['demo-fault','faults','down','fault-detail'],
@@ -337,6 +338,22 @@ def smoke(browser, root, models, width, offline):
                 cfkey("restore").click()
                 expect(display.locator(".cf3-rows li")).to_have_count(1)
                 expect(display.locator(".cf3-detail")).to_contain_text("Fault restored")
+            if model["id"] == "aritech-ats1110a-log":
+                front=player.locator(".ats144-case")
+                def atskey(id):
+                    return front.locator('[data-key="'+id+'"]')
+                expect(display).to_contain_text("TEST RECORD")
+                atskey("down").click()
+                expect(display).to_contain_text("SYSTEM CHECK")
+                atskey("enter").click()
+                expect(display).to_contain_text("Sample office")
+                atskey("clear").click()
+                expect(display).to_contain_text("SYSTEM CHECK")
+                atskey("clear").click()
+                expect(display.locator('[aria-current="true"]')).to_contain_text("1>All")
+                assert front.locator(".ats144-lcd").evaluate("(el) => el.scrollWidth <= el.clientWidth")
+                if not offline and width in (320,1440):
+                    front.screenshot(path=f"/tmp/ats144-{width}.png")
             if model["id"] == "gamewell-fci-7100-log":
                 front=player.locator(".gw143-case")
                 more=player.locator(".gw143-sample")
@@ -2341,7 +2358,13 @@ def smoke(browser, root, models, width, offline):
         page.get_by_role("link", name="Manual pack coverage").click()
         expect(page.locator(".pack-list li")).to_have_count(86)
         page.get_by_role("searchbox").fill("Advanced")
+        for pack_name in ("Advanced panel pack", "Aritech panel pack"):
+            expect(page.locator(".pack-list li:visible").filter(has=page.get_by_text(pack_name, exact=True))).to_have_count(1)
+        page.get_by_role("searchbox").fill("ATS1110A")
         expect(page.locator(".pack-list li:visible")).to_have_count(1)
+        expect(page.locator(".pack-list li:visible")).to_contain_text("Aritech panel pack")
+        page.get_by_role("searchbox").fill("no-such-training-pack")
+        expect(page.locator(".pack-list li:visible")).to_have_count(0)
         page.get_by_role("link", name="Back to Emulators").click()
         expect(page).to_have_url(root + "#emulator")
         expect(page.locator(".emulator-profile-card")).to_have_count(16, timeout=17000)

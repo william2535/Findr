@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 360" role="img" aria-label="Aritech ATS1110A portrait keypad open with two-line LCD">
+ <defs><linearGradient id="case" x2="1" y2="1"><stop stop-color="#fafaf7"/><stop offset="1" stop-color="#c9cecb"/></linearGradient><linearGradient id="k" x2="0" y2="1"><stop stop-color="#f2f5f4"/><stop offset="1" stop-color="#aebbb8"/></linearGradient><ellipse id="oval" rx="20" ry="9" fill="url(#k)" stroke="#8d9a96"/><path id="tri" d="M0 17h20l-10-17Z" fill="#536461" stroke="#394843"/></defs>
+ <rect x="51" y="9" width="178" height="309" rx="11" fill="url(#case)" stroke="#9ba4a1" stroke-width="3"/>
+ <path d="M62 21h156v118H62Z" fill="#e2e6e3" stroke="#bac3c0" stroke-width="1"/>
+ <g font-family="sans-serif" font-weight="bold" font-size="6" fill="#3c4b46"><text x="79" y="38">POWER</text><text x="79" y="50">FAULT</text><text x="171" y="38">ACCESS</text><text x="171" y="50">ALARM</text></g>
+ <circle cx="71" cy="36" r="3" fill="#407950"/><circle cx="71" cy="48" r="3" fill="#6f7673"/><circle cx="207" cy="36" r="3" fill="#6f7673"/><circle cx="207" cy="48" r="3" fill="#6f7673"/>
+ <rect x="70" y="69" width="140" height="49" rx="4" fill="#272e2a"/>
+ <rect x="77" y="76" width="126" height="35" rx="1" fill="#aabf83"/>
+ <g font-family="monospace" font-weight="bold" font-size="10" fill="#293e25"><text x="83" y="90">Aritech training</text><text x="83" y="103">03 Dec 11:30</text></g>
+ <g><use href="#oval" x="84" y="150"/><use href="#oval" x="84" y="169"/><use href="#oval" x="84" y="188"/><use href="#oval" x="195" y="150"/><use href="#oval" x="195" y="169"/><use href="#oval" x="195" y="188"/></g>
+ <g font-family="sans-serif" font-weight="bold" font-size="7" fill="#3b4844" text-anchor="middle"><text x="84" y="152">PARTSET</text><text x="84" y="172">ON</text><text x="84" y="191">OFF</text><text x="195" y="153">?</text><text x="195" y="172">F</text><text x="195" y="191">X</text></g>
+ <use href="#tri" x="130" y="142"/><use href="#tri" transform="translate(150 197) rotate(180)"/><use href="#tri" transform="translate(110 179) rotate(-90)"/><use href="#tri" transform="translate(170 159) rotate(90)"/>
+ <g><use href="#oval" x="85" y="210"/><use href="#oval" x="140" y="210"/><use href="#oval" x="195" y="210"/><use href="#oval" x="85" y="231"/><use href="#oval" x="140" y="231"/><use href="#oval" x="195" y="231"/><use href="#oval" x="85" y="252"/><use href="#oval" x="140" y="252"/><use href="#oval" x="195" y="252"/><use href="#oval" x="85" y="273"/><use href="#oval" x="140" y="273"/><use href="#oval" x="195" y="273"/></g>
+ <g font-family="sans-serif" font-weight="bold" font-size="8" fill="#3b4844" text-anchor="middle"><text x="85" y="213">1</text><text x="140" y="213">2</text><text x="195" y="213">3</text><text x="85" y="234">4</text><text x="140" y="234">5</text><text x="195" y="234">6</text><text x="85" y="255">7</text><text x="140" y="255">8</text><text x="195" y="255">9</text><text x="85" y="276">MENU</text><text x="140" y="276">0</text><text x="195" y="276">ENTER</text></g>
+ <g fill="#808d87"><path d="M70 294h140v2H70ZM70 301h140v2H70Z" stroke="#c9cecb" stroke-width=".65" stroke-dasharray="12 5"/></g>
+ <path d="M52 313h176l15 30H37Z" fill="#949d9a" stroke="#758581" stroke-width="2"/><path d="M69 319h142l6 13H61Z" fill="#ccd2ce" stroke="#a4aea9"/>
+ <text x="140" y="340" text-anchor="middle" font-family="sans-serif" font-weight="bold" font-size="7" fill="#253e33">ARITECH ATS1110A</text>
+</svg>
