@@ -1,4 +1,4 @@
-import {trainers} from './registry.mjs?findr_release=0.43.151';
+import {trainers} from './registry.mjs?findr_release=0.43.152';
 import {trainerSearchIndex, matchesTrainer} from './lib/trainer-search.mjs?findr_release=0.43.131';
 
 const content = document.querySelector('#content');
@@ -982,6 +982,28 @@ function veritasR8PlusScreen(screen){
 
 // Insert alongside the other model-specific fascia/LCD renderers.
 // Keep the existing fascia dispatch unchanged for other trainers.
+function lyn152Fascia(){
+ return `<div class="lyn152-case"><i class="lyn152-speaker left" aria-hidden="true"></i><div class="lyn152-center">
+ <div class="lyn152-screen"><div class="lcd" aria-label="L5000 training touchscreen"></div></div>
+ <div class="lyn152-lamps" aria-hidden="true"><span><i></i>ARMED</span><span>READY<i class="on"></i></span></div>
+ <div class="lyn152-hard" aria-hidden="true"><span>△<small>PANIC</small></span><span>⌂<small>Away</small></span><span>◉<small>Off</small></span><span>▦<small>Home</small></span></div>
+ <div class="lyn152-brand">Honeywell</div></div><i class="lyn152-speaker right" aria-hidden="true"></i>
+ <audio class="lyn152-audio" preload="none" hidden></audio><ul class="leds" hidden></ul></div>`;
+}
+function lyn152Screen(s){
+ const k=(id,text,aria=text,attrs='')=>`<button type="button" data-key="${id}" aria-label="${esc(aria)}" ${attrs}>${text}</button>`;
+ const svg='<svg viewBox="0 0 24 18" aria-hidden="true"><path d="M2 2h20v14H2z" fill="#c0ecff" stroke="#254f77"/><path d="m2 2 10 8L22 2" fill="none" stroke="#396f97" stroke-width="2"/></svg>';
+ return `<div class="lyn152-ui"><div class="lyn152-top">Ready To Arm</div>
+ ${s.screen==='home'?`<div class="lyn152-home"><div class="lyn152-home-row"><i aria-hidden="true">⌂</i><span>▦<small>Zones</small></span><span>ⓘ<small>System</small></span></div>
+ <div class="lyn152-home-grid"><span>⌂<small>Arm Away</small></span><span>⌂<small>Arm Stay</small></span>${k('messages',svg+'<small>Message</small>','Message')}<span><svg viewBox="0 0 24 18" aria-hidden="true"><path d="M4 2 7 1l3 5-2 2c1 2 3 3 5 4l2-2 5 3-1 3C10 17 3 10 4 2Z" fill="none" stroke="#c7ebff" stroke-width="1.5"/><path d="M16 3c3 1 4 2 5 5" fill="none" stroke="#72c1f1" stroke-width="1.5"/></svg><small>Phone</small></span></div><footer>10:18 AM · DEC 03</footer></div>`:
+ `<div class="lyn152-list"><div class="lyn152-samples"><b aria-current="true">${esc(s.title)}</b>
+ ${s.notes.map((n,i)=>k('sample-'+i,`<span>${esc(n.label)}</span><time>${esc(n.time)}</time>`,'Select '+n.label,`aria-pressed="${s.selected===i}" aria-disabled="${s.playing}"`)).join('')}
+ <div class="lyn152-caption" role="status">${s.caption?esc(s.caption):'Select a sample note.'}</div>
+ <div class="lyn152-actions"><span>Add New</span>${s.playing?k('stop','Stop'):k('play','Play','Play',`aria-disabled="${s.selected<0}"`)}<span>Delete All</span></div></div>
+ <div class="lyn152-side">${k('back','↶','Return')}${k('up','▲','Previous message',`aria-disabled="${s.playing||s.selected<=0}"`)}${k('down','▼','Next message',`aria-disabled="${s.playing||s.selected<0||s.selected===s.notes.length-1}"`)}</div></div>`}
+ </div>`;
+}
+
 function vs151Fascia(){
  const k=(id,mark,name)=>`<button type="button" data-key="${id}" aria-label="${name}">${mark}</button>`;
  const lamps=(xs)=>xs.map(x=>`<span>${x}<i class="${x==='AC POWER'?'on':''}"></i></span>`).join('');
@@ -2133,6 +2155,7 @@ function euroMiniScreen(screen){
 
 function renderTrainer(t) {
   let state = t.initialState(), lampTimeout, fermax123Timeout;
+  const lyn152 = t.fascia === 'honeywell-l5000-messages';
   const vs151 = t.fascia === 'ge-vigilant-vs2-history';
   const esp150 = t.fascia === 'paradox-esprit-646-troubles';
   const ac149 = t.fascia === 'autocall-4007es-trouble-log';
@@ -2222,8 +2245,8 @@ function renderTrainer(t) {
     ${t.roles?.length?`<div class="lab-access-bar"><label for="lab-access-role">Practice access mode</label>
       <select id="lab-access-role" data-lab-role>${t.roles.map(role=>`<option value="${esc(role.id)}"${role.id===state.role?' selected':''}>${esc(role.label)} mode</option>`).join('')}</select>
       <small>Switches the practice menus and actions. No real access code required.</small></div>`:''}
-    <div class="player${mx?' mx-player':id3?' id3-player':dx?' dx-player':zp?' zp3-player':st?' sentri-player':mx4?' mx4-player':duo?' duo-player':cpa?' cpa-player':cfp?' cfp-player':haes?' haes-player':cast?' cast-zfp-player':xfp?' xfp-player':pearl?' pearl-player':pr65?' pr65-player':axis?' axis-en-player':twin?' tf-player':id2?' id2-player':p63?' p63-player':d20?' d20-player':p61?' p61-player':xt2?' xt2-player':m690?' m690-player':s98?' s98-player':vr8?' r8p-player vr8-player':r8p?' r8p-player':emin?' emin-player':sl10?' sl10-player':t5?' t5-player':o40?' o40-player':ag4?' ag4-player':air?' ag4-player air-player':co125?' co125-player':(pplus||pnano)?' pax-player':exg?' exgo-player':cf3?' cf3-player':ca104?' care104-player':se105?' se105-player':ax106?' axis106-player':hk107?' hik107-player':ho108?' hoch108-player':sp109?' spc109-player':gf110?' gfe110-player':em111?' ems111-player':fc112?' fc112-player':dh113?' dahua113-player':zt114?' zeta114-player':ap115?' ampac115-player':ai116?' aip116-player':bo117?' bosch117-player':ds118?' sprite118-player':cy119?' cygnus119-player':fl120?' firelite120-player':es121?' est121-player':kf122?' kfp122-player':fm123?' fermax123-player':si124?' siemens124-player':ni126?' nittan126-player':hw127?' hrde127-player':ty128?' tyco128-player':vi129?' videx129-player':ax130?' axis130-player':sv132?' svr132-player':aj133?' ajax133-player':be134?' bell134-player':vp135?' vis135-player':po136?' pot136-player':xt137?' xts137-player':hk138?' hkc138-player':es139?' ess139-player':sk140?' sk140-player':mir141?' mir141-player':ade142?' ade142-player':gw143?' gw143-player':ats144?' ats144-player':iq145?' iq145-player':apex146?' apex146-player':dmp147?' dmp147-player':ultra148?' ultra148-player':ac149?' ac149-player':esp150?' esp150-player':vs151?' vs151-player':''}"><section class="board${mx?' mx-board':''}" aria-label="Practice panel">
-      ${mx ? mxproFascia() : id3 ? id3000Fascia() : dx ? morleyFascia() : zp ? zp3Fascia() : st ? sentriFascia() : mx4 ? mx4Fascia() : duo ? duonetFascia() : cpa ? cpaFascia() : cfp ? cfpFascia() : haes ? haesFascia() : cast ? castZfpFascia() : xfp ? castXfpFascia() : pearl ? pearlFascia() : pr65 ? protec6500Fascia() : axis ? axisEnFascia() : twin ? twinflexFascia() : id2 ? id2000Fascia() : p63 ? protec6300Fascia() : d20 ? dimension20Fascia() : p61 ? protec6100Fascia() : xt2 ? xt2ManagerFascia() : m690 ? ts690Fascia() : s98 ? scantronic9930Fascia() : (r8p || vr8) ? veritasR8PlusFascia(vr8) : emin ? euroMiniFascia() : sl10 ? sterlingFascia() : t5 ? ts510Fascia() : o40 ? orisec40kFascia() : (ag4 || air) ? agility4Fascia(air) : co125 ? comelit125Fascia() : pplus ? net2PlusFascia() : pnano ? net2NanoFascia() : exg ? exgoFascia() : cf3 ? cf3000Fascia() : ca104 ? careAssistFascia() : se105 ? simplex105Fascia() : ax106 ? axis106Fascia() : hk107 ? hik107Fascia() : ho108 ? hoch108Fascia() : sp109 ? spc109Fascia() : gf110 ? gfe110Fascia() : em111 ? ems111Fascia() : fc112 ? fc112Fascia() : dh113 ? dahua113Fascia(t) : zt114 ? zeta114Fascia(t) : ap115 ? ampac115Fascia(t) : ai116 ? aip116Fascia(t) : bo117 ? bosch117Fascia(t) : ds118 ? sprite118Fascia(t) : cy119 ? cygnus119Fascia(t) : fl120 ? firelite120Fascia(t) : es121 ? est121Fascia(t) : kf122 ? kfp122Fascia(t) : fm123 ? fermax123Fascia(t) : si124 ? siemens124Fascia(t) : ni126 ? nittan126Fascia(t) : hw127 ? hrde127Fascia(t) : ty128 ? tyco128Fascia(t) : vi129 ? videx129Fascia() : ax130 ? axis130Fascia() : sv132 ? svr132Fascia(t) : aj133 ? ajax133Fascia(t) : be134 ? bell134Fascia() : vp135 ? vis135Fascia() : po136 ? pot136Fascia() : xt137 ? xts137Fascia() : hk138 ? hkc138Fascia() : es139 ? ess139Fascia() : sk140 ? sk140Fascia() : mir141 ? mir141Fascia() : ade142 ? ade142Fascia() : gw143 ? gw143Fascia() : ats144 ? ats144Fascia() : iq145 ? iq145Fascia() : apex146 ? apex146Fascia() : dmp147 ? dmp147Fascia() : ultra148 ? ultra148Fascia() : ac149 ? ac149Fascia() : esp150 ? esp150Fascia() : vs151 ? vs151Fascia() : `${modelPhoto(t).replace('<img','<img class="fascia"')}
+    <div class="player${mx?' mx-player':id3?' id3-player':dx?' dx-player':zp?' zp3-player':st?' sentri-player':mx4?' mx4-player':duo?' duo-player':cpa?' cpa-player':cfp?' cfp-player':haes?' haes-player':cast?' cast-zfp-player':xfp?' xfp-player':pearl?' pearl-player':pr65?' pr65-player':axis?' axis-en-player':twin?' tf-player':id2?' id2-player':p63?' p63-player':d20?' d20-player':p61?' p61-player':xt2?' xt2-player':m690?' m690-player':s98?' s98-player':vr8?' r8p-player vr8-player':r8p?' r8p-player':emin?' emin-player':sl10?' sl10-player':t5?' t5-player':o40?' o40-player':ag4?' ag4-player':air?' ag4-player air-player':co125?' co125-player':(pplus||pnano)?' pax-player':exg?' exgo-player':cf3?' cf3-player':ca104?' care104-player':se105?' se105-player':ax106?' axis106-player':hk107?' hik107-player':ho108?' hoch108-player':sp109?' spc109-player':gf110?' gfe110-player':em111?' ems111-player':fc112?' fc112-player':dh113?' dahua113-player':zt114?' zeta114-player':ap115?' ampac115-player':ai116?' aip116-player':bo117?' bosch117-player':ds118?' sprite118-player':cy119?' cygnus119-player':fl120?' firelite120-player':es121?' est121-player':kf122?' kfp122-player':fm123?' fermax123-player':si124?' siemens124-player':ni126?' nittan126-player':hw127?' hrde127-player':ty128?' tyco128-player':vi129?' videx129-player':ax130?' axis130-player':sv132?' svr132-player':aj133?' ajax133-player':be134?' bell134-player':vp135?' vis135-player':po136?' pot136-player':xt137?' xts137-player':hk138?' hkc138-player':es139?' ess139-player':sk140?' sk140-player':mir141?' mir141-player':ade142?' ade142-player':gw143?' gw143-player':ats144?' ats144-player':iq145?' iq145-player':apex146?' apex146-player':dmp147?' dmp147-player':ultra148?' ultra148-player':ac149?' ac149-player':esp150?' esp150-player':vs151?' vs151-player':lyn152?' lyn152-player':''}"><section class="board${mx?' mx-board':''}" aria-label="Practice panel">
+      ${mx ? mxproFascia() : id3 ? id3000Fascia() : dx ? morleyFascia() : zp ? zp3Fascia() : st ? sentriFascia() : mx4 ? mx4Fascia() : duo ? duonetFascia() : cpa ? cpaFascia() : cfp ? cfpFascia() : haes ? haesFascia() : cast ? castZfpFascia() : xfp ? castXfpFascia() : pearl ? pearlFascia() : pr65 ? protec6500Fascia() : axis ? axisEnFascia() : twin ? twinflexFascia() : id2 ? id2000Fascia() : p63 ? protec6300Fascia() : d20 ? dimension20Fascia() : p61 ? protec6100Fascia() : xt2 ? xt2ManagerFascia() : m690 ? ts690Fascia() : s98 ? scantronic9930Fascia() : (r8p || vr8) ? veritasR8PlusFascia(vr8) : emin ? euroMiniFascia() : sl10 ? sterlingFascia() : t5 ? ts510Fascia() : o40 ? orisec40kFascia() : (ag4 || air) ? agility4Fascia(air) : co125 ? comelit125Fascia() : pplus ? net2PlusFascia() : pnano ? net2NanoFascia() : exg ? exgoFascia() : cf3 ? cf3000Fascia() : ca104 ? careAssistFascia() : se105 ? simplex105Fascia() : ax106 ? axis106Fascia() : hk107 ? hik107Fascia() : ho108 ? hoch108Fascia() : sp109 ? spc109Fascia() : gf110 ? gfe110Fascia() : em111 ? ems111Fascia() : fc112 ? fc112Fascia() : dh113 ? dahua113Fascia(t) : zt114 ? zeta114Fascia(t) : ap115 ? ampac115Fascia(t) : ai116 ? aip116Fascia(t) : bo117 ? bosch117Fascia(t) : ds118 ? sprite118Fascia(t) : cy119 ? cygnus119Fascia(t) : fl120 ? firelite120Fascia(t) : es121 ? est121Fascia(t) : kf122 ? kfp122Fascia(t) : fm123 ? fermax123Fascia(t) : si124 ? siemens124Fascia(t) : ni126 ? nittan126Fascia(t) : hw127 ? hrde127Fascia(t) : ty128 ? tyco128Fascia(t) : vi129 ? videx129Fascia() : ax130 ? axis130Fascia() : sv132 ? svr132Fascia(t) : aj133 ? ajax133Fascia(t) : be134 ? bell134Fascia() : vp135 ? vis135Fascia() : po136 ? pot136Fascia() : xt137 ? xts137Fascia() : hk138 ? hkc138Fascia() : es139 ? ess139Fascia() : sk140 ? sk140Fascia() : mir141 ? mir141Fascia() : ade142 ? ade142Fascia() : gw143 ? gw143Fascia() : ats144 ? ats144Fascia() : iq145 ? iq145Fascia() : apex146 ? apex146Fascia() : dmp147 ? dmp147Fascia() : ultra148 ? ultra148Fascia() : ac149 ? ac149Fascia() : esp150 ? esp150Fascia() : vs151 ? vs151Fascia() : lyn152 ? lyn152Fascia() : `${modelPhoto(t).replace('<img','<img class="fascia"')}
       <div class="lcd" role="status" aria-live="polite" aria-atomic="true"></div>
       <ul class="leds" role="list" aria-label="Simulated indicators"></ul>
       ${buttons(false)?`<p class="eyebrow">SUPPORTED PANEL KEYS</p><div class="keys">${buttons(false)}</div>`:''}
@@ -2393,6 +2416,8 @@ function renderTrainer(t) {
     paint();
   });
   let axis130Timer=0, xts137Timer=0;
+  const lynAudio=lyn152?content.querySelector('.lyn152-audio'):null;
+  let lynTrack=-1;
   const lcd = content.querySelector('.lcd'), leds = content.querySelector('.leds');
   const paint = ()=>{
     const screen = t.view(state);
@@ -2422,7 +2447,8 @@ function renderTrainer(t) {
     const dmpFocus=dmp147&&lcd.contains(document.activeElement)?document.activeElement.dataset.key:null;
     const ultraFocus=ultra148&&lcd.contains(document.activeElement)?document.activeElement.dataset.key:null;
     const acFocus=ac149&&lcd.contains(document.activeElement)?document.activeElement.dataset.key:null;
-    lcd.innerHTML = vs151 ? vs151Screen(screen) : esp150 ? esp150Screen(screen) : ac149 ? ac149Screen(screen) : ultra148 ? ultra148Screen(screen) : dmp147 ? dmp147Screen(screen) : apex146 ? apex146Screen(screen) : iq145 ? iq145Screen(screen) : ats144 ? ats144Screen(screen) : gw143 ? gw143Screen(screen) : ade142 ? ade142Screen(screen) : mir141 ? mir141Screen(screen) : sk140 ? sk140Screen(screen) : es139 ? ess139Screen(screen) : hk138 ? hkc138Screen(screen) : xt137 ? xts137Screen(screen) : po136 ? pot136Screen(screen) : vp135 ? vis135Screen(screen) : be134 ? bell134Screen(screen) : aj133 ? ajax133Screen(screen) : sv132 ? svr132Screen(screen) : ax130 ? axis130Screen(screen) : vi129 ? videx129Screen(screen) : ty128 ? tyco128Screen(screen) : hw127 ? hrde127Screen(state,screen) : ni126 ? nittan126Screen(state,screen) : si124 ? siemens124Screen(state,screen) : fm123 ? fermax123Screen(state,screen) : kf122 ? kfp122Screen(state,screen) : es121 ? est121Screen(screen) : fl120 ? firelite120Screen(state,screen) : cy119 ? cygnus119Screen(state,screen) : ds118 ? sprite118Screen(screen) : bo117 ? bosch117Screen(state,screen) : ai116 ? aip116Screen(state,screen) : ap115 ? ampac115Screen(state,screen) : zt114 ? zeta114Screen(state,screen) : dh113 ? dahua113Screen(state,screen) : fc112 ? fc112Screen(screen) : em111 ? ems111Screen(screen) : gf110 ? gfe110Screen(screen) : sp109 ? spc109Screen(screen,state) : ho108 ? hoch108Screen(screen) : hk107 ? hik107Screen(state,screen) : ax106 ? axis106Screen(state,screen) : se105 ? simplex105Screen(screen) : ca104 ? careAssistScreen(screen) : cf3 ? cf3000Screen(state,screen) : exg ? exgoScreen(screen) : (pplus||pnano) ? net2EventsScreen(state,screen) : co125 ? comelit125Screen(state,screen) : (ag4 || air) ? agility4Screen(screen) : o40 ? orisec40kScreen(screen) : sl10 ? sterlingScreen(screen) : emin ? euroMiniScreen(screen) : (r8p || vr8 || t5) ? veritasR8PlusScreen(screen) : s98 ? scantronic9930Screen(screen) : m690 ? ts690Screen(state,screen) : xt2 ? xt2ManagerScreen(state,screen) : p61 ? protec6100Screen(screen) : d20 ? dimension20Screen(screen) : p63 ? protec6300Screen(screen) : id2 ? id2000Screen(screen) : twin ? twinflexScreen(screen) : axis ? axisEnScreen(screen) : pr65 ? protec6500Screen(screen) : pearl ? pearlScreen(screen) : xfp ? castXfpScreen(screen) : cast ? castZfpScreen(screen) : id3 ? id3000Screen(screen) : zp ? zp3Screen(screen) : st ? sentriScreen(screen) : mx4 ? mx4Display(screen) : duo ? duonetScreen(screen) : haes ? haesScreen(screen) : `<strong>${esc(screen.title)}</strong>${dx?morleyRows(screen):cpa?screen.lines.map((line,i)=>`<p${i===0&&screen.current?' aria-current="true"':''}>${esc(line)}</p>`).join(''):matrix}`;
+    const lynFocus=lyn152&&lcd.contains(document.activeElement)?document.activeElement.dataset.key:null;
+    lcd.innerHTML = lyn152 ? lyn152Screen(screen) : vs151 ? vs151Screen(screen) : esp150 ? esp150Screen(screen) : ac149 ? ac149Screen(screen) : ultra148 ? ultra148Screen(screen) : dmp147 ? dmp147Screen(screen) : apex146 ? apex146Screen(screen) : iq145 ? iq145Screen(screen) : ats144 ? ats144Screen(screen) : gw143 ? gw143Screen(screen) : ade142 ? ade142Screen(screen) : mir141 ? mir141Screen(screen) : sk140 ? sk140Screen(screen) : es139 ? ess139Screen(screen) : hk138 ? hkc138Screen(screen) : xt137 ? xts137Screen(screen) : po136 ? pot136Screen(screen) : vp135 ? vis135Screen(screen) : be134 ? bell134Screen(screen) : aj133 ? ajax133Screen(screen) : sv132 ? svr132Screen(screen) : ax130 ? axis130Screen(screen) : vi129 ? videx129Screen(screen) : ty128 ? tyco128Screen(screen) : hw127 ? hrde127Screen(state,screen) : ni126 ? nittan126Screen(state,screen) : si124 ? siemens124Screen(state,screen) : fm123 ? fermax123Screen(state,screen) : kf122 ? kfp122Screen(state,screen) : es121 ? est121Screen(screen) : fl120 ? firelite120Screen(state,screen) : cy119 ? cygnus119Screen(state,screen) : ds118 ? sprite118Screen(screen) : bo117 ? bosch117Screen(state,screen) : ai116 ? aip116Screen(state,screen) : ap115 ? ampac115Screen(state,screen) : zt114 ? zeta114Screen(state,screen) : dh113 ? dahua113Screen(state,screen) : fc112 ? fc112Screen(screen) : em111 ? ems111Screen(screen) : gf110 ? gfe110Screen(screen) : sp109 ? spc109Screen(screen,state) : ho108 ? hoch108Screen(screen) : hk107 ? hik107Screen(state,screen) : ax106 ? axis106Screen(state,screen) : se105 ? simplex105Screen(screen) : ca104 ? careAssistScreen(screen) : cf3 ? cf3000Screen(state,screen) : exg ? exgoScreen(screen) : (pplus||pnano) ? net2EventsScreen(state,screen) : co125 ? comelit125Screen(state,screen) : (ag4 || air) ? agility4Screen(screen) : o40 ? orisec40kScreen(screen) : sl10 ? sterlingScreen(screen) : emin ? euroMiniScreen(screen) : (r8p || vr8 || t5) ? veritasR8PlusScreen(screen) : s98 ? scantronic9930Screen(screen) : m690 ? ts690Screen(state,screen) : xt2 ? xt2ManagerScreen(state,screen) : p61 ? protec6100Screen(screen) : d20 ? dimension20Screen(screen) : p63 ? protec6300Screen(screen) : id2 ? id2000Screen(screen) : twin ? twinflexScreen(screen) : axis ? axisEnScreen(screen) : pr65 ? protec6500Screen(screen) : pearl ? pearlScreen(screen) : xfp ? castXfpScreen(screen) : cast ? castZfpScreen(screen) : id3 ? id3000Screen(screen) : zp ? zp3Screen(screen) : st ? sentriScreen(screen) : mx4 ? mx4Display(screen) : duo ? duonetScreen(screen) : haes ? haesScreen(screen) : `<strong>${esc(screen.title)}</strong>${dx?morleyRows(screen):cpa?screen.lines.map((line,i)=>`<p${i===0&&screen.current?' aria-current="true"':''}>${esc(line)}</p>`).join(''):matrix}`;
     if(co125Focus){
       const target=[...lcd.querySelectorAll('[data-co125-field],[data-pax-field],[data-axis106-field],[data-hik107-field],[data-dahua113-field],[data-key]')].find(el=>(el.dataset.co125Field||el.dataset.paxField||el.dataset.axis106Field||el.dataset.hik107Field||el.dataset.dahua113Field||el.dataset.key)===co125Focus);
       if(ni126&&(!target||target.disabled))lcd.querySelector('[data-nittan126-heading]')?.focus({preventScroll:true});
@@ -2683,6 +2709,25 @@ function renderTrainer(t) {
     leds.hidden = !screen.indicators?.length;
     const flashNote = screen.indicators?.some(item=>item.active && item.pattern === 'flashing')
       ? 'Flashing is marked by a ring and label instead of animated.' : '';
+    if(lynAudio){
+      if(!screen.playing){
+        lynAudio.pause();
+        lynTrack=-1;
+      }else if(lynTrack!==screen.selected){
+        const index=screen.selected;
+        lynTrack=index;
+        lynAudio.src=t.audio[index];
+        lynAudio.play().catch(()=>{
+          if(!lcd.isConnected||lynTrack!==index||!t.view(state).playing)return;
+          state=t.press(state,'stop');
+          paint();
+        });
+      }
+      if(lynFocus){
+        const fallback=screen.screen==='home'?'messages':screen.playing?'stop':screen.selected<0?'sample-0':'play';
+        (lcd.querySelector('[data-key="'+lynFocus+'"]:not([aria-disabled="true"])')||lcd.querySelector('[data-key="'+fallback+'"]'))?.focus({preventScroll:true});
+      }
+    }
     if(vs151){
       const front=content.querySelector('.vs151-cabinet');
       for(const k of front.querySelectorAll('[data-key]')){
@@ -2845,6 +2890,16 @@ function renderTrainer(t) {
     }
     content.querySelector('[data-screen-note]').textContent = [screen.note, flashNote].filter(Boolean).join(' ');
   };
+  if(lynAudio){
+    const routing=new AbortController();
+    const dispose=()=>{lynAudio.pause();lynAudio.removeAttribute('src');lynAudio.load();routing.abort();};
+    for(const event of ['hashchange','pagehide'])window.addEventListener(event,dispose,{signal:routing.signal});
+    lynAudio.addEventListener('ended',()=>{
+      if(!lcd.isConnected||lynTrack<0||!t.view(state).playing)return;
+      state=t.press(state,'track-ended');
+      paint();
+    },{signal:routing.signal});
+  }
   if(ds118){
     const demoClock=setInterval(()=>{
       if(!lcd.isConnected){clearInterval(demoClock);return;}

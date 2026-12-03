@@ -1,0 +1,21 @@
+{
+  "version": "0.43.152",
+  "previousCommit": "d500c230db5263f6bff90cd158304de77cf05daa",
+  "backupBranch": "backup/web-0.43.151-before-honeywell-l5000",
+  "scope": "Add the original Honeywell L5000 with offline fictional voice-note playback. Original trainers unchanged.",
+  "sha256": {
+    "docs/manual-emulator-audit/honeywell-l5000-evidence.md": "bd7b8abc47003d972d19bc3263e4ce7616dea4b283f8e7055b217f83de6710fe",
+    "public/app-release.json": "fc6b870fb8b67e9cc3f22231552b92403db07ea9f5b7aa1ea9e5924c74e1b8c6",
+    "public/app/app.mjs": "d15a92bd4b65d54046f081d8beed7015a0ad4c7ce1383c5b7b89a5aaf2e1b0a5",
+    "public/app/index.html": "d58f5450978518d85429f3a18a13eb604800a2b1c60f28d5aecae401912496b1",
+    "public/app/panels/honeywell-l5000-training.svg": "c1d55c8fa51fb7f8860f72938ed9aee8a361740bd62d74f2103912dab382ad69",
+    "public/app/test-builds/honeywell-l5000-messages.mjs": "56110de53bc5ffc96eff65cecbea3861dcf300b062d419528d08be3783e0ce2d",
+    "public/app/test-builds/index.html": "fbb9291297aad13621eee537307633faf66a70332bd5e31cb2f56ca1231911c9",
+    "public/app/test-builds/registry.mjs": "2793a6cd2a9effdc369faae7c9acde5dff8fb26ede42d58bf4ec65926a85ddf4",
+    "public/app/test-builds/test-builds.css": "89a4c3c1949680903caf5afeb7b095fc97830da36781ba77a6e2ec19ec78a530",
+    "public/app/test-builds/test-builds.mjs": "04b58b8145f7f85687916f988042bca5e7fa4cd7a92ca5f9cdde08a817cf202c",
+    "public/app/version.mjs": "9f334e5974822f21a449187f17f9fcc52abfe4a52665cc7009d220650bafd6ae",
+    "scripts/qa-manual-test-builds.py": "f1b5dd2224d5239e6636e2b903689e10aa382c38df7d8876e3521674d2a0a554",
+    "tests/test-build-honeywell-l5000.test.mjs": "c8a0ea35f3178e979626a6c992338c3164f523a71ca27efb8dc3aa33b02b68dc"
+  }
+}

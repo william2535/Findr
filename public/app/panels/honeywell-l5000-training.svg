@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 542 360" role="img" aria-labelledby="t"><title id="t">Honeywell LYNX Touch L5000 training panel</title>
+<defs><linearGradient id="body" x2="1" y2="1"><stop stop-color="#eeeee7"/><stop offset=".65" stop-color="#c7c8c0"/><stop offset="1" stop-color="#aeb3aa"/></linearGradient><pattern id="speaker" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.55" fill="#80877d"/></pattern></defs>
+<path d="M38 14Q265-7 504 14q24 50 25 290-4 24-25 33-230 15-466 0-22-5-25-31Q13 58 38 14z" fill="url(#body)" stroke="#a5a99f" stroke-width="4"/>
+<path d="M120 20H420l16 300H104z" fill="#b7bdb7" stroke="#979d97" stroke-width="2"/>
+<rect x="39" y="213" width="65" height="99" rx="14" fill="url(#speaker)"/><rect x="438" y="213" width="65" height="99" rx="14" fill="url(#speaker)"/>
+<rect x="143" y="61" width="254" height="161" rx="8" fill="#27323d" stroke="#616f71" stroke-width="5"/>
+<rect x="151" y="69" width="238" height="145" rx="2" fill="#334c66"/>
+<path d="M151 69h238v24H151z" fill="#78bd76"/>
+<text x="270" y="85" font-size="13" font-weight="800" text-anchor="middle" font-family="system-ui" fill="#183424">Ready To Arm</text>
+<g fill="#576f8a" stroke="#99b4ce"><rect x="162" y="107" width="194" height="30" rx="4"/><rect x="162" y="145" width="194" height="30" rx="4"/><rect x="363" y="107" width="17" height="21" rx="3"/><rect x="227" y="183" width="63" height="24" rx="4"/></g>
+<g fill="#fff" font-family="system-ui" font-size="12" font-weight="760"><text x="172" y="126">Message 1</text><text x="172" y="163">Message 2</text><text x="247" y="199">Play</text><text x="367" y="120">↶</text></g>
+<path d="M206 236h128" stroke="#777e73" stroke-width="5"/><circle cx="332" cy="236" r="4" fill="#5bbd69"/>
+<g fill="#97baff" stroke="#6483ae"><rect x="189" y="251" width="32" height="27" rx="5"/><rect x="235" y="251" width="32" height="27" rx="5"/><rect x="281" y="251" width="32" height="27" rx="5"/><rect x="327" y="251" width="32" height="27" rx="5"/></g>
+<text x="271" y="310" text-anchor="middle" fill="#616961" font-family="system-ui" font-size="18" font-weight="800">Honeywell</text>
+</svg>

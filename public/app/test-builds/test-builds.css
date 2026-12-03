@@ -2380,3 +2380,41 @@ button.iq145-tab{cursor:pointer;touch-action:manipulation}
 .vs151-brand{color:#252b2d;text-align:center;margin-top:clamp(1.6rem,6vw,4rem);font:750 clamp(.62rem,1.6vw,.9rem) system-ui}
 .vs151-brand b{display:block;letter-spacing:.16em}
 .vs151-lock{position:absolute;right:-3px;top:58%;width:4px;height:11px;border-radius:2px;background:#4d5254;border:1px solid #b0b1ad}
+
+/* Honeywell LYNX Touch L5000, original 2011 face. */
+.lyn152-case{position:relative;display:grid;grid-template-columns:13% minmax(0,1fr) 13%;align-items:end;width:min(100%,36rem);margin:auto;box-sizing:border-box;border:2px solid #dfded6;border-right-color:#898d88;border-bottom-color:#93948c;border-radius:22% 22% 19% 19% / 7% 7% 11% 11%;padding:clamp(.5rem,3vw,1.4rem) clamp(.25rem,1.8vw,.85rem);background:linear-gradient(128deg,#e6e6de,#c5c6c0 50%,#a0a39f);box-shadow:0 8px 24px #000a}
+.lyn152-case .leds[hidden]{display:none}
+.lyn152-center{min-width:0;padding:3px;border-radius:5px;background:linear-gradient(145deg,#b3bbb9,#d1d1c8);border:1px solid #8e9693}
+.lyn152-speaker{display:block;height:clamp(1.6rem,7vw,3.35rem);margin:0 2px .4rem;background:radial-gradient(#7a8280 27%,#d8dacf 40%,transparent 48%) 0 0/6px 6px;border-radius:30%}
+.lyn152-screen{border:1px solid #616d6b;background:#303a46;border-radius:2px;padding:2px}
+.lyn152-screen .lcd{margin:0;padding:0;min-height:0;box-shadow:none;border:0;border-radius:2px;background:#203047;color:#ecf3f9;font:700 clamp(8px,1.8vw,15px)/1.16 system-ui,sans-serif;text-shadow:none}
+.lyn152-top{padding:.26em;text-align:center;background:linear-gradient(#a7dc96,#60ab67);color:#112b18}
+.lyn152-home{background:linear-gradient(#1a283a,#374e68);padding:.4em}
+.lyn152-home-row{display:grid;grid-template-columns:2fr 1fr 1fr;gap:2px;margin-bottom:.23em}
+.lyn152-home-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px}
+.lyn152-home :is(span,button){border:1px solid #526780;border-radius:4px;background:#253752;color:#f0f9ff;text-align:center;display:grid;place-items:center;font:800 1.35em/1 system-ui;min-width:0;padding:.19em;min-height:2.35em}
+.lyn152-home small{font:700 .53em/1.05 system-ui}
+.lyn152-home i{font-style:normal;color:#8eeea0;font-size:2.15em;text-align:center}
+.lyn152-home svg{width:1.2em;height:1em}
+.lyn152-home footer{padding:.45em 0 0;text-align:center;font-size:.74em}
+.lyn152-list{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px;background:#354a63;padding:.25em}
+.lyn152-samples{display:grid;align-content:start;gap:.23em;min-width:0}
+.lyn152-samples>b{padding:.16em;color:#d8efff}
+.lyn152-list :is(button,.lyn152-actions span){border:1px solid #788fa8;border-radius:3px;background:#536a82;color:white;padding:.27em;min-height:2.1em;font:inherit}
+.lyn152-samples [data-key^=sample]{display:flex;align-items:center;justify-content:space-between;gap:2px;text-align:left}
+.lyn152-samples button[aria-pressed=true]{color:#102b45;background:#b8dfff;border-color:#e2f0ff}
+.lyn152-caption{padding:.3em;color:#e7f2ff;min-height:2.3em;font-size:.8em}
+.lyn152-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));text-align:center;gap:2px}
+.lyn152-actions span{display:grid;place-items:center;opacity:.52}
+.lyn152-side{display:flex;flex-direction:column;gap:2px}
+.lyn152-case button{cursor:pointer;touch-action:manipulation}
+.lyn152-case button[aria-disabled=true]:not([aria-pressed=true]){opacity:.62;cursor:default}
+.lyn152-case button:focus-visible{outline:2px solid #ddf4ff;outline-offset:0}
+.lyn152-lamps{margin:.35em auto .25em;display:flex;justify-content:space-between;width:70%;color:#303932;font:800 clamp(6px,1vw,9px) system-ui}
+.lyn152-lamps span{display:flex;align-items:center;gap:3px}
+.lyn152-lamps i{display:block;width:5px;height:4px;border-radius:2px;background:#696b6a}
+.lyn152-lamps i.on{background:#56c975;box-shadow:0 0 4px #51c575}
+.lyn152-hard{display:flex;justify-content:center;gap:.33em}
+.lyn152-hard span{text-align:center;display:grid;place-items:center;border:1px solid #6c8ebc;border-radius:4px;background:#9abfef;color:#253b64;padding:2px;font:800 clamp(7px,1.5vw,12px)/1 system-ui}
+.lyn152-hard small{font-size:.58em}
+.lyn152-brand{text-shadow:0 1px #e8e8e1;color:#666d67;text-align:center;font:800 .66rem system-ui;margin:.22em auto 0}

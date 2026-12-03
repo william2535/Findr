@@ -89,6 +89,7 @@ const sequence={
  'autocall-4007es-trouble-log':['menu','trouble-log','down'],
  'paradox-esprit-646-troubles':['tbl','2nd'],
  'ge-vigilant-vs2-history':['menu','enter','enter','enter','enter'],
+ 'honeywell-l5000-messages':['messages','sample-0'],
  'tynetec-advent-xt2-manager':['event-log','demo-flat-a','refresh'],
  'risco-lightsys-air':['comms-trouble'],
  'c-tec-cast-zfp':['demo-fault','faults','down','fault-detail'],
@@ -345,6 +346,19 @@ def smoke(browser, root, models, width, offline):
                 cfkey("restore").click()
                 expect(display.locator(".cf3-rows li")).to_have_count(1)
                 expect(display.locator(".cf3-detail")).to_contain_text("Fault restored")
+            if model["id"] == "honeywell-l5000-messages":
+                front=player.locator(".lyn152-case")
+                audio=front.locator("audio")
+                expect(front.get_by_role("button",name="Select Message 1",exact=True)).to_have_attribute("aria-pressed","true")
+                front.get_by_role("button",name="Play",exact=True).click()
+                expect(display).to_contain_text("Playing sample")
+                page.wait_for_function("document.querySelector('.lyn152-audio').currentTime > 0")
+                assert audio.evaluate("(a) => a.currentSrc.startsWith('data:audio/mpeg;base64,')")
+                front.get_by_role("button",name="Stop",exact=True).click()
+                assert audio.evaluate("(a) => a.paused")
+                front.get_by_role("button",name="Return",exact=True).click()
+                expect(display).to_contain_text("Ready To Arm")
+                assert front.get_by_role("button",name="Add New",exact=True).count()==0
             if model["id"] == "ge-vigilant-vs2-history":
                 front=player.locator(".vs151-cabinet")
                 expect(display).to_contain_text("TROUBLE RESTORED")
