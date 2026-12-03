@@ -11,9 +11,9 @@ test('the manual and exact catalogue model are attached to the limited trainer',
   assert.equal(trainer.packId, 'texecom-security');
   assert.match(trainer.source.title, /INS036-5/);
   assert.equal(new URL(trainer.source.url).protocol, 'https:');
-  assert.deepEqual(trainer.workflows.map(workflow => workflow.pdfPage), [3, 3, 7]);
-  assert.ok(trainer.controls.every(control => control.demo));
-  assert.equal(trainer.controls.length, 9);
+  assert.deepEqual(trainer.workflows.map(workflow => workflow.pdfPage), [6, 3, 3, 7]);
+  assert.equal(trainer.controls.filter(control => control.demo).length, 10);
+  assert.equal(trainer.fascia, 'veritas-r8-led');
   await access(new URL(`../public/app/panels/${trainer.image}`, import.meta.url));
 });
 
@@ -42,4 +42,36 @@ test('independent demo inputs are reversible and unsupported inputs are ignored'
   for (const key of ['zone-0', 'zone-9', 'zone-01', '1', '', null]) {
     assert.equal(trainer.press(two, key), two);
   }
+});
+
+
+const run = (state,...keys) => keys.reduce((s,key)=>trainer.press(Object.freeze(s),key),state);
+
+test('standard R8 shows the first zone separately from later zones across all seven samples', () => {
+  const initial=trainer.initialState();
+  const selection=run(initial,'demo-log');
+  assert.equal(run(initial,'digit-1'),initial);
+  for(let n=1;n<=7;n++){
+    const record=run(selection,'digit-'+n);
+    const view=trainer.view(record);
+    const first=view.indicators.filter(i=>i.pattern==='flashing');
+    assert.equal(first.length,1);
+    assert.ok(first[0].active);
+    assert.equal(run(record,'digit-2'),record);
+    assert.match(view.current,/^Event /);
+  }
+  const recent=run(selection,'digit-1');
+  assert.deepEqual(activeZones(recent),['Zone 3','Zone 5','Zone 7']);
+  assert.match(trainer.view(run(selection,'digit-7')).title,/oldest/);
+  assert.deepEqual(run(recent,'reset-view','reset-view'),initial);
+});
+
+test('the closed cover blocks keypad input, and history preserves the zone exercise', () => {
+  const openZone=run(trainer.initialState(),'zone-8');
+  const selection=run(openZone,'demo-log');
+  const closed=run(selection,'cover');
+  assert.equal(run(closed,'digit-1','reset-view'),closed);
+  const returned=run(closed,'cover','digit-2','reset-view','reset-view');
+  assert.deepEqual(activeZones(returned),['Zone 8']);
+  assert.equal(run(closed,'inert-prog','inert-omit','inert-full'),closed);
 });

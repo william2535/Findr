@@ -977,3 +977,7 @@ button.cfp-key:focus-visible{outline:2px solid #fff1ab;outline-offset:1px}
 .sl10-lid{min-height:3.9rem;display:grid;place-items:center;border:1px solid #a9b0af;border-radius:.35rem .35rem 1.1rem 1.1rem;background:linear-gradient(#bfcacb,#e1e7e4 28%,#edf0ec);box-shadow:inset 0 1px 2px #fff}
 .sl10-lid button{color:#25333c;background:#eff3ef;border:1px solid #7b8a94;border-radius:.55rem;padding:.42rem .62rem;font:700 .79rem/1.3 system-ui,sans-serif}
 .sl10-shell :focus-visible,.sl10-shell:focus-visible{outline:3px solid #172f6c;outline-offset:2px}
+
+/* Standard Veritas R8 uses the same physical LED remote. */
+.vr8-player .r8p-body[hidden]{display:none}
+.vr8-player .r8p-shell .r8p-cover button[data-key=cover]{aspect-ratio:auto;min-height:32px;border-radius:6px;padding:4px 12px;font-size:.76rem}

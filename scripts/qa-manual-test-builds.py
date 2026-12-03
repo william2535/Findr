@@ -20,6 +20,7 @@ const sequence={
  'scantronic-9851':['demo-mains-fail','demo-open-log','timestamp'],
  'pyronix-euro-mini':['start-log','yes','yes','b'],
  'pyronix-sterling-10':['open-log','up'],
+ 'veritas-r8':['zone-8','demo-log','digit-1'],
  'notifier-pearl':['open-view','one','select'],
  'menvier-ts690':['open-log','c','b'],
  'haes-esprit':['faults','down'],
@@ -169,6 +170,33 @@ def smoke(browser, root, models, width, offline):
                 ek("fault").click()
                 expect(front.locator('[data-emin-lamp="Fault"]')).to_have_attribute("data-active","true")
                 expect(front.locator('[data-emin-lamp="Fault"]')).to_have_attribute("data-flashing","false")
+            if model["id"] == "veritas-r8":
+                front=player.locator(".r8p-shell")
+                def vkey(value):
+                    return player.locator(f'[data-key="{value}"]')
+                expect(front).to_have_attribute("aria-label","Interactive Texecom Veritas R8 LED remote")
+                expect(front.locator(".lcd")).to_have_count(0)
+                expect(front.locator('[data-r8p-zone="3"]')).to_have_attribute("data-flashing","true")
+                expect(front.locator('[data-r8p-zone="5"]')).to_have_attribute("data-active","true")
+                expect(front.locator('[data-r8p-zone="5"]')).to_have_attribute("data-flashing","false")
+                expect(display.locator('[aria-current="true"]')).to_contain_text("First recorded zone: 3")
+                if not offline and width in (320,1440):
+                    front.screenshot(path=f"/tmp/vr8-{width}.png")
+                vkey("reset-view").click()
+                vkey("cover").click()
+                expect(front.locator("#vr8-keys")).to_be_hidden()
+                front.focus()
+                page.keyboard.press("7")
+                expect(display.locator('[aria-current="true"]')).to_contain_text("Select 1–7")
+                vkey("cover").click()
+                front.focus()
+                page.keyboard.press("7")
+                expect(display).to_contain_text("oldest")
+                expect(player.locator("[data-cursor-label]")).to_contain_text("Event 7")
+                vkey("reset-view").click()
+                vkey("reset-view").click()
+                expect(front.locator('[data-r8p-zone="8"]')).to_have_attribute("data-active","true")
+                expect(front.locator('[data-r8p-status="unset"]')).to_have_attribute("data-active","true")
             if model["id"] == "veritas-r8-plus":
                 def rpkey(value):
                     return player.locator(f'[data-key="{value}"]')

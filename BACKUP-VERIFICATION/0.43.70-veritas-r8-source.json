@@ -1,0 +1,22 @@
+{
+  "version": "0.43.70",
+  "previousCommit": "66aa1f61fa77886e263dc473d146c20516f34833",
+  "backupBranch": "backup/web-0.43.69-before-veritas-r8",
+  "scope": "FINDR Test Lab: standard R8; shared remote renderer only; original emulators unchanged",
+  "evidence": "docs/manual-emulator-audit/veritas-r8-evidence.md",
+  "sha256": {
+    "docs/manual-emulator-audit/tester-guide.md": "cf1b48fa91544e14d4d3b0440e5f61780e9d52bc36aa0a8ad676a112fa4c43d2",
+    "docs/manual-emulator-audit/veritas-r8-evidence.md": "816727b5cfdf726fbdd1a8a0a18ff46a054024dc2af1f6146613b3e31b14bcbb",
+    "public/app-release.json": "4f56b6ce626739a633bbe486f328d4ce1e439f9aef0893666a97c4bc36670612",
+    "public/app/app.mjs": "8f5a6d1ae09730a4e5c7170f584200bce72419ec08b9ea2b614db80504f420d7",
+    "public/app/index.html": "4cdf7bc94ed4a29393cd8b4cee33fc40033dd8b3e1f1c7b5eb56b6905c655eb9",
+    "public/app/test-builds/index.html": "7be67dfe6544f90a3345fad2fc9b035b039a83331232b418bf9342bbf2139b0c",
+    "public/app/test-builds/registry.mjs": "e5235595017ab596ce9956f56e07bc18e80efe0d3a368959ae8d0fde9d1002bb",
+    "public/app/test-builds/test-builds.css": "209fb1cac39d38fab916bbaa7288b085b3e5345c9ef2104c74f0d16019b6f7f5",
+    "public/app/test-builds/test-builds.mjs": "aea6bd0d787e7ad044155045ee0573020642ecd2d1b7be88fb69be1e61ac76af",
+    "public/app/test-builds/veritas-r8.mjs": "86d0e950435e52c65a899deecc1f0fd07cdbaf24434e75cb8ef4dd66aadb2d7e",
+    "public/app/version.mjs": "ac4722d7867211f97fbb54a29b1c3c96de69d48f93cc5510a35323e136eb68e7",
+    "scripts/qa-manual-test-builds.py": "3b2e0dd176cd988d922634a26dac7949209b129465a2d27575a99ea2db12a103",
+    "tests/test-build-veritas-r8.test.mjs": "b362e562c05a5058a9648a8da487036d6a5ec6f03905685a25eba7f51c6767e5"
+  }
+}

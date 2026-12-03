@@ -68,3 +68,6 @@ Start **Open authorised log exercise → YES → YES**. **B/D** browse the ficti
 
 ### Pyronix Sterling 10 (older LCD, not ICON)
 Select **Open read-only event log exercise → ▲**. The highlighted row becomes **INTRUDER ALARM** and the cursor below shows entry 2 of 3. Use **▼** for the newest record or **FUNC** to leave. After selecting **Demo: Mains (AC) failure**, check that the display says **Power Fail**. The blue legacy keypad cover can be closed and reopened.
+
+### Texecom Veritas R8 (standard, LED)
+Toggle demo zone 8, then choose **Open sample alarm history → 1**. Zone 3 has the first-zone ring and zones 5 and 7 stay steady. Press **RESET → 7** for the oldest sample, or **RESET** twice to return to the open-zone exercise with zone 8 still lit. The standard R8 has its own manual and build, separate from the R8 Plus.

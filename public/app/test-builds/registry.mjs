@@ -1,7 +1,7 @@
 // A build is listed here only after its manual, image scope and interactive tests pass.
 import {trainer as mxpro} from './mxpro5.mjs';
 import {trainer as id3000} from './notifier-id3000.mjs?findr_release=0.43.44';
-import {trainer as veritas} from './veritas-r8.mjs';
+import {trainer as veritas} from './veritas-r8.mjs?findr_release=0.43.70';
 import {trainer as menvier} from './menvier-ts510.mjs';
 import {trainer as euroMini} from './pyronix-euro-mini.mjs?findr_release=0.43.68';
 import {trainer as id2000} from './notifier-id2000.mjs?findr_release=0.43.60';
