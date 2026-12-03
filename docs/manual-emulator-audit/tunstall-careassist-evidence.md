@@ -1,0 +1,5 @@
+# Tunstall CareAssist portable receiver
+
+- The [Tunstall CareAssist product datasheet](https://www.tunstall.co.uk/wp-content/uploads/2026/03/careassist-datasheet.pdf) anchors the compact graphite enclosure and five-button ring. The trainer is for the portable CareAssist receiver, not another Tunstall warden-call controller.
+- [Tunstall guide D6707281F p.6](https://www.tunstall.co.uk/wp-content/uploads/2026/03/d6707281f1_careassist_programming_and_user_guide.pdf#page=6) shows display indicators. [Pages 17–18](https://www.tunstall.co.uk/wp-content/uploads/2026/03/d6707281f1_careassist_programming_and_user_guide.pdf#page=17) establish the two-line local history view: event position/total, raised or cleared status, right arrow for the next record, and rotating alarm details.
+- FINDR opens a sample history without reproducing access or programming. The training-only detail control replaces timed scrolling; printed records and names are entirely fictional. Send to PC is a reference label, not an action. No acknowledgement, enrollment, radio interaction, data transfer, settings or power control are simulated.

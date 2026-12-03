@@ -1,0 +1,20 @@
+{
+  "version": "0.43.104",
+  "previousCommit": "42950478ab242ba782a6b0e935dcf09487e57ce0",
+  "backupBranch": "backup/web-0.43.103-before-careassist",
+  "scope": "Add one UK Tunstall CareAssist read-only fictional history trainer.",
+  "sha256": {
+    "docs/manual-emulator-audit/tunstall-careassist-evidence.md": "3fe05d7ff1736ef02d2924dc4909a4da50165bdf8406a7ffef46b76aadef9695",
+    "public/app-release.json": "6e13c229c96fcfe702fc584a9e76a57c4a1800a62eab9ecdcc1f4ebd0415496e",
+    "public/app/app.mjs": "f40e7ef79e67cfd7c790bfd33a798aced7f4bd406edf7b7698ad525e1801fe67",
+    "public/app/index.html": "9f3b802844bb6c394de7b1c334cc831b9859ff7458d58c7879de2c233810cc43",
+    "public/app/test-builds/index.html": "b827c1c19431de4029689016e8433044bb2e2fc9c7a44b9179e7e219a58a6339",
+    "public/app/test-builds/registry.mjs": "f5417691c2eddd15c5768cc1e9d59c3941892cf868608ce697ebc1a55b9fe133",
+    "public/app/test-builds/test-builds.css": "73bf6bd0f5f7df96dec8671b620b8381fe742729cd14da17d9360b426d594db4",
+    "public/app/test-builds/test-builds.mjs": "a9b7db2bbcd2fd6e91f5007fb75499e4f7362071c1ea2c60e4615b856ee6dec6",
+    "public/app/test-builds/tunstall-careassist.mjs": "1f49d381b568bf6204d7a9f8172c9e29bd69ee26017ef2d8509e8f630af3e446",
+    "public/app/version.mjs": "34af3124ad16801f344f9b628984ebfe34cffe5091dff02be530f0ea614df4a2",
+    "scripts/qa-manual-test-builds.py": "1dc4bb9ba31706604957ced628bc912279924689281146a04a988ea0318423aa",
+    "tests/test-build-tunstall-careassist.test.mjs": "ad51ca60b4513b739c54499017c0b3816ce5b523fae4a7def6efbe1149dc0171"
+  }
+}

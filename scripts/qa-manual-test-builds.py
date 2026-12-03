@@ -43,6 +43,7 @@ const sequence={
  'paxton-net2-nano':['wireless'],
  'advanced-exgo':['next-sample','next-sample','down'],
  'eaton-cf3000':['show-faults','faults-tab','down'],
+ 'tunstall-careassist':['demo-history','select','right'],
  'tynetec-advent-xt2-manager':['event-log','demo-flat-a','refresh'],
  'risco-lightsys-air':['comms-trouble'],
  'c-tec-cast-zfp':['demo-fault','faults','down','fault-detail'],
@@ -261,6 +262,25 @@ def smoke(browser, root, models, width, offline):
                 cfkey("restore").click()
                 expect(display.locator(".cf3-rows li")).to_have_count(1)
                 expect(display.locator(".cf3-detail")).to_contain_text("Fault restored")
+            if model["id"] == "tunstall-careassist":
+                front=player.locator(".care104-case")
+                def carekey(k):
+                    return player.locator(f'[data-key="{k}"]')
+                expect(display.locator('[aria-current="true"]')).to_contain_text("002/004 (Raised)")
+                carekey("demo-next-field").click()
+                expect(display).to_contain_text("Demo lounge")
+                front.focus()
+                page.keyboard.press("ArrowRight")
+                expect(display.locator('[aria-current="true"]')).to_contain_text("003/004 (Cleared)")
+                assert display.evaluate("(el) => el.scrollWidth <= el.clientWidth")
+                if not offline and width in (320,1440):
+                    front.screenshot(path=f"/tmp/careassist-{width}.png")
+                carekey("demo-close-history").click()
+                expect(carekey("demo-next-field")).to_be_hidden()
+                for key in ("demo-history","down","select"):
+                    carekey(key).click()
+                expect(display).to_contain_text("Send to PC")
+                expect(carekey("demo-next-field")).to_be_hidden()
             if model["id"] == "advanced-exgo":
                 front=player.locator(".exgo-case")
                 def exkey(value):

@@ -1246,3 +1246,18 @@ button.cfp-key:focus-visible{outline:2px solid #fff1ab;outline-offset:1px}
   .cf3-ledbank{order:2}.cf3-lcd.lcd{font-size:.68rem}
   .cf3-lcd button:not(.cf3-rows button){min-height:28px}
 }
+
+/* CareAssist 68100/01: green LCD, rounded graphite portable handset and ring keypad. */
+.care104-case{container-type:inline-size;box-sizing:border-box;width:min(100%,295px);margin:0 auto .8rem;padding:2.2rem clamp(.75rem,4vw,1.45rem) 2rem;border:2px solid #444b4a;border-radius:8% 8% 42% 42%/7% 7% 21% 21%;background:linear-gradient(100deg,#151919,#303636 46%,#222827 82%,#141817);box-shadow:inset 0 0 0 4px #171b1a,0 10px 24px #0008}
+.care104-bezel{padding:.55rem .5rem .7rem;border-radius:.55rem;background:#171b1a;box-shadow:inset 0 2px 5px #080a09;text-align:center}
+.care104-brand{display:inline-block;border-radius:.17rem;margin-bottom:.35rem;padding:.05rem .3rem;color:#fff;background:#aa2426;font:750 .71rem/1.2 system-ui}
+.care104-lcd{min-height:3em;overflow-wrap:anywhere;box-sizing:border-box;padding:.34rem .4rem;color:#f0ff98;background:#212a0e;border:2px solid #3b4729;border-radius:.18rem;text-align:left;font:700 clamp(.66rem,6.6cqi,1.0rem)/1.23 ui-monospace,monospace}
+.care104-lcd p{margin:.12rem 0;min-height:1em}
+.care104-lcd [aria-current="true"]{background:#546125;color:#fbffcf;outline:1px solid #a9b659;outline-offset:-1px}
+.care104-pad{display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);align-items:stretch;justify-items:stretch;aspect-ratio:1;width:88%;min-width:9rem;max-width:100%;gap:.19rem;padding:.18rem;margin:1.1rem auto 0;border:2px solid #bbc2b3;border-radius:50%;background:#151b19;box-sizing:border-box}
+.care104-pad .care104-key{display:grid;place-items:center;min-width:0;min-height:0;padding:.1rem;border:1px solid #a4ac9e;border-radius:34%;color:#edf1e4;background:#29312d;font:750 .76rem/1.1 system-ui}
+.care104-pad .care104-key:focus-visible{outline:2px solid #ffdb46;outline-offset:1px}
+.care104-up{grid-area:1/2}.care104-left{grid-area:2/1;opacity:.48}.care104-select{grid-area:2/2}.care104-right{grid-area:2/3}.care104-down{grid-area:3/2}
+.care104-select small{font-size:.74rem}
+
+.care104-player .leds[hidden]{display:none}
