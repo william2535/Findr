@@ -1,0 +1,21 @@
+{
+  "version": "0.43.114",
+  "previousCommit": "a3f146ab56b5fa88c9494bb8dff0467bd695d4e8",
+  "backupBranch": "backup/web-0.43.113-before-zeta-smart10",
+  "scope": "Add a read-only Zeta SMART10/64 touchscreen sample log trainer.",
+  "sha256": {
+    "docs/manual-emulator-audit/zeta-smartconnect-smart10-64-evidence.md": "5911bfd4468851af4304f374f890b146effce154a9991fe8cb5fc4ca0e12ea09",
+    "public/app-release.json": "6ff3433a49c6cebaef0a11a7bd8ca1ac3eca51bfd1be2bb7e6925e1b1a49262a",
+    "public/app/app.mjs": "b46bb8c92201954c9863590328708918c4d65a2bb43e25a3d31e95235febc14f",
+    "public/app/index.html": "76aa49fa9c139c0d1e626359116380fcf8f87253e53a7edfa43d1afdb02e7653",
+    "public/app/panels/zeta-smart10-64-training.svg": "4e432138ba783c37da99fa34ffa4af2877935a6be0ed069766cba069f85c0235",
+    "public/app/test-builds/index.html": "bdb22d42b0a62d50975a50e71909c4a75463f6715626902719cff2e35add6ff9",
+    "public/app/test-builds/registry.mjs": "06faa17a88538c27b10eca64d788d043ed2c278d222e816e119b54a3d4fc316d",
+    "public/app/test-builds/test-builds.css": "95d395c394b98c78839ac794b2f7f2158b251c63f4705e86049078cad78984f6",
+    "public/app/test-builds/test-builds.mjs": "a72999eceabafa997378b3467b04c27e2f234ebbde7011b311841c28c4df7ce7",
+    "public/app/test-builds/zeta-smartconnect-smart10-64.mjs": "1f47f94b5ece69aed825daa6c52c2c6d0e9ae34192b9b350d3384ce36fb923e2",
+    "public/app/version.mjs": "b2c4692d3996786ae625f987386bd7564511fb45909eb475c81958a49d0dd19a",
+    "scripts/qa-manual-test-builds.py": "ccf32358ec2c04261eeea1ea45686847867cbc9f93f26acca735c24896024240",
+    "tests/test-build-zeta-smartconnect.test.mjs": "44e7b4efaf5393aab7c07791cb2f4d64ad2f662139aed4ff3f08a8f71233549b"
+  }
+}

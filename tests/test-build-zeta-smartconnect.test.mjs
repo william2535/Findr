@@ -1,0 +1,21 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {trainer as t} from '../public/app/test-builds/zeta-smartconnect-smart10-64.mjs';
+const route=(s,...k)=>k.reduce(t.press,s);
+test('Zeta sample log is in User mode and does not change equipment',()=>{
+  const initial=t.initialState();
+  assert.equal(route(initial,'log','clear','disable','practice-role:engineer'),initial);
+  const user=route(initial,'practice-role:user');
+  const log=route(user,'log');
+  assert.equal(t.view(log).entry.type,'fault');
+  assert.equal(t.press(log,'up'),log);
+  const operation=route(log,'down','event-details');
+  assert.equal(t.view(operation).title,'Event details');
+  assert.equal(t.view(operation).entry.type,'operation');
+  assert.equal(t.press(operation,'clear'),operation);
+  const alarm=route(operation,'back','down');
+  assert.equal(t.view(alarm).entry.type,'alarm');
+  assert.equal(t.press(alarm,'event-details'),alarm);
+  assert.equal(t.press(alarm,'back').page,'user');
+  assert.deepEqual(t.press(alarm,'practice-role:observer'),initial);
+});

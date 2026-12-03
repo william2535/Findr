@@ -53,6 +53,7 @@ const sequence={
  'ems-smartcell-control-panel':['demo-faults','two','three'],
  'fireclass-fc501':['key-3','key-5','right'],
  'dahua-nvr2108hs-8p-s3':['maintenance','log','search'],
+ 'zeta-smartconnect-smart10-64':['log','down'],
  'tynetec-advent-xt2-manager':['event-log','demo-flat-a','refresh'],
  'risco-lightsys-air':['comms-trouble'],
  'c-tec-cast-zfp':['demo-fault','faults','down','fault-detail'],
@@ -64,7 +65,7 @@ console.log(JSON.stringify(trainers.map(t=>{
  const key=t.controls.find(k=>differs(t.press(initial,k.id)))?.id;
  const keys=sequence[t.id] || [key];
  if (keys.some(id=>!t.controls.some(k=>k.id===id))) throw Error('Bad exercise sequence '+t.id);
- const state=keys.reduce((s,k)=>t.press(s,k),initial);
+ const state=keys.reduce((s,k)=>t.press(s,k),t.id==='zeta-smartconnect-smart10-64'?t.press(initial,'practice-role:user'):initial);
  if (!differs(state)) throw Error('Exercise does not change the visible trainer: '+t.id);
  const end=t.view(state);
  const lamps=(end.indicators || []).filter(i=>i.color || i.pattern === 'flashing');
@@ -155,6 +156,8 @@ def smoke(browser, root, models, width, offline):
             state_parts = player.locator(".lcd, .leds, [data-screen-note]")
             expect(display).to_contain_text(model["initial"])
             before = state_parts.all_text_contents()
+            if model["id"] == "zeta-smartconnect-smart10-64":
+                page.locator("[data-lab-role]").select_option("user")
             for key in model["keys"]:
                 player.locator('[data-key="' + key + '"]').click()
             expect(display).to_contain_text(model["result"])
@@ -271,6 +274,22 @@ def smoke(browser, root, models, width, offline):
                 cfkey("restore").click()
                 expect(display.locator(".cf3-rows li")).to_have_count(1)
                 expect(display.locator(".cf3-detail")).to_contain_text("Fault restored")
+            if model["id"] == "zeta-smartconnect-smart10-64":
+                front=player.locator(".zeta114-cabinet")
+                expect(display.locator('[aria-current="true"]')).to_contain_text("status review")
+                front.locator('[data-key="up"]').click()
+                expect(display.locator('[aria-current="true"]')).to_contain_text("communication fault")
+                front.locator('[data-key="down"]').click()
+                front.locator('[data-key="event-details"]').click()
+                expect(display).to_contain_text("Fictional panel event")
+                front.locator('[data-key="back"]').click()
+                front.locator('[data-key="down"]').click()
+                expect(display.locator('[aria-current="true"]')).to_contain_text("alarm history")
+                assert display.evaluate("(el) => el.scrollWidth <= el.clientWidth")
+                if not offline and width in (320,1440):
+                    front.screenshot(path=f"/tmp/zeta114-{width}.png")
+                page.locator("[data-lab-role]").select_option("observer")
+                expect(display).to_contain_text("Select User mode")
             if model["id"] == "dahua-nvr2108hs-8p-s3":
                 rows=display.get_by_role("group",name="Log results").get_by_role("button")
                 expect(rows).to_have_count(4)
