@@ -1,0 +1,21 @@
+{
+  "version": "0.43.129",
+  "previousCommit": "96e8c7fe099b2c9c9e1fa2ce559adad11f9a754d",
+  "backupBranch": "backup/web-0.43.128-before-videx-6256",
+  "scope": "Add a Videx 6256 sample handset and picture trainer only. Preserve curated trainers.",
+  "sha256": {
+    "docs/manual-emulator-audit/videx-6256-evidence.md": "9d5874117953ded075d835b483b5b5e5c9f3a8d49e528af0f6bee4a1c8e426e1",
+    "public/app-release.json": "93c56fa8a4a6160bf3ac7b3a696229f8e7a1095cb602d9792bf3eb965d09f724",
+    "public/app/app.mjs": "3873720fb489a40f096b1c219be2cb7cfa242c63141d9b93c5f636190d21d59e",
+    "public/app/index.html": "7c21d5355afbfefd841e79371bbb53da50061ccd28cc928abc9a41060fd0342e",
+    "public/app/panels/videx-6256-training.svg": "5941d62775d741ea264ef40774869bbca21949afd84696489683904641a2537e",
+    "public/app/test-builds/index.html": "5035f08364d59c5cd031cf58c873f0c91101a01566ae8d4bd01cad739fe25c5c",
+    "public/app/test-builds/registry.mjs": "a9257ebe4b1f4db9011a162de81cccc46201ffb85cfb6a49bdc7493f959dac33",
+    "public/app/test-builds/test-builds.css": "6ce1f80bd600fec8679e17f9886696ab508d23b52207170c9a376176468c57cc",
+    "public/app/test-builds/test-builds.mjs": "42d70f7c0b900ddf2ed27f2cc39863b5878623b71fd0d373231a09eca3d92e80",
+    "public/app/test-builds/videx-6256.mjs": "e0fc8fc4fec281556cf6aa512961efefa232299562cc09d72cba97713c372a43",
+    "public/app/version.mjs": "3398c835dcc1c02bd87beb35de0d64a2b5140ee2d73ebd3f2470d72d7f46b8aa",
+    "scripts/qa-manual-test-builds.py": "fedd2c001630f78ffc9273be24b202c2430e6c4cdf13cba2e1d225d656c65cbb",
+    "tests/test-build-videx-6256.test.mjs": "ed77938e064991c9b0865ba949dcc26a28fe42afc4258377031e13e91d226a0b"
+  }
+}

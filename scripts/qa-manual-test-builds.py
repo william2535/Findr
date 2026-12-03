@@ -67,6 +67,7 @@ const sequence={
  'nittan-evolution-1':['log','down','down'],
  'honeywell-hrde4x4':['search','down','sel','sel','sel'],
  'tyco-minerva-mzx125':['up','f5'],
+ 'videx-6256':['demo-call','handset','brightness-right'],
  'tynetec-advent-xt2-manager':['event-log','demo-flat-a','refresh'],
  'risco-lightsys-air':['comms-trouble'],
  'c-tec-cast-zfp':['demo-fault','faults','down','fault-detail'],
@@ -312,6 +313,18 @@ def smoke(browser, root, models, width, offline):
                 cfkey("restore").click()
                 expect(display.locator(".cf3-rows li")).to_have_count(1)
                 expect(display.locator(".cf3-detail")).to_contain_text("Fault restored")
+            if model["id"] == "videx-6256":
+                front=player.locator(".videx129-case")
+                expect(display).to_contain_text("Brightness 6/10")
+                expect(front.get_by_role("button",name="Replace handset")).to_have_attribute("aria-pressed","true")
+                front.get_by_role("button",name="High call tone").click()
+                expect(front.get_by_role("button",name="High call tone")).to_have_attribute("aria-pressed","true")
+                if not offline and width in (320,1440):
+                    front.screenshot(path=f"/tmp/videx129-{width}.png")
+                front.get_by_role("button",name="Replace handset").click()
+                expect(display).to_contain_text("Standby")
+                expect(front.get_by_role("button",name="Raise picture brightness")).to_have_attribute("aria-disabled","true")
+                assert front.evaluate("(el) => el.scrollWidth <= el.clientWidth")
             if model["id"] == "tyco-minerva-mzx125":
                 front=player.locator(".tyco128-case")
                 expect(display.locator('[aria-current="true"]')).to_have_text("Sample maintenance warning")

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="360" viewBox="0 0 420 360">
+<title>Videx 6256 indoor videophone with handset</title>
+<defs><linearGradient id="body" x2="1" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#fffdf6"/><stop offset="1" stop-color="#d7d0bf"/></linearGradient><linearGradient id="screen" x2="1" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#40596b"/><stop offset="1" stop-color="#111923"/></linearGradient></defs>
+<path d="M230 294c0 58 87 66 91 4" fill="none" stroke="#ccc7bc" stroke-width="12" stroke-dasharray="3 3"/>
+<rect x="80" y="16" width="254" height="284" rx="18" fill="url(#body)" stroke="#9f9c92" stroke-width="2"/>
+<rect x="101" y="36" width="135" height="95" rx="9" fill="#545658" stroke="#888d93" stroke-width="3"/>
+<rect x="106" y="41" width="125" height="85" rx="5" fill="url(#screen)"/>
+<rect x="254" y="18" width="77" height="278" rx="17" fill="url(#body)" stroke="#b7b0a4" stroke-width="2"/>
+<text x="168" y="149" text-anchor="middle" fill="#24272a" font-family="sans-serif" font-size="13" font-weight="700">VIDEX 6256</text>
+<g fill="#dcd9cf" stroke="#858073"><circle cx="145" cy="225" r="12"/><circle cx="199" cy="225" r="12"/><circle cx="145" cy="258" r="12"/><circle cx="199" cy="258" r="12"/></g>
+<g fill="#33363a" text-anchor="middle" font-family="sans-serif" font-size="11"><text x="145" y="229">S</text><text x="199" y="229">◔</text><text x="145" y="262">⚿</text><text x="199" y="262">▣</text></g>
+<path d="M145 296v5M170 296v5" stroke="#484744" stroke-width="3"/>
+</svg>
