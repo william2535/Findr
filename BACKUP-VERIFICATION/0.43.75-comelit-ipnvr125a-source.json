@@ -1,0 +1,22 @@
+{
+  "version": "0.43.75",
+  "previousCommit": "bc6d9f4de115a11f7c7919f09e342a59662a027f",
+  "backupBranch": "backup/web-0.43.74-before-comelit-ipnvr125a",
+  "scope": "FINDR Test Lab: Comelit IPNVR125A only; original emulators unchanged",
+  "evidence": "docs/manual-emulator-audit/comelit-ipnvr125a-evidence.md",
+  "sha256": {
+    "docs/manual-emulator-audit/comelit-ipnvr125a-evidence.md": "34b9bb6a144cdc8621f7bb298db2d1c5fb84c63bdf219c1b51316c1fde206808",
+    "docs/manual-emulator-audit/tester-guide.md": "3f70e0222be0784955c1465cc6f6128235f002e14f1c0f59334ff0191a9dc5b7",
+    "public/app-release.json": "f01f946303f5f9b764fa670d54bfc5fef6159a233e74486fafb4810aabc18ca0",
+    "public/app/app.mjs": "963cc0defa0e71346f8fc646727d4beb6d468df9a1d01d37c6f1162a2aff76f0",
+    "public/app/index.html": "c8d636235b3bc0af31abfc2252aeec0da02ee1776f693ee1a20bf5cba54db844",
+    "public/app/test-builds/comelit-ipnvr125a.mjs": "744a9c5f5619cff55b3b8631d7cfe0442423fc7de52c0536180924edd7f705af",
+    "public/app/test-builds/index.html": "74c42036b3003d2b493156d4fad1672ca21b862d2613e600236676835234df83",
+    "public/app/test-builds/registry.mjs": "f8fbeea46e902b10fa7a2cd455ec6b8ea5bb0bdffdcb2265372ee9d18a09035e",
+    "public/app/test-builds/test-builds.css": "e50679dfccce50710b82a4fd1f8a72acfeef05695f11d17c679f4dae8f27c014",
+    "public/app/test-builds/test-builds.mjs": "133d422349519959507fa01fa0a5a35a1917e7105b10a4d97f898452556c7575",
+    "public/app/version.mjs": "51c1cf694dceb53b860fa3d5428317ab4d7acb1d39c339bf08d0b426a590d199",
+    "scripts/qa-manual-test-builds.py": "6710f5d6eb02d158ee23fc49d5e5c53d5a0a417e52b3ce0806eb5508635a3d52",
+    "tests/test-build-comelit-ipnvr125a.test.mjs": "a2558f56a005692c11372e14132abf556aa8805873a38b4935de266794015fba"
+  }
+}

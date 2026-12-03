@@ -27,7 +27,7 @@ import {trainer as orisecWcp40k} from './orisec-wcp40k.mjs?findr_release=0.43.72
 import {trainer as net2Plus} from './paxton-net2-plus.mjs';
 import {trainer as morleyDimension} from './morley-dimension-dx.mjs?findr_release=0.43.62';
 import {trainer as protec6500} from './protec-6500.mjs?findr_release=0.43.57';
-import {trainer as comelit125} from './comelit-ipnvr125a.mjs';
+import {trainer as comelit125} from './comelit-ipnvr125a.mjs?findr_release=0.43.75';
 import {trainer as lightsysAir} from './risco-lightsys-air.mjs?findr_release=0.43.74';
 import {trainer as adventXt2} from './tynetec-advent-xt2-manager.mjs?findr_release=0.43.64';
 import {trainer as castZfp} from './c-tec-cast-zfp.mjs?findr_release=0.43.54';

@@ -1082,3 +1082,38 @@ button.cfp-key:focus-visible{outline:2px solid #fff1ab;outline-offset:1px}
 .air-lower{position:absolute;inset:73% 5% 0 0;border-top:1px solid #afb8bc}
 .air-lower::after{content:"";position:absolute;top:0;bottom:0;left:47%;border-left:1px solid #afb8bc}
 @media(max-width:510px){.air-cabinet{width:min(100%,10.5rem)}}
+
+/* Comelit IPNVR125A rack face and external System monitor. */
+.co125-player .board,.co125-monitor,.co125-grid section{min-width:0}
+.co125-rack{width:100%;height:clamp(44px,10vw,79px);box-sizing:border-box;margin:0 auto .85rem;display:grid;grid-template-columns:4% minmax(0,1fr) 4%;padding:2px;background:#151719;border:1px solid #6c7073;border-radius:4px;box-shadow:0 8px 14px #0009}
+.co125-ear{display:flex;flex-direction:column;align-items:center;justify-content:space-around;background:#343639;border:1px solid #55585c}
+.co125-ear i{display:block;width:65%;max-width:10px;height:3px;border-radius:5px;background:#131518;border:1px solid #77797b}
+.co125-face{min-width:0;position:relative;overflow:hidden;background:linear-gradient(#37393d,#202225);border-block:1px solid #64666a}
+.co125-curve{position:absolute;inset:24% 0 22% 34%;border:3px double #85898c;border-radius:55px 0 0 55px;background:linear-gradient(#181b1d,#27292c)}
+.co125-face::before{content:"";position:absolute;left:0;top:21%;height:52%;width:44%;border-top:2px solid #74777a;border-radius:0 55% 0 0}
+.co125-recess{position:absolute;left:6%;top:20%;bottom:17%;display:grid;grid-template-columns:1fr 1fr .55fr;grid-template-rows:1fr 1fr;align-items:center;gap:1px 4px;padding:1px 3px;border:1px solid #8a8d90;border-radius:3px;background:#202326;color:#edf1f4}
+.co125-recess span{display:grid;gap:1px;justify-items:center;font:750 clamp(.29rem,1.15vw,.44rem)/1 system-ui}
+.co125-recess i{width:5px;height:5px;border-radius:50%;background:#555e63;border:1px solid #747a7e}.co125-recess i.co125-power{background:#5ee486}.co125-recess i.co125-link{background:#f2be60}
+.co125-recess b{grid-column:3;grid-row:1/3;height:45%;background:#111518;border:1px solid #778189}
+.co125-monitor{border:4px solid #1a1c20;border-radius:7px;box-shadow:0 7px 15px #0008}
+.co125-screen.lcd{margin:0;padding:0;border:1px solid #73777c;border-radius:0;background:#42474a;color:#f6f7fb;font:600 .79rem/1.25 system-ui}
+.co125-toolbar{display:flex;justify-content:space-between;gap:.45rem;padding:.5rem;background:linear-gradient(#4a5d75,#202a3a);color:#fff}
+.co125-toolbar span{color:#d4dfec;text-align:right}
+.co125-grid{display:grid;grid-template-columns:minmax(95px,1fr) minmax(0,4fr)}
+.co125-grid nav{display:grid;align-content:start;gap:1px;background:#292c30;padding:3px;min-width:0}
+.co125-grid button{color:#fff;background:linear-gradient(#54595e,#181b1f);border:1px solid #70777b;border-radius:3px;padding:.36rem;font:inherit}
+.co125-grid button[aria-current=page]{background:linear-gradient(#406cb0,#1f335a);border-color:#8eaddb}
+.co125-grid section{padding:.45rem}
+.co125-grid section h2{font:800 .92rem/1.15 system-ui;margin:.14rem 0 .46rem;color:#fff}
+.co125-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.4rem}
+.co125-fields label{min-width:0;display:grid;gap:.13rem;align-content:start}
+.co125-fields :is(select,input){box-sizing:border-box;min-width:0;width:100%;min-height:30px;font:650 .72rem/1.3 system-ui;color:#132330;background:#eef2f7;border:1px solid #7e8ba0;border-radius:3px;padding:1px 3px}
+.co125-count,.co125-selection,.co125-readout p{color:inherit;margin:.45rem 0}
+.co125-results{overflow:auto}
+.co125-results table{width:100%;border-collapse:collapse;min-width:330px;font:600 .72rem/1.2 system-ui}
+.co125-results :is(th,td){border:1px solid #707981;padding:.25rem;text-align:left}
+.co125-results th{color:#172538;background:#dde4ed}
+.co125-results tr[aria-current=true]{background:#c9dfff;color:#102746}
+.co125-results td button{padding:.22rem;border:0;border-radius:2px;background:#35404e;white-space:nowrap}
+.co125-grid :focus-visible{outline:2px solid #a8cbff;outline-offset:1px}
+@media(max-width:540px){.co125-grid{grid-template-columns:minmax(0,1fr)}.co125-grid nav{display:flex;flex-wrap:wrap}.co125-grid nav button{flex:1}.co125-fields{grid-template-columns:minmax(0,1fr)}}

@@ -34,3 +34,31 @@ test('stream and disk statuses are fictional read-only snapshots',()=>{
   assert.equal(trainer.press(disk,'format'),disk);
   assert.equal(trainer.press(disk,'login'),disk);
 });
+
+
+const run=(state,...keys)=>keys.reduce((s,k)=>trainer.press(Object.freeze(s),k),state);
+test('Search applies the distinct Main Type, Sub Type and inclusive time range',()=>{
+  const log=run(start(),'device-log');
+  assert.equal(trainer.fascia,'comelit-ipnvr125a-rack');
+  const pending=run(log,'type=exception','sub=video','from=2026-09-12T14:20','to=2026-09-12T14:32');
+  assert.equal(trainer.view(pending).rows.length,4);
+  const searched=run(pending,'search');
+  assert.deepEqual(trainer.view(searched).rows.map(x=>[x.sub,x.channel]),[['Video lost',2]]);
+  assert.equal(run(searched,'row=one'),searched);
+  const selected=run(searched,'row=four');
+  assert.match(trainer.view(selected).current,/Channel 2/);
+  assert.equal(run(selected,'search').row,null);
+  assert.equal(run(searched,'type=operation').sub,'all');
+});
+
+test('empty or reversed ranges do not mutate the sample log',()=>{
+  const initial=run(start(),'device-log');
+  const wrong=run(initial,'from=2026-09-12T14:30','to=2026-09-12T14:20','search');
+  assert.equal(trainer.view(wrong).rows.length,0);
+  assert.match(trainer.view(wrong).error,/From must be/);
+  const empty=run(initial,'from=2026-09-12T23:00','search');
+  assert.equal(trainer.view(empty).error,'');
+  assert.equal(trainer.view(empty).rows.length,0);
+  assert.equal(run(empty,'from=bad','setup','restart','export','reset'),empty);
+  assert.equal(trainer.view(run(wrong,'device-log')).rows.length,4);
+});

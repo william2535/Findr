@@ -37,7 +37,7 @@ const sequence={
  'c-tec-cfp-alarmsense':['zone-fault'],
  'morley-dimension-dx':['demo-fault','right','right'],
  'orisec-wcp40k':['open-log','down','right'],
- 'comelit-ipnvr125a':['device-log','exception'],
+ 'comelit-ipnvr125a':['device-log'],
  'tynetec-advent-xt2-manager':['event-log','demo-flat-a','refresh'],
  'risco-lightsys-air':['comms-trouble'],
  'c-tec-cast-zfp':['demo-fault','faults','down','fault-detail'],
@@ -171,6 +171,30 @@ def smoke(browser, root, models, width, offline):
                 ek("fault").click()
                 expect(front.locator('[data-emin-lamp="Fault"]')).to_have_attribute("data-active","true")
                 expect(front.locator('[data-emin-lamp="Fault"]')).to_have_attribute("data-flashing","false")
+            if model["id"] == "comelit-ipnvr125a":
+                rack=player.locator(".co125-rack")
+                expect(rack).to_have_attribute("aria-label",re.compile("IPNVR125A"))
+                expect(rack.locator("button")).to_have_count(0)
+                expect(display.locator("nav [aria-current=page]")).to_have_text("Device Log")
+                display.get_by_label("Main Type of Log").select_option("exception")
+                display.get_by_label("Sub Type").select_option("video")
+                display.get_by_label("From",exact=True).fill("2026-09-12T14:20")
+                expect(display.locator("tbody tr")).to_have_count(4)
+                display.get_by_role("button",name="Search",exact=True).click()
+                expect(display.locator("tbody tr")).to_have_count(1)
+                expect(display.locator("tbody tr")).to_contain_text("Video lost")
+                display.get_by_role("button",name="Select Video lost at 14:32").click()
+                expect(display.locator('tr[aria-current="true"]')).to_have_count(1)
+                expect(display.locator(".co125-selection")).to_contain_text("Channel 2")
+                if not offline and width in (320,1440):
+                    player.screenshot(path=f"/tmp/co125-{width}.png")
+                display.get_by_label("To",exact=True).fill("2026-09-12T13:00")
+                display.get_by_role("button",name="Search",exact=True).click()
+                expect(display.locator(".co125-count")).to_contain_text("From must be")
+                display.get_by_role("button",name="Stream Info.",exact=True).click()
+                expect(display).to_contain_text("1,920 kb/s")
+                display.get_by_role("button",name="HDD Setting",exact=True).click()
+                expect(display).to_contain_text("Free Space: 122,880 MB")
             if model["id"] == "risco-lightsys-air":
                 front=player.locator(".air-cabinet")
                 panda=player.locator(".ag4-panda")

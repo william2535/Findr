@@ -83,3 +83,6 @@ Compare **Simulate an AC fault** and **Simulate a low battery fault** on the cab
 
 ### RISCO LightSYS Air (voice-style cabinet with Air Panda)
 Select **Simulate communication trouble**, then **Open read-only LightSYS Air menu → View → Trouble**. Check that the bottom cabinet light has the flash marker while the Panda shows **Comms trouble**. Press the **gear/return** key, choose **Alarm Memory**, and check that Back preserves the highlighted choice. **Event Log** is a separate view.
+
+### Comelit IPNVR125A (IP100 recorder)
+In **System → Device Log**, set **Main Type: Exception**, **Sub Type: Video lost** and **From: 12 September 2026, 14:20**. Press **Search**, then select the remaining **14:32** row. It should highlight and show **Channel 2**. An end time before the start time should show an error. The monitor has read-only Stream Info and HDD status views too.
