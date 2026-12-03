@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 360" width="420" height="360">
+<title>Bell System Bellagio BGP-VIDEO entrance panel without proximity reader</title>
+<defs><linearGradient id="steel" x2="1" y2="1"><stop stop-color="#e0e7eb"/><stop offset="1" stop-color="#9ba7af"/></linearGradient></defs>
+<rect x="140" y="18" width="140" height="324" rx="20" fill="#303840" stroke="#596673" stroke-width="2"/>
+<rect x="148" y="25" width="124" height="307" rx="13" fill="url(#steel)"/>
+<g fill="#78868f"><circle cx="159" cy="37" r="3"/><circle cx="260" cy="37" r="3"/><circle cx="159" cy="317" r="3"/><circle cx="260" cy="317" r="3"/></g>
+<path d="M191 48h37m-43 7h49m-51 7h53m-50 7h47m-41 7h36" stroke="#34414c" stroke-width="3" stroke-linecap="round"/>
+<rect x="172" y="91" width="75" height="82" rx="8" fill="#242c32"/><circle cx="210" cy="102" r="5" fill="#536575"/>
+<rect x="177" y="112" width="65" height="55" rx="3" fill="#2044bf"/>
+<g fill="white" text-anchor="middle" font-family="sans-serif"><text x="210" y="136" font-size="10">To call</text><text x="210" y="151" font-size="8">Enter number</text></g>
+<g fill="#4c6273" stroke="#6384a3">
+<circle cx="177" cy="200" r="8"/><circle cx="198" cy="200" r="8"/><circle cx="220" cy="200" r="8"/><circle cx="242" cy="200" r="8"/>
+<circle cx="177" cy="222" r="8"/><circle cx="198" cy="222" r="8"/><circle cx="220" cy="222" r="8"/><circle cx="242" cy="222" r="8"/>
+<circle cx="177" cy="245" r="8"/><circle cx="198" cy="245" r="8"/><circle cx="220" cy="245" r="8"/><circle cx="242" cy="245" r="8"/>
+<circle cx="177" cy="267" r="8"/><circle cx="198" cy="267" r="8"/><circle cx="220" cy="267" r="8"/><circle cx="242" cy="267" r="8"/>
+</g>
+<rect x="184" y="305" width="51" height="12" rx="3" fill="#3d4953"/>
+<text x="210" y="314" text-anchor="middle" font-family="sans-serif" fill="#edf4fa" font-size="7">bell system</text>
+</svg>

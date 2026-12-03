@@ -1,0 +1,21 @@
+{
+  "version": "0.43.134",
+  "previousCommit": "aa5ffd7c0eaf368c6386eeb69c13d21bc2b24add",
+  "backupBranch": "backup/web-0.43.133-before-bell-system-bellagio",
+  "scope": "Add fictional calling on Bellagio BGP-VIDEO with no actual calls or access actions. Preserve original trainers, search, and packs.",
+  "sha256": {
+    "docs/manual-emulator-audit/bell-system-bellagio-evidence.md": "bb247faa838a4b2b7e642da8a0246ee6cb04c9a61421760fd32a6d67d7c2bebc",
+    "public/app-release.json": "cb994f4d87f9e7d1d8656f4c19f60c844be17c6e8bd5cce0270d0803df5f2a36",
+    "public/app/app.mjs": "311ec48f6e496812d6830cf5eb50b2c2f9dd034f1b545a766f7818ac7e7a2429",
+    "public/app/index.html": "8adfb72d4196032a1a2cc9a7462d33ec6f66126dcf577bf72596afa46710ada7",
+    "public/app/panels/bell-system-bellagio-training.svg": "5702afa5841118d44f2b40b390cc08d3749dfdc7ed167032a43ca709a2f2f5dc",
+    "public/app/test-builds/bell-system-bellagio.mjs": "feedab16e3acfce3e45a61584c1e0fa2d09d13e5bb854a0aa3bb60d57644d77c",
+    "public/app/test-builds/index.html": "ea84845a3287fd764dfd46a485d171bb724ed67941569c2b76cfbfe9dc8f7ffd",
+    "public/app/test-builds/registry.mjs": "45c8e3c26ad7a12cc789d8482cd3e232c371bd4dd184b15b4d7d2df5c9ee9d85",
+    "public/app/test-builds/test-builds.css": "60e76bedf426243e6fa72ef88338460ff2fc8ce6cde653d39dbf9bae1907793a",
+    "public/app/test-builds/test-builds.mjs": "ce2393039a87352c662326cdf689db19b2d2ebe15ad300d0073bc79ec08409c9",
+    "public/app/version.mjs": "7e71bcaee93fafcc638a44e8ba092eb9bf762cbbd5d9b3a85572ce32bf4b44f4",
+    "scripts/qa-manual-test-builds.py": "bf30e940266e6ec549e198a37b14dd22c90378d5a9b0cfad0c8d7db4d3936aa3",
+    "tests/test-build-bell-system-bellagio.test.mjs": "039acf61041ecf9e3a8c1358c45d383d20b3320667d6a5fa6ce0c8f26c1b3196"
+  }
+}

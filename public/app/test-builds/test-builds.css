@@ -1855,3 +1855,20 @@ button.cfp-key:focus-visible{outline:2px solid #fff1ab;outline-offset:1px}
 .ajax133-rows>div{display:grid;grid-template-columns:1fr;gap:2px}
 .ajax133-rows dt{font-size:10px;color:#48636c}.ajax133-rows dd{text-align:left}
 .ajax133-rows .ajax133-fault dt{color:#742b36}
+
+/* Bellagio BGP-VIDEO surface-mount entry panel, fictional calls only. */
+.bell134-player .board{display:block}
+.bell134-case{width:min(100%,230px);margin:0 auto;position:relative;box-sizing:border-box;padding:14px 13px 10px;border:5px solid #33383d;border-radius:22px 22px 14px 14px;background:repeating-linear-gradient(110deg,#bcc3c7 0 2px,#c2c9cc 2px 4px);box-shadow:inset 0 0 0 1px #eef1f2,0 8px 23px #0008}
+.bell134-screws i{position:absolute;width:7px;height:7px;border:1px solid #657078;border-radius:50%;background:#b3b9bd}
+.bell134-screws i:nth-child(1){left:7px;top:6px}.bell134-screws i:nth-child(2){right:7px;top:6px}.bell134-screws i:nth-child(3){left:7px;bottom:6px}.bell134-screws i:nth-child(4){right:7px;bottom:6px}
+.bell134-grille{display:grid;justify-items:center;gap:4px;margin:3px auto 12px}.bell134-grille i{width:43px;height:3px;background:#353c42;border-radius:3px}.bell134-grille i:first-child,.bell134-grille i:last-child{width:29px}
+.bell134-window{margin:auto auto 13px;width:min(100%,143px);padding:5px;box-sizing:border-box;background:#242c33;border:1px solid #10171c;border-radius:10px}
+.bell134-lens{width:14px;height:14px;margin:1px auto 5px;border:2px solid #162027;background:radial-gradient(circle,#8497ae,#364955 35%,#172330 60%);border-radius:100%}
+.bell134-window .lcd{min-width:0;min-height:85px;padding:6px;display:grid;align-content:center;gap:3px;border-radius:3px;border:1px solid #4367e3;color:#f7fcff;background:#193cb6;text-align:center;font:12px/1.13 system-ui}
+.bell134-window .lcd strong{color:#fff;font-size:14px}
+.bell134-pad{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px}
+.bell134-pad button,.bell134-pad>span{min-width:0;min-height:44px;display:grid;place-items:center;border:1px solid #42545e;border-radius:50%;padding:0;background:#4a5b65;color:#f4f8ff;box-shadow:inset 0 0 0 2px #687884;font:700 15px system-ui}
+.bell134-pad button[data-key="bell"],.bell134-pad button[data-key="reception"]{background:#355173}
+.bell134-pad button svg{width:17px;height:17px}.bell134-pad button:focus-visible{outline:2px solid #0a4ad8;outline-offset:2px}
+.bell134-pad>span{background:#67717a;color:#dde4e9;font-size:12px}
+.bell134-case footer{display:table;margin:11px auto 0;padding:3px 6px;color:#f2f5f8;background:#34404a;font:600 10px system-ui;border-radius:2px}

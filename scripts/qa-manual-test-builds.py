@@ -71,6 +71,7 @@ const sequence={
  'axis-s3008-mk-ii':['playback','next'],
  'samsung-svr960c':['search','down','down','down','enter','search'],
  'ajax-hub-2-jeweller':['devices','hub'],
+ 'bell-system-bellagio':['digit-2','digit-7','bell'],
  'tynetec-advent-xt2-manager':['event-log','demo-flat-a','refresh'],
  'risco-lightsys-air':['comms-trouble'],
  'c-tec-cast-zfp':['demo-fault','faults','down','fault-detail'],
@@ -327,6 +328,18 @@ def smoke(browser, root, models, width, offline):
                 cfkey("restore").click()
                 expect(display.locator(".cf3-rows li")).to_have_count(1)
                 expect(display.locator(".cf3-detail")).to_contain_text("Fault restored")
+            if model["id"] == "bell-system-bellagio":
+                front=player.locator(".bell134-case")
+                expect(display).to_contain_text("Sample flat 27")
+                if not offline and width in (320,1440):
+                    front.screenshot(path=f"/tmp/bell134-{width}.png")
+                front.get_by_role("button",name="Cancel",exact=True).click()
+                expect(display).to_contain_text("To call")
+                front.get_by_role("button",name="Reception",exact=True).click()
+                expect(display).to_contain_text("Sample reception")
+                front.get_by_role("button",name="Cancel",exact=True).click()
+                expect(display).to_contain_text("To call")
+                assert front.evaluate("(el) => el.scrollWidth <= el.clientWidth")
             if model["id"] == "ajax-hub-2-jeweller":
                 front=player.locator(".ajax133-case")
                 expect(display).to_contain_text("100%")
