@@ -92,6 +92,7 @@ const sequence={
  'honeywell-l5000-messages':['messages','sample-0'],
  'paxton10-video-playback':['seek-motion'],
  'cdvi-atrium-a22-events':['events','detailed-view','filter-access','event-104','inspect'],
+ 'faraday-mpc6000-history':['m4','m4','m4','m2'],
  'tynetec-advent-xt2-manager':['event-log','demo-flat-a','refresh'],
  'risco-lightsys-air':['comms-trouble'],
  'c-tec-cast-zfp':['demo-fault','faults','down','fault-detail'],
@@ -107,7 +108,7 @@ console.log(JSON.stringify(trainers.map(t=>{
  if (!differs(state)) throw Error('Exercise does not change the visible trainer: '+t.id);
  const end=t.view(state);
  const lamps=(end.indicators || []).filter(i=>i.color || i.pattern === 'flashing');
- return {id:t.id,title:t.title,category:t.category,illustration:t.illustration||null,keys,initial:t.fascia==="id2000"?start.lines[0]:start.title,result:t.fascia==="id2000"?end.lines[0]:t.fascia==="castle-euro-mini-lcd"?end.display[0]:t.fascia==="mircom-fx-2000-ds-trouble"?end.lines[2]:t.fascia==="ade-accenta-gen4-lcd-log"?end.lines[0]:t.fascia==="gamewell-fci-7100-log"?"TROUBLE RESTORED":t.fascia==="ge-vigilant-vs2-history"?end.lines[2]:end.title,lamps};
+ return {id:t.id,title:t.title,category:t.category,illustration:t.illustration||null,keys,initial:t.fascia==="id2000"?start.lines[0]:start.title,result:t.fascia==="id2000"?end.lines[0]:t.fascia==="castle-euro-mini-lcd"?end.display[0]:t.fascia==="mircom-fx-2000-ds-trouble"?end.lines[2]:t.fascia==="ade-accenta-gen4-lcd-log"?end.lines[0]:t.fascia==="gamewell-fci-7100-log"?"TROUBLE RESTORED":t.fascia==="ge-vigilant-vs2-history"?end.lines[2]:t.fascia==="faraday-mpc6000-history"?end.lines[1]:end.title,lamps};
 })));
 """
 
@@ -348,6 +349,16 @@ def smoke(browser, root, models, width, offline):
                 cfkey("restore").click()
                 expect(display.locator(".cf3-rows li")).to_have_count(1)
                 expect(display.locator(".cf3-detail")).to_contain_text("Fault restored")
+            if model["id"] == "faraday-mpc6000-history":
+                front=player.locator(".far155-cabinet")
+                expect(display.locator('[aria-current="true"]')).to_contain_text("TRB · RESTORED")
+                front.get_by_role("button",name="M2 · Older",exact=True).click()
+                expect(display.locator('[aria-current="true"]')).to_contain_text("TRB · NO RESPONSE")
+                front.get_by_role("button",name="M1 · Newer",exact=True).click()
+                expect(display.locator('[aria-current="true"]')).to_contain_text("TRB · RESTORED")
+                front.get_by_role("button",name="M3 · Esc",exact=True).click()
+                expect(display.locator('[aria-current="true"]')).to_contain_text("View History")
+                assert front.evaluate("(el) => el.scrollWidth <= el.clientWidth")
             if model["id"] == "cdvi-atrium-a22-events":
                 front=player.locator(".cd154-shell")
                 expect(display).to_contain_text("Battery absent")

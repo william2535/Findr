@@ -2507,3 +2507,31 @@ button.iq145-tab{cursor:pointer;touch-action:manipulation}
 .cd154-fields dd{margin:0;border:1px solid #d6dfed;background:white;padding:.27em}
 .cd154-foot{text-align:right;padding:.35em .5em}
 @media(max-width:430px){.cd154-columns,.cd154-table button{grid-template-columns:.66fr .98fr 1fr}.cd154-columns span:last-child,.cd154-table button small{display:none}.cd154-fields{grid-template-columns:minmax(0,1fr)}.cd154-tabs span:last-child{display:none}}
+
+/* Faraday MPC-6000 charcoal cabinet with four soft membrane keys. */
+.far155-cabinet{position:relative;width:min(100%,27rem);box-sizing:border-box;margin:auto;padding:clamp(.75rem,3vw,1.25rem) clamp(.63rem,2.5vw,1.4rem);border:2px solid #585a5c;border-bottom-color:#222426;border-right-color:#646669;border-radius:3px;background:linear-gradient(145deg,#515357,#343639 65%,#3f4144);box-shadow:0 8px 25px #0009}
+.far155-cabinet .leds[hidden]{display:none}
+.far155-brand{display:block;color:#c5c6c7;font:900 clamp(.7rem,2.4vw,1.15rem)/1 system-ui;letter-spacing:.16em;margin:0 0 .4em .2em}
+.far155-vents{width:78%;height:clamp(12px,4vw,26px);margin:.15rem auto .75rem;background:radial-gradient(#171819 24%,transparent 37%) 0 0/5px 5px}
+.far155-vents.bottom{margin:1rem auto .25rem}
+.far155-inset{width:min(90%,20rem);margin:auto;box-sizing:border-box;padding:.28rem;background:#27282b;border:3px solid #1c1d1e;box-shadow:inset 0 0 0 1px #676a6d;border-radius:4px}
+.far155-upper{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:3px;padding:2px;background:#3d4041}
+.far155-soft{display:grid;gap:3px;justify-items:center;align-content:space-between}
+.far155-soft button{min-width:2em;min-height:2em;padding:.14em;border:1px solid #b8bdb9;border-radius:35%;background:linear-gradient(#dfe3dd,#aab2a8);color:#242d27;cursor:pointer;touch-action:manipulation;font:800 clamp(.57rem,1.5vw,.87rem)/1 system-ui}
+.far155-soft button[aria-disabled=true]{filter:brightness(.68);cursor:default}
+.far155-soft button:focus-visible{outline:2px solid #aeefc0;outline-offset:1px}
+.far155-upper .lcd{margin:0;padding:.22em;background:linear-gradient(#b5c69d,#d1dec0);min-height:4.35em;border:1px solid #7c8d70;border-radius:2px;color:#243523;text-shadow:none;box-shadow:inset 0 0 3px #6d785e;font:780 clamp(7.1px,1.5vw,13px)/1.1 monospace}
+.far155-upper .lcd b{display:block;margin:.25em 0;font:inherit}
+.far155-line{display:flex;justify-content:space-between;gap:.12em}
+.far155-upper .lcd [aria-current=true]{background:#365134;color:#f0f8e7;padding:0 .12em}
+.far155-indicators{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:2px;margin:.34em .1em .17em;color:#e1e2db;text-align:center;font:750 clamp(4.5px,1vw,9px)/1.05 system-ui}
+.far155-indicators span{display:grid;justify-items:center;gap:2px}
+.far155-indicators i{width:5px;height:4px;background:#777a70;border-radius:1px}
+.far155-indicators i.on{background:#81d79c;box-shadow:0 0 4px #72da8a}
+.far155-panel-controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;margin-bottom:.28em}
+.far155-panel-controls span,.far155-keypad span,.far155-lamp{background:#929992;color:#222825;border:1px solid #b4bcb1;border-radius:3px;text-align:center;display:grid;min-height:1.7em;place-items:center;font:750 clamp(6px,1.25vw,10px)/1 system-ui}
+.far155-lower{display:grid;grid-template-columns:.7fr 1.05fr;gap:.36rem;align-items:center;margin:.2rem}
+.far155-lamp{width:58%;min-height:2.4em}
+.far155-keypad{display:grid;grid-template-columns:repeat(4,1fr);gap:2px}
+.far155-lock{position:absolute;right:2.7%;top:53%;width:7px;height:7px;border:1px solid #292e2c;border-radius:50%;background:#aeb5ac}
+.far155-model{display:block;text-align:right;color:#ddd;font:800 clamp(.6rem,1.5vw,.86rem)/1 system-ui;letter-spacing:.1em}

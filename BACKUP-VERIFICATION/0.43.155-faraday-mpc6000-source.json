@@ -1,0 +1,21 @@
+{
+  "version": "0.43.155",
+  "previousCommit": "4bd9dbd2da22fcd13ec1c9bb95b0b5867819325b",
+  "backupBranch": "backup/web-0.43.154-before-faraday-mpc6000",
+  "scope": "Add Faraday MPC-6000 with four membrane keys and fictional LCD history. Original trainers unchanged.",
+  "sha256": {
+    "docs/manual-emulator-audit/faraday-mpc6000-evidence.md": "6b20d037beeff94d8a97d562430078066d7be3f299855d49ed7de9e2d2bdedb1",
+    "public/app-release.json": "f7df20435d34a26ce1d9c7bb1afd5207d180f7517dd0cfeaa5a7d438a12b0755",
+    "public/app/app.mjs": "92fb58636bd7cc01a055d43a5527a757a3f8069f6dc9b9f3de1be52a609c332f",
+    "public/app/index.html": "02db2201c4e767273fd40c7fea0037c4a04915f81ddc62fea934d78f0edaf5e8",
+    "public/app/panels/faraday-mpc6000-training.svg": "3b1cd1e6c226a38fdaf47bd916b0994f6ecd0f84446137df647286dd5a1cf76b",
+    "public/app/test-builds/faraday-mpc6000-history.mjs": "44c848ee053c6d644dece2716b48b0a8d19e407b229692e02335cac51ef071b9",
+    "public/app/test-builds/index.html": "28613fe8a3bd75cc3e0bc54cf0821cb5df8e1d4295824a46294d2d2b22a494a6",
+    "public/app/test-builds/registry.mjs": "1cd16f2ffd37e5937ddcd25fc17af8be0925847ccd2e1d9960643edf55befe8d",
+    "public/app/test-builds/test-builds.css": "6e50e83fabf2eedbbe81e88d7134236d67bc956a62c11b258371e7678af22572",
+    "public/app/test-builds/test-builds.mjs": "e832d7eead8275cafc0441efc4db66c6a0eccefb7e6b32fd5fceb76fe9dd4a3e",
+    "public/app/version.mjs": "1360f379064c2efcfc14869b6e2c039b4f9a1be70ffce0912a256f4f94037123",
+    "scripts/qa-manual-test-builds.py": "48ae14a56984d41b51cb377a4ea207316dffc438e718d9c95c1965364345be46",
+    "tests/test-build-faraday-mpc6000.test.mjs": "913c442dc942fdbc0cf87324b23e7e2145c4f242efe2e3e6d7a3069004e7c6fb"
+  }
+}

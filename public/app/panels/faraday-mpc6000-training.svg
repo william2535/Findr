@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 350 445" role="img" aria-labelledby="t"><title id="t">Faraday MPC-6000 charcoal training panel</title>
+<defs><linearGradient id="metal" x2="1" y2="1"><stop stop-color="#606267"/><stop offset=".65" stop-color="#3f4144"/><stop offset="1" stop-color="#353638"/></linearGradient><pattern id="vent" width="5" height="5" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#242526"/></pattern></defs>
+<rect x="10" y="7" width="330" height="430" fill="url(#metal)" stroke="#6d7074" stroke-width="3" rx="4"/>
+<text x="28" y="40" fill="#dedfdf" font-family="system-ui,sans-serif" font-size="17" font-weight="900" letter-spacing="2">FARADAY</text>
+<path d="M30 53h289v35H30zm0 322h289v34H30z" fill="url(#vent)"/>
+<rect x="92" y="109" width="170" height="237" rx="5" fill="#292b2d" stroke="#1a1a1c" stroke-width="5"/>
+<rect x="117" y="130" width="121" height="59" rx="3" fill="#cbdbbd" stroke="#95a98e"/>
+<path d="M120 148h114v13H120z" fill="#54794e"/>
+<g font-family="monospace" font-size="8.5" font-weight="700"><text x="126" y="143" fill="#273f28">12/03/26 15:12</text><text x="126" y="158" fill="#fff">TRB · RESTORED</text><text x="126" y="172" fill="#273f28">SAMPLE LOBBY</text><text x="126" y="183" fill="#273f28">POINT 004</text></g>
+<g fill="#b6bcb4"><circle cx="107" cy="139" r="6"/><circle cx="107" cy="175" r="6"/><circle cx="247" cy="139" r="6"/><circle cx="247" cy="175" r="6"/></g>
+<rect x="108" y="202" width="137" height="52" rx="3" fill="#4b4e4c" stroke="#727770"/>
+<g fill="#aaa9a0"><circle cx="119" cy="214" r="3"/><circle cx="140" cy="214" r="3"/><circle cx="161" cy="214" r="3"/><circle cx="182" cy="214" r="3"/><circle cx="203" cy="214" r="3"/></g><circle cx="224" cy="214" r="3" fill="#8bd99a"/>
+<g fill="#9da59e"><rect x="117" y="229" width="31" height="13" rx="2"/><rect x="158" y="229" width="31" height="13" rx="2"/><rect x="201" y="229" width="31" height="13" rx="2"/></g>
+<path d="M110 264h131v61H110z" fill="#363b38" stroke="#668070"/>
+<g fill="#a4aca4"><rect x="124" y="282" width="24" height="20" rx="2"/><path d="M165 269h12v10h-12zm16 0h12v10h-12zm16 0h12v10h-12zm16 0h12v10h-12zm-48 14h12v10h-12zm16 0h12v10h-12zm16 0h12v10h-12zm16 0h12v10h-12zm-48 14h12v10h-12zm16 0h12v10h-12zm16 0h12v10h-12zm16 0h12v10h-12zm-48 14h12v10h-12zm16 0h12v10h-12zm16 0h12v10h-12zm16 0h12v10h-12z"/></g>
+<circle cx="307" cy="218" r="8" fill="#a2a6a2" stroke="#202522"/><path d="M303 219h8" stroke="#232723"/>
+<text x="232" y="426" fill="#d5d6d7" font-family="system-ui" font-size="13" font-weight="800" letter-spacing="1">MPC-6000</text>
+</svg>
