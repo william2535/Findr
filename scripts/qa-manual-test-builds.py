@@ -82,6 +82,7 @@ const sequence={
  'ade-accenta-gen4-lcd':['prog','chime','1'],
  'gamewell-fci-7100-log':['menu','6','1'],
  'aritech-ats1110a-log':['menu','3','1'],
+ 'qolsys-iq-panel-2-plus-messages':['open-center','alerts'],
  'tynetec-advent-xt2-manager':['event-log','demo-flat-a','refresh'],
  'risco-lightsys-air':['comms-trouble'],
  'c-tec-cast-zfp':['demo-fault','faults','down','fault-detail'],
@@ -338,6 +339,20 @@ def smoke(browser, root, models, width, offline):
                 cfkey("restore").click()
                 expect(display.locator(".cf3-rows li")).to_have_count(1)
                 expect(display.locator(".cf3-detail")).to_contain_text("Fault restored")
+            if model["id"] == "qolsys-iq-panel-2-plus-messages":
+                touch=player.locator(".iq145-case")
+                expect(display).to_contain_text("low battery")
+                expect(touch.get_by_role("button",name="Alerts/Alarms",exact=True)).to_have_attribute("aria-pressed","true")
+                assert touch.get_by_role("button",name="Acknowledge All",exact=True).count() == 0
+                touch.get_by_role("button",name="Messages",exact=True).click()
+                expect(display).to_contain_text("Practice provider message")
+                expect(touch.get_by_role("button",name="Messages",exact=True)).to_be_focused()
+                assert touch.locator(".iq145-modal").evaluate("(el) => el.scrollWidth <= el.clientWidth")
+                if not offline and width in (320,1440):
+                    touch.screenshot(path=f"/tmp/iq145-{width}.png")
+                player.get_by_role("button",name="Return to practice home",exact=True).click()
+                expect(touch.get_by_role("button",name="Open Message Center",exact=True)).to_be_focused()
+                expect(touch.locator(".iq145-modal")).to_have_count(0)
             if model["id"] == "aritech-ats1110a-log":
                 front=player.locator(".ats144-case")
                 def atskey(id):

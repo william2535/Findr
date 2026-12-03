@@ -1,0 +1,21 @@
+{
+  "version": "0.43.145",
+  "previousCommit": "8d26e542d2d25a258438a89f92045d741745b5e5",
+  "backupBranch": "backup/web-0.43.144-before-qolsys-iq-panel-2-plus",
+  "scope": "Add Qolsys IQ Panel 2 Plus read-only fictional Message Center. Original trainers unchanged.",
+  "sha256": {
+    "docs/manual-emulator-audit/qolsys-iq-panel-2-plus-messages-evidence.md": "53bb2965430bfaffff29be286e9f48a93d2701ea2c9f70646aa0363ed11e4976",
+    "public/app-release.json": "acea2bd8b654dbdee24282ded9a668037f09b9dcd06b5cb256bcec1329d2c908",
+    "public/app/app.mjs": "8f1f48259d48ab9e2de297dadb195e6051eea923e2f63fd465163bda4e564e29",
+    "public/app/index.html": "10fe3691156d71cdf353d513c9b79ea141e4fdd0e8f8801e3a7bd2b03e929d25",
+    "public/app/panels/qolsys-iq-panel-2-plus-training.svg": "bd1f9892751e5a2fdea96f5cc7ff2c73f52adf8976665e7f4a518c0fa45d2744",
+    "public/app/test-builds/index.html": "ee28fa48c140656da57a773ab34678fed267728e6daa1094b962a662a7bba6fe",
+    "public/app/test-builds/qolsys-iq-panel-2-plus-messages.mjs": "ae42ed4e5784438f870158c435994e1b457c29ff9069e1df9a9a108393263482",
+    "public/app/test-builds/registry.mjs": "01893eac64c7a7f772fa36a67f42fd083adf80cd1484203318fdbf92890c1859",
+    "public/app/test-builds/test-builds.css": "2cef9f3490f8314914aa5bea4bfa96a2c1bfaa543c280ec70bf8b16018d3a798",
+    "public/app/test-builds/test-builds.mjs": "0924552e2109c9e33c6d88736931df0648343f96e5e8708dbec7f3da7f6f442d",
+    "public/app/version.mjs": "f9153e8cd294f33902f51be387228989bc03c9b3bf970b690caddedfdfb1d7fb",
+    "scripts/qa-manual-test-builds.py": "f65f34eccfcb025c3430e0d908c4c4848861b4c7708c69d23297e015183e1de9",
+    "tests/test-build-qolsys-iq-panel-2-plus-messages.test.mjs": "e22ce06a38130878691420fceb4ed6cc87b6b2ce82d533f01f3d05ea90eecb1f"
+  }
+}
