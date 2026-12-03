@@ -116,6 +116,27 @@ def smoke(browser, root, models, width, offline):
                     expect(marker).to_have_attribute("data-color", lamp["color"])
                 if flashing:
                     expect(marker).to_have_attribute("data-flashing", "true")
+            if model["id"] == "scantronic-9851":
+                def s98key(value):
+                    return player.locator(f'[data-key="{value}"]')
+                shell=player.locator(".s98-shell")
+                expect(shell.locator(".s98-pad button,.s98-levels button")).to_have_count(16)
+                expect(s98key("inert-a")).to_have_attribute("aria-disabled","true")
+                expect(shell.locator('[data-s98-lamp="mains"]')).to_have_attribute("data-flashing","true")
+                expect(display.locator('[aria-current="true"]')).to_have_text("02/12/26 09:02")
+                s98key("demo-mains-restored").click()
+                expect(shell.locator('[data-s98-lamp="mains"]')).to_have_attribute("data-flashing","false")
+                s98key("demo-menu").click()
+                expect(display.locator('[aria-current="true"]')).to_have_text("5: Read event log")
+                shell.focus()
+                for key in ["5","1","Enter"]:
+                    page.keyboard.press(key)
+                expect(display.locator('[aria-current="true"]')).to_have_text("02/12/26 09:02")
+                expect(player.locator("[data-cursor-label]")).to_contain_text("Event 2 of 3")
+                if not offline and width in (320,1440):
+                    shell.screenshot(path=f"/tmp/s9851-{width}.png")
+                page.keyboard.press("Escape")
+                expect(display).to_contain_text("02/12/26 09:04")
             if model["id"] == "menvier-ts690":
                 def mkey(value):
                     return player.locator(f'[data-key="{value}"]')

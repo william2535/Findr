@@ -56,3 +56,6 @@ Open **Event Log**, change **Flat ID** to **Demo Flat B**, then tap **Refresh**.
 
 ### Menvier TS690 Networker LCD
 Choose **Open read-only User Menu 2 → 9 → A → A → B** to see the sample circuit label. **C** returns towards newer entries, and **ESC** three times returns to SYSTEM OPEN. Closing the keypad cover prevents key input while leaving the LCD visible. Under **Simulate mains loss** a ring indicates the green Power light would flash.
+
+### Scantronic 9851 with 9930 LCD
+Choose **Show demo mains fault → Restore demo mains → Open read-only log exercise → 5**. **1** selects the earlier sample fault, **✓** shows its timestamp and **×** leaves the log. **3** moves back towards newer entries. The original Scantronic i-on emulator is separate.

@@ -11,10 +11,12 @@ const event = (message, step) => ({
 });
 
 const controls = Object.freeze([
+  Object.freeze({id: 'five', label: '5 · View log (demo menu)'}),
   Object.freeze({id: 'older', label: '1'}),
   Object.freeze({id: 'newer', label: '3'}),
   Object.freeze({id: 'timestamp', label: '✓'}),
   Object.freeze({id: 'exit-log', label: '✕'}),
+  Object.freeze({id: 'demo-menu', label: 'Open read-only log exercise', demo: true}),
   Object.freeze({id: 'demo-open-log', label: 'Open demo event log', demo: true}),
   Object.freeze({id: 'demo-mains-fail', label: 'Show demo mains fault', demo: true}),
   Object.freeze({id: 'demo-mains-restored', label: 'Restore demo mains', demo: true}),
@@ -36,6 +38,8 @@ function setDemoMains(state, mains, message) {
 
 function press(state, key) {
   switch (key) {
+    case 'demo-menu':
+      return {...state, page: 'menu', index: 0, showTime: false};
     case 'demo-open-log':
       return {...state, page: 'log', index: 0, showTime: false};
     case 'demo-mains-fail':
@@ -44,6 +48,11 @@ function press(state, key) {
       return setDemoMains(state, 'present', 'AC Restore');
   }
 
+  if (state.page==='menu') {
+    if(key==='five')return {...state,page:'log',index:0,showTime:false};
+    if(key==='exit-log')return {...state,page:'status',index:0,showTime:false};
+    return state;
+  }
   if (state.page !== 'log') return state;
   const max = state.log.length - 1;
   switch (key) {
@@ -65,7 +74,10 @@ function view(state) {
   const indicators = [
     {label: faulted ? 'Mains indicator (slow flash)' : 'Mains indicator (steady)', active: true},
     {label: 'Service indicator', active: faulted},
+    {label:'Line fault indicator',active:false},
   ];
+  if(state.page==='menu')return {title:'Read-only log exercise',lines:['5: Read event log'],
+    current:'5: Read event log',lcd:'5: Read event log',indicators,note:'FINDR opens this practice menu directly. Only 5 opens the sample log; no code or operating commands are accepted.'};
   if (state.page === 'log') {
     const log = state.log;
     const item = log[state.index];
@@ -75,8 +87,9 @@ function view(state) {
         state.showTime ? item.stamp : item.message,
         `Event ${state.index + 1} of ${log.length}, newest first.`,
       ],
-      indicators,
-      note: 'Log messages follow the guide. Dates and times use a simplified fictional display. The demo opens the log for you.',
+      indicators,lcd:state.showTime?item.stamp:item.message,
+      current:(state.showTime?item.stamp:item.message)+' · Event '+(state.index+1)+' of '+log.length,
+      note: 'Newest first. Press 1 for earlier or 3 for later events, ✓ for the timestamp and × to leave. These are fictional records.' ,
     };
   }
 
@@ -85,7 +98,8 @@ function view(state) {
     lines: faulted
       ? ['MAINS Fail', 'The service lamp is lit. The mains lamp flashes slowly while this snapshot represents battery operation.']
       : ['Mains present in this scenario.', 'The mains indicator is steady and the service indicator is off.'],
-    indicators,
+    indicators,lcd:faulted?'MAINS Fail':format.format(new Date(startTime+state.step*120000)).replace(', ', ' '),
+    current:faulted?'MAINS Fail':'',
     note: 'This is a training snapshot, not a live LCD. The pictured 9930 keypad is shared with other panels; this exercise uses the 9851 guide only.',
   };
 }
@@ -94,15 +108,17 @@ export const trainer = Object.freeze({
   id: 'scantronic-9851',
   title: 'Scantronic 9851 / 9930 LCD keypad',
   category: 'Intruder',
-  scope: 'Read a mains-fault snapshot and browse a fictional event log. The source image is the 9930 remote keypad, shared with other panels; this build covers the 9851 only.',
+  scope: '9851 controller with legacy 9930 LCD remote. Read-only fictional power status and event log; no access or operating controls.',
+  fascia:'scantronic-9851-9930',
   image: 'eaton-scantronic-9651-9751-9752-9851-9930.webp',
   packId: 'eaton-scantronic-security',
   source: Object.freeze({
     title: 'Scantronic 9851 User Guide (496694, Issue 1)',
-    url: 'https://securexsecurity.co.uk/wp-content/uploads/2023/06/scantronic-9851-user-guide.pdf',
+    url: 'https://eaglesecuritysolutions.co.uk/user-manual/scantronic-9851-user-guide.pdf',
   }),
   controls,
   workflows: Object.freeze([
+    Object.freeze({label:'Identify the 9930 LCD keypad',description:'Locate the grille, the three indicators and the 16-character display.',pdfPage:4}),
     Object.freeze({
       label: 'Recognise a mains fault',
       description: 'Show the demo fault and compare the labelled indicators with the steady-mains snapshot.',

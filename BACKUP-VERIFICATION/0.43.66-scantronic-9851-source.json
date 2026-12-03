@@ -1,0 +1,22 @@
+{
+  "version": "0.43.66",
+  "previousCommit": "3b2d1f82797adb872c5959c1b3c2650ef3db77b5",
+  "backupBranch": "backup/web-0.43.65-before-scantronic-9851",
+  "scope": "Scantronic 9851/9930 read-only training, separate from original i-on emulator",
+  "evidence": "docs/manual-emulator-audit/scantronic-9851-9930-evidence.md",
+  "sha256": {
+    "docs/manual-emulator-audit/scantronic-9851-9930-evidence.md": "13d1fdd14354f62b99b624ef9b0b24babd7fed739f5cfd155a43e449d0c8e58a",
+    "docs/manual-emulator-audit/tester-guide.md": "e92085eb674a46d57a3f1c3fb86ebd3a7a6b6e11c262a81e723916a73bbea030",
+    "public/app-release.json": "7d2a6366f3f1aad130f59fc1547d578e45808bc30555eb830512910044a88058",
+    "public/app/app.mjs": "dccc10536d3e289650760895566c2d97ccea75ab858e13f106d09c4f77171e8d",
+    "public/app/index.html": "520cf7195227557e09e404cac5b28030da8094e13f35d44bf31d88b7e43ddf94",
+    "public/app/test-builds/index.html": "d20712f16c0cdc74def21071c618b841b38f6e1c4d02e2d60d8fd7f256e473da",
+    "public/app/test-builds/registry.mjs": "b56041b8c4cc935eae26ff7b0e3ebda79f4da36bfcede3e66465a79f544a026a",
+    "public/app/test-builds/scantronic-9851.mjs": "7c467ac6ad22fe7c67f3701d22b598d36dcfb1a9de845a66d7ed7fe2a9d402b2",
+    "public/app/test-builds/test-builds.css": "c8d54b5adef158d6dd1574b43992d7dabbc79c13ded007ba4cc129e417e44c8b",
+    "public/app/test-builds/test-builds.mjs": "227f3499d3e686f33df0e3664366565154272b4835ab7c3dbfea4f5185bdf52e",
+    "public/app/version.mjs": "49daa2e1d98246d7638b9fe60b629f71ca659fe8d9c07b9e2c9a5332a42d75bd",
+    "scripts/qa-manual-test-builds.py": "f73804880d5c5dd649bbff9bcdda5857ce605013fb22b7a6c83d0cc5b2393c9b",
+    "tests/test-build-scantronic-9851.test.mjs": "ebb7045d3c5062e37f94985e8f8759ddd6c2aa2f138bf84903c18e6bab9c7a8f"
+  }
+}

@@ -10,9 +10,9 @@ test('the 9851 trainer uses the manufacturer-guide 9930 keypad and cites the bou
   assert.equal(trainer.id, 'scantronic-9851');
   assert.match(trainer.source.title, /496694, Issue 1/);
   assert.equal(new URL(trainer.source.url).protocol, 'https:');
-  assert.deepEqual(trainer.workflows.map(workflow => workflow.pdfPage), [10, 28, 28, 29]);
-  assert.equal(trainer.controls.filter(control => control.demo).length, 3);
-  assert.deepEqual(trainer.controls.filter(control => !control.demo).map(c => c.label), ['1', '3', '✓', '✕']);
+  assert.deepEqual(trainer.workflows.map(workflow => workflow.pdfPage), [4, 10, 28, 28, 29]);
+  assert.equal(trainer.controls.filter(control => control.demo).length, 4);
+  assert.deepEqual(trainer.controls.filter(control => !control.demo).map(c => c.label), ['5 · View log (demo menu)', '1', '3', '✓', '✕']);
   const app = new URL('../public/app/', import.meta.url);
   const panels = JSON.parse(await readFile(new URL('data/panels.json', app)));
   const panel = panels.find(item => item.image === trainer.image);
@@ -34,6 +34,7 @@ test('the mains demonstration updates only the fictional status, not through key
   assert.deepEqual(trainer.view(faulted).indicators, [
     {label: 'Mains indicator (slow flash)', active: true},
     {label: 'Service indicator', active: true},
+    {label:'Line fault indicator',active:false},
   ]);
   assert.equal(show(act(faulted, 'demo-mains-restored')), show(base));
   assert.equal(base.mains, 'present');
@@ -65,4 +66,16 @@ test('repeated scenario changes preserve earlier events without recording duplic
     'AC Fail', 'AC Restore', 'AC Fail', 'System Startup',
   ]);
   assert.equal(show(act(log, 'timestamp')), '02/12/26 09:06');
+});
+
+test('9851 keypad key 5 is only recognised inside the clearly gated training menu',()=>{
+  const idle=trainer.initialState();
+  assert.equal(act(idle,'five'),idle);
+  const demo=act(idle,'demo-mains-fail','demo-menu');
+  assert.equal(trainer.view(demo).current,'5: Read event log');
+  assert.equal(act(demo,'inert-a','inert-4','inert-2'),demo);
+  const log=act(demo,'five');
+  assert.equal(trainer.view(log).lcd,'AC Fail');
+  assert.equal(trainer.view(act(log,'timestamp')).current,'02/12/26 09:02 · Event 1 of 2');
+  assert.equal(trainer.view(act(log,'exit-log')).lcd,'MAINS Fail');
 });
