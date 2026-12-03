@@ -116,6 +116,31 @@ def smoke(browser, root, models, width, offline):
                     expect(marker).to_have_attribute("data-color", lamp["color"])
                 if flashing:
                     expect(marker).to_have_attribute("data-flashing", "true")
+            if model["id"] == "veritas-r8-plus":
+                def rpkey(value):
+                    return player.locator(f'[data-key="{value}"]')
+                front=player.locator(".r8p-shell")
+                expect(front.locator("[data-r8p-zone]")).to_have_count(8)
+                expect(front.locator(".lcd")).to_have_count(0)
+                expect(rpkey("inert-omit")).to_have_attribute("aria-disabled","true")
+                rpkey("digit-4").click()
+                expect(display.locator('[aria-current="true"]')).to_contain_text("Select 1–7")
+                rpkey("digit-1").click()
+                expect(front.locator('[data-r8p-zone="6"]')).to_have_attribute("data-flashing","true")
+                expect(front.locator('[data-r8p-zone="2"]')).to_have_attribute("data-active","true")
+                expect(front.locator('[data-r8p-zone="2"]')).to_have_attribute("data-flashing","false")
+                expect(player.locator("[data-cursor-label]")).to_contain_text("Event 1")
+                rpkey("reset-view").click()
+                front.focus()
+                for key in ["4","7"]:
+                    page.keyboard.press(key)
+                expect(front.locator('[data-r8p-zone="7"]')).to_have_attribute("data-flashing","true")
+                expect(display.locator('[aria-current="true"]')).to_contain_text("First recorded zone: 7")
+                if not offline and width in (320,1440):
+                    front.screenshot(path=f"/tmp/r8p-{width}.png")
+                for _ in range(2):
+                    rpkey("reset-view").click()
+                expect(front.locator('[data-r8p-status="unset"]')).to_have_attribute("data-active","true")
             if model["id"] == "scantronic-9851":
                 def s98key(value):
                     return player.locator(f'[data-key="{value}"]')

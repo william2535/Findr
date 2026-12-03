@@ -12,7 +12,7 @@ import {trainer as fike} from './fike-twinflexpro.mjs?findr_release=0.43.59';
 import {trainer as cfpAlarmSense} from './c-tec-cfp-alarmsense.mjs?findr_release=0.43.52';
 import {trainer as ts690} from './menvier-ts690.mjs?findr_release=0.43.65';
 import {trainer as pearl} from './notifier-pearl.mjs?findr_release=0.43.56';
-import {trainer as veritasPlus} from './veritas-r8-plus.mjs';
+import {trainer as veritasPlus} from './veritas-r8-plus.mjs?findr_release=0.43.67';
 import {trainer as esprit} from './haes-esprit.mjs?findr_release=0.43.53';
 import {trainer as exgo} from './advanced-exgo.mjs';
 import {trainer as morleyDxc} from './morley-dx-connexion.mjs?findr_release=0.43.46';

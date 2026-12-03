@@ -11,7 +11,7 @@ test('the exact R8 Plus catalogue entry and guide are distinct from Veritas R8',
   assert.match(trainer.source.title, /INS046-8/);
   assert.equal(new URL(trainer.source.url).protocol, 'https:');
   assert.deepEqual(trainer.workflows.map(w => w.pdfPage), [6, 6, 7]);
-  assert.ok(trainer.controls.every(control => control.demo));
+  assert.ok(trainer.controls.some(control=>control.id==='demo-menu'&&control.demo));
   const app = new URL('../public/app/', import.meta.url);
   const panels = JSON.parse(await readFile(new URL('data/panels.json', app)));
   assert.equal(panels.find(item => item.image === trainer.image).id, 'texecom-veritas-r8-plus');
@@ -44,4 +44,18 @@ test('demo overview clears all lights and ignores unsupported controls', () => {
   for (const key of ['event-8', 'event-01', '1', '']) assert.equal(apply(event, key), event);
   assert.deepEqual(apply(event, 'close-log'), idle);
   assert.ok(trainer.view(idle).indicators.every(led => !led.active));
+});
+
+test('Veritas R8 Plus gate permits only the basic history selection and simulated exit',()=>{
+  const idle=trainer.initialState();
+  assert.equal(apply(idle,'digit-4','digit-1'),idle);
+  const menu=apply(idle,'demo-menu');
+  assert.equal(trainer.view(menu).current,'4: Basic Log');
+  assert.equal(apply(menu,'digit-1','inert-prog','inert-omit'),menu);
+  const select=apply(menu,'digit-4');
+  assert.equal(trainer.view(select).current,'1–7: Select sample record');
+  const event=apply(select,'digit-7');
+  assert.match(trainer.view(event).current,/Event 7 · First zone 7/);
+  assert.equal(apply(event,'digit-1'),event);
+  assert.deepEqual(apply(event,'reset-view','reset-view'),idle);
 });

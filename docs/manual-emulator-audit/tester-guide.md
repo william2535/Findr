@@ -59,3 +59,6 @@ Choose **Open read-only User Menu 2 → 9 → A → A → B** to see the sample 
 
 ### Scantronic 9851 with 9930 LCD
 Choose **Show demo mains fault → Restore demo mains → Open read-only log exercise → 5**. **1** selects the earlier sample fault, **✓** shows its timestamp and **×** leaves the log. **3** moves back towards newer entries. The original Scantronic i-on emulator is separate.
+
+### Texecom Veritas R8 Plus LED
+Choose **Open read-only Basic Log menu → 4 → 1**. Zone 6 has the ring for the first recorded zone; zones 2 and 8 are steady. **RESET → 4 → 7** displays the oldest fictional example. RESET twice returns to overview. The training message is separate from the physical LED remote, which has no LCD.

@@ -1,0 +1,22 @@
+{
+  "version": "0.43.67",
+  "previousCommit": "26d4a2ee3f0717960181dc77c95ee7800de2dd97",
+  "backupBranch": "backup/web-0.43.66-before-veritas-r8-plus",
+  "scope": "Veritas R8 Plus eight-zone LED Basic Log, fictional read-only training",
+  "evidence": "docs/manual-emulator-audit/veritas-r8-plus-led-evidence.md",
+  "sha256": {
+    "docs/manual-emulator-audit/tester-guide.md": "bb7f5a50572d0944a7bdf2907ffca40e0ff2b814efd118c4c34f3075a29a95d1",
+    "docs/manual-emulator-audit/veritas-r8-plus-led-evidence.md": "5062f444617656cb2c43a6370fdcb5f8acfe8fc8d2d455c7f8c8dea3aadc6e1c",
+    "public/app-release.json": "13df1bf3dbf82f41509faa421b2e6355c05902a1cf63ff10bca238cb778492ba",
+    "public/app/app.mjs": "eadf466adfe4940bf983ada42222566f3f01d552b84064081d5432ff5b753236",
+    "public/app/index.html": "0d985be1cc4c9527c2e6cec955b7ccbe01661ff350e5fbdbeb5abf8091d69989",
+    "public/app/test-builds/index.html": "80443461fa2c299ccc64ef78cb3a0a61495a632b2d645870da7e628fea2fedc3",
+    "public/app/test-builds/registry.mjs": "2c00b33ddb0ea541d6ac955c613691093abf6a6690d5dafdc7f13a889fa38700",
+    "public/app/test-builds/test-builds.css": "baa2244334855c6e44cec64514aa84267151a1bc0d1f7e2b539d8ed20c2e644e",
+    "public/app/test-builds/test-builds.mjs": "21cba603384db2cb20eab93f20f696b4bc35eb341038ccb76ab0740b211eece9",
+    "public/app/test-builds/veritas-r8-plus.mjs": "78494350f86e5459f03cd6d065813ce2ca5de9625f6437e90f30ef0ead63ab1d",
+    "public/app/version.mjs": "fe273acefc831f528465eb39c20d94b46d394670372cfed7cd8161f2c8d761f5",
+    "scripts/qa-manual-test-builds.py": "24a4ca9987d9e664ac4dff6633eb8d7167be839f7d5344bb337747475d9b454a",
+    "tests/test-build-veritas-r8-plus.test.mjs": "2d948e82450cc6f37d75ed8ca6fbab85728fa8cf1a38eabdbf9da16153bf1ceb"
+  }
+}
