@@ -1,0 +1,21 @@
+{
+  "version": "0.43.132",
+  "previousCommit": "78877d77f9b56a181eaa62d6497fe1b0ae6c414f",
+  "backupBranch": "backup/web-0.43.131-before-samsung-svr960c",
+  "scope": "Add Samsung Techwin SVR-960C synthetic Thumbnail search only. Preserve original trainer and previous search changes.",
+  "sha256": {
+    "docs/manual-emulator-audit/samsung-svr960c-evidence.md": "700f996e5a4222c551a25469b5368902d5f4f81c1f824c12ca01a4c0cad6c810",
+    "public/app-release.json": "71f21517410dc92736b9d565f3afe078310b4c26e580a09c75b401adeb8c7fed",
+    "public/app/app.mjs": "e4f89ba00770a63c079fcfe5483d827dfe97d0470c5c1c703fd381f3d50f8571",
+    "public/app/index.html": "b4b1c84b62535f6b813ee6d5986c89474b931467a46fc7ca03c826b80d5b33a3",
+    "public/app/panels/samsung-svr960c-training.svg": "dff524b39c165c8a30b2090df9e49037930a9b49042ed58c6683518c413b8a41",
+    "public/app/test-builds/index.html": "f2911c25c07954a2c9be921e9b11df2aa76ccdc1e7dda8b584ce5c892ab06467",
+    "public/app/test-builds/registry.mjs": "5ada077fa1accd2328899abc33d290eab51e56317cb09a1dd204e2b7861c8a2c",
+    "public/app/test-builds/samsung-svr960c.mjs": "6da1a676fc4f237865e104d620f60ece017ba10d43f24b57d15734e25012589a",
+    "public/app/test-builds/test-builds.css": "98ce1ab07143b87bb65c268bce179100bd7953866badbe09bcaf644f20c293d9",
+    "public/app/test-builds/test-builds.mjs": "abd2bfee4bfd340e99ec02a20ef4274cb89d3eff5f7056848d4ec9357d992878",
+    "public/app/version.mjs": "fb924e070dc277b512bb95e966e4f7605774e05e5997934909ef08cbccb3c7aa",
+    "scripts/qa-manual-test-builds.py": "810c3c6560bbe500cec65b844c56fdc05f5b0f96f6deb893968e37be98fe8872",
+    "tests/test-build-samsung-svr960c.test.mjs": "78f19acea20e823856ef05b2f873e9aeca7361184b3b97aa894a7d4faf8377d0"
+  }
+}

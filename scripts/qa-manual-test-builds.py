@@ -69,6 +69,7 @@ const sequence={
  'tyco-minerva-mzx125':['up','f5'],
  'videx-6256':['demo-call','handset','brightness-right'],
  'axis-s3008-mk-ii':['playback','next'],
+ 'samsung-svr960c':['search','down','down','down','enter','search'],
  'tynetec-advent-xt2-manager':['event-log','demo-flat-a','refresh'],
  'risco-lightsys-air':['comms-trouble'],
  'c-tec-cast-zfp':['demo-fault','faults','down','fault-detail'],
@@ -325,6 +326,19 @@ def smoke(browser, root, models, width, offline):
                 cfkey("restore").click()
                 expect(display.locator(".cf3-rows li")).to_have_count(1)
                 expect(display.locator(".cf3-detail")).to_contain_text("Fault restored")
+            if model["id"] == "samsung-svr960c":
+                front=player.locator(".svr132-case")
+                expect(display.locator(".svr132-frames button")).to_have_count(16)
+                expect(display.locator(".svr132-frames [aria-current=true]")).to_contain_text("08:12:00")
+                front.get_by_role("button",name="Right",exact=True).click()
+                expect(display.locator(".svr132-frames [aria-current=true]")).to_contain_text("08:12:01")
+                if not offline and width in (320,1440):
+                    front.screenshot(path=f"/tmp/svr132-{width}.png")
+                front.get_by_role("button",name="Play / Enter",exact=True).click()
+                expect(display).to_contain_text("Channel 1 · 08:12:01")
+                front.get_by_role("button",name="Func",exact=True).click()
+                expect(display.locator(".svr132-fields [aria-current=true]")).to_contain_text("Search")
+                assert front.evaluate("(el) => el.scrollWidth <= el.clientWidth")
             if model["id"] == "axis-s3008-mk-ii":
                 front=player.locator(".axis130-case")
                 expect(display).to_contain_text("Delivery trolley")

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="360" viewBox="0 0 420 360">
+<title>Samsung Techwin SVR-960C DVR and sample thumbnail monitor</title>
+<rect x="53" y="29" width="314" height="214" rx="11" fill="#22272d" stroke="#4a535b" stroke-width="2"/>
+<rect x="65" y="41" width="290" height="190" rx="5" fill="#151d27"/>
+<rect x="65" y="41" width="290" height="27" rx="5" fill="#2e639a"/>
+<text x="78" y="59" fill="#edf6ff" font-family="sans-serif" font-size="11" font-weight="700">Thumbnail results</text>
+<defs><pattern id="sample" width="66" height="34" patternUnits="userSpaceOnUse"><rect width="60" height="28" rx="2" fill="#829aaa"/><path d="M0 16L23 8H54V28H0Z" fill="#a6aaaa"/><path d="M0 23L50 17 60 23V28H0Z" fill="#5c6a72"/><path d="M38 8h12v12H38z" fill="#344752"/></pattern></defs>
+<rect x="80" y="78" width="258" height="130" fill="url(#sample)"/>
+<rect x="146" y="112" width="60" height="28" rx="2" fill="none" stroke="#ffdf6e" stroke-width="2"/>
+<path d="M41 267l31-14h275l29 14v51H41z" fill="#23272b" stroke="#525862" stroke-width="2"/>
+<path d="M42 269h333v8H42z" fill="#a1aab4"/>
+<rect x="56" y="287" width="112" height="18" rx="3" fill="#11171d" stroke="#606a74"/>
+<g fill="#4e5d69"><rect x="221" y="287" width="26" height="20" rx="2"/><rect x="259" y="287" width="26" height="20" rx="2"/></g>
+<circle cx="315" cy="295" r="13" fill="#171e25" stroke="#798492" stroke-width="2"/><circle cx="315" cy="295" r="5" fill="#829bb4"/>
+<circle cx="348" cy="295" r="6" fill="#273743" stroke="#3c80bb"/>
+<text x="174" y="305" fill="#d7e5ee" font-family="sans-serif" font-size="8">SVR-960C</text>
+</svg>
