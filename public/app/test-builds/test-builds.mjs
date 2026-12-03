@@ -1,4 +1,4 @@
-import {trainers} from './registry.mjs?findr_release=0.43.82';
+import {trainers} from './registry.mjs?findr_release=0.43.83';
 
 const content = document.querySelector('#content');
 const labRelease = new URL(import.meta.url).searchParams.get('findr_release') || 'unversioned';
@@ -114,7 +114,7 @@ function mxproFascia() {
   </div>`;
 }
 function mxproMap() {
-  return `<details class="mx-map" open><summary>Level 2 menu map</summary>
+  return `<details class="mx-map" open><summary>Level 2 menu map</summary><p>In the Test Lab selector, Level 2 can practise <b>TEST → ZONES → WITHOUT SOUNDERS</b>. Toggle a demo zone, trigger its fixture, then press <b>ESC → FINISHED TEST</b>. Level 3 can learn or forget one fictional spare in <b>LOOPS → AUTO LEARN</b>; no physical device actions or settings are simulated.</p>
     <ul class="mx-tree">
       <li><b>VIEW</b><ul>
         <li><b>View Menu 1</b>: Fires, Faults, Alarms, Disabled, Inputs, Outputs, Next Menu.</li>
@@ -1233,7 +1233,7 @@ function renderTrainer(t) {
       ${haes ? `<div class="haes-touch" role="group" aria-label="Larger Apollo navigation buttons">
         ${t.controls.filter(k=>!k.demo).map(k=>`<button type="button" data-haes-key="${esc(k.id)}">${esc(k.label)}</button>`).join('')}
       </div>` : ''}
-      ${id3 || dx || zp || st || duo || cpa || cfp || haes || cast || xfp || pearl || pr65 || twin || id2 || p63 || d20 || p61 || xt2 || m690 || s98 || r8p || vr8 || emin || sl10 || t5 || o40 || ag4 || air || pplus || pnano || exg ? `<p class="eyebrow">FINDR SCENARIO CONTROLS</p><div class="demo">${buttons(true)}</div>` : ''}
+      ${mx || id3 || dx || zp || st || duo || cpa || cfp || haes || cast || xfp || pearl || pr65 || twin || id2 || p63 || d20 || p61 || xt2 || m690 || s98 || r8p || vr8 || emin || sl10 || t5 || o40 || ag4 || air || pplus || pnano || exg ? `<p class="eyebrow">FINDR SCENARIO CONTROLS</p><div class="demo">${buttons(true)}</div>` : ''}
       <p class="note" data-screen-note></p><button type="button" data-reset>Reset demo</button>
     </section><div><section class="scope"><h2>What you can try</h2>
       <p><a href="${esc(t.source.url)}" target="_blank" rel="noopener noreferrer">${esc(t.source.title)}</a></p>

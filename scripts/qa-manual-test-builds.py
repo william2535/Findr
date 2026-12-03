@@ -1076,6 +1076,28 @@ def smoke(browser, root, models, width, offline):
                 expect(cursor).to_have_text("Highlighted: DISABLE")
                 player.locator('[data-key="menu"]').press("ArrowLeft")
                 expect(player.locator(".mx-selected")).to_have_text("VIEW")
+                def mxkey(key):
+                    return player.locator(f'[data-key="{key}"]')
+                role=page.get_by_label("Practice access mode")
+                role.select_option("al1")
+                expect(display).to_contain_text("ENABLE CONTROLS")
+                expect(display).not_to_contain_text("LOOPS")
+                role.select_option("al2")
+                for k in ["down","enter","enter","enter","enter","sample-detector"]:
+                    mxkey(k).click()
+                expect(display).to_contain_text("IN TEST !")
+                mxkey("esc").click()
+                expect(player.locator(".mx-selected")).to_have_text("FINISHED TEST")
+                mxkey("enter").click()
+                expect(display).to_contain_text("Test Menu")
+                role.select_option("al3")
+                for k in ["enter","enter","demo-loop-spare","right","enter","enter"]:
+                    mxkey(k).click()
+                expect(display).to_contain_text("015 · Demo spare present")
+                for k in ["esc","demo-loop-spare","right","enter","down","enter"]:
+                    mxkey(k).click()
+                expect(display).to_contain_text("015 · No demo record")
+                role.select_option("al2")
             player.get_by_role("button", name="Reset demo").click()
             assert state_parts.all_text_contents() == before, model["id"]
             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), model["id"]

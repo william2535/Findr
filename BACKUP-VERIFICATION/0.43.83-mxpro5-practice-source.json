@@ -1,0 +1,19 @@
+{
+  "version": "0.43.83",
+  "previousCommit": "eb100c8d76fa316d315c1e99ed431105aa5f5b23",
+  "backupBranch": "backup/web-0.43.82-before-mxpro5-practice",
+  "scope": "MxPro5 real practice roles, fictional walk test and spare loop record only; no original trainer changes",
+  "sha256": {
+    "docs/manual-emulator-audit/capability-audit.md": "d02404e7a1dd82a97ae20cf25e09e57610bc415fc94ef53be6c770d831b3048e",
+    "public/app-release.json": "845a74cb6ee5f80b7bc090bbd5ab2531b14a5f26cca3fc24972cc0a319b8c4b2",
+    "public/app/app.mjs": "b2bd7d489440ac26e38cd8c22c88baa5451edaf425d5b214110991c61cd01c36",
+    "public/app/index.html": "9b3bce4a190bf418564524dc85159341d040172be83e98de7ad88dee71251c3a",
+    "public/app/test-builds/index.html": "3ba382cd813cd4271ca69bf98d27155d442564ab201f497308461157d29ea3fb",
+    "public/app/test-builds/mxpro5.mjs": "59cf0e1ae4222bd78f37785c39d8099cf32bc13539bad363bb1b5e75a4022873",
+    "public/app/test-builds/registry.mjs": "d93120cff3c870c85c95d89da9f3129fd5577982a07cb9eb05fa41c5de2849f2",
+    "public/app/test-builds/test-builds.mjs": "ac50202ee38e7040b892703ea9f0680882d5d025bfd481598ebafa51fb6d905f",
+    "public/app/version.mjs": "60274afb997d7585ce4f03b32801aa74e0f980789b07fd66251b8baa7f499eaf",
+    "scripts/qa-manual-test-builds.py": "f51291e417ef7be8e0174d147b5ec640abb5c55a0bfbe8bfede810119a19d898",
+    "tests/test-build-mxpro5.test.mjs": "220e8dc4f47253aaf0e969b84d7b8d6a1483dce9039d22c3efabf475f2745331"
+  }
+}

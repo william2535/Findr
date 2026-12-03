@@ -1,6 +1,6 @@
 /*
- * FINDR fictional read-only trainer. Based on Advanced 680-166 Rev 04,
- * PDF pages 7–8, 14, 19–20, 24–25. No live panel or access-control interface.
+ * FINDR offline fictional trainer. Based on Advanced 680-166 Rev 04,
+ * PDF pages 7–8, 10–11, 14, 19–20, 24–25, 33–34 and Advanced 680-165 pp. 38–46. No live equipment interface.
  */
 const fixtures = [
   {zone:'0003', location:'TRAINING WORKSHOP', device:'Bench area detector', type:'SMOKE', loop:'1', address:'014', fault:'DEVICE MISSING'},
@@ -13,7 +13,21 @@ const history = [
   {entry:101, time:'09:04:16', date:'01/12/26', location:fixtures[1], type:'FIRE ALARM'},
 ];
 
+const roles=[{id:'al1',label:'Level 1 · General user'},{id:'al2',label:'Level 2 · Authorised user'},{id:'al3',label:'Level 3 · Engineer'}];
+const root=s=>s.role==='al1'?'level1':s.role==='al3'?'commission1':'main';
+const testZones=fixtures.map(f=>[f.zone,f.location,f.device]);
 const menus = {
+  level1:[['ENABLE CONTROLS','VIEW'],['LED-TEST','STATUS']],
+  commission1:[['LOOPS','ZONES','EXIT'],['VIEW','DISABLE','ENABLE'],[null,'Next Menu',null]],
+  commission2:[['TIME/DATE','PC-CONFIG','PASSWORDS'],['EN54-13','SETUP','DISPLAY'],[null,'Next Menu',null]],
+  commission3:[['OUTPUT-GROUPS','TEST','PANEL'],[null,'Next Menu',null]],
+  loopSelect:[['1st-Loop','2nd-Loop','3rd-Loop','4th-Loop']],
+  loopMenu:[['VIEW/EDIT','AUTO LEARN','CALIBRATE'],['HISTORY','METER','SCOPE']],
+  learnNew:[['ACCEPT NEW DEVICE'],['REJECT NEW DEVICE'],['ACCEPT ALL NEW DEVICES'],['REJECT ALL NEW DEVICES']],
+  learnMissing:[['KEEP THIS DEVICE'],['DELETE THIS DEVICE'],['KEEP ALL MISSING'],['DELETE ALL MISSING']],
+  testMenu:[['ZONES','DISPLAY','BUZZER','PRINTER'],['OUTPUTS']],
+  testSounders:[['WITHOUT SOUNDERS'],['WITH SOUNDERS']],
+  testExit:[['FINISHED TEST'],['KEEP ZONES IN TEST']],
   main: [['VIEW','DISABLE','ENABLE'],['TEST','DELAY','TOOLS'],[null,'STATUS',null]],
   view1: [['FIRES','FAULTS','ALARMS'],['DISABLED','INPUTS','OUTPUTS'],[null,'Next Menu',null]],
   view2: [['PANEL','NETWORK','WARNINGS'],['SUPERVISORY','LOG',null],[null,'Next Menu',null]],
@@ -22,7 +36,7 @@ const menus = {
   software: [['PANEL','DISPLAY','LOOP CARDS'],['NETWORK','PSU','PERIPHERAL'],[null,'PRINTER',null]],
 };
 const submenuParents = {
-  main:'home', view1:'main', view2:'main',
+  main:'home',level1:'home',commission1:'home',commission2:'commission1',commission3:'commission2',loopSelect:'commission1',loopMenu:'loopSelect',loopList:'loopMenu',learnNew:'loopMenu',learnMissing:'loopMenu',learnSummary:'loopMenu', view1:'main', view2:'main',
   logOptions:'view2', events:'view2', counter:'view2',
   panelInfo:'view2', software:'panelInfo', softwareDetails:'software',
   localHardware:'view2', networkHardware:'panelInfo', networkCircuits:'networkHardware',
@@ -31,7 +45,8 @@ const submenuParents = {
 const selectMenu = (state, screen, row = 0, column = 0) => ({...state, screen, row, column});
 const listEntries = state => state.fireOnly ? history.filter(item => item.type === 'FIRE ALARM') : history;
 const scrollKeys = ['up','down'];
-const viewNames = {main:'Level 2 Menu',view1:'View Menu 1',view2:'View Menu 2',logOptions:'View Log',panelInfo:'Panel Information',software:'Software'};
+const viewNames = {level1:'Controls Disabled · Level 1',commission1:'Commission Menu 1',commission2:'Commission Menu 2',commission3:'Commission Menu 3',loopSelect:'Select Loop',loopMenu:'Loop 1',learnNew:'Address 015 · New device',learnMissing:'Address 015 · Device missing',
+  testMenu:'Test Menu',testSounders:'Test Zones',testExit:'End zone test',main:'Level 2 Menu',view1:'View Menu 1',view2:'View Menu 2',logOptions:'View Log',panelInfo:'Panel Information',software:'Software'};
 const listViews = {
   INPUTS: {title:'Inputs',page:21,rows:[
     ['0003','Enabled','TRAINING WORKSHOP','Bench area detector','SMOKE'],
@@ -62,8 +77,8 @@ const statusSignals = {
 const bound = (value, max) => Math.max(0, Math.min(value, max));
 const numbered = value => String(value).padStart(4,'0');
 
-function initialState() {
-  return {screen:'home',row:0,column:0,faultIndex:0,faultReturn:'home',eventIndex:0,fireOnly:false, entry:'', feedback:''};
+function initialState(role='al2') {
+  return {role,onTest:[],struck:[],testParent:'main',wireSpare:false,storedSpare:false,screen:'home',row:0,column:0,faultIndex:0,faultReturn:'home',eventIndex:0,fireOnly:false, entry:'', feedback:''};
 }
 
 function movePointer(grid, state, key) {
@@ -83,7 +98,27 @@ function movePointer(grid, state, key) {
 function press(previous, key) {
   const state = previous.feedback ? {...previous,feedback:''} : previous;
   const {screen} = state;
+  const role=roles.find(r=>key==='practice-role:'+r.id);
+  if(role)return role.id===state.role?state:selectMenu({...initialState(role.id),wireSpare:state.wireSpare,storedSpare:state.storedSpare},root({role:role.id}));
+  if(key==='demo-loop-spare'&&state.role==='al3'&&screen==='loopMenu')
+    return {...state,wireSpare:!state.wireSpare,feedback:state.wireSpare?'Fictional spare removed from the simulated loop.':'Fictional spare placed on the simulated loop.'};
+  if(screen==='testZones'&&state.role!=='al1'){
+    if(key==='esc')return selectMenu(state,state.onTest.length?'testExit':'testMenu');
+    if(scrollKeys.includes(key))return {...state,testRow:bound(state.testRow+(key==='up'?-1:1),testZones.length-1)};
+    if(key==='enter'){
+      const active=state.onTest.includes(state.testRow);
+      return {...state,onTest:active?state.onTest.filter(i=>i!==state.testRow):[...state.onTest,state.testRow],
+        struck:state.struck.filter(i=>i!==state.testRow)};
+    }
+    if(key==='sample-detector'&&state.onTest.includes(state.testRow)&&!state.struck.includes(state.testRow))
+      return {...state,struck:[...state.struck,state.testRow]};
+    return state;
+  }
   if (key === 'esc') {
+    if (screen==='testExit')return {...state,screen:'testZones'};
+    if (screen==='testSounders')return selectMenu(state,'testMenu');
+    if (screen==='testMenu')return state.testParent==='main'?selectMenu(state,'main',1,0):selectMenu(state,state.testParent);
+    if (screen==='view1'||screen==='view2')return selectMenu(state,root(state));
     if (state.entry) return {...state,entry:''};
     if (screen === 'browseDetail') return {...state,screen:state.browse==='OUTPUTS'?'browsePoint':'browseZones'};
     if (screen === 'browsePoint') return {...state,screen:'browseZones'};
@@ -102,7 +137,7 @@ function press(previous, key) {
     return submenuParents[screen] ? selectMenu(state,submenuParents[screen]) : state;
   }
   if (screen === 'home') {
-    if (key === 'menu') return selectMenu(state,'main');
+    if (key === 'menu') return selectMenu(state,root(state));
     if (key === 'right') return {...state,screen:'faultZones',faultReturn:'home',faultIndex:0};
     return state;
   }
@@ -121,7 +156,26 @@ function press(previous, key) {
   if (menu) {
     if (key !== 'enter') return movePointer(menu,state,key);
     const selected = menu[state.row][state.column];
-    if (screen==='main' && selected==='VIEW') return selectMenu(state,'view1');
+    if(selected==='STATUS')return selectMenu(state,'home');
+    if(selected==='EXIT'&&screen==='commission1')return selectMenu({...initialState('al2'),wireSpare:state.wireSpare,storedSpare:state.storedSpare},'main');
+    if(selected==='ENABLE CONTROLS'&&screen==='level1')return {...state,feedback:'Choose an authorised practice role above to change access. No code entry.'};
+    if((screen==='main'||screen==='commission3')&&selected==='TEST')return selectMenu({...state,testParent:screen},'testMenu');
+    if(screen==='testMenu'&&selected==='ZONES')return selectMenu(state,'testSounders');
+    if(screen==='testSounders'&&selected==='WITHOUT SOUNDERS')return {...state,screen:'testZones',testRow:0};
+    if(screen==='testExit'&&selected==='FINISHED TEST')return selectMenu({...state,onTest:[],struck:[]},'testMenu');
+    if(screen==='testExit'&&selected==='KEEP ZONES IN TEST')return {...state,feedback:'For this practice exercise select FINISHED TEST to clear the demo test.'};
+    if(screen==='commission1'&&selected==='Next Menu')return selectMenu(state,'commission2');
+    if(screen==='commission2'&&selected==='Next Menu')return selectMenu(state,'commission3');
+    if(screen==='commission3'&&selected==='Next Menu')return selectMenu(state,'commission1');
+    if(screen==='commission1'&&selected==='LOOPS')return selectMenu(state,'loopSelect');
+    if(screen==='loopSelect'&&selected==='1st-Loop')return selectMenu(state,'loopMenu');
+    if(screen==='loopMenu'&&selected==='VIEW/EDIT')return {...state,screen:'loopList'};
+    if(screen==='loopMenu'&&selected==='AUTO LEARN')return selectMenu(state,state.wireSpare===state.storedSpare?'learnSummary':state.wireSpare?'learnNew':'learnMissing');
+    if(screen==='learnNew'&&['ACCEPT NEW DEVICE','REJECT NEW DEVICE'].includes(selected))
+      return {...state,screen:'learnSummary',storedSpare:selected==='ACCEPT NEW DEVICE'};
+    if(screen==='learnMissing'&&['KEEP THIS DEVICE','DELETE THIS DEVICE'].includes(selected))
+      return {...state,screen:'learnSummary',storedSpare:selected==='KEEP THIS DEVICE'};
+    if (['main','level1','commission1'].includes(screen) && selected==='VIEW') return selectMenu(state,'view1');
     if (screen==='view2' && selected==='PANEL') return selectMenu(state,'panelInfo');
     if (screen==='view2' && selected==='NETWORK') return {...state,screen:'network',index:0};
     if (screen==='panelInfo' && selected==='SOFTWARE') return selectMenu(state,'software');
@@ -176,18 +230,30 @@ const cursor = (flag,label) => flag ? `[${label}]` : label;
 
 function view(state) {
   const {screen} = state;
-  const output = (title,lines,note,extra={}) => ({title,lines,indicators,note:state.feedback || note,...extra});
+  const output = (title,lines,note,extra={}) => ({title,lines,indicators:indicators.map(i=>i.label==='Test'?{...i,active:state.onTest.length>0}:i),note:state.feedback || note,...extra});
   const fault = fixtures[state.faultIndex];
-  if (screen === 'home') return output('Level 2 · Training display', [
+  if (screen === 'home') return output('Level '+state.role.slice(2)+' · Training display', [
     `ZONE ${fixtures[0].zone}   ${fixtures[0].fault}`,
     fixtures[0].location, fixtures[0].device.toUpperCase(),
     `${fixtures.length} Zones in Fault   More >`,
-  ], 'This fictional panel starts at authorised training access. Press Menu or use → for the faults summary.');
+  ], 'Fictional panel. Press Menu for the current role or → for the faults summary.');
+  if(screen==='testZones')return output(state.onTest.length+' Zones in Test',[
+    'ZONE    TEST STATE    LOCATION',...testZones.map(([zone,name],i)=>cursor(i===state.testRow,
+      zone+'  '+(state.onTest.includes(i)?'IN TEST':'—')+(state.struck.includes(i)?' !':'')+'   '+name)),
+    ...(state.struck.includes(state.testRow)?['Fixture detected: '+testZones[state.testRow][2]]:[]),
+  ],'Use ↑/↓ and ✓ to toggle a fictional zone on test. Trigger its demo detector below, then ESC → FINISHED TEST.');
+  if(screen==='loopList')return output('Loop 1 Devices',[
+    '[014.0 SMOKE]','Bench area detector',...(state.storedSpare?['015.0 HEAT · Demo spare',state.wireSpare?'Present':'Missing']:[]),
+  ],'Read-only fictional inventory. ESC returns.');
+  if(screen==='learnSummary')return output('Auto Learn Loop 1',[
+    'Devices recorded = '+(state.storedSpare?2:1),
+    state.storedSpare?'015 · Demo spare '+(state.wireSpare?'present':'missing'):'015 · No demo record',
+  ],'Fictional training loop only. ESC returns to the loop menu.');
   if (menus[screen]) {
     const matrix=menus[screen];
     const lines = matrix.map((row,r) => row.map((label,c) =>
       label ? cursor(r === state.row && c === state.column,label) : '').join('   ').trim());
-    return output(viewNames[screen],lines,screen==='main'?'Use the arrows and ✓. VIEW is interactive. The other Level 2 branches are shown for identification only.'
+    return output(viewNames[screen],lines,screen==='main'?'Use the arrows and ✓. VIEW and TEST → ZONES are interactive. Other branches are reference only.'
       :'Use the arrow pad to move the highlight and ✓ to select. ESC returns.',{matrix,selected:[state.row,state.column]});
   }
   if (screen==='browseZones' || screen==='browsePoint' || screen==='browseDetail') {
@@ -237,16 +303,23 @@ function view(state) {
 
 export const trainer = {
   id:'mxpro5', title:'Advanced MxPro 5 · MX-5404', category:'Fire', packId:'advanced-fire',
-  scope:'UK MX-5404 fascia and documented Level 2 VIEW navigation (software 5000-050-04 onward, Rev 04). Fictional values; control and commissioning actions are not implemented.',
+  scope:'UK MX-5404 fascia, access Levels 1–3, read-only reports, and fictional zone tests and loop records. No live equipment or controls.',
   fascia:'mxpro5',
+  roles,controlAvailable:(s,key)=>key==='sample-detector'?(s.screen==='testZones'&&s.onTest.includes(s.testRow)):key==='demo-loop-spare'?s.role==='al3'&&s.screen==='loopMenu':true,
   image:'advanced-mxpro5.webp',
   source:{
     title:'Advanced Electronics MxPro 5 user manual 680-166, Rev 04',
     url:'https://www.plpfire.co.uk/wp-content/uploads/2020/06/Advanced-MxPro5-User-Manual.pdf',
   },
+  sources:[
+    {title:'Advanced Electronics MxPro 5 product manual · 680-165, §§3.1–3.3.3',url:'https://www.safelincs.co.uk/templates_safelincs/files/datasheets/3444_MxPro5_MX-5000_Technical-Manual.pdf'},
+    {title:'Advanced manufacturer showcase · Smart Walk Test',url:'https://www.advancedco.com/exploreadvancedlive/smart-walk-test/'},
+  ],
   controls:[
     {id:'menu',label:'MENU'}, {id:'up',label:'↑'}, {id:'down',label:'↓'},
     {id:'left',label:'←'}, {id:'right',label:'→'}, {id:'enter',label:'✓'}, {id:'esc',label:'ESC'},
+    {id:'demo-loop-spare',label:'Toggle fictional spare on demo loop',demo:true},
+    {id:'sample-detector',label:'Trigger selected demo detector',demo:true},
     ...Array.from({length:10},(_,i)=>({id:'digit-'+i,label:String(i)})),
   ],
   workflows:[
@@ -257,6 +330,7 @@ export const trainer = {
     {label:'Browse input and output status',description:'Scroll the zones and use → to view points. OUTPUTS has a further type and state view. Nothing is operated.',pdfPage:21},
     {label:'View panel and software information',description:'Open PANEL on View Menu 2 to read LOCAL-HARDWARE, NETWORK-HARDWARE or SOFTWARE.',pdfPage:22},
     {label:'Browse warning and network status',description:'Use View Menu 2 to inspect a fictional drift warning or the synthetic node list.',pdfPage:25},
+    {label:'Start and finish a fictional zone test',description:'Choose Level 2, then TEST → ZONES → WITHOUT SOUNDERS. Highlight a demo zone and press ✓, trigger a fixture, then press ESC and choose FINISHED TEST.',pdfPage:33},
     {label:'Read the alarm counter',description:'View a fictional historical count without changing anything on the panel.',pdfPage:25},
   ],
   initialState, press, view,

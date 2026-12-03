@@ -7,7 +7,7 @@ Status meanings: **functional** is a tested, offline fictional workflow; **refer
 | Model/variant | Access modes | Add/remove demo device | Start/end demo walk test | Main evidence issue |
 | --- | --- | --- | --- | --- |
 | Orisec W-CP-40K | User, Manager, Master implemented | Pending exact engineer variant | Implemented for Manager/Master | Original CP family is a separate variant; don't copy its engineer menu. |
-| MxPro5 MX-5404 | Pending | Pending | Pending; documented 680-166 test zones | Confirm 680-165 commissioning roles separately. |
+| MxPro5 MX-5404 | Level 1, Level 2 and Level 3 implemented | AL3 one fictional spare via Auto Learn; no bulk actions | TEST → ZONES → WITHOUT SOUNDERS; FINISHED TEST | Advanced 680-166 §§3.1, 3.13.1 and 680-165 §§3.2–3.3.3. Training fixtures only. |
 | CAST ZFP | AL1 General user, AL2 Authorised user, AL3 Engineer implemented | Implemented in AL3 for one fictional spare; existing fixtures never change | Implemented for AL3, including Clear All Tests | DFU5030000 Rev 5 §§8.5.1.4, 8.5.6–8.5.7 and 8.6.2; removal confirmation is a simulator control. |
 | CAST XFP502/CA | Pending | Pending | Pending | Use CAST, not Apollo-compatible XFP. |
 | Advanced MxPro4 MX4200 | Pending | Pending | Pending | Do not attach MxPro5 commissioning behaviour. |

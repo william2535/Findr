@@ -48,7 +48,7 @@ test('MxPro 5 keeps undocumented controls outside the training scope', () => {
   for (const unsupported of ['reset','mute','silence','disable','network','configure','2']) {
     assert.equal(trainer.press(viewMenu,unsupported),viewMenu);
   }
-  assert.ok(trainer.workflows.every(({pdfPage})=>pdfPage>=14&&pdfPage<=25));
+  assert.ok(trainer.workflows.every(({pdfPage})=>(pdfPage>=14&&pdfPage<=25)||pdfPage===33));
 });
 
 
@@ -108,4 +108,39 @@ test('back highlights the software or network entry the learner just left',()=>{
   assert.deepEqual(trainer.view(nodeMenu).selected,[1,0]);
   const fromNetwork=simulate(panel,'esc','right','enter','esc');
   assert.deepEqual(trainer.view(fromNetwork).selected,[0,1]);
+});
+
+test('Level 1 has no test or loop routes; the selector opens real menus',()=>{
+  const s=simulate(trainer.initialState(),'practice-role:al1');
+  assert.deepEqual(trainer.view(s).matrix,[['ENABLE CONTROLS','VIEW'],['LED-TEST','STATUS']]);
+  assert.equal(simulate(s,'sample-detector','demo-loop-spare').wireSpare,false);
+  assert.equal(simulate(s,'right','enter').screen,'view1');
+  assert.equal(simulate(s,'practice-role:al3').screen,'commission1');
+});
+
+test('authorised walk test toggles selected zone and Finish clears flags',()=>{
+  const testState=simulate(trainer.initialState(),'menu','down','enter','enter','enter','enter','sample-detector');
+  assert.deepEqual(testState.onTest,[0]);
+  assert.deepEqual(testState.struck,[0]);
+  assert.match(trainer.view(testState).lines[1],/IN TEST !/);
+  assert.equal(trainer.view(testState).indicators.find(i=>i.label==='Test').active,true);
+  const complete=simulate(testState,'esc','enter');
+  assert.equal(trainer.view(complete).indicators.find(i=>i.label==='Test').active,false);
+  assert.equal(complete.struck.length,0);
+  assert.equal(simulate(testState,'practice-role:al1').onTest.length,0);
+});
+
+test('Level 3 Auto Learn accepts and deletes only the fictional spare',()=>{
+  const root=simulate(trainer.initialState(),'practice-role:al3','enter','enter','demo-loop-spare','right','enter');
+  assert.equal(root.screen,'learnNew');
+  assert.equal(simulate(root,'down','enter').storedSpare,false);
+  const learned=simulate(root,'enter');
+  assert.equal(learned.storedSpare,true);
+  const listed=simulate(learned,'esc','enter');
+  assert.ok(trainer.view(listed).lines.some(x=>x.includes('015.0')));
+  const missing=simulate(learned,'esc','demo-loop-spare','right','enter');
+  assert.equal(simulate(missing,'enter').storedSpare,true);
+  const deleted=simulate(missing,'down','enter','esc','enter');
+  assert.equal(deleted.storedSpare,false);
+  assert.deepEqual(trainer.view(deleted).lines,['[014.0 SMOKE]','Bench area detector']);
 });
