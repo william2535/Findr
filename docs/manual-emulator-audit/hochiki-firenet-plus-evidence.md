@@ -1,0 +1,5 @@
+# Hochiki FireNET Plus 1127
+
+- [Hochiki FireNET Plus Installation and Operation Manual V1.075, p.23](https://www.hochikiamerica.com/img/product/description/FireNET_Plus_Install_Manual_V1.075.pdf#page=23) anchors the 8×40 display, surrounding indicators and direction keys; use the catalogue's FireNET Plus cabinet reference. This is not FireNET 4127 or UK/EN Latitude.
+- [Page 123](https://www.hochikiamerica.com/img/product/description/FireNET_Plus_Install_Manual_V1.075.pdf#page=123) shows the Level 3 View Print Event Log menu, View Event Log, and event-category choices. [Page 124](https://www.hochikiamerica.com/img/product/description/FireNET_Plus_Install_Manual_V1.075.pdf#page=124) shows an example record's layout and documented Up/Down browse controls. The example rows, order and counts are fictional.
+- Access is a local training selector, not a real access sequence. The training task is to view fictional logs only. Test, write, print, clear, disable, device configuration and real hardware operations are not available.

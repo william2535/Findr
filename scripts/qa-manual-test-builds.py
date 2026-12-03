@@ -47,6 +47,7 @@ const sequence={
  'simplex-4100es':['demo-events','menu','reference-3'],
  'axis-a1001':['event-log'],
  'hikvision-ids7208hqhi-k2-4s':['playback','clip-0'],
+ 'hochiki-firenet-plus':['demo-trouble'],
  'tynetec-advent-xt2-manager':['event-log','demo-flat-a','refresh'],
  'risco-lightsys-air':['comms-trouble'],
  'c-tec-cast-zfp':['demo-fault','faults','down','fault-detail'],
@@ -265,6 +266,31 @@ def smoke(browser, root, models, width, offline):
                 cfkey("restore").click()
                 expect(display.locator(".cf3-rows li")).to_have_count(1)
                 expect(display.locator(".cf3-detail")).to_contain_text("Fault restored")
+            if model["id"] == "hochiki-firenet-plus":
+                front=player.locator(".hoch108-case")
+                def hk(key):
+                    return front.locator(f'[data-key="{key}"]')
+                expect(display).to_contain_text("General Trouble")
+                role=page.get_by_label("Practice access mode")
+                role.select_option("three")
+                selected=display.locator('[aria-current="true"]')
+                for key in ("down","down"):
+                    hk(key).click()
+                expect(selected).to_have_text("View Print Event Log")
+                for key in ("right","right","down","down"):
+                    hk(key).click()
+                expect(selected).to_have_text("Trouble · 2")
+                if not offline and width in (320,1440):
+                    front.screenshot(path=f"/tmp/fireNET-plus-{width}.png")
+                hk("right").click()
+                expect(display).to_contain_text("View Trouble Events")
+                hk("down").click()
+                expect(display).to_contain_text("2 of 2")
+                hk("exit").click()
+                expect(selected).to_have_text("Trouble · 2")
+                role.select_option("one")
+                expect(display).to_contain_text("System Normal")
+                assert display.evaluate("(el) => el.scrollWidth <= el.clientWidth")
             if model["id"] == "hikvision-ids7208hqhi-k2-4s":
                 front=player.locator(".hik107-case")
                 expect(display.locator(".hik107-preview")).to_contain_text("Synthetic preview frame")

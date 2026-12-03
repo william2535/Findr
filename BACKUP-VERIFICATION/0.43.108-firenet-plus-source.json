@@ -1,0 +1,20 @@
+{
+  "version": "0.43.108",
+  "previousCommit": "fbc522e0a4c602628f3635663072bb74bd018fd9",
+  "backupBranch": "backup/web-0.43.107-before-firenet-plus",
+  "scope": "Add one exact Hochiki FireNET Plus 1127 read-only Level 3 Event Log trainer.",
+  "sha256": {
+    "docs/manual-emulator-audit/hochiki-firenet-plus-evidence.md": "f84ff8e0e1dffff159c551a6f77855852770b2cc4da587cca4a38c3932597a9f",
+    "public/app-release.json": "50bbb469dc4d970fd76f68bc3c88104dc3a6148d679314f5a377569d8ed1fccd",
+    "public/app/app.mjs": "14ef20428902af55d46fa0639942a0c20b840bc0ba8ea666414038e7f767cbea",
+    "public/app/index.html": "fe0508162110a4dcf8a8c0569eea6115e77cb0382b7748467c3f7df55f9f5fcc",
+    "public/app/test-builds/hochiki-firenet-plus.mjs": "67f04985d13aa43a0038b0ea4618f10cc0868c5b8cdb5c4011a326b6722e1b2e",
+    "public/app/test-builds/index.html": "65cf677734450841935fde4b64ea4966ac9ce18103a5b03c5bdf205fc32f33dc",
+    "public/app/test-builds/registry.mjs": "f245ab6873b256b69950534265699c0b6469b2fa5bbde1804c1eb12db47ee5d1",
+    "public/app/test-builds/test-builds.css": "8ec1821bb6af9cf72feed8ce61874319d615473d1378d98433b69d8a85f72056",
+    "public/app/test-builds/test-builds.mjs": "8ca5e195ef1427b6b03ba7dafe147daf71a57b7dede3d4cd3500bf8fb22039cc",
+    "public/app/version.mjs": "fdad523c8f8e9274236acc1f8475ad4edee4d42afa6c6539a460eb169236f16b",
+    "scripts/qa-manual-test-builds.py": "2341c6ce663ccb39b671c619e46e3c42b530bb88a6773c00697a36e54440e2dd",
+    "tests/test-build-hochiki-firenet-plus.test.mjs": "7fb6c0dc1ffc197c91e5edfbd43856d5de14c0989196c6916cb13513b974785e"
+  }
+}

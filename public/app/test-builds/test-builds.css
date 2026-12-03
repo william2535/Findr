@@ -1317,3 +1317,13 @@ button.cfp-key:focus-visible{outline:2px solid #fff1ab;outline-offset:1px}
   .hik107-preview{grid-area:preview;margin:0}
   .hik107-timeline{grid-area:timeline}
 }
+
+/* FireNET Plus 1127: silver front strip with green LCD on the red cabinet. */
+.hoch108-case{container-type:inline-size;min-width:0;box-sizing:border-box;width:min(100%,605px);margin:0 auto .9rem;padding:clamp(.65rem,2.3vw,1.45rem);border:2px solid #912327;border-radius:.45rem;background:linear-gradient(100deg,#b52229,#d03435 50%,#a51d24);box-shadow:inset 0 0 0 3px #d04443,0 11px 24px #0008}
+.hoch108-face{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,2.5fr) minmax(5.2rem,.85fr);grid-template-areas:"led lcd keys" "inert inert inert";gap:.36rem;padding:.35rem;background:#e3e7ea;color:#1c2e36;border:2px solid #394c58;border-radius:.45rem;min-width:0}
+.hoch108-leds{grid-area:led;display:grid;align-content:center;gap:.26rem;font:750 clamp(.52rem,2.0cqi,.71rem)/1.15 system-ui}.hoch108-leds span{display:flex;align-items:center;gap:.2rem}.hoch108-leds i{flex:none;width:.52em;height:.52em;border:1px solid #557179;border-radius:50%;background:#d9e0e2}.hoch108-leds i.hoch108-power{background:#35a758;border-color:#225f35}
+.hoch108-lcd{grid-area:lcd;min-width:0;min-height:9.9em;overflow-wrap:anywhere;border:2px solid #345b37;border-radius:.2rem;background:#8eaf47;color:#182617;padding:.28rem .3rem;font:780 clamp(.67rem,2.74cqi,.94rem)/1.2 ui-monospace,monospace}.hoch108-lcd strong{display:block;margin-bottom:.22em;border-bottom:1px solid #526f38}.hoch108-lcd p{margin:.12em 0;padding:0 .12em}.hoch108-lcd p[aria-current="true"]{background:#294521;color:#f4ffbb;outline:1px solid #e6f296;outline-offset:-1px}
+.hoch108-keys{grid-area:keys;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.2rem;align-content:center}.hoch108-keys button{min-width:0;min-height:2.25em;padding:.22em .11em;border:1px solid #627d8c;border-radius:.4rem;background:#4f6977;color:#fff;font:750 .75rem system-ui}.hoch108-keys [data-key=up],.hoch108-keys [data-key=down],.hoch108-keys [data-key=exit]{grid-column:1/-1}
+.hoch108-inert{grid-area:inert;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.3rem;color:#475662;font:700 .65rem system-ui}.hoch108-inert i{width:.8rem;height:.43rem;border-radius:65%;border:1px solid #8ea0ad;background:#aebbc2}
+.hoch108-brand{display:flex;align-items:center;justify-content:space-between;margin:1.8rem 0 .2rem;color:#fff;font:800 .8rem system-ui}
+@container (max-width:370px){.hoch108-face{grid-template-columns:minmax(0,1fr) minmax(4.4rem,.38fr);grid-template-areas:"lcd keys" "led led" "inert inert"}.hoch108-leds{grid-template-columns:repeat(2,minmax(0,1fr));gap:.18rem}.hoch108-lcd{min-height:10em}}
