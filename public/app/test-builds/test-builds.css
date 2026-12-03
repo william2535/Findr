@@ -345,3 +345,50 @@ input,textarea{width:100%;min-height:44px;padding:.65rem;border:1px solid #6e6b5
 .cpa-badges {display:flex;justify-content:space-between;margin-top:14%;gap:1rem;align-items:center;font-size:clamp(7px,2.2cqw,14px)}
 .cpa-badges>* {padding:3% 5%;background:#f4f4f1;border-radius:2px;color:#172329}
 .cpa-readout [aria-current=true] {padding:.35rem .5rem;border-left:3px solid #ffe172;background:#403711;color:#fff4bf;font-weight:700}
+
+/* CFP704-2 four-zone AlarmSense. Shared classic CFP fascia, DFU7001020 Rev 2. */
+.cfp-case{container-type:inline-size;position:relative;width:min(100%,38rem);margin:0 auto 1rem;padding:6% 4% 9%;
+  border:1px solid #b5babd;border-radius:5px;background:linear-gradient(155deg,#f1f2ef,#d0d6d4 95%);
+  box-shadow:inset 3px 3px 0 #fff,inset -3px -3px 0 #a4adab,0 6px 16px #0008;color:#f4f9fc}
+.cfp-mark{width:max-content;margin:0 0 5% 6%;background:#30444e;border-radius:3px;padding:1% 4%;font:650 clamp(7px,2.1cqw,12px)/1.2 system-ui,sans-serif}
+.cfp-face{display:grid;grid-template-columns:minmax(0,.22fr) minmax(0,.78fr);gap:2%;border:1px solid #6e818a;border-radius:6px;
+  padding:3% 2%;background:linear-gradient(116deg,#22333e 0 23%,#435a68 24% 100%);font:600 clamp(5px,1.65cqw,10px)/1.15 system-ui,sans-serif}
+.cfp-info{display:grid;align-content:start;gap:7%;padding:4%;overflow-wrap:anywhere}
+.cfp-info div span{display:block;border-top:1px solid #95a6ad;padding:3px 0}
+.cfp-info strong{margin-top:25%;border-radius:2px;padding:30% 4% 6%;text-align:center;color:white;background:#c74745}
+.cfp-info small{font:inherit;color:#fff}
+.cfp-controls-and-lamps{display:grid;grid-template-columns:minmax(0,.30fr) minmax(0,.70fr);gap:5px}
+.cfp-strips{grid-column:1/-1;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));text-align:center;gap:2px;margin:0 0 4% 12%}
+.cfp-strips i{display:block;background:#f4f5f4;border:1px solid #829199;border-radius:3px;aspect-ratio:2}
+.cfp-strips span:nth-child(n+5) i{background:#c6cfce}
+.cfp-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px;align-content:center}
+.cfp-controls .cfp-key{margin:0;min-width:0;min-height:44px;padding:0 1px;display:grid;grid-template-rows:auto 1fr;align-items:start;justify-items:center;
+  text-align:center;font:inherit;color:inherit;background:none;border:0;border-radius:3px;overflow-wrap:anywhere}
+.cfp-key::before{content:'';display:block;width:min(85%,2em);height:1.17em;min-height:6px;border-radius:3px;border:1px solid #020a11;background:#17252c;box-shadow:inset 0 1px 1px #77858c;margin-bottom:2px}
+.cfp-key.white::before{background:#e9eeee}.cfp-key.yellow::before{background:#efc941}.cfp-key.red::before{background:#dc625b}.cfp-key.green::before{background:#4cbb82}
+.cfp-key[aria-disabled=true]{opacity:.65;cursor:default}
+button.cfp-key:focus-visible{outline:2px solid #fff1ab;outline-offset:1px}
+.cfp-lock{align-self:center;justify-self:center;width:55%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#24191b 25%,#dfe4e5 30%,#8e999b 65%,#d5dcdc 70%)}
+.cfp-indicators{display:grid;gap:4%;align-content:center;min-width:0}
+.cfp-fire{display:grid;grid-template-columns:minmax(0,.19fr) minmax(0,.81fr);align-items:center;gap:2px}
+.cfp-fire>.cfp-lamp{align-self:end;background:#842b2f;padding:3px 1px;border-radius:2px}
+.cfp-zone-bank{border:1px solid #85969f;border-radius:3px;padding:2px 1px;text-align:center}
+.cfp-zone-items{display:grid;grid-template-columns:repeat(8,minmax(0,1fr))}
+.cfp-zone-items>span,.cfp-lamp{display:grid;justify-items:center;text-align:center;line-height:1.1;overflow-wrap:anywhere}
+.cfp-lamp i,.cfp-inactive{width:clamp(4px,1.65cqw,9px);aspect-ratio:1;border-radius:50%;border:1px solid #172028;background:#7f8d96}
+.cfp-inactive{opacity:.27}
+.cfp-common{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:2px;border-top:1px solid #81929a;padding-top:4px}
+.cfp-common>div{display:grid;grid-template-rows:1fr 1fr;gap:3px;min-width:0}
+.cfp-lamp[data-active=true] i{background:#ffe76a;border-color:#775b00;box-shadow:0 0 3px #e3b526}
+.cfp-lamp[data-active=true][data-color=red] i{background:#ff595a;border-color:#8b252a;box-shadow:0 0 4px #fa686c}
+.cfp-lamp[data-active=true][data-color=green] i{background:#42e06b;border-color:#006424;box-shadow:0 0 4px #48cd6c}
+.cfp-lamp[data-flashing=true] i{outline:1px solid #fff;outline-offset:1px}
+.cfp-screw{position:absolute;bottom:3%;width:2.8%;aspect-ratio:1;border:1px solid #7c8d94;border-radius:50%;background:radial-gradient(circle,#778086 18%,#bbc4c5 35%,#d3dbda 55%,#879293)}
+.cfp-screw.left{left:3%}.cfp-screw.right{right:3%}
+.cfp-player .demo button[aria-pressed=true]{background:#ffe03e;color:#151006;border:2px solid #fff2ad;flex-wrap:wrap;gap:.2rem .5rem}
+.cfp-player .demo button small{font-size:.7rem;color:inherit;text-transform:uppercase}
+.cfp-short{display:none}
+@container (max-width:350px){
+  .cfp-full{display:none}
+  .cfp-short{display:inline;letter-spacing:-.02em}
+}

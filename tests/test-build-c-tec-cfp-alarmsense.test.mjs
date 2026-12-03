@@ -13,7 +13,7 @@ test('CFP AlarmSense trainer acknowledges shared fascia and limits display to th
   assert.match(trainer.source.title, /DFU7001020 Rev 2/);
   assert.equal(trainer.view(state).indicators.filter(lamp => /^Zone [1-4] Fire$/.test(lamp.label)).length, 4);
   assert.equal(trainer.view(state).indicators.filter(lamp => /Zone [5-8]/.test(lamp.label)).length, 0);
-  assert.ok(trainer.controls.every(control => control.demo));
+  assert.deepEqual(trainer.controls.filter(control => !control.demo).map(control => control.id), ['mute-internal','lamp-test']);
 });
 
 test('CFP AlarmSense scenarios independently distinguish fire, zone fault, supply fault and sounder fault', () => {
@@ -28,4 +28,22 @@ test('CFP AlarmSense scenarios independently distinguish fire, zone fault, suppl
   assert.deepEqual(active(trainer.press(zone, 'sounder-fault')), ['Supply Present', 'General Fault', 'Sounder Status']);
   assert.strictEqual(trainer.press(zone, 'reset'), zone);
   assert.deepEqual(active(trainer.press(zone, 'normal')), active(state));
+});
+
+test('exact four-zone lamp exercise preserves the underlying alarm or fault, and cannot grant access', () => {
+  const state = trainer.press(trainer.initialState(), 'zone-fault');
+  assert.strictEqual(trainer.press(state,'lamp-test'),state);
+  const muted=trainer.press(state,'mute-internal');
+  assert.deepEqual(active(muted),active(state));
+  assert.match(trainer.view(muted).lines.join(' '),/Internal sounder: muted/);
+  const accessed=trainer.press(muted,'open-lamp-demo');
+  assert.deepEqual(active(accessed),['Supply Present','General Fault','Accessed','Zone 3 Fault/Disable/Test']);
+  const lampTest=trainer.press(accessed,'lamp-test');
+  assert.equal(active(lampTest).length,23);
+  assert.ok(trainer.view(lampTest).indicators.every(l=>!l.pattern));
+  assert.equal(trainer.view(lampTest).demoSelection,'open-lamp-demo');
+  assert.deepEqual(trainer.press(lampTest,'lamp-test'),accessed);
+  assert.deepEqual(trainer.press(lampTest,'close-lamp-demo'),muted);
+  assert.ok(trainer.view(muted).indicators.some(l=>l.label==='Zone 3 Fault/Disable/Test'&&l.pattern==='flashing'));
+  for(const key of ['next-option','disable','reset','silence-sounders','digit-1']) assert.strictEqual(trainer.press(accessed,key),accessed);
 });

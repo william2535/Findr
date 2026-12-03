@@ -14,10 +14,13 @@ Pick a panel you know and check one route. Note any difference in the fascia, la
 
 - [Fike Duonet V3](https://william2535.github.io/Findr/app/test-builds/index.html#build/fike-duonet): load the sample loop fault, open Supervisor demo and choose View Logs → Current Faults. Esc should return with Current Faults highlighted.
 
+- [Kentec Sigma CP-A](https://william2535.github.io/Findr/app/test-builds/index.html#build/kentec-sigma-cpa): Lamp Test lights all 26 lamps. Open the zone-test preview and press Select (+1) to check that the highlighted zone updates.
+- [C-TEC CFP704-2 AlarmSense](https://william2535.github.io/Findr/app/test-builds/index.html#build/c-tec-cfp-alarmsense): load the zone 3 fault and silence the internal sounder. The two fault lights should stay marked as flashing. Open the lamp-test demo, press Lamp Test, and press it again to return to the fault.
+
 Other playable trainers remain available, including the Veritas R8 and Menvier TS510 recognition scenarios.
 
 After each test, try the back link. On mobile check for any clipped controls or unreadable text. Once the main app reports ready offline, test opening the lab from Emulators without a connection. The linked PDFs themselves may still need internet access.
 
-If you find a difference, use **Copy test note** and include the FINDR version shown before refreshing, phone/browser, sequence used, expected display, actual display, and the exact manual edition or page. Only use fictional examples; do not include codes, customer names, or system details.
+If you find a difference, use **Copy test note** and keep the automatically included build number and add your phone/browser, sequence used, expected display, actual display, and the exact manual edition or page. Only use fictional examples; do not include codes, customer names, or system details.
 
 All 86 packs are listed in **Manual pack coverage**. That is the review queue, not a claim that there are 86 playable builds.

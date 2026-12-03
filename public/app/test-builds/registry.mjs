@@ -9,7 +9,7 @@ import {trainer as i9851} from './scantronic-9851.mjs';
 import {trainer as mxpro4} from './mxpro4.mjs?findr_release=0.43.49';
 import {trainer as kentec} from './kentec-sigma-cpa.mjs?findr_release=0.43.51';
 import {trainer as fike} from './fike-twinflexpro.mjs';
-import {trainer as cfpAlarmSense} from './c-tec-cfp-alarmsense.mjs';
+import {trainer as cfpAlarmSense} from './c-tec-cfp-alarmsense.mjs?findr_release=0.43.52';
 import {trainer as ts690} from './menvier-ts690.mjs';
 import {trainer as pearl} from './notifier-pearl.mjs';
 import {trainer as veritasPlus} from './veritas-r8-plus.mjs';

@@ -31,6 +31,7 @@ const sequence={
  'gent-sentri-one':['menu-select','menu-select','cycle','menu-select','menu-select'],
  'fike-duonet':['event-log','down'],
  'kentec-sigma-cpa':['zone-fault'],
+ 'c-tec-cfp-alarmsense':['zone-fault'],
  'morley-dimension-dx':['demo-fault','right','right'],
  'orisec-wcp40k':['open-log','down','right'],
  'comelit-ipnvr125a':['device-log','exception'],
@@ -112,6 +113,38 @@ def smoke(browser, root, models, width, offline):
                     expect(marker).to_have_attribute("data-color", lamp["color"])
                 if flashing:
                     expect(marker).to_have_attribute("data-flashing", "true")
+            if model["id"] == "c-tec-cfp-alarmsense":
+                def cfpkey(value):
+                    return player.locator(f'[data-key="{value}"]')
+                front = player.locator(".cfp-case")
+                expect(front).to_be_visible()
+                expect(front.locator('[data-cfp-lamp="Zone 3 Fault/Disable/Test"]')).to_have_attribute("data-flashing","true")
+                expect(front.locator(".cfp-inactive")).to_have_count(8)
+                expect(cfpkey("zone-fault")).to_have_attribute("aria-pressed","true")
+                expect(cfpkey("zone-fault")).to_contain_text("Selected")
+                expect(cfpkey("lamp-test")).to_have_attribute("aria-disabled","true")
+                cfpkey("mute-internal").click()
+                expect(display).to_contain_text("Internal sounder: muted")
+                cfpkey("open-lamp-demo").click()
+                expect(cfpkey("open-lamp-demo")).to_have_attribute("aria-pressed","true")
+                expect(cfpkey("lamp-test")).to_have_attribute("aria-disabled","false")
+                cfpkey("lamp-test").press("Enter")
+                expect(front.locator('[data-cfp-lamp][data-active="true"]')).to_have_count(23)
+                cfpkey("lamp-test").click()
+                expect(display).to_contain_text("Internal sounder: muted")
+                cfpkey("close-lamp-demo").click()
+                expect(cfpkey("zone-fault")).to_have_attribute("aria-pressed","true")
+                expect(front.locator('[data-cfp-lamp="Zone 3 Fault/Disable/Test"]')).to_have_attribute("data-flashing","true")
+                lab_release=page.locator("[data-lab-release]").inner_text().split()[-1]
+                assert re.fullmatch(r"\d+\.\d+\.\d+", lab_release)
+                if not offline and width == 320:
+                    context.grant_permissions(["clipboard-read","clipboard-write"])
+                    page.locator("[data-copy]").click()
+                    expect(page.locator("[data-copy-status]")).to_have_text("Test note copied.")
+                    assert f"Web build: {lab_release}" in page.evaluate("navigator.clipboard.readText()")
+                assert front.evaluate("(el) => el.scrollWidth <= el.clientWidth")
+                if not offline and width in (320,1440):
+                    front.screenshot(path=f"/tmp/cfp-{width}.png")
             if model["id"] == "kentec-sigma-cpa":
                 def ckey(value):
                     return player.locator(f'[data-key="{value}"]')

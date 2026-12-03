@@ -1,6 +1,8 @@
-import {trainers} from './registry.mjs?findr_release=0.43.51';
+import {trainers} from './registry.mjs?findr_release=0.43.52';
 
 const content = document.querySelector('#content');
+const labRelease = new URL(import.meta.url).searchParams.get('findr_release') || 'unversioned';
+document.querySelector('[data-lab-release]').textContent = ' · Web build ' + labRelease;
 document.querySelector('.skip').addEventListener('click',event=>{
   event.preventDefault();
   content.focus();
@@ -399,9 +401,41 @@ function cpaMode(mode){
   return Array.from({length:2},(_,i)=>`<svg viewBox="-2 0 24 39" aria-hidden="true">${paths.map((p,n)=>
     `<path d="${p}" class="${glyphs[mode[i]]?.includes(n)?'lit':''}"/>`).join('')}</svg>`).join('');
 }
+function cfpFascia(){
+  const lamp=(name,label=name,short="")=>`<span class="cfp-lamp" data-cfp-lamp="${esc(name)}"><i></i>${short?`<span class="cfp-full">${esc(label)}</span><span class="cfp-short">${esc(short)}</span>`:esc(label)}</span>`;
+  const bank=(title,suffix)=>`<div class="cfp-zone-bank"><b>${title}</b><div class="cfp-zone-items">${Array.from({length:8},(_,i)=>
+    `<span>${i+1}${i<4?lamp('Zone '+(i+1)+' '+suffix,''):'<i class="cfp-inactive" title="Not simulated on this four-zone model"></i>'}</span>`).join('')}</div></div>`;
+  const lamps=[['Supply Present','General Fault'],['Remote Output','Power Supply Fault'],['Test','System Fault'],
+    ['Accessed','Repeater Fault'],['General Disablement',''],['','Sounder Status'],['Fault Output Status','Auxiliary Output Status'],['Remote Output Status','Output Delays']];
+  const short=[['PWR','FLT'],['REM','PSU'],['TST','SYS'],['ACC','RPT'],['DIS',''],['','SND'],['FLT','AUX'],['REM','DLY']];
+  const key=(id,label,tone='')=>`<button type="button" class="cfp-key ${tone}" data-key="${id}">${label}</button>`;
+  const plate=(label,tone='')=>`<span class="cfp-key ${tone}" title="For recognition only">${label}</span>`;
+  return `<div class="cfp-case" aria-label="C-TEC CFP704-2 simulated fascia">
+    <div class="cfp-mark" aria-hidden="true">LPCB&nbsp;&nbsp; CE</div>
+    <div class="cfp-face">
+      <div class="cfp-info"><b>Fire Alarm Control Panel</b><div><span>FIRE</span><span>FAULT</span><span>SUPPLY</span></div><strong>C-TEC</strong><small>CFP SERIES · CFP704-2<br>AlarmSense · 4 zones</small></div>
+      <div class="cfp-controls-and-lamps">
+        <div class="cfp-strips" aria-hidden="true">${Array.from({length:8},(_,i)=>`<span>${i+1}<i></i></span>`).join('')}</div>
+        <div class="cfp-controls" role="group" aria-label="CFP704-2 panel controls">
+          ${plate('1')}${key('mute-internal','Silence Internal Sounder','white')}
+          ${plate('2 · Exit access mode','yellow')}${plate('Silence / Resound Sounders','red')}
+          ${plate('3 · Next option')}${plate('Control panel reset','green')}
+          ${key('lamp-test','Lamp Test') }<span class="cfp-lock" aria-hidden="true"></span>
+        </div>
+        <div class="cfp-indicators" aria-hidden="true">
+          <div class="cfp-fire">${lamp('General Fire','Fire')}${bank('Fire zones','Fire')}</div>
+          ${bank('Zone fault / disable / test','Fault/Disable/Test')}
+          <div class="cfp-common">${lamps.map((pair,i)=>`<div>${pair.map((label,j)=>label?lamp(label,label,short[i][j]):'<span></span>').join('')}</div>`).join('')}</div>
+        </div>
+      </div>
+    </div>
+    <i class="cfp-screw left" aria-hidden="true"></i><i class="cfp-screw right" aria-hidden="true"></i>
+  </div><div class="lcd cfp-readout" role="status" aria-live="polite" aria-atomic="true"></div>
+  <ul class="leds" role="list" aria-label="Simulated indicator states"></ul>`;
+}
 function renderTrainer(t) {
   let state = t.initialState();
-  const cpa = t.fascia === 'kentec-sigma-cpa', duo = t.fascia === 'fike-duonet', mx4 = t.fascia === 'mxpro4', mx = t.fascia === 'mxpro5', id3 = t.fascia === 'id3000', dx = t.fascia === 'morley-dxc1', zp = t.fascia === 'ziton-zp3', st = t.fascia === 'gent-sentri-one';
+  const cfp = t.fascia === 'cfp704', cpa = t.fascia === 'kentec-sigma-cpa', duo = t.fascia === 'fike-duonet', mx4 = t.fascia === 'mxpro4', mx = t.fascia === 'mxpro5', id3 = t.fascia === 'id3000', dx = t.fascia === 'morley-dxc1', zp = t.fascia === 'ziton-zp3', st = t.fascia === 'gent-sentri-one';
   const workflowLink = w => {
     // Digital copies with numbered HTML pages can link directly to the manual page.
     const source = new URL(t.source.url);
@@ -421,14 +455,14 @@ function renderTrainer(t) {
   content.innerHTML = `<div class="nav"><a class="button" href="#builds">← All test builds</a><a class="button" href="${packPath(t.packId)}">Open manual pack</a></div>
     <p class="eyebrow">OFFLINE TRAINING · ${esc(t.category.toUpperCase())}</p><h1>${esc(t.title)}</h1>
     <p class="intro">${esc(t.scope)}</p>
-    <div class="player${mx?' mx-player':id3?' id3-player':dx?' dx-player':zp?' zp3-player':st?' sentri-player':mx4?' mx4-player':duo?' duo-player':cpa?' cpa-player':''}"><section class="board${mx?' mx-board':''}" aria-label="Practice panel">
-      ${mx ? mxproFascia() : id3 ? id3000Fascia() : dx ? morleyFascia() : zp ? zp3Fascia() : st ? sentriFascia() : mx4 ? mx4Fascia() : duo ? duonetFascia() : cpa ? cpaFascia() : `${modelPhoto(t).replace('<img','<img class="fascia"')}
+    <div class="player${mx?' mx-player':id3?' id3-player':dx?' dx-player':zp?' zp3-player':st?' sentri-player':mx4?' mx4-player':duo?' duo-player':cpa?' cpa-player':cfp?' cfp-player':''}"><section class="board${mx?' mx-board':''}" aria-label="Practice panel">
+      ${mx ? mxproFascia() : id3 ? id3000Fascia() : dx ? morleyFascia() : zp ? zp3Fascia() : st ? sentriFascia() : mx4 ? mx4Fascia() : duo ? duonetFascia() : cpa ? cpaFascia() : cfp ? cfpFascia() : `${modelPhoto(t).replace('<img','<img class="fascia"')}
       <div class="lcd" role="status" aria-live="polite" aria-atomic="true"></div>
       <ul class="leds" role="list" aria-label="Simulated indicators"></ul>
       ${buttons(false)?`<p class="eyebrow">SUPPORTED PANEL KEYS</p><div class="keys">${buttons(false)}</div>`:''}
       ${buttons(true)?`<p class="eyebrow">FINDR SCENARIO CONTROLS</p><div class="demo">${buttons(true)}</div>`:''}`}
       ${mx || id3 || dx || zp || st || mx4 || duo || cpa ? '<p class="mx-cursor-label" data-cursor-label aria-hidden="true"></p>' : ''}
-      ${id3 || dx || zp || st || duo || cpa ? `<p class="eyebrow">FINDR SCENARIO CONTROLS</p><div class="demo">${buttons(true)}</div>` : ''}
+      ${id3 || dx || zp || st || duo || cpa || cfp ? `<p class="eyebrow">FINDR SCENARIO CONTROLS</p><div class="demo">${buttons(true)}</div>` : ''}
       <p class="note" data-screen-note></p><button type="button" data-reset>Reset demo</button>
     </section><div><section class="scope"><h2>What you can try</h2>
       <p><a href="${esc(t.source.url)}" target="_blank" rel="noopener noreferrer">${esc(t.source.title)}</a></p>
@@ -436,6 +470,9 @@ function renderTrainer(t) {
       ${mx ? mxproMap() : ''}
       ${mx4 ? mx4Map(t) : ''}
       ${duo ? duonetMap() : ''}
+      ${cfp ? `<p><a href="${esc(t.product.url)}" target="_blank" rel="noopener noreferrer">${esc(t.product.title)}</a><br>
+         <a href="${esc(t.video.url)}" target="_blank" rel="noopener noreferrer">${esc(t.video.title)}</a><br>
+         <small>Product footage is a cabinet reference; control behaviour is taken from the user manual.</small></p>` : ''}
       ${cpa ? `<details class="mx-map" open><summary>Sigma CP-A display map</summary><ul class="mx-tree">
         <li><b>Normal:</b> the two-digit System Mode display is blank.</li>
         <li><b>Zone-test preview:</b> t1 to t8. Select moves the highlight; Enter previews the highlighted zone without making a change.</li>
@@ -486,6 +523,27 @@ function renderTrainer(t) {
     if (mx || id3 || dx || zp || st || mx4 || duo || cpa) content.querySelector('[data-cursor-label]').textContent = cursorLabel
       ? 'Highlighted: ' + cursorLabel : 'Screen: ' + screen.title;
     const indicators=screen.indicators || [];
+    if(cfp){
+      content.querySelector('[data-key="lamp-test"]').setAttribute('aria-disabled',String(!screen.accessed));
+      for(const key of content.querySelectorAll('.demo button')){
+        if(key.dataset.key==='close-lamp-demo') continue;
+        key.setAttribute('aria-pressed',String(key.dataset.key===screen.demoSelection));
+        const tag=key.querySelector('small');
+        if(tag) tag.remove();
+        if(key.dataset.key===screen.demoSelection){
+          const chosen=document.createElement('small');
+          chosen.textContent='Selected';
+          key.append(chosen);
+        }
+      }
+      const bank=new Map(indicators.map(item=>[item.label,item]));
+      for(const lamp of content.querySelectorAll('[data-cfp-lamp]')){
+        const item=bank.get(lamp.dataset.cfpLamp);
+        lamp.dataset.active=String(Boolean(item?.active));
+        lamp.dataset.color=item?.color||'';
+        lamp.dataset.flashing=String(Boolean(item?.active&&item.pattern==='flashing'));
+      }
+    }
     if(cpa){
       const mode=content.querySelector('[data-cpa-mode]');
       mode.innerHTML=cpaMode(screen.mode);
@@ -546,7 +604,7 @@ function renderTrainer(t) {
   const input = content.querySelector('[data-feedback]'), copied=content.querySelector('[data-copy-status]');
   content.querySelector('[data-copy]').addEventListener('click',async ()=>{
     const screen=t.view(state);
-    const text=[`FINDR test build: ${t.title}`,`Manual: ${t.source.title}`,`Screen: ${screen.title} · ${screen.lines.join(' / ')}`,
+    const text=[`FINDR test build: ${t.title}`,`Web build: ${labRelease}`,`Manual: ${t.source.title}`,`Screen: ${screen.title} · ${screen.lines.join(' / ')}`,
       `Page: ${location.href}`, `Tester notes: ${input.value.trim() || '[Describe the steps and what differed]'}`].join('\n');
     try {await navigator.clipboard.writeText(text);copied.textContent='Test note copied.';}
     catch {input.value=text;input.focus();input.select();copied.textContent='Select and copy the test note from the box.';}

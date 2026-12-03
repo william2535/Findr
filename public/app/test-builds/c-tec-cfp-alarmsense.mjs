@@ -1,6 +1,8 @@
-const manual = 'https://www.ukwatchsecurity.co.uk/engineer-manuals/Manuals/CTEC%20CFP%20UNIVERSAL%20USER%20MNL%20DFU7001020_REV2.pdf';
+const manual = 'https://c-tec.com/download?wpdmdl=12076';
 const indicators = [
   'Supply Present', 'General Fire', 'General Fault', 'Power Supply Fault', 'Sounder Status',
+  'Remote Output', 'Test', 'Accessed', 'General Disablement', 'Fault Output Status',
+  'Remote Output Status', 'System Fault', 'Repeater Fault', 'Auxiliary Output Status', 'Output Delays',
   ...Array.from({ length: 4 }, (_, i) => 'Zone ' + (i + 1) + ' Fire'),
   ...Array.from({ length: 4 }, (_, i) => 'Zone ' + (i + 1) + ' Fault/Disable/Test'),
 ];
@@ -38,11 +40,18 @@ export const trainer = {
   id: 'c-tec-cfp-alarmsense',
   title: 'C-TEC CFP AlarmSense · CFP704-2',
   category: 'Fire',
-  scope: 'Four-zone CFP704-2 two-wire variant. Lamp recognition only. C-TEC shares the cabinet picture across its CFP range, so use the part code to distinguish this variant from CFP Standard and Economy.',
+  fascia: 'cfp704',
+  scope: 'Four-zone CFP704-2 two-wire variant. Practise reading zone and common lamps, muting the fictional internal sounder, and testing the indicators. C-TEC shares the cabinet picture across its CFP range; only zones 1–4 are simulated here.',
   image: 'c-tec-cfp-alarmsense.webp',
   packId: 'c-tec-fire',
-  source: { title: 'C-TEC CFP family user guide · DFU7001020 Rev 2 (archived copy)', url: manual },
+  source: { title: 'C-TEC CFP family user guide · DFU7001020 Rev 2', url: manual },
+  product: { title: 'C-TEC CFP704-2 product reference', url: 'https://c-tec.com/product/two-wire-fire-systems/cfp-2-8-zone-alarmsense-panels/cfp-alarmsense-4-zone-two-wire-fire-alarm-panel/' },
+  video: { title: 'Acorn: CFP704-2 product video', url: 'https://www.youtube.com/watch?v=ppT3xDYdad8' },
   controls: [
+    { id: 'mute-internal', label: 'Silence Internal Sounder' },
+    { id: 'lamp-test', label: 'Lamp Test' },
+    { id: 'open-lamp-demo', label: 'Open lamp-test demo', demo: true },
+    { id: 'close-lamp-demo', label: 'Close lamp-test demo', demo: true },
     { id: 'normal', label: 'Show supply available', demo: true },
     { id: 'fire', label: 'Show fictional zone 2 fire', demo: true },
     { id: 'zone-fault', label: 'Show fictional zone 3 fault', demo: true },
@@ -53,20 +62,37 @@ export const trainer = {
     { label: 'Identify the applicable CFP variant', description: 'Use the AlarmSense row in the model chart and the CFP704-2 part code rather than relying on cabinet appearance.', pdfPage: 3 },
     { label: 'Recognise supply and fire indications', description: 'Compare steady green Supply Present with the flashing red general and zonal fire indications.', pdfPage: 7 },
     { label: 'Read shared zone fault indicators', description: 'Find the common warning and the zone lamp that identifies the fictional fault. Do not infer fault from the shared zone lamp alone.', pdfPage: 9 },
+    { label: 'Distinguish internal and external sounders', description: 'Load a sample fault and mute the panel’s fictional internal sounder. The fault lamps stay on.', pdfPage: 9 },
+    { label: 'Test the indicator lamps', description: 'Open FINDR’s lamp-test demo, then press Lamp Test. Press again to end the held display. No access credentials or alarm controls are simulated.', pdfPage: 7 },
     { label: 'Compare equipment fault indications', description: 'Compare the power supply and sounder fault examples; the same General Fault lamp is accompanied by a different indicator.', pdfPage: 9 },
   ],
-  initialState: () => ({ scenario: 'normal' }),
+
+  initialState: () => ({ scenario: 'normal', accessed: false, testing: false, muted: false }),
   press(state, key) {
-    return Object.hasOwn(scenarios, key) ? { scenario: key } : state;
+    if (Object.hasOwn(scenarios, key)) return { ...trainer.initialState(), scenario: key };
+    if (key === 'open-lamp-demo') return { ...state, accessed: true, testing: false };
+    if (key === 'close-lamp-demo') return { ...state, accessed: false, testing: false };
+    if (key === 'lamp-test' && state.accessed) return { ...state, testing: !state.testing };
+    if (key === 'mute-internal' && state.scenario !== 'normal' && !state.testing && !state.muted)
+      return { ...state, muted: true };
+    return state;
   },
   view(state) {
-    const scenario = Object.hasOwn(scenarios, state?.scenario) ? scenarios[state.scenario] : scenarios.normal;
-    const active = new Set(['Supply Present', ...scenario.other]);
+    const scenario = scenarios[state.scenario];
+    const active = new Set(['Supply Present', ...scenario.other, ...(state.accessed ? ['Accessed'] : [])]);
     return {
-      title: scenario.title,
-      lines: [...scenario.lines],
-      indicators: indicators.map(label => ({ label, active: active.has(label) })),
-      note: 'FINDR highlights active lamps steadily and describes their documented colour and flashing in text. These are scenario controls, not physical panel buttons. No hardware connection.',
+      title: state.testing ? 'Indicator lamp test' : scenario.title,
+      lines: state.testing ? ['The fascia indicators are lit for inspection.', 'The real panel also checks its internal beeper; this demo is silent.']
+        : [...scenario.lines, ...(state.muted ? ['Internal sounder: muted. The warning lamps are unchanged.'] : [])],
+      accessed: state.accessed, demoSelection: state.accessed ? 'open-lamp-demo' : state.scenario,
+      indicators: indicators.map(label => ({ label,
+        color: label === 'Supply Present' ? 'green' : (label === 'General Fire' || label === 'Remote Output' || label.endsWith(' Fire')) ? 'red' : 'yellow',
+        active: state.testing || active.has(label),
+        ...(!state.testing && scenario.other.includes(label) ? {pattern:'flashing'} : {}),
+      })),
+      note: state.testing ? 'Press Lamp Test again, or close the demo, to restore your previous display.'
+        : state.accessed ? 'FINDR opens a fictional accessed state directly, for Lamp Test only.'
+        : 'Fictional training only. Sounder control, resetting, disablement and access keys are shown for recognition only.',
     };
   },
 };

@@ -1,0 +1,24 @@
+{
+  "webVersion": "0.43.52",
+  "target": "GitHub Pages",
+  "previousSourceRevision": "802ca10bb104394274526fd76fb5c4a8d7acbd80",
+  "sourceRevision": "The Git commit containing this manifest",
+  "preservedBranch": "backup/web-0.43.51-before-cfp704",
+  "changedSourceSha256": {
+    "docs/manual-emulator-audit/tester-guide.md": "54d60e53d83e329c6eb7587fb39d28cbf88e910a8a98a5c3a01331a39332db97",
+    "public/app-release.json": "6de73f29f182fc0ef7a7badb9c5d9de57b846cf0d2a7002243a961d6dbfaa518",
+    "public/app/app.mjs": "c25dc9b010740a053892be92463d40405cfe974255c0b7a73db55fc474fbf74d",
+    "public/app/index.html": "4eec07451501350b1754119b32487c8575e2b9914a09d8fb337968f0efce445b",
+    "public/app/test-builds/c-tec-cfp-alarmsense.mjs": "70b6fb65a3707b59db36442ad5098bce0c0c86ac7dcc1047005b056d25c3a9d0",
+    "public/app/test-builds/index.html": "b4faee85991ab66588acf2fdc2e3c7217ff2ca45834ea65a4bd6afd0be79a1f1",
+    "public/app/test-builds/registry.mjs": "b5a8825e9bb11b67b5e27dff8066cb3ae9fc69bcfc8ce65fdd25be2d9b9dafd4",
+    "public/app/test-builds/test-builds.css": "f15e58536ebd3b7d1fa8940381ad67d1883d3337c53c046fdb36e0b251232d39",
+    "public/app/test-builds/test-builds.mjs": "561a9b0ad2aa9df4650dbadaa6011cecff5f07e65a88ffbe56d0dcd7d340c365",
+    "public/app/version.mjs": "26e84ef3c7a0831f9c894de6846ed50ea6e3dc23d5c960e543abfbb3788d2aab",
+    "scripts/qa-manual-test-builds.py": "1a189e9266f0d02305f3ac319d98498cda706a955e2d13355d46d23a9b7122ff",
+    "tests/test-build-c-tec-cfp-alarmsense.test.mjs": "f42afb3bdacac266035a1dd0fabf4be36b97b2d42022e94ab44a994dae80fb80"
+  },
+  "manual": "https://c-tec.com/download?wpdmdl=12076",
+  "evidence": "C-TEC CFP704-2 product page, DFU7001020 Rev 2 pp. 6\u20139, and Acorn CFP704-2 product video as a cabinet reference.",
+  "limits": "Four functional zones. Fictional recognition, lamp test and panel beeper mute only. No access-code handling, configuration, external sounder or reset operations. Original emulators and saved data unchanged."
+}
