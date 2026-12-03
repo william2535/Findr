@@ -80,3 +80,6 @@ Open **Sample System Event Logs**; use **Down → Enter** for the mandatory samp
 
 ### RISCO Agility 4 (UK cabinet with wireless Panda)
 Compare **Simulate an AC fault** and **Simulate a low battery fault** on the cabinet's Power light. Open **Read-only Panda exercise → Event Log → OK**, and press the upper scroll key to see the earlier fictional AC fault. The **gear/return key** goes back to the highlighted view.
+
+### RISCO LightSYS Air (voice-style cabinet with Air Panda)
+Select **Simulate communication trouble**, then **Open read-only LightSYS Air menu → View → Trouble**. Check that the bottom cabinet light has the flash marker while the Panda shows **Comms trouble**. Press the **gear/return** key, choose **Alarm Memory**, and check that Back preserves the highlighted choice. **Event Log** is a separate view.

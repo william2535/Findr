@@ -4,12 +4,13 @@ import {trainer} from '../public/app/test-builds/risco-lightsys-air.mjs';
 const view=state=>trainer.view(state);
 const led=(state,label)=>view(state).indicators.find(item=>item.label===label);
 
-test('LightSYS Air shows the correct three main-panel indicators and no active keypad controls',()=>{
+test('LightSYS Air shows the correct three main-panel indicators without accepting out-of-view keys',()=>{
   const normal=trainer.initialState();
   assert.deepEqual(view(normal).indicators.map(x=>[x.label,x.color]),[['Power','green'],['Status','green'],['Communication','green']]);
   assert.strictEqual(trainer.press(normal,'enter'),normal);
   assert.strictEqual(trainer.press(normal,'constructor'),normal);
-  assert.ok(trainer.controls.every(item=>item.demo===true));
+  assert.equal(trainer.fascia,'risco-lightsys-air-panda');
+  assert.deepEqual(trainer.controls.filter(x=>!x.demo).map(x=>x.id),['older','newer','enter','back']);
   assert.ok(trainer.workflows.some(x=>x.pdfPage===8));
 });
 test('LightSYS Air distinguishes red AC and amber battery from flashing amber communication trouble',()=>{
@@ -26,4 +27,29 @@ test('LightSYS Air distinguishes red AC and amber battery from flashing amber co
   assert.match(view(comms).lines[0],/slow amber/);
   assert.deepEqual(trainer.press(comms,'normal'),initial);
   assert.ok(trainer.workflows.some(x=>x.pdfPage===9));
+});
+
+
+const run=(state,...keys)=>keys.reduce((s,k)=>trainer.press(Object.freeze(s),k),state);
+test('Air View Trouble follows the selected scenario and Back retains the focused branch',()=>{
+  const initial=trainer.initialState(), trouble=run(initial,'comms-trouble');
+  const menu=run(trouble,'demo-menu');
+  assert.equal(view(menu).current,'View');
+  const t=run(menu,'enter','enter');
+  assert.equal(view(t).current,'Comms trouble');
+  assert.equal(led(t,'Communication').pattern,'flashing');
+  const alarm=run(t,'back','newer','enter');
+  assert.equal(view(alarm).current,'Demo Office');
+  assert.equal(view(run(alarm,'older')).current,'Demo Store');
+  assert.equal(view(run(alarm,'back')).current,'Alarm Memory');
+  assert.equal(view(run(alarm,'back','back')).current,'View');
+});
+
+test('Air’s Event Log holds timestamped fictional records and does not alter panel lamps',()=>{
+  const initial=trainer.initialState();
+  const log=run(initial,'demo-menu','newer','enter');
+  assert.deepEqual(view(log).lines,['AC restored','15/06 09:48']);
+  assert.equal(view(run(log,'older')).current,'AC trouble');
+  assert.deepEqual(view(run(log,'older')).indicators,view(initial).indicators);
+  assert.equal(run(log,'inert-part','digit-2',null),log);
 });

@@ -1,0 +1,22 @@
+{
+  "version": "0.43.74",
+  "previousCommit": "05ffcc8b0506ca9b18d3f4552f942a220be235cb",
+  "backupBranch": "backup/web-0.43.73-before-risco-lightsys-air",
+  "scope": "FINDR Test Lab: LightSYS Air cabinet and its Panda only; original emulators unchanged",
+  "evidence": "docs/manual-emulator-audit/risco-lightsys-air-evidence.md",
+  "sha256": {
+    "docs/manual-emulator-audit/risco-lightsys-air-evidence.md": "50c7a138dde1b7c89c85fcc8bbadec00b4665b1b460b66f458854b9b5be81ac5",
+    "docs/manual-emulator-audit/tester-guide.md": "424546b9f4cf984f4c91d5d3a270b3fe23e582a9d38ca835dbb0e8cf868a23f7",
+    "public/app-release.json": "f2fd51e7e3d9687108fe4427078d2d3e2beb858fcf922592649ebae439f89466",
+    "public/app/app.mjs": "ea7152d7ad738bbf5b229c527effd5cc6a543f563f860e6adbedfbb033695bce",
+    "public/app/index.html": "4cbac6e2b714642aafa943b8cb720bf6b228433bf120884bc2a52dd5ee1684e4",
+    "public/app/test-builds/index.html": "5f3a8f340af6340db9befe96b2275c56b1368198b9ad38d4dcecaae8eb49ff64",
+    "public/app/test-builds/registry.mjs": "d6d618d3cdcf48ad5afc908e8a71d291f6643b0c37fe5df80ac21501cdf2b462",
+    "public/app/test-builds/risco-lightsys-air.mjs": "373ec64b5719404fb4647450d1205415668ff3cffab590886b2a331a08131606",
+    "public/app/test-builds/test-builds.css": "9479b7d8087d6b35e3bd2810992cf99cfc95358ca688fa8ae984818f9b7ac442",
+    "public/app/test-builds/test-builds.mjs": "afb293f74532b54a8ee1c71db0726fbc10f3dfe192608a45547cbacf0681e934",
+    "public/app/version.mjs": "6df8df4d123b8e8fc92100a57c6f17b95446c0bed233c054186330c2a5407bc2",
+    "scripts/qa-manual-test-builds.py": "4a1c3d6218132906a404c6bdff46cbccc1a91a70dc9f8531427f969ac4141af9",
+    "tests/test-build-risco-lightsys-air.test.mjs": "9f47101c6569a44fbe614efd4e04b89b10af366ac838813cba8595a93737c837"
+  }
+}
