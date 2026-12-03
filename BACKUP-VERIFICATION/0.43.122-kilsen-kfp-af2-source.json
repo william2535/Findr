@@ -1,0 +1,21 @@
+{
+  "version": "0.43.122",
+  "previousCommit": "656049d97268d3b2b4f8622b1459ff86fe2105f1",
+  "backupBranch": "backup/web-0.43.121-before-kilsen-kfp-af2",
+  "scope": "Add Kilsen KFP-AF2 public test lab fictional event browsing.",
+  "sha256": {
+    "docs/manual-emulator-audit/kilsen-kfp-af2-evidence.md": "4a2c5930049c01fa1e55ea9bb3732fef633dac7dc94b9a3f883a707199ee1fc2",
+    "public/app-release.json": "8d9972e1ac43db2a82ec6e5fd329eaeb089a84b92b12daeacfc5695d063bf93f",
+    "public/app/app.mjs": "8fa658ead5b112597fab2765ca1b5de151b687f5779b79bcdd78143cb9ffd5b0",
+    "public/app/index.html": "c1a1cdcf367575c5d1ea986611e2a1a9fb4de4fa6441770c183854642c3b809b",
+    "public/app/panels/kilsen-kfp-af2-training.svg": "661ffed1029c05ff729c37cb7f4ddc6e0221408d42234ecea2788ab5b699c01d",
+    "public/app/test-builds/index.html": "05442e47d0f654c33b8ea6bc0d964c22202075e3806eba69e864add3da5b57e4",
+    "public/app/test-builds/kilsen-kfp-af2.mjs": "9d1f60e4a20915a7a5373b3a7d7e6bc4927334ccfc4a7184af872d1f5a25b18d",
+    "public/app/test-builds/registry.mjs": "02d21c7ecad92fdd2f304c69cc547591705818d7544320366b00c1e2b8cd613e",
+    "public/app/test-builds/test-builds.css": "b0f5080b2b5dc2b5e072e8c4e95d3434eadddfb58e08d1d628d19eb16c5fda2e",
+    "public/app/test-builds/test-builds.mjs": "dd5d8f44f3b2122147715238e7c025c51211a9b0dcf6fe435b3209644a1bc44a",
+    "public/app/version.mjs": "88da4a79ef8209c798bceeff8cece960ba2137616a5120a20ff7bc0c094c724f",
+    "scripts/qa-manual-test-builds.py": "73747535eccb42b51d59007d7ffd825f086584c383a592ba332ce5a0e8edfbbb",
+    "tests/test-build-kilsen-kfp-af2.test.mjs": "98235b9b10ea3a085cd1066f3b194eeb6638cf2e9fa97a45820de4bb3659086f"
+  }
+}

@@ -61,6 +61,7 @@ const sequence={
  'cygnus-smartnet-sn-cie20-a':['tab-faults'],
  'fire-lite-es-200x':['mode','digit-1','digit-1','digit-1','digit-0','digit-4','digit-1'],
  'edwards-est3-3-lcd':['next','details'],
+ 'kilsen-kfp-af2':['f1','down','down','press'],
  'tynetec-advent-xt2-manager':['event-log','demo-flat-a','refresh'],
  'risco-lightsys-air':['comms-trouble'],
  'c-tec-cast-zfp':['demo-fault','faults','down','fault-detail'],
@@ -291,6 +292,17 @@ def smoke(browser, root, models, width, offline):
                 cfkey("restore").click()
                 expect(display.locator(".cf3-rows li")).to_have_count(1)
                 expect(display.locator(".cf3-detail")).to_contain_text("Fault restored")
+            if model["id"] == "kilsen-kfp-af2":
+                front=player.locator(".kfp122-case")
+                expect(display.locator('[aria-current="true"]')).to_contain_text("circuit supervision")
+                front.locator('[data-key="down"]').click()
+                expect(display.locator('[aria-current="true"]')).to_contain_text("communication fault")
+                assert display.evaluate("(el) => el.scrollWidth <= el.clientWidth")
+                if not offline and width in (320,1440):
+                    front.screenshot(path=f"/tmp/kfp122-{width}.png")
+                front.locator('[data-key="back"]').click()
+                expect(display).to_contain_text("Show events")
+                expect(display.locator('[aria-current="true"]')).to_have_text("Faults")
             if model["id"] == "edwards-est3-3-lcd":
                 front=player.locator(".est121-case")
                 expect(display.locator('[aria-current="true"]')).to_have_text("Sample detector trouble")
