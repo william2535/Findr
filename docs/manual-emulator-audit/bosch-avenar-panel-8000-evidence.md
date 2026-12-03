@@ -1,0 +1,5 @@
+# Bosch AVENAR panel 8000 evidence
+
+- [Bosch AVENAR panel brochure p.2](https://media.boschbuildingtechnologies.com/fs/media/en/pb/media/products_1/fire_alarm_systems_1/AVENAR-panels.pdf#page=2) identifies the modular 8000 cabinet, dark front, controller and left status rail. The original SVG depicts the cabinet and does not present an older Bosch model photo as the AVENAR. The brochure points to the [manufacturer overview video](https://www.youtube.com/watch?v=ig4DqFFZDP4); playback was not independently verified.
+- [Bosch AVENAR operating manual §18, pp.73–74](https://cdn.commerce.boschsecurity.com/public/documents/AVENAR_panel_series_Operation_Manual_enUS_79561169035.pdf#page=73) confirms Maintenance → History log → Event types → Fault → Show in history log, chronological results, and highlighted Change filter state. Show all removes the view filter without deleting records. Only the fictional read-only excerpt is implemented.
+- A responsive rendering expands the historical results for phone practice. No credentials, panel outputs, real connections, controls, test action, or changing or printing records. No bench hardware comparison.

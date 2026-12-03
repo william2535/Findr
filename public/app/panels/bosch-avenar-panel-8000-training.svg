@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="210" height="390" viewBox="0 0 210 390">
+<title>Training illustration of a Bosch AVENAR 8000 modular cabinet</title>
+<rect x="22" y="10" width="166" height="370" rx="4" fill="#565b5d" stroke="#91979b" stroke-width="3"/>
+<path d="M24 119h162m-162 86h162m-162 86h162" stroke="#25282a" stroke-width="4"/>
+<rect x="48" y="31" width="114" height="71" rx="2" fill="#1e2529" stroke="#909999"/>
+<rect x="87" y="41" width="65" height="49" rx="2" fill="#111a20" stroke="#638195"/>
+<path d="M92 52h53m-53 8h50m-50 8h53m-53 8h48" stroke="#44677d" stroke-width="1.8"/>
+<path d="M70 45v40" stroke="#668996" stroke-width="2" stroke-dasharray="2 3"/>
+<rect x="55" y="141" width="100" height="42" rx="2" fill="#4a5357" stroke="#9aa6a8"/>
+<rect x="55" y="228" width="100" height="42" rx="2" fill="#4a5357" stroke="#9aa6a8"/>
+<path d="M62 151h86m-86 23h86m-86 64h86m-86 23h86" stroke="#a1bac6" stroke-width="9" stroke-dasharray="12 5"/>
+<path d="M36 307v58m11-58v58m11-58v58m11-58v58m11-58v58m11-58v58m11-58v58m11-58v58m11-58v58m11-58v58m11-58v58m11-58v58m11-58v58" stroke="#737a7d" stroke-width="2"/>
+</svg>

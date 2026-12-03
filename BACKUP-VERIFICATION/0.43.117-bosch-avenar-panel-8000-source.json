@@ -1,0 +1,21 @@
+{
+  "version": "0.43.117",
+  "previousCommit": "96d6fe8b0b7b0708b93be63dbab041c960575e3e",
+  "backupBranch": "backup/web-0.43.116-before-bosch-avenar8000",
+  "scope": "Add read-only Bosch AVENAR panel 8000 historical event filter practice.",
+  "sha256": {
+    "docs/manual-emulator-audit/bosch-avenar-panel-8000-evidence.md": "88251fac2ff3d21b4a86d07adb662b744992a2da2b075fd9409d63bb5cdad69e",
+    "public/app-release.json": "0db325bde471e30ae08b9a5f1ee6a89d2ad4db05f57bff07bd2684e1b4e801f6",
+    "public/app/app.mjs": "56ab89b036c0e34286fb437ddbd87b685a609453a799e35a3e4de5b0c77a882c",
+    "public/app/index.html": "de847d5cc0d296e81f53ef9f147c84b724b2d496e8f3901a5153a7f935eb8e90",
+    "public/app/panels/bosch-avenar-panel-8000-training.svg": "ece6c53fb044461628c160cda02ca10b0eabb763247ba4a066abfbf49c7468e9",
+    "public/app/test-builds/bosch-avenar-panel-8000.mjs": "67235a8ae2edd7644bb840d977fe270b05778d285393c7132b9d3786277c5159",
+    "public/app/test-builds/index.html": "ccb3869d4ce8e91c918437e296741abaaa45d9c9d637a871fb390db0048c3db9",
+    "public/app/test-builds/registry.mjs": "c2d313b388d0397492fd99c3e50ad1888d7d1cf29d365d8a5d761ac3fd94c23b",
+    "public/app/test-builds/test-builds.css": "13a04e6126e9ad6e7d6be269934303f772e154b3368c45c47d3b8fe1263fc279",
+    "public/app/test-builds/test-builds.mjs": "c4ef9fea3e611fd8b3bdb930fafc3c51d1c537a32ac55b98ee553c190e8489f7",
+    "public/app/version.mjs": "f6098263b342dbc977951ded070395731018b054b2a2cc9bc0667e0cde909e69",
+    "scripts/qa-manual-test-builds.py": "85e0ddd5d412967b82bfb9d63ba3cd610bb0e340f0526c3055759f39dffeac43",
+    "tests/test-build-bosch-avenar-panel-8000.test.mjs": "02df507fa2e538bce7559dc1809ad7c7afb30751c579db06abdf84b97dd35efb"
+  }
+}
