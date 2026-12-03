@@ -1925,3 +1925,24 @@ button.cfp-key:focus-visible{outline:2px solid #fff1ab;outline-offset:1px}
 .pot136-cabinet footer span{font-weight:500}
 .pot136-sr{position:absolute;width:1px;height:1px;clip-path:inset(50%);white-space:nowrap;overflow:hidden}
 .pot136-pad [data-key="enter"]{white-space:nowrap;font-size:7px;letter-spacing:-.03em}
+
+/* CAME BPT XTS 7IP sample call and video playback. */
+.xts137-player .board{display:block}
+.xts137-case{min-width:0;position:relative;max-width:590px;margin:auto;padding:9px 7px 5px;border:1px solid #444b50;border-radius:12px;background:linear-gradient(140deg,#242d35,#14191e);box-shadow:inset 0 0 0 2px #3b4955,0 7px 22px #0007}
+.xts137-led{width:5px;height:5px;background:#5198d2;border-radius:50%;position:absolute;left:20px;top:3px}
+.xts137-case .lcd{min-height:0;min-width:0;padding:0;border:1px solid #2d516b;border-radius:4px;background:linear-gradient(150deg,#093645,#116b92);color:#f7fbff;text-align:left;font:13px/1.2 system-ui}
+.xts137-ui header,.xts137-ui footer,.xts137-transport{display:flex;align-items:center;gap:3px;padding:4px 5px;justify-content:space-between}
+.xts137-ui header{background:#0b3344;color:#fff}.xts137-ui header small{color:#d1e8ee;font-size:9px;white-space:nowrap}
+.xts137-ui footer{background:#155879;color:#f4fbff;border-top:1px solid #5693a7;font-size:10px}.xts137-ui footer span{margin-right:auto}
+.xts137-ui button{min-height:44px;padding:2px 5px;border:1px solid #78afc2;border-radius:4px;background:#194c69;color:#fff;font:650 11px/1.13 system-ui}
+.xts137-ui button:focus-visible,.xts137-ui button[aria-current=page]{outline:2px solid #ffdb78;outline-offset:-3px}
+.xts137-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;padding:4px}
+.xts137-ui .xts137-tile{position:relative;min-width:0;min-height:64px;display:grid;place-content:center;justify-items:center;gap:6px;padding:4px;background:#155670;color:#eaf8ff;border:1px solid #4288a4;border-radius:4px;text-align:center;font:650 clamp(9px,2.6vw,12px)/1.08 system-ui;overflow-wrap:anywhere}
+.xts137-ui button.xts137-tile{background:#19749a;border-color:#86b9ca}.xts137-tile>b:not(.xts137-badge){font-size:19px;line-height:1}
+.xts137-badge{position:absolute;right:3px;bottom:3px;border-radius:10px;min-width:13px;padding:1px 2px;background:#af3543;color:white;font-size:10px;line-height:1.15}
+.xts137-rows{padding:4px;min-height:105px}.xts137-row{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px;padding:4px 6px;min-height:32px;border-bottom:1px solid #6195a5}
+.xts137-row.missed{background:#24566e;border-left:3px solid #f28a8c}.xts137-row strong,.xts137-row small{display:block}.xts137-row small{font-size:10px;color:#d8eff8}
+.xts137-ui .xts137-play{min-width:34px;font-size:13px}
+.xts137-scene{overflow:hidden;background:#23313a}.xts137-scene svg{display:block;width:100%;aspect-ratio:2.3}
+.xts137-transport{justify-content:center;color:#f8fbfc}.xts137-transport span{font-variant-numeric:tabular-nums}
+.xts137-name{text-align:center;color:#c9d6df;margin-top:4px;font:600 10px system-ui}

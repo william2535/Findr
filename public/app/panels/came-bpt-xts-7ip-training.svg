@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="360" viewBox="0 0 420 360">
+<title>Black CAME BPT XTS 7IP monitor with tiled home screen</title>
+<defs><linearGradient id="blue" x2="1" y2="1"><stop stop-color="#113445"/><stop offset="1" stop-color="#1289af"/></linearGradient></defs>
+<rect x="29" y="62" width="362" height="239" rx="17" fill="#232930" stroke="#5e7078" stroke-width="2"/>
+<circle cx="55" cy="73" r="2.5" fill="#74c7ed"/>
+<rect x="49" y="84" width="322" height="184" rx="5" fill="url(#blue)" stroke="#527489"/>
+<g fill="#225f7d" stroke="#6fa0b0"><rect x="61" y="100" width="91" height="54" rx="5"/><rect x="164" y="100" width="91" height="54" rx="5"/><rect x="267" y="100" width="91" height="54" rx="5"/><rect x="61" y="165" width="91" height="54" rx="5"/><rect x="164" y="165" width="91" height="54" rx="5"/><rect x="267" y="165" width="91" height="54" rx="5"/></g>
+<g font-family="sans-serif" font-size="8" fill="#e9f5fa" text-anchor="middle"><text x="106" y="140">Favourites</text><text x="209" y="140">Entry panels</text><text x="312" y="140">Contacts</text><text x="106" y="199">Video Recording</text><text x="209" y="199">Aux List</text><text x="312" y="199">Call register</text></g>
+<circle cx="139" cy="204" r="6" fill="#bb414b"/><circle cx="345" cy="204" r="6" fill="#bb414b"/>
+<path d="M49 236h322" stroke="#84bdcd"/><text x="66" y="255" fill="#e9f5fa" font-family="sans-serif" font-size="10" font-weight="700">CAME · BPT</text>
+<text x="209" y="288" text-anchor="middle" fill="#cbd6de" font-family="sans-serif" font-size="10">XTS 7IP</text>
+</svg>

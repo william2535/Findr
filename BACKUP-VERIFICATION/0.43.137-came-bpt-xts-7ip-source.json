@@ -1,0 +1,21 @@
+{
+  "version": "0.43.137",
+  "previousCommit": "23d2ecfde4c5cd46e7e0e752aca51a883250158a",
+  "backupBranch": "backup/web-0.43.136-before-came-bpt-xts-7ip",
+  "scope": "Add CAME XTS 7IP read-only synthetic calls and playback. Preserve original trainers and packs.",
+  "sha256": {
+    "docs/manual-emulator-audit/came-bpt-xts-7ip-evidence.md": "4e64d1913a02646f3c024ff1af9c3a4577c395d300c58dcf20fa1ec63f5184d5",
+    "public/app-release.json": "337df202208e9dfee2abd2c4dd2de83b9e66202179442a54241168a42387687c",
+    "public/app/app.mjs": "0ba86add43f12e59786db94bbd252e114970937cabe27c5e16854f1ea875f31a",
+    "public/app/index.html": "a7b355637ec16ba3a4bd86864d413203f5e7083052ace14a7b8d8aba17439885",
+    "public/app/panels/came-bpt-xts-7ip-training.svg": "332c162066db4d6d27e76eeece63f59074163353a3aae4b004dfd4689b5f4d95",
+    "public/app/test-builds/came-bpt-xts-7ip.mjs": "015953bd305133fc4cd9309216cf6b80b784225c7ca05c2da413ff0a62821837",
+    "public/app/test-builds/index.html": "11185ff676cb5673602537d9646e0dc80be269f57f00253f65c1b89468536a60",
+    "public/app/test-builds/registry.mjs": "91225214d0901aee147050cf3b8f6b2fed125e6990b6c674f3ce498efbd13eac",
+    "public/app/test-builds/test-builds.css": "689a2aaddf33867e16fae93eb79caae57b91420f7209f7bca7f46aea4597d4d6",
+    "public/app/test-builds/test-builds.mjs": "d7b5e4733a2c61bd8dff7d58e4725cc7b1a27de99838fd8ae451f574456f8aef",
+    "public/app/version.mjs": "3ff37b4581938077be6079572ecc61bb26858a3c0993d3df5cf6b69ee2c03b47",
+    "scripts/qa-manual-test-builds.py": "49c9c626a5dbf0cd1bd79f41ce24345f067905c18c4563f5f6c4711ffb898444",
+    "tests/test-build-came-bpt-xts-7ip.test.mjs": "e4d359b80740e052452730b6f8f7eace00b28f3fd545a2cbdea6b773f2ae6401"
+  }
+}
