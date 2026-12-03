@@ -247,7 +247,7 @@ input,textarea{width:100%;min-height:44px;padding:.65rem;border:1px solid #6e6b5
 .sentri-faux i{background:#252d31;border:1px outset #6b777d;border-radius:.14rem;width:68%;height:.8rem}
 .sentri-lamps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.32rem .18rem;font-size:clamp(.48rem,1.9vw,.76rem);line-height:1.12}
 .sentri-lamps span{min-width:0;display:flex;align-items:center;gap:.2rem;overflow-wrap:anywhere}
-.sentri-lamps i{background:#554e30;border:1px solid #262e32;border-radius:50%;width:.46rem;height:.46rem;flex:none}.sentri-lamps .sentri-zone i{background:#642f33}
+.sentri-lamps i{background:#554e30;border:1px solid #262e32;border-radius:50%;width:.46rem;height:.46rem;flex:none}.sentri-lamps .sentri-zone i{background:#642f33}.sentri-lamps [data-active=true] i{background:#ffe056;box-shadow:0 0 4px #a36d08}
 .sentri-leds.leds{display:flex;justify-content:space-evenly;margin:.6rem 0 0;gap:.12rem}.sentri-leds li{background:#36434a;border-color:#68787f;color:#fff;font-size:clamp(.52rem,2vw,.78rem)}
 .sentri-badge{width:max-content;margin:clamp(1rem,7vw,4rem) auto 0;background:#172126;padding:.24rem .45rem;border-bottom:2px solid #b52544;font:italic .8rem/1.1 system-ui;letter-spacing:.07em}
 

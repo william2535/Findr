@@ -20,7 +20,8 @@ Status meanings: **functional** is a tested, offline fictional workflow; **refer
 | Protec 6100 | Level 1, User and Engineer | Fictional allocation/deallocation of one prelogged spare | Zone Options → Testing on/off, one zone at a time | N93-571-87 Issue 5 §14.6; N93-572-88 Issue 12 §7.18 only. |
 | Protec 6300 (Rev 6) | Normal display, User and High Security recognition | Standalone add/remove unverified; same-type exchange reference only | Configured User → Advanced Options → Walk Test; OFF clears | 93-518-18 Issue 3 Rev 6 §6.7. Older issue uses a different key label. |
 | Protec 6500 | Pending | Pending | Pending | Tests log filter is not a walk test. |
-| Ziton ZP3, SMS SenTRI ONE, Fike Duonet V3 | Pending separately | Pending | Pending | Exact available level operations and exit path. |
+| SMS SenTRI ONE | Level 1 General and Level 2 Customer; Levels 3 and 4 recognition | Not verified; operating guide does not cover Engineering and Maintenance | User → Zones; Test YES/NO then Save; Quit discards drafts | Gent/Honeywell 4188-978 Issue 1 p.21. Not the separate Weekly Test. |
+| Ziton ZP3 and Fike Duonet V3 | Pending separately | Pending | Pending | Exact available level operations and exit path. |
 | Fike original TWINFLEXpro V2.00 | Normal, User, Supervisor; Engineer recognition only | Not applicable: conventional zones | Supervisor Silent Test; 1.START / 2.END for selected zone | 26-1028 pp.17, 19–21; no Audible/System or bulk tests. |
 | Kentec Sigma CP-A KA11080M2 | Level 1 general, Level 2 test and Level 3 recognition | Not applicable: conventional zones | AL2 Mode t → Select → Enter, then reverse | Exact Man-1138 Issue 08 §17.12; output controls not simulated. |
 | C-TEC CFP704-2 AlarmSense | Level 1 general, Level 2 lamp exercise and Level 3 test | Not applicable: conventional zones | AL3 practice select/toggle; repeat to clear, then Escape Access | DFU7002020 pp.15–17 and DFU0000702; lamp test remains separate. |

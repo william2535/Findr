@@ -1191,6 +1191,28 @@ def smoke(browser, root, models, width, offline):
                 skey("menu-select").click()
                 skey("menu-select").click()
                 expect(display).to_contain_text("Fault Log (0)")
+                role=page.get_by_label("Practice access mode")
+                role.select_option("al1")
+                expect(skey("menu-select")).to_have_attribute("aria-disabled","true")
+                role.select_option("al3")
+                expect(display).to_contain_text("Engineering Mode")
+                role.select_option("al4")
+                expect(display).to_contain_text("Maintenance Mode")
+                role.select_option("al2")
+                for key in ("cycle","menu-select","cycle","menu-select","cycle","cycle","plus"):
+                    skey(key).click()
+                expect(active).to_have_text("Test: [ YES ]")
+                lamp=player.locator('[data-sentri-lamp="Test"]')
+                expect(lamp).to_have_attribute("data-active","false")
+                skey("quit").click()
+                skey("menu-select").click()
+                for key in ("cycle","cycle","plus","menu-select","menu-select","demo-sentri-detector"):
+                    skey(key).click()
+                expect(lamp).to_have_attribute("data-active","true")
+                expect(player.locator("[data-screen-note]")).to_contain_text("Fictional detector tested")
+                for key in ("cycle","cycle","minus","menu-select"):
+                    skey(key).click()
+                expect(lamp).to_have_attribute("data-active","false")
             if model["id"] == "ziton-zp3":
                 expect(player.locator(".zp3-case")).to_be_visible()
                 expect(player.locator(".zp3-keys").locator("button, span")).to_have_count(20)

@@ -1,0 +1,20 @@
+{
+  "version": "0.43.92",
+  "previousCommit": "c9bdd67f69e2a86248cdd8bd6ac7cb30c3ffc2d8",
+  "backupBranch": "backup/web-0.43.91-before-sentri-practice",
+  "scope": "SenTRI ONE Issue 1 Customer form saves or discards a fictional zone walk test; distinct practice role recognition.",
+  "sha256": {
+    "docs/manual-emulator-audit/capability-audit.md": "45a49098f9d638df7417462a870e5eb30296c35f748b4f0d16cbfc290226b9c6",
+    "public/app-release.json": "ea4af0f524c45c959495cb2bb78d7acca7d2692050e18ab0252f351ddd486f3f",
+    "public/app/app.mjs": "a57ea2ba7b6d588f8bba9ba67df2be6e1a4e0dace2744b9699121755f59e4040",
+    "public/app/index.html": "785b78f32f044eab487d5bbfd9297fcdeee9a294af9b13d5305797a23a2f10f7",
+    "public/app/test-builds/gent-sentri-one.mjs": "ff989be70a439279b464da09564884665ae2a018f60e822ac4ec3b6825ed9a48",
+    "public/app/test-builds/index.html": "9b217fbf202c46f6a46f38b4735bd289d3773434fb8f5c43f8afe07d89b4314a",
+    "public/app/test-builds/registry.mjs": "c7fbb3df2a49b1d1a285473ed70633bbb1b37ea9e44639ee685f8e33a9a44337",
+    "public/app/test-builds/test-builds.css": "e2fe43e7b8cf447c3c15c3e75bb52936798221be47bf761c8d671d87759212a1",
+    "public/app/test-builds/test-builds.mjs": "be58b682c97f1ab77a9f2dc451fb7129a5d82a1fd2e8df7c886b7e251ec1a9d2",
+    "public/app/version.mjs": "4525c246a8fc1d072c262511d9a20eb954a892ae25d8b6bece8c1790bb01933b",
+    "scripts/qa-manual-test-builds.py": "28052177f976ce096ff526721c6eb34d690b00c076e6c712a0580d8ac31632fe",
+    "tests/test-build-gent-sentri-one.test.mjs": "a6a5e2f2ebb82bc643b504c3926213f58051cd5fe076b084bf93ccc3fd0d5cae"
+  }
+}

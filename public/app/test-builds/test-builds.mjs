@@ -1,4 +1,4 @@
-import {trainers} from './registry.mjs?findr_release=0.43.91';
+import {trainers} from './registry.mjs?findr_release=0.43.92';
 
 const content = document.querySelector('#content');
 const labRelease = new URL(import.meta.url).searchParams.get('findr_release') || 'unversioned';
@@ -257,8 +257,8 @@ function sentriFascia(){
         ${key('plus','+','Next record')}${key('quit','❘','Back')}
       </div>
       <div class="sentri-emergency">${['Cancel Buzzer','Reset','Sound Alarms','Silence Alarms'].map(inactive).join('')}</div>
-      <div class="sentri-lamps" aria-label="Unlit status and zone indicators">${lamps.map((label,i)=>
-        `<span class="${i>=8?'sentri-zone':''}"><i aria-hidden="true"></i>${label}</span>`).join('')}</div>
+      <div class="sentri-lamps" aria-label="Status and zone indicators">${lamps.map((label,i)=>
+        `<span class="${i>=8?'sentri-zone':''}" data-sentri-lamp="${label}"><i aria-hidden="true"></i>${label}</span>`).join('')}</div>
       <ul class="leds sentri-leds" role="list" aria-label="Simulated common indicators"></ul>
     </div>
     <div class="sentri-badge" aria-hidden="true"><b>SenTRI</b> one</div>
@@ -274,6 +274,8 @@ function sentriMap(t){
   return `<p><a href="${esc(t.video.url)}" target="_blank" rel="noopener noreferrer">${esc(t.video.title)}</a><br>
   <small>Fascia checked against the panel in the video preview and SMS manual. Button actions follow the manual.</small></p>
   <details class="mx-map" open><summary>SenTRI ONE menu map</summary><ul class="mx-tree">
+    <li><b>Customer → User → Zones:</b> select a fictional zone. Use the cycle key to move to Test, + or − to change Yes/No, and Save to apply. Set Test to No and Save to end the demo. This is not Weekly Test.</li>
+    <li><b>Engineer and Maintenance:</b> the operating manual does not cover their configuration menus. They are recognition only in this build.</li>
     <li><b>Menu → Logs → Historic → View</b> opens sample event history.</li>
     <li><b>Menu → Logs → Active → Fault → View</b> opens active faults. Load the fault scenario to see records.</li>
     <li><b>⟳</b> highlights the next option. <b>− / +</b> browse records. The two outer keys use the labels shown on the display.</li>
@@ -1413,6 +1415,8 @@ function renderTrainer(t) {
       : screen.rows?.[screen.selectedRow] || screen.current || '';
     if (zp || st || mx4 || duo || cpa || haes || cast || xfp || pearl || pr65 || axis || twin || id2 || p63 || d20 || p61 || xt2 || m690 || s98 || r8p || vr8 || emin || sl10 || t5 || o40 || ag4 || air || exg) cursorLabel=screen.current || '';
     if (st) {
+      const lamp=content.querySelector('[data-sentri-lamp="Test"]');
+      lamp.dataset.active=String(Boolean(screen.indicators?.find(i=>i.label==='Test')?.active));
       for (const [key,label] of [['menu-select',screen.legend[0]],['quit',screen.legend[1]]]) {
         const btn=content.querySelector(`[data-key="${key}"]`);
         btn.setAttribute('aria-label',label||'Inactive soft key');
@@ -1631,7 +1635,7 @@ function renderTrainer(t) {
         lamp.dataset.flashing=String(item?.active&&item.pattern==='flashing');
       }
     }
-    leds.innerHTML = (st?[indicators[1],indicators[0],indicators[2]]:indicators).map(indicatorMarker).join('');
+    leds.innerHTML = (st?['Common Fault','Power','Common Fire','Test'].map(label=>indicators.find(i=>i.label===label)).filter(Boolean):indicators).map(indicatorMarker).join('');
     leds.hidden = !screen.indicators?.length;
     const flashNote = screen.indicators?.some(item=>item.active && item.pattern === 'flashing')
       ? 'Flashing is marked by a ring and label instead of animated.' : '';

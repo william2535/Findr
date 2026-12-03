@@ -9,7 +9,7 @@ test('SenTRI ONE uses the exact catalogue fascia and Issue 1 five-key manual',()
   assert.equal(trainer.image,'gent-sentri-one.webp');
   assert.equal(trainer.packId,'gent-fire');
   assert.match(trainer.source.title,/4188-978 Issue 1/);
-  assert.deepEqual(trainer.controls.filter(control=>control.demo).map(control=>control.id),['demo-fault','demo-normal']);
+  assert.deepEqual(trainer.controls.filter(control=>control.demo).map(control=>control.id),['demo-sentri-detector','demo-fault','demo-normal']);
 });
 
 test('SenTRI ONE shows the green power lamp and amber common fault when the fictional scenario has faults',()=>{
@@ -40,4 +40,29 @@ test('SenTRI ONE Active Fault list is separate from Historic and contains no con
   assert.match(view(press(faults,'plus')).lines.join(' '),/Zone 2/);
   assert.equal(view(log(initialState())).title,'Fault Log (0)');
   for (const key of ['print','password','reset','disable','silence']) assert.equal(press(faults,key),faults);
+});
+
+test('SenTRI ONE Customer form saves one synthetic zone, quits unsaved edits and clears explicitly',()=>{
+  const form=use(initialState(),'menu-select','cycle','menu-select','cycle','menu-select');
+  const draft=use(form,'cycle','cycle','plus');
+  assert.deepEqual(draft.zoneTests,[]);
+  assert.equal(view(draft).current,'Test: [ YES ]');
+  assert.deepEqual(use(draft,'quit').zoneTests,[]);
+  const active=use(draft,'menu-select','menu-select','demo-sentri-detector');
+  assert.deepEqual(active.zoneTests,[1]);
+  assert.deepEqual(active.tested,[1]);
+  assert.equal(view(active).indicators.find(i=>i.label==='Test').active,true);
+  const cleared=use(active,'cycle','cycle','minus','menu-select');
+  assert.deepEqual(cleared.zoneTests,[]);
+  assert.deepEqual(cleared.tested,[]);
+});
+
+test('SenTRI ONE other roles do not borrow Customer menu permissions',()=>{
+  const start=initialState();
+  for(const [role,screen] of [['al1','status'],['al3','reference'],['al4','reference']]){
+    const state=use(start,'practice-role:'+role,'menu-select');
+    assert.equal(state.role,role);
+    assert.equal(state.screen,screen);
+    assert.deepEqual(state.zoneTests,[]);
+  }
 });
