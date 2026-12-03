@@ -4,7 +4,7 @@ import { trainer } from '../public/app/test-builds/risco-agility-4.mjs';
 const view = state=>trainer.view(state);
 const led = (state,prefix)=>view(state).indicators.find(x=>x.label.startsWith(prefix));
 
-test('UK Agility 4 simulates main-panel Ready and open-zone recognition only',()=>{
+test('UK Agility 4 simulates main-panel Ready and open-zone recognition remains available',()=>{
   const state=trainer.initialState();
   assert.equal(view(state).indicators.length,5);
   assert.equal(led(state,'Ready').active,true);
@@ -13,7 +13,8 @@ test('UK Agility 4 simulates main-panel Ready and open-zone recognition only',()
   assert.match(view(open).lines.join(' '),/open zones/);
   assert.strictEqual(trainer.press(state,'enter'),state);
   assert.strictEqual(trainer.press(state,'constructor'),state);
-  assert.ok(trainer.controls.every(c=>c.demo===true));
+  assert.equal(trainer.fascia,'risco-agility-4-panda');
+  assert.deepEqual(trainer.controls.filter(c=>!c.demo).map(c=>c.id),['older','newer','enter','back']);
 });
 test('AC and battery faults distinguish documented Power flash patterns without blinking the UI',()=>{
   const state=trainer.initialState();
@@ -26,5 +27,23 @@ test('AC and battery faults distinguish documented Power flash patterns without 
   assert.equal(led(state,'Power').pattern,undefined);
   assert.match(view(ac).note,/without flashing/);
   assert.deepEqual(trainer.press(battery,'ready'),state);
-  assert.ok(trainer.workflows.every(w=>w.pdfPage===9));
+  assert.ok(trainer.workflows.slice(2).every(w=>w.pdfPage===9));
+});
+
+
+const run=(state,...keys)=>keys.reduce((s,k)=>trainer.press(Object.freeze(s),k),state);
+test('Panda browses the sample log and remembers selection without changing the cabinet scenario',()=>{
+  const ac=run(trainer.initialState(),'ac-fault');
+  const menu=run(ac,'demo-menu');
+  assert.equal(view(menu).current,'Event Log');
+  const log=run(menu,'enter');
+  assert.equal(view(log).lines[0],'AC restored');
+  assert.deepEqual(run(log,'newer'),log);
+  assert.equal(view(run(log,'older')).lines[0],'AC fault');
+  assert.deepEqual(run(log,'older','older','older'),run(log,'older','older'));
+  const faults=run(log,'back','newer','enter');
+  assert.equal(view(faults).current,'AC fault');
+  assert.equal(view(run(faults,'back')).current,'Current Faults');
+  assert.deepEqual(run(ac,'digit-1','inert-lock','enter'),ac);
+  assert.deepEqual(run(faults,'back','back').scenario,ac.scenario);
 });

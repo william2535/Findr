@@ -1,0 +1,22 @@
+{
+  "version": "0.43.73",
+  "previousCommit": "e97c8c984e2f96c69c1d7bf630ded5599bb43f00",
+  "backupBranch": "backup/web-0.43.72-before-risco-agility-4",
+  "scope": "FINDR Test Lab: UK RISCO Agility 4 RW132V and Panda only; original emulators unchanged",
+  "evidence": "docs/manual-emulator-audit/risco-agility-4-evidence.md",
+  "sha256": {
+    "docs/manual-emulator-audit/risco-agility-4-evidence.md": "5f3267073e5ab9ca1eea8dc1565260f7224049e334b355fe2f17f6d57576dd81",
+    "docs/manual-emulator-audit/tester-guide.md": "dc60346324447a20a977ca6871972bb443a087d21aa88ad5ac4db22479482997",
+    "public/app-release.json": "eb368cf0a607ecc34e2bb0af7da97ca5f3c18cc070bb60a878093b6e3c184d1c",
+    "public/app/app.mjs": "6e8abdfd782b11ed1b635c214a95cd250ded67820966eb71797982d4971c107b",
+    "public/app/index.html": "687b74b486c8cf37c03537f0efcaa03c498c94ab64bb5502f78fa15a9cc3db20",
+    "public/app/test-builds/index.html": "bb9febabb73d07db93e49148ae7ddc2adf6113eea07891c6077d7f367ef45509",
+    "public/app/test-builds/registry.mjs": "72deea50a9263ea5e7658a2d489669677d1929c88a3899e7250da99bd7c76b37",
+    "public/app/test-builds/risco-agility-4.mjs": "bef7fea1cba6825bf970cadaacbfc329a055dc58171880359bf80bcf14849066",
+    "public/app/test-builds/test-builds.css": "1d4839515655b409a03e511cb1effd496734ec1bca4d1cf867dcdfeafb9cc5e9",
+    "public/app/test-builds/test-builds.mjs": "214f1a6eda71f4274652df9720c36fae9f682aeb6366b13279239641c7f64e06",
+    "public/app/version.mjs": "f390c222f4e751033c2943a812a022739fd3b81f49eb2804321297ac60caf780",
+    "scripts/qa-manual-test-builds.py": "a0cbb4d28f4000ba10958cea96e4b1df8e9e134c6ea14feec870a6f956353e80",
+    "tests/test-build-risco-agility-4.test.mjs": "dcba7f80456a61e67a385fc732b692c09c4ed0fb455c1f66a33a269956f511b8"
+  }
+}

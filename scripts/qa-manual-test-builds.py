@@ -171,6 +171,29 @@ def smoke(browser, root, models, width, offline):
                 ek("fault").click()
                 expect(front.locator('[data-emin-lamp="Fault"]')).to_have_attribute("data-active","true")
                 expect(front.locator('[data-emin-lamp="Fault"]')).to_have_attribute("data-flashing","false")
+            if model["id"] == "risco-agility-4":
+                panda=player.locator(".ag4-panda")
+                def agkey(value):
+                    return player.locator(f'[data-key="{value}"]')
+                expect(player.locator(".ag4-panel .lcd")).to_have_count(0)
+                expect(player.locator('[data-ag4-lamp="0"]')).to_have_attribute("data-rate","rapid")
+                agkey("low-battery").click()
+                expect(player.locator('[data-ag4-lamp="0"]')).to_have_attribute("data-rate","slow")
+                expect(agkey("inert-lock")).to_have_attribute("aria-disabled","true")
+                agkey("demo-menu").click()
+                expect(display.locator('[aria-current="true"]')).to_have_text("Event Log")
+                agkey("enter").click()
+                agkey("older").click()
+                expect(display.locator('[aria-current="true"]')).to_have_text("AC fault")
+                if not offline and width in (320,1440):
+                    player.locator(".ag4-pair").screenshot(path=f"/tmp/ag4-{width}.png")
+                agkey("back").click()
+                panda.focus()
+                page.keyboard.press("ArrowDown")
+                page.keyboard.press("Enter")
+                expect(display.locator('[aria-current="true"]')).to_have_text("Low battery")
+                agkey("back").click()
+                expect(display.locator('[aria-current="true"]')).to_have_text("Current Faults")
             if model["id"] == "orisec-wcp40k":
                 front=player.locator(".o40-cabinet")
                 def o40key(value):

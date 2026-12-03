@@ -77,3 +77,6 @@ Choose **Open sample event history → 8** for the newest sample and check that 
 
 ### Orisec W-CP-40K (physical keys)
 Open **Sample System Event Logs**; use **Down → Enter** for the mandatory samples. Press **Back** and check that the same choice stays highlighted. **Down → Enter** opens the separate chime history, with the zone number and label on different lines.
+
+### RISCO Agility 4 (UK cabinet with wireless Panda)
+Compare **Simulate an AC fault** and **Simulate a low battery fault** on the cabinet's Power light. Open **Read-only Panda exercise → Event Log → OK**, and press the upper scroll key to see the earlier fictional AC fault. The **gear/return key** goes back to the highlighted view.

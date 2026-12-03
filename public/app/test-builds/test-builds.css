@@ -1038,3 +1038,33 @@ button.cfp-key:focus-visible{outline:2px solid #fff1ab;outline-offset:1px}
 .o40-side span{height:clamp(15px,7cqi,32px);border-radius:5px;background:linear-gradient(#f9faf6,#deded8);border:1px solid #b4b3ad;box-shadow:inset 1px 1px #fff}
 
 .o40-nav button[data-key=up],.o40-nav button[data-key=down],.o40-nav button[data-key=left],.o40-nav button[data-key=right]{border-radius:6px}
+
+/* RISCO Agility 4 end station and separate wireless Panda. */
+.ag4-player .board{min-width:0}
+.ag4-pair{display:flex;align-items:flex-start;gap:clamp(.35rem,2vw,1.2rem);justify-content:center;max-width:540px;margin-inline:auto}
+.ag4-panel,.ag4-panda{container-type:inline-size;box-sizing:border-box;min-width:0;color:#162335}
+.ag4-panel{width:52%;position:relative;aspect-ratio:219.5/268.5;border:1px solid #9098a1;border-radius:11% 11% 9% 9% / 8%;overflow:hidden;background:linear-gradient(112deg,#f6f8f7,#cbd1d9 47%,#e9eef3 75%,#a8b1bc);box-shadow:inset 3px 0 5px #fff,inset -4px -3px 5px #8d98a9,0 8px 14px #0007}
+.ag4-grille{height:48%;margin:2% 5% 0;background:radial-gradient(circle at 62% 34%,#838b973d 0 9%,transparent 10%),radial-gradient(circle at 28% 72%,#828a9637 0 15%,transparent 16%),repeating-linear-gradient(#8a949f 0 1px,#e7ebed 1px 3px);border-radius:12% 12% 0 0 / 8%}
+.ag4-strip{display:grid;grid-template-columns:repeat(5,minmax(0,1fr)) 1.7fr;gap:3%;align-items:start;margin:3% 10% 0}
+.ag4-strip span{display:grid;justify-items:center;gap:2px;font:800 clamp(.35rem,4cqi,.62rem)/1 system-ui}
+.ag4-strip i{width:clamp(3px,2cqi,6px);height:clamp(6px,6cqi,15px);border-radius:2px;background:#454c57}
+.ag4-strip i[data-active=true][data-color=green]{background:#60db66;box-shadow:0 0 5px #42cb50}
+.ag4-strip i[data-active=true][data-color=amber]{background:#fdb84c;box-shadow:0 0 5px #e79135}
+.ag4-strip i[data-rate=rapid]{outline:2px dashed #343633;outline-offset:1px}
+.ag4-strip i[data-rate=slow]{outline:2px dotted #343633;outline-offset:1px}
+.ag4-strip b{align-self:start;margin-top:15%;height:28%;border:1px solid #7f8792;border-radius:2px;background:#dce0e6}
+.ag4-panel strong{position:absolute;bottom:12%;left:0;right:0;text-align:center;color:#57616c;font:800 clamp(.45rem,4cqi,.73rem)/1 system-ui;letter-spacing:.08em}
+.ag4-panda{width:39%;padding:0 9% 11%;flex:0 0 43%;border:1px solid #9e9d97;border-radius:5px 5px 8px 8px;background:linear-gradient(90deg,#d1d3ce,#f7f8f3 17%,#e8ebdf);box-shadow:inset 2px 0 3px #fff,0 8px 15px #0007}
+.ag4-mask{background:#121617;padding:30% 8% 11%;border-radius:0 0 5px 5px}
+.ag4-lcd.lcd{margin:0;min-height:4.2em;padding:.25em .28em;display:grid;align-content:start;line-height:1.25;background:linear-gradient(#a7b8a6,#8d9d8e);color:#143143;box-shadow:inset 0 0 5px #24464d;border:1px solid #293b42;font:750 .69rem/1.25 ui-monospace,monospace;border-radius:1px}
+.ag4-lcd.lcd p{margin:0;color:inherit}
+.ag4-lcd.lcd [aria-current=true]{background:#234b4a;color:#fff}
+.ag4-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin-top:.5rem}
+.ag4-grid button{width:100%;min-width:0;min-height:23px;aspect-ratio:1;padding:0;border:1px solid #6c777f;border-radius:50%;background:#ecede7;color:#253641;font:800 .65rem/1 system-ui;box-shadow:0 1px 1px #97a0a0}
+.ag4-grid button[aria-disabled=true]{opacity:.7}
+.ag4-grid button:focus-visible{outline:2px solid #235073;outline-offset:1px}
+@media(max-width:510px){
+  .ag4-pair{flex-wrap:wrap;align-items:center;gap:.65rem}
+  .ag4-panel{width:min(100%,10.5rem)}
+  .ag4-panda{box-sizing:border-box;flex:0 0 min(100%,11rem);padding:0 1.9rem 1.1rem}
+}
