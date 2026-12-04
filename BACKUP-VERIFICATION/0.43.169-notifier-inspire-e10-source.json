@@ -1,0 +1,21 @@
+{
+  "version": "0.43.169",
+  "previousCommit": "c5bfb957e3bb412154f0f3fd2b2b3131f2fc5df6",
+  "backupBranch": "backup/web-0.43.168-before-notifier-inspire-e10",
+  "scope": "Add Notifier INSPIRE E10 read-only sample history as the 100th experimental trainer. Original trainers unchanged.",
+  "sha256": {
+    "docs/manual-emulator-audit/notifier-inspire-e10-evidence.md": "8ecf380d9cb703b13bace6d0f3fd3f7650069a993a043afaef8409703e6b238f",
+    "public/app-release.json": "6e14b2d882398d125041373ce85d8e576149f652789cb056d44355908bbe6d22",
+    "public/app/app.mjs": "47261e9fd9ac5c9c0fefd206806c92e9920b0db30fe66e41748e4024e68c18a0",
+    "public/app/index.html": "115f3f0d69c539ab806b9e2ef0368f88c61925d6d8933ae7e4ee07f7324edc12",
+    "public/app/panels/notifier-inspire-e10-training.svg": "2971661866aa0c46f8c191aa3ef228943308c53a4dd0e1f3bcd1e12e18c709d3",
+    "public/app/test-builds/index.html": "280f74eaa420894a5697402216a3151466523c62a391b56de780f39a1eb9d107",
+    "public/app/test-builds/notifier-inspire-e10-history.mjs": "13991786a1de179d8320f518077b6ae75b48aea2afe18a54e9b0929fca808e5e",
+    "public/app/test-builds/registry.mjs": "5a719c7475659352cd89274611f2c01d40cf2908a5d368ae9a0fcd97d596be51",
+    "public/app/test-builds/test-builds.css": "1d5f81aef46a3d2b97d1706dc55ed1078968838b863a72ff12d904f8fc4e78c9",
+    "public/app/test-builds/test-builds.mjs": "d0c5ea8b34b4b1c15880cc27e4b23564b9acdac391b62c189e257a335191aa98",
+    "public/app/version.mjs": "b14cb434f8b1f7aa158d8528df0f2291dba93412393708c28d75ee516871f84a",
+    "scripts/qa-manual-test-builds.py": "518868466e3bb210a737fff1a6c318d631683eab30df248962004838c609e582",
+    "tests/test-build-notifier-inspire-e10.test.mjs": "ac8e1b32854bf07e7007289cbf4bbc8a1020c24319120dc8486f9090e0d2aa3b"
+  }
+}

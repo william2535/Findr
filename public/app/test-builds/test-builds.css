@@ -2902,3 +2902,35 @@ button.iq145-tab{cursor:pointer;touch-action:manipulation}
 .tak168-lock{display:block;margin:.27rem auto;width:.48rem;height:.48rem;border:2px solid #52615a;background:#bbc1b8;border-radius:50%}
 .tak168-bank{width:63%;height:clamp(18px,6.5vw,43px);margin:auto;border:2px solid #506466;border-radius:4px;background:radial-gradient(#9ba7a5 20%,#2e3939 28%) 0 0/7px 7px}
 .tak168-logo{display:block;margin:.3rem 0 0;text-align:center;color:#21302d;font:850 clamp(.52rem,1.66vw,.84rem)/1 system-ui}
+
+/* Notifier INSPIRE E10 portrait touchscreen in grey housing. */
+.insp169-box{box-sizing:border-box;width:min(100%,32rem);margin:auto;padding:clamp(.55rem,2vw,1.1rem);border:2px solid #737c7e;border-right-color:#3a4144;border-bottom-color:#414c51;border-radius:6px;background:linear-gradient(115deg,#999d9b,#6b7377);box-shadow:0 8px 21px #0008}
+.insp169-box .leds[hidden]{display:none}
+.insp169-row{display:grid;grid-template-columns:clamp(21px,12vw,57px) minmax(0,1fr) clamp(12px,4.8vw,25px);gap:.23rem}
+.insp169-side{display:grid;align-content:start;gap:.45em;background:#283a44;color:#d0d9dc;padding:.32em .22em;font:800 clamp(.34rem,1.12vw,.65rem)/1.13 system-ui;overflow-wrap:anywhere}
+.insp169-side .lit{color:#adee93}
+.insp169-lock{width:.53em;height:.53em;align-self:center;justify-self:center;border:1px solid #bec9cb;background:#22282b;border-radius:50%}
+.insp169-lower{height:clamp(12px,8vw,34px);margin-top:.36rem;border:1px solid #48565b;border-top-color:#b1bcbe}
+.insp169-row .lcd{box-sizing:border-box;min-height:clamp(9rem,38vw,13rem);margin:0;padding:0;background:#191a1b;color:#f0efed;border:2px solid #394145;border-radius:3px;text-shadow:none;overflow:hidden;font:680 clamp(.55rem,1.45vw,.82rem)/1.2 system-ui;letter-spacing:normal}
+.insp169-row h3{margin:.28em .4em;font:820 1.15em/1.15 system-ui}
+.insp169-status,.insp169-title,.insp169-safe,.insp169-filters,.insp169-menu{display:flex;align-items:center;gap:.24rem;flex-wrap:wrap}
+.insp169-status{padding:.3em .38em;background:#111416;justify-content:space-between}
+.insp169-status select,.insp169-search input{padding:.14em;background:#f1f0eb;color:#222a2e;border:1px solid #8f999d;border-radius:3px;font:inherit}
+.insp169-safe{min-height:clamp(2.8rem,13vw,4.8rem);background:#486c2e;padding:.35rem}
+.insp169-row p,.insp169-search{margin:.34em .42em}
+.insp169-row button{box-sizing:border-box;background:#303335;border:1px solid #7b8388;border-radius:4px;padding:.22em .36em;color:#f5f6f6;font:inherit;cursor:pointer;touch-action:manipulation;min-width:0}
+.insp169-row button[aria-pressed=true]{background:#e6e9e7;color:#22312d}
+.insp169-row button[aria-disabled=true]{opacity:.63;cursor:default}
+.insp169-row button:focus-visible,.insp169-row select:focus-visible,.insp169-row input:focus-visible{outline:2px solid #e6ce73;outline-offset:1px}
+.insp169-title,.insp169-menu,.insp169-filters{padding:.23rem .32rem}
+.insp169-filters{background:#242628}
+.insp169-filters button{border-radius:1rem}
+.insp169-search{display:grid;gap:.15em}.insp169-search input{width:100%;box-sizing:border-box}
+.insp169-events{max-height:15rem;overflow:auto}
+.insp169-events article{border-top:1px solid #54595d;background:#222526;padding:.21rem .23rem}
+.insp169-event{display:grid;grid-template-columns:minmax(0,.77fr) minmax(0,.83fr) minmax(0,1.25fr) 1.6rem;gap:.2rem;align-items:center;overflow-wrap:anywhere}
+.insp169-event button{min-height:1.65rem}
+.insp169-event button[aria-expanded=true]{background:#3c555e}
+.insp169-cat{border-radius:8px;background:#70562e;color:#fff;padding:.14em;justify-self:start}
+.insp169-cat.fire{background:#922b31}.insp169-cat.test{background:#23547a}
+.insp169-detail{display:grid;gap:.14rem;background:#2f3c42;margin:.26rem 0 0;padding:.28rem;color:#efeff0}

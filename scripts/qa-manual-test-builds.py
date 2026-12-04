@@ -106,6 +106,7 @@ const sequence={
  'ventcroft-firetrax-p8-lamps':['example-zone','test-lamps'],
  'eaton-xdetect-event-log':['event-log','view-log','filter-fault'],
  'kentec-taktis-view-devices':['view-devices','sel-101','more'],
+ 'notifier-inspire-e10-history':['menu','event-history','filter-fault','event-706'],
  'tynetec-advent-xt2-manager':['event-log','demo-flat-a','refresh'],
  'risco-lightsys-air':['comms-trouble'],
  'c-tec-cast-zfp':['demo-fault','faults','down','fault-detail'],
@@ -362,6 +363,18 @@ def smoke(browser, root, models, width, offline):
                 cfkey("restore").click()
                 expect(display.locator(".cf3-rows li")).to_have_count(1)
                 expect(display.locator(".cf3-detail")).to_contain_text("Fault restored")
+            if model["id"] == "notifier-inspire-e10-history":
+                expect(display.locator('.insp169-detail')).to_contain_text("Device not responding")
+                display.get_by_role("button",name="Collapse Sample corridor smoke",exact=True).click()
+                expect(display.locator('.insp169-detail')).to_have_count(0)
+                display.get_by_role("button",name="Search",exact=True).click()
+                display.locator('[data-insp169-term]').fill("training panel")
+                expect(display.locator(".insp169-count")).to_have_text("1 sample event")
+                expect(display.get_by_role("button",name="Expand Training panel",exact=True)).to_be_visible()
+                display.locator('[data-insp169-role]').select_option("l1")
+                display.get_by_role("button",name="Menu",exact=True).click()
+                expect(display.get_by_role("button",name="Event History",exact=True)).to_be_disabled()
+                assert display.evaluate("(el) => el.scrollWidth <= el.clientWidth")
             if model["id"] == "kentec-taktis-view-devices":
                 expect(display.get_by_role("status")).to_contain_text("Sample lobby smoke")
                 display.get_by_role("button",name="Back",exact=True).click()

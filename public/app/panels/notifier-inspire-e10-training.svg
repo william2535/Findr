@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 430" role="img" aria-label="Notifier INSPIRE E10 panel with portrait event history display">
+<defs><linearGradient id="cab" x2="1" y2="1"><stop stop-color="#a7a9a6"/><stop offset="1" stop-color="#677175"/></linearGradient></defs>
+<rect x="46" y="18" width="388" height="394" rx="7" fill="url(#cab)" stroke="#4b5354" stroke-width="3"/>
+<rect x="118" y="21" width="67" height="277" fill="#273943" stroke="#59676d"/>
+<g fill="#b4c4c6" font-family="sans-serif" font-size="8" text-anchor="end"><text x="164" y="66">FIRE</text><text x="164" y="85">FAULT</text><text x="164" y="104">SYSTEM FAULT</text><text x="164" y="123">DISABLE</text><text x="164" y="142">TEST</text><text x="164" y="161" fill="#adee93">POWER</text></g>
+<rect x="188" y="22" width="150" height="277" fill="#465456" stroke="#252f35"/>
+<text x="263" y="43" fill="#ecf3f4" font-size="12" font-family="sans-serif" font-weight="bold" text-anchor="middle">NOTIFIER</text>
+<rect x="200" y="57" width="126" height="215" rx="3" fill="#181a1b" stroke="#bac4c2" stroke-width="2"/>
+<text x="211" y="79" fill="#f2f1e8" font-size="11" font-family="sans-serif" font-weight="bold">Event History</text>
+<rect x="211" y="89" width="46" height="16" rx="7" fill="#76562e"/><text x="219" y="100" fill="#fff" font-size="8" font-family="sans-serif">Faults</text>
+<path d="M210 116h105m-105 34h105m-105 34h105m-105 34h105" stroke="#465158"/>
+<g fill="#e5eceb" font-family="sans-serif" font-size="8"><text x="211" y="135">Sample corridor smoke</text><text x="211" y="169">Training panel</text><text x="302" y="138">⌄</text><text x="302" y="172">⌄</text></g>
+<path d="M117 300h221v110" fill="none" stroke="#485355" stroke-width="2"/>
+<circle cx="389" cy="214" r="6" fill="#273438" stroke="#acb8b8" stroke-width="2"/>
+</svg>
