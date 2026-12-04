@@ -453,6 +453,16 @@ footer > span { flex: none; }
   background-image: none;
 }
 
+/* Gent trainers: keep the actual panel skins, status borders and actions intact.
+   Use a light OLED-black wash so the existing gold sparks show through. */
+.gent-root :is(.gent-card, .gent-stat, .gent-lesson-card, .gent-help-card,
+  .gent-source, .gent-map-node, .nano-panel-card) {
+  background: rgba(0, 0, 0, .14);
+}
+.gent-root :is(.gent-practice-code, .gent-device-row, .gent-callout, .nano-next-cue) {
+  background: rgba(0, 0, 0, .10);
+}
+
 /* Clear picture-library cards, image bays and saved-pack previews.
    The real product photographs and wiring sheets keep their original pixels. */
 :is(.panel-card, .device-card, .pack, .wiring-brand-card, .wiring-family-card),
