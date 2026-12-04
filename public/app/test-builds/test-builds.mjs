@@ -1,4 +1,4 @@
-import {trainers} from './registry.mjs?findr_release=0.43.171';
+import {trainers} from './registry.mjs?findr_release=0.43.172';
 import {trainerSearchIndex, matchesTrainer} from './lib/trainer-search.mjs?findr_release=0.43.131';
 
 const content = document.querySelector('#content');
@@ -2294,14 +2294,16 @@ function net2EventsScreen(state,screen){
       r.canDelete?`<div class="pax-filters"><button type="button" data-key="remove-request">Remove sample controller</button></div>`:''}`;
   }
   if(!screen.events)return `<div class="pax-status"><strong>${esc(screen.title)}</strong>${screen.lines.map(line=>`<p>${esc(line)}</p>`).join('')}</div>`;
-  const {rows,doors,count,current}=screen.events;
+  const {rows,doors,count,current,columns,types,filtered,order,activeType}=screen.events;
   return `<div class="pax-bar"><strong>Events</strong><span>Read-only sample</span><button type="button" data-key="events-back">Back</button></div>
   <div class="pax-filters"><label>Search events<input type="search" data-pax-field="keyword" value="${esc(state.keyword)}" maxlength="80" autocomplete="off"></label>
-    <button type="button" data-key="events-search">Search</button><button type="button" data-key="events-clear">Clear</button>
+    <button type="button" data-key="events-search">Search</button><button type="button" data-key="events-clear">Clear</button><button type="button" data-key="events-extend" aria-expanded="${state.advanced}">Extend View</button>
     <label>Door<select aria-label="Door" data-pax-field="door">${doors.map(([id,label])=>`<option value="${id}"${id===state.door?' selected':''}>${label}</option>`).join('')}</select></label></div>
-  <p class="pax-count" role="status">${esc(count)} · Newest first</p>
+  ${state.advanced?`<div class="pax-filters pax-advanced" aria-label="Advanced search"><label>Event type<select aria-label="Event type" data-pax-field="type">${types.map(([id,label])=>`<option value="${esc(id)}"${id===state.eventType?' selected':''}>${esc(label)}</option>`).join('')}</select></label><p>Press Search to apply.</p></div>`:''}
+  <p class="pax-count" role="status">${esc(count)} · ${esc(order)}${filtered?' · Events filtered':''}${activeType!=='all'?' · '+esc(activeType):''}</p>
+  ${rows.length?'':'<p class="pax-empty">No matching sample events.</p>'}
   <div class="pax-results" role="region" tabindex="0" aria-label="Net2 sample events"><table>
-    <thead><tr><th scope="col">Date/time</th><th scope="col">User</th><th scope="col">Where</th><th scope="col">Event</th><th scope="col">Details</th></tr></thead>
+    <thead><tr>${columns.map(([id,label])=>`<th scope="col"${state.sort===id?' aria-sort="'+state.direction+'"':''}><button type="button" data-key="event-sort=${id}">${label}${state.sort===id?`<span aria-hidden="true"> ${state.direction==='ascending'?'↑':'↓'}</span>`:''}</button></th>`).join('')}</tr></thead>
     <tbody>${rows.map(row=>`<tr${row.id===state.selected?' aria-current="true"':''}><td><button type="button" data-key="event-row=${row.id}" aria-label="Select ${esc(row.where)} event at ${row.time}">12 Sep ${row.time}</button></td><td>${esc(row.user)}</td><td>${esc(row.where)}</td><td>${esc(row.event)}</td><td>${esc(row.details)}</td></tr>`).join('')}</tbody>
   </table></div><p class="pax-selected" role="status">${esc(current)}</p>`;
 }
@@ -3557,6 +3559,7 @@ function renderTrainer(t) {
       if(event.target.dataset.paxField==='keyword')state=t.press(state,'event-keyword='+event.target.value);
     });
     lcd.addEventListener('change',event=>{
+      if(event.target.dataset.paxField==='type')state=t.press(state,'event-type='+event.target.value);
       if(event.target.dataset.paxField==='door'){
         state=t.press(state,'event-door='+event.target.value);
         paint();

@@ -1,0 +1,26 @@
+{
+  "version": "0.43.172",
+  "previousCommit": "6e0f6258f6531c34c7f0707b5ef5b56a8d34ba34",
+  "backupBranch": "backup/web-0.43.171-before-paxton-events-depth",
+  "scope": "Read-only simulated desktop Events upgrades for two existing Paxton Net2 trainers; 100 experimental trainers unchanged.",
+  "sha256": {
+    "docs/manual-emulator-audit/paxton-net2-nano-evidence.md": "47355124d43340a7a0025341c4cc68b28c5a13f8c660758f0e882a190079978b",
+    "docs/manual-emulator-audit/paxton-net2-plus-evidence.md": "d4d767d6a7a8198ff8b468df5b82a965bc4c02dc3de63ce2f30dea6cc03d4060",
+    "docs/manual-emulator-audit/trainer-depth-pass.md": "6a7346b47ae7897246f8e4b3def1d9d6aa0862b1e904c65de2175a480ab14d14",
+    "public/app-release.json": "4929645f2b70647e6ac2ee310eb9d550fb42c1c2affc174de284059ab95d68aa",
+    "public/app/app.mjs": "debe013d6263cf53234bcbe39e4cd58649dd63dfad1bbd1de295a8a3a90c30c6",
+    "public/app/index.html": "857c77c1884e81c3f577c4355f3b40b2e3c175fa478954aeb0ccd4e26a4fbb76",
+    "public/app/test-builds/index.html": "1cb51537a48f922363c53c7cc35f165b4482b980cad52ed265744c3010dd0ec4",
+    "public/app/test-builds/paxton-net2-nano.mjs": "8e5766dfef62eb63960a73855293971dd9d22dc904ebca0c52b09985c5ec6fdc",
+    "public/app/test-builds/paxton-net2-plus.mjs": "9ccd6a402bdbf2eddf86b38ab05b4c519657ef5a6d37688a0d87d51eebaa024c",
+    "public/app/test-builds/registry.mjs": "fc4bd6a229422358d4ce705a8383bec56eaca1ba829d66e0c4ebabc1f4f26ce6",
+    "public/app/test-builds/shared/paxton-net2-events.mjs": "b6db6fc2bc399071ef283f8d2aab1a8733b536abf95086e2b26167fac6be5a8e",
+    "public/app/test-builds/test-builds.css": "1d219cd9bc9d0b5e3896e1cf17736e18f76e610bb26a4713a233b852bd11527b",
+    "public/app/test-builds/test-builds.mjs": "1e276b6b33ea55ce05aee6feee76bd3abca348eff65599b32b82f78ae4860e15",
+    "public/app/version.mjs": "f50a0e78c0ca4e8903a29b9078f28bb5734d1fbab1ff31e01cef1d47fe317538",
+    "scripts/qa-manual-test-builds.py": "7ea01e0c129dce60d841ce7551fb7e1b309da06d328f073dd7baa362c8faa8bf",
+    "tests/test-build-paxton-net2-events-depth.test.mjs": "fc909baa4e974291617db31adb749fccf5a242c2bffded1eda00f06b4d69cd13",
+    "tests/test-build-paxton-net2-nano.test.mjs": "7b94bbf02bfcd1208c6b52ca27bf225b02797418226d5bf54464778f3dc00e94",
+    "tests/test-build-paxton-net2-plus.test.mjs": "6c40b2ee6c21b41d2072f5b6ad517645796acf9a1a86332d634c32d3cd33a3b1"
+  }
+}

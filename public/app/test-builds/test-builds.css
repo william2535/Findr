@@ -2940,3 +2940,8 @@ button.iq145-tab{cursor:pointer;touch-action:manipulation}
 .insp169-info dt{color:#b9c4c7}.insp169-info dd{margin:0}
 .insp169-info>button{text-align:start;min-height:32px}
 .insp169-info>button[aria-expanded=true]{background:#3c555e}
+
+.pax-results th button{background:transparent;color:#16334d;border-color:transparent;padding:.28rem .2rem}
+.pax-results th[aria-sort] button{border-color:#547597;background:#f7fbff}
+.pax-advanced{background:#e6eef6}
+.pax-empty{font-weight:750}

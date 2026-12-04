@@ -11,7 +11,7 @@ test('the scoped source and pictured board match Net2 Plus rather than Classic',
   assert.equal(trainer.category, 'Access control');
   assert.match(trainer.source.title, /INS-30080/);
   assert.equal(new URL(trainer.source.url).hostname, 'www.paxton-access.com');
-  assert.deepEqual(trainer.workflows.map(workflow => workflow.pdfPage), [1, 3, 4, 3, 3, 3, 3]);
+  assert.deepEqual(trainer.workflows.map(workflow => workflow.pdfPage), [2, 3, 1, 3, 4, 3, 3, 3, 3]);
   assert.equal(trainer.controls.length, 8);
   assert.ok(trainer.controls.every(control => control.demo));
   const app = new URL('../public/app/', import.meta.url);
