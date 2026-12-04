@@ -104,6 +104,7 @@ const sequence={
  'lynteck-nexus-8-log':['yes'],
  'pac-511-dci-indicators':['sample-a'],
  'ventcroft-firetrax-p8-lamps':['example-zone','test-lamps'],
+ 'eaton-xdetect-event-log':['event-log','view-log','filter-fault'],
  'tynetec-advent-xt2-manager':['event-log','demo-flat-a','refresh'],
  'risco-lightsys-air':['comms-trouble'],
  'c-tec-cast-zfp':['demo-fault','faults','down','fault-detail'],
@@ -360,6 +361,15 @@ def smoke(browser, root, models, width, offline):
                 cfkey("restore").click()
                 expect(display.locator(".cf3-rows li")).to_have_count(1)
                 expect(display.locator(".cf3-detail")).to_contain_text("Fault restored")
+            if model["id"] == "eaton-xdetect-event-log":
+                expect(display.get_by_role("table")).to_contain_text("Supply trouble recorded")
+                expect(display.locator('tbody tr')).to_have_count(5)
+                display.get_by_role("button",name="Next page",exact=True).click()
+                expect(display.get_by_role("table")).to_contain_text("Initial interface fault")
+                expect(display.locator('tbody tr')).to_have_count(1)
+                display.locator('[data-eat167-role]').select_option("l1")
+                expect(display.get_by_role("button",name="Event Log",exact=True)).to_be_disabled()
+                assert display.evaluate("(el) => el.scrollWidth <= el.clientWidth")
             if model["id"] == "ventcroft-firetrax-p8-lamps":
                 expect(display.locator('[data-lit="true"]')).to_have_count(30)
                 expect(display.get_by_role("status")).to_contain_text("silent cue")

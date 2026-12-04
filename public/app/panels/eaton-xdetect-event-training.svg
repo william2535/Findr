@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 510 380" role="img" aria-label="Eaton xDetect small modular control panel displaying a sample event page">
+<defs><linearGradient id="box" x2="1" y2="1"><stop stop-color="#efefe9"/><stop offset="1" stop-color="#acafa9"/></linearGradient><pattern id="grille" width="7" height="7" patternUnits="userSpaceOnUse"><rect width="7" height="7" fill="#232b28"/><circle cx="3" cy="3" r="1" fill="#676d68"/></pattern></defs>
+<rect x="49" y="16" width="412" height="343" rx="8" fill="url(#box)" stroke="#898d89" stroke-width="4"/>
+<rect x="76" y="48" width="358" height="163" rx="6" fill="#1b2526"/>
+<rect x="90" y="62" width="330" height="135" rx="2" fill="#12578d"/>
+<text x="99" y="81" fill="#edf8ff" font-family="sans-serif" font-size="12" font-weight="bold">xDetect · Panel 1</text>
+<text x="99" y="103" fill="#edf8ff" font-family="sans-serif" font-size="15" font-weight="bold">View Event Log</text>
+<rect x="99" y="112" width="280" height="63" fill="#ddeff9"/>
+<path d="M101 129h275m-275 16h275m-275 16h275" stroke="#9eb8c8" stroke-width="2"/>
+<text x="109" y="124" font-family="sans-serif" fill="#264b61" font-size="8">DATE         TIME      PANEL         MODULE                           DETAILS</text>
+<text x="389" y="138" font-family="sans-serif" fill="#edf8ff" font-size="20">⇈</text><text x="389" y="170" font-family="sans-serif" fill="#edf8ff" font-size="20">⇊</text>
+<rect x="105" y="229" width="290" height="97" rx="5" fill="url(#grille)" stroke="#3d4841" stroke-width="2"/>
+<circle cx="429" cy="281" r="8" fill="#c2c3b8" stroke="#646c66" stroke-width="3"/>
+<text x="255" y="345" text-anchor="middle" font-size="17" font-family="sans-serif" font-weight="bold" fill="#3b4540">EATON</text>
+</svg>

@@ -1,0 +1,21 @@
+{
+  "version": "0.43.167",
+  "previousCommit": "0ce8ab48c47a705cdab6ba155040ac8a07c13d44",
+  "backupBranch": "backup/web-0.43.166-before-eaton-xdetect",
+  "scope": "Add Eaton xDetect modular read-only touchscreen event history. Original trainers unchanged.",
+  "sha256": {
+    "docs/manual-emulator-audit/eaton-xdetect-evidence.md": "5b0b657f5728c685bfbd8a62b16e5b4ff130c635c8c7eccad3827bd4cf386327",
+    "public/app-release.json": "3e61167f36edcc5502f3bf3f7809a206dd6dfc88a584f8b09d22b0bf5b237d9e",
+    "public/app/app.mjs": "843ad5b7c1b5c810b1ee0e34b9f4c89efd7837918b6b17d2326623c5bcc80cbe",
+    "public/app/index.html": "80a876a596adda7fb0cf00e0faeec24e36e1875034d40bc3f72d72afd17cdda8",
+    "public/app/panels/eaton-xdetect-event-training.svg": "af3f50d7e25a63b9dc43aec921c5c34dd3c2313d6dbb58baa77a6ef5eefc3eec",
+    "public/app/test-builds/eaton-xdetect-event-log.mjs": "ca2bc2f14f2debe4627943699218084c3a85b7f3e05f3b32f91be5ebb34049e6",
+    "public/app/test-builds/index.html": "a9fb8e30f788119ba1db69157421dde6d7a4ca742e4704aca477749312aea1a3",
+    "public/app/test-builds/registry.mjs": "721d09100b7cd907dbc440e6bc04f55b53e12777cd6ccebd099b85f31b03f78d",
+    "public/app/test-builds/test-builds.css": "5a858289196b622c099f3bde40338e5f54d15ff0ee7dd3d4d6d68faa20acf2f0",
+    "public/app/test-builds/test-builds.mjs": "c7533506169dff00387d19cb4c020061ca5c4fc6d2164ee4ee1ba471609ff4e4",
+    "public/app/version.mjs": "d2c402f21fbaf12c51ac468ffb26fb2d428d57ee3a15c4184dfb5280d234395a",
+    "scripts/qa-manual-test-builds.py": "5ceb992669d839ffabab074d08dbacb6ce04b1a45b492cc38f5761d9a7af23ce",
+    "tests/test-build-eaton-xdetect.test.mjs": "6f477d8c66b4cb790c048f30a0a8fb6961cc2aa6471164e2818d36548fba117a"
+  }
+}

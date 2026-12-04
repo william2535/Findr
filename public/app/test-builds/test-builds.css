@@ -2830,3 +2830,42 @@ button.iq145-tab{cursor:pointer;touch-action:manipulation}
 .ven166-options button[aria-pressed=true]{background:#47765c}
 .ven166-options button[aria-disabled=true]{cursor:default}
 .ven166-controls button{min-height:1.75rem;font-size:clamp(.48rem,1.32vw,.75rem);font-weight:850}
+
+/* Eaton xDetect modular small enclosure with colour touchscreen and lower annunciator bank. */
+.eat167-cab{position:relative;box-sizing:border-box;width:min(100%,42rem);margin:auto;padding:clamp(.4rem,2.4vw,1.5rem) clamp(.5rem,3vw,1.9rem) .5rem;border:2px solid #a6a8a5;border-bottom-color:#747977;border-right-color:#565e5c;border-radius:6px;background:linear-gradient(126deg,#deded8,#b5b7b0);box-shadow:0 8px 26px #0008}
+.eat167-cab .leds[hidden]{display:none}
+.eat167-bezel{padding:clamp(.2rem,1.3vw,.57rem);border:1px solid #687171;border-radius:4px;background:#1c2425}
+.eat167-bezel .lcd{margin:0;padding:0;min-height:0;overflow:hidden;color:#f2f8fb;background:#12578d;border:1px solid #182f44;border-radius:2px;text-shadow:none;box-shadow:none}
+.eat167-ui{font:720 clamp(.53rem,1.32vw,.81rem)/1.12 system-ui;letter-spacing:normal}
+.eat167-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.15rem;padding:.35em .5em;background:#003d70;color:#e6f2fc}
+.eat167-top label{display:flex;align-items:center;gap:.26em}
+.eat167-top select,.eat167-date select{box-sizing:border-box;width:auto;padding:.18em;min-height:0;color:#102839;background:#e9f2fa;border:1px solid #809eae;font:inherit}
+.eat167-ui h3{margin:.4em 0 .26em;padding:0 .5em;color:#fff;font:850 1.16em/1.15 system-ui}
+.eat167-menu{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(2px,.6vw,5px);margin:.25rem}
+.eat167-ui button,.eat167-inert{display:grid;align-content:center;justify-items:center;min-width:0;min-height:2.5em;padding:.2em .09em;border:1px solid #6eacce;border-radius:4px;background:#0d5389;color:#f2f8ff;font:inherit;text-align:center;overflow-wrap:anywhere}
+.eat167-menu button,.eat167-inert{min-height:3.7em}
+.eat167-inert{opacity:.68;border-color:#7296ad}
+.eat167-ui i{font:normal 1.32em/1 system-ui}
+.eat167-ui button{cursor:pointer;touch-action:manipulation}
+.eat167-ui button[aria-disabled=true]{color:#cee0ec;cursor:default;opacity:.7}
+.eat167-ui button:focus-visible,.eat167-ui select:focus-visible{outline:2px solid #ffdb69;outline-offset:1px}
+.eat167-lockmsg,.eat167-date{margin:.28rem .33rem}
+.eat167-date{display:flex;gap:.4rem;align-items:center;flex-wrap:wrap}
+.eat167-result{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.24rem;padding:0 .3rem .32rem}
+.eat167-result>div:first-child{min-width:0}
+.eat167-result b{display:block;padding:.28em;background:#034779;color:#e5f2fd}
+.eat167-result table{width:100%;table-layout:fixed;border-collapse:collapse;background:#eef3f7;color:#223a47;font-size:.91em}
+.eat167-result th,.eat167-result td{text-align:left;padding:.25em .16em;overflow-wrap:anywhere;border-right:1px solid #b7c9d3}
+.eat167-result th:nth-child(3){width:8%}
+.eat167-result th{background:#c6dbea;color:#163b54}
+.eat167-result tbody tr:nth-child(even){background:#dbe6ee}
+.eat167-arrows{display:grid;gap:.18em;align-content:center}
+.eat167-arrows button{width:clamp(1.55rem,8vw,2.7rem);font-size:.78em}
+.eat167-toolbar{display:flex;gap:.4em;align-items:center;padding:.24em .45em;background:#003d71;color:#dbeaf4}
+.eat167-toolbar button{display:flex;gap:.25em;padding:.16em .3em;min-height:1.7em}
+.eat167-grille{width:66%;height:clamp(18px,7vw,43px);margin:.35rem auto 0;border:2px solid #444b47;background:radial-gradient(#6f7470 20%,#202522 30%) 0 0/5px 5px;border-radius:4px}
+.eat167-lock{position:absolute;right:1.1%;bottom:23%;width:.48em;height:.48em;border-radius:50%;border:2px solid #4e5855;background:#b9c1b6}
+.eat167-logo{display:block;margin:.25em auto 0;text-align:center;color:#3f4847;font:900 clamp(.51rem,1.62vw,.81rem)/1 system-ui;letter-spacing:.12em}
+
+.eat167-result th:nth-child(3){width:12%;white-space:nowrap}
+@media(max-width:430px){.eat167-arrows button span{display:none}.eat167-arrows button{min-height:1.8rem}.eat167-arrows button i{font-size:1.45rem}}
