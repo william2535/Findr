@@ -1,0 +1,21 @@
+{
+  "version": "0.43.173",
+  "previousCommit": "c093a618256150332623889fac39db1fef34f8d0",
+  "backupBranch": "backup/web-0.43.172-before-taktis-depth",
+  "scope": "Read-only Kentec Taktis information and history; retain all 100 trainer IDs and original 16.",
+  "sha256": {
+    "docs/manual-emulator-audit/kentec-taktis-evidence.md": "8adbac9cf2bf6f1f4dabde2dd5d131cd2538a860853e7d5fafefe95ab6a5498c",
+    "docs/manual-emulator-audit/trainer-depth-pass.md": "894aee2d6fffb0915a9bf4c0b4dc8828862592548aa7334df1d4fc726154a812",
+    "public/app-release.json": "b704a6591621e74343e1ae895bf1a7a71b8e20188e85ecd2a5151044e8c3c75b",
+    "public/app/app.mjs": "7c38ff47b7be8794cd264a4ce2cab2e6a49d341bf9195f792b72967f15c1d9ba",
+    "public/app/index.html": "ff35ee972724d2d2a533744235d9e1cf62a1e2b42d4c094cc176f95dfc4dfb2c",
+    "public/app/test-builds/index.html": "5aace4b41aa17a9f6eac205c46f0a2e3d3f742ac1f6470f6e968faabfb685896",
+    "public/app/test-builds/kentec-taktis-view-devices.mjs": "82b76e91a572b8cdeb32afc8f9de1e4950616c68a903048c10bb7730c7aaf25d",
+    "public/app/test-builds/registry.mjs": "ed40f001b7e3ff0317acebf164a3500a8e29de6b9771407f8cb8e20be3a2c7de",
+    "public/app/test-builds/test-builds.css": "86e5686ea78595fc116ca13ef3c57bde2aa9d8d9df2a1660c4547892221468e2",
+    "public/app/test-builds/test-builds.mjs": "c25e1f283ab743ed499317f97ebc72e08705132ba4ff83faae18edc4fbe98092",
+    "public/app/version.mjs": "89a3236dc5ccaa26414c6383420bcb16aba47ff9ddd35d6891dd007728ade12b",
+    "scripts/qa-manual-test-builds.py": "2ead26e60cee63738487b6442a82b5f7239833cd12951666bc4c585cc03142dd",
+    "tests/test-build-kentec-taktis.test.mjs": "1d98979b4f7ea77b44dee3ac21ec41c8904537b943fdb34a43619430fec9ee95"
+  }
+}

@@ -2883,6 +2883,7 @@ button.iq145-tab{cursor:pointer;touch-action:manipulation}
 .tak168-work{margin:.12rem .26rem .28rem;padding:.43em;border:3px solid #8f2d91;border-radius:5px;background:#f0f3f4;color:#28323b}
 .tak168-work h3,.tak168-work p{margin:.08rem 0 .35rem}
 .tak168-work h3{font:850 1.15em/1.2 system-ui}
+.tak168-work h3[aria-current=page]{background:#713878;color:#fff;border-radius:3px;padding:.22em .39em}
 .tak168-work button{border:1px solid #796079;border-radius:4px;padding:.28em .4em;background:#f6eef7;color:#472a4a;font:inherit;cursor:pointer;overflow-wrap:anywhere;min-width:0;touch-action:manipulation}
 .tak168-work button[aria-pressed=true]{background:#713878;border-color:#55265e;color:#fff}
 .tak168-work button[aria-disabled=true]{color:#605b62;cursor:default;background:#e1dfe3}
@@ -2893,6 +2894,10 @@ button.iq145-tab{cursor:pointer;touch-action:manipulation}
 .tak168-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.83fr);gap:.25em;align-items:center;margin:.17em 0}
 .tak168-row button{text-align:left}
 .tak168-row span{overflow-wrap:anywhere}
+.tak168-event{padding:.3em;border-inline-start:3px solid #766570;background:#e2e9ef}
+.tak168-event[data-kind=Fire]{border-inline-start-color:#a23139}
+.tak168-event[data-kind=Fault]{border-inline-start-color:#905400}
+.tak168-event button{text-align:center;min-height:30px}
 .tak168-count{color:#40536e}
 .tak168-detail{padding:.33rem;background:#e1e9ee;border:1px solid #9cabba;border-radius:3px}
 .tak168-detail strong{display:block;padding:.22em;background:#704077;color:#fff}

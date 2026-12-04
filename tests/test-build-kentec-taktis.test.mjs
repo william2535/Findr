@@ -20,3 +20,35 @@ test('Taktis keeps device details read-only and refuses device access in Level 1
  assert.strictEqual(t.press(l1,'view-devices'),l1);
  for(const s of [l1,run('view-devices'),run('view-devices','sel-101','more')])for(const k of ['disable','enable','test','add','remove','learn','PIN','unlock','reset','isolate','evacuate'])assert.strictEqual(t.press(s,k),s);
 });
+test('Taktis System Information shows three fictional pages and Back unwinds them',()=>{
+ const info=run('system-info');
+ assert.equal(t.view(info).information.find(([k])=>k==='GUI software version')[1],'TRAIN-2.4');
+ const next=t.press(info,'more-info');
+ assert.ok(t.view(next).information.some(([,v])=>v==='Not fitted'));
+ const last=t.press(next,'more-info');
+ assert.deepEqual(t.view(last).information,[['Alarm counter','2']]);
+ assert.strictEqual(t.press(last,'more-info'),last);
+ assert.deepEqual(t.press(last,'back'),next);
+ assert.deepEqual(t.press(next,'back'),info);
+ assert.equal(t.press(info,'back').screen,'controls');
+ const l1=t.press(last,'role-l1');
+ assert.strictEqual(t.press(l1,'system-info'),l1);
+ assert.equal(t.press(l1,'role-l2').screen,'controls');
+});
+test('Taktis events filter fixture rows, preserve the selected event on Back and do not alter history',()=>{
+ const all=run('event-log');
+ assert.equal(t.view(all).eventRows.length,4);
+ const faults=t.press(all,'event-kind:Fault');
+ assert.ok(t.view(faults).eventRows.every(e=>e[2]==='Fault'));
+ assert.strictEqual(t.press(faults,'event-detail:e2'),faults);
+ const detail=t.press(faults,'event-detail:e1');
+ assert.deepEqual(t.view(detail).eventDetail.slice(4),['No reply',2,3,'201']);
+ assert.strictEqual(t.press(detail,'clear-log'),detail);
+ const back=t.press(detail,'back');
+ assert.equal(back.eventKind,'Fault');
+ assert.equal(back.selectedEvent,'e1');
+ assert.equal(t.press(back,'event-kind:Fire').selectedEvent,null);
+ const l1=t.press(detail,'role-l1');
+ assert.strictEqual(t.press(l1,'event-log'),l1);
+ assert.equal(t.view(t.press(t.press(l1,'role-l2'),'event-log')).eventRows.length,4);
+});

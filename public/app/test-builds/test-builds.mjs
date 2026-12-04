@@ -1,4 +1,4 @@
-import {trainers} from './registry.mjs?findr_release=0.43.172';
+import {trainers} from './registry.mjs?findr_release=0.43.173';
 import {trainerSearchIndex, matchesTrainer} from './lib/trainer-search.mjs?findr_release=0.43.131';
 
 const content = document.querySelector('#content');
@@ -1025,10 +1025,19 @@ function tak168Screen(s){
  const k=(id,label,p=null,d=false)=>`<button type="button" data-key="${esc(id)}" aria-disabled="${d}"${p===null?'':` aria-pressed="${p}"`}>${esc(label)}</button>`;
  const select=(i)=>`<button type="button" data-key="sel-${s.rows[i][0]}" aria-pressed="${s.selected===s.rows[i][0]}">${esc(s.rows[i][4])}</button>`;
  const d=s.detail;
+ const e=s.eventDetail;
+ const menu=(id,label)=>k(id,label,null,s.role==='l1');
+ const fields=pairs=>`<dl>${pairs.map(([name,value])=>`<div><dt>${esc(name)}</dt><dd>${esc(String(value))}</dd></div>`).join('')}</dl>`;
  return `<div class="tak168-ui"><div class="tak168-tabs"><span>Fire</span><span>Faults</span><span>Other Events</span><b aria-current="page">User Controls</b></div>
- <div class="tak168-work"><h3>${esc(s.title)}</h3>
- ${s.screen==='controls'?`<div class="tak168-toolbar">${k('view-devices','View Devices',null,s.role==='l1')}</div>
- ${s.role==='l1'?'<p>View Devices requires Level 2 practice.</p>':''}`
+ <div class="tak168-work"><h3${s.screen!=='controls'?' aria-current="page"':''}>${esc(s.title)}</h3>
+ ${s.screen==='controls'?`<div class="tak168-toolbar">${menu('system-info','System Information')}${menu('event-log','View Event Log')}${menu('view-devices','View Devices')}</div>
+ ${s.role==='l1'?'<p>These training menus require Level 2 practice.</p>':''}`
+ :s.screen==='info'?`<section class="tak168-detail" aria-label="Sample system information"><strong>Page ${s.infoPage+1} of ${s.infoPageCount} · Sample values</strong>${fields(s.information)}</section><div class="tak168-toolbar">${k('back','Back')}${s.infoPage+1<s.infoPageCount?k('more-info','More'):''}</div>`
+ :s.screen==='events'?`<div class="tak168-toolbar" aria-label="Event filters">${s.eventKinds.map(kind=>k('event-kind:'+kind,kind+' Events',s.eventKind===kind)).join('')}</div>
+ <p class="tak168-count" role="status">${s.eventRows.length} sample events</p>
+ <div class="tak168-results">${s.eventRows.map(r=>`<div class="tak168-row tak168-event" data-kind="${esc(r[2])}"><span>${esc(r[1])} · ${esc(r[2])}<br>${esc(r[3])}</span><button type="button" data-key="event-detail:${esc(r[0])}" aria-label="More Details: ${esc(r[3])}" aria-pressed="${s.selectedEvent===r[0]}">More Details</button></div>`).join('')}</div>
+ <div class="tak168-toolbar">${k('back','Back')}</div>`
+ :s.screen==='event-detail'?`<div class="tak168-detail" role="status"><strong>${esc(e[3])}</strong>${fields([['Time',e[1]],['Event',e[2]],['Message',e[4]],['Loop',e[5]],['Zone',e[6]],['Address',e[7]]])}</div><div class="tak168-toolbar">${k('back','Back')}</div>`
  :s.screen==='devices'?`<div class="tak168-filters"><div>${k('by-loop','Loop',s.by==='loop')}${k('by-zone','Zone',s.by==='zone')}
  <label>${s.by==='loop'?'Loop number':'Zone number'} <select data-tak168-value>${s.values.map(v=>`<option${v===s.value?' selected':''}>${v}</option>`).join('')}</select></label></div>
  <div>${k('all-types','All types',!s.types.length)}${s.typeOptions.map(type=>k('type:'+type,type,s.types.includes(type))).join('')}</div></div>
@@ -3436,7 +3445,8 @@ function renderTrainer(t) {
         state=t.press(state,id);paint();
         if(retain){
           const controls=Array.from(lcd.querySelectorAll('button[data-key]')).filter(el=>el.getAttribute('aria-disabled')!=='true');
-          (controls.find(el=>el.dataset.key===id)||controls[0])?.focus({preventScroll:true});
+          (controls.find(el=>id==='back'&&state.screen==='events'&&state.selectedEvent&&el.dataset.key==='event-detail:'+state.selectedEvent)
+           ||controls.find(el=>el.dataset.key===id)||controls[0])?.focus({preventScroll:true});
         }
         return;
       }
