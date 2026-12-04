@@ -6,6 +6,9 @@ const events = [
   { date: '05/12/26', time: '09:18', flat: 'Demo Flat B', text: 'Smoke alarm' },
   { date: '05/12/26', time: '08:52', flat: 'Demo Flat A', text: 'Activity start' },
 ];
+const demoVersions = {display:'DEMO-DISPLAY 3.x',controller:'DEMO-XT2 2.x'};
+const demoNotes = 'FINDR practice site. Compare the display and controller version labels before reporting a sample issue.';
+const demoActivity = [{flat:'Demo Flat A',tally:3},{flat:'Demo Flat B',tally:1},{flat:'Demo Flat C',tally:0}];
 const filters = () => ({ from:'', to:'', sensor:'', extra:'' });
 const eventMeta=[['2026-12-05','', 'Activity'],['2026-12-05','Smoke alarm',''],['2026-12-05','','Activity']];
 const callRows=[
@@ -32,6 +35,7 @@ function press(state, key) {
   if (state.example==='offline') return state;
   if(state.screen==='home'&&key==='settings'&&canEdit(state))return {...state,screen:'settings',editing:false};
   if(state.screen==='settings'&&canEdit(state)){
+    if(['version','notes','flat-activity'].includes(key))return {...state,screen:key};
     if(key==='configure-flats')return {...state,screen:'configure',editing:false};
     if(key==='network-reference'&&state.role==='engineer')return {...state,screen:'network-reference'};
     return state;
@@ -44,7 +48,7 @@ function press(state, key) {
     if(key==='close-settings')return {...state,screen:'settings',editing:false};
     return state;
   }
-  if(state.screen==='network-reference'&&key==='close-settings')return {...state,screen:'settings'};
+  if(['network-reference','version','notes','flat-activity'].includes(state.screen)&&key==='close-settings')return {...state,screen:'settings'};
 
   if (state.screen==='home') {
     if(key==='event-log') return {...createSample(state,'events'),example:state.example};
@@ -79,6 +83,9 @@ function view(state) {
   if(state.example==='offline'){
     return {title:'Homepage · offline example',lines:['Offline','Display not connected'],note,current:'Offline'};
   }
+  if(state.screen==='version')return {title:'Version',lines:[],versions:demoVersions,note:note+' Training values are not firmware recommendations. Commands are not simulated.'};
+  if(state.screen==='notes')return {title:'Notes',lines:[demoNotes],note:note+' Read-only training note.'};
+  if(state.screen==='flat-activity')return {title:'Flat Activity',lines:[],rows:demoActivity,note:note+' Sample totals only; Reset Counts is not simulated.'};
   if(['settings','configure','network-reference'].includes(state.screen)){
     const label=state.screen==='settings'?'Settings':state.screen==='configure'?'Configure Flats':'Network · Engineer reference';
     return {title:label,lines:state.screen==='configure'?[state.demoLabel]:state.screen==='network-reference'?['Engineer-only screen · no IP fields are editable']:[],
@@ -118,7 +125,7 @@ export const trainer = {
   id: 'tynetec-advent-xt2-manager',
   title: 'Tynetec Advent XT2 Manager’s Display Panel',
   category: 'Warden call',
-  scope: 'XT2 touchscreen Manager’s Display Panel matched to FM0817-6, not the earlier XT or the XT2 controller. Fictional Alarm Status, Event Log, Flat Status and a Manager/Engineer display label exercise. No care system connection.',
+  scope: 'XT2 touchscreen Manager’s Display Panel matched to FM0817-6, not the earlier XT or the XT2 controller. Fictional Alarm Status, Event Log, Flat Status with Manager/Engineer display labels, software version readouts, Notes and Flat Activity. No care system connection.',
   fascia:'tynetec-xt2-display',
   image: 'tynetec-xt2-manager.webp',
   packId: 'tynetec-warden-call',
@@ -126,6 +133,9 @@ export const trainer = {
   roles,
   controls: [
     {id:'settings',label:'Settings'},
+    {id:'version',label:'Version'},
+    {id:'notes',label:'Notes'},
+    {id:'flat-activity',label:'Flat Activity'},
     {id:'configure-flats',label:'Configure Flats'},
     {id:'network-reference',label:'Network · read-only reference'},
     { id: 'alarm-status', label: 'Alarm Status' },
@@ -140,6 +150,8 @@ export const trainer = {
     { id: 'demo-flat-a', label: 'Select demo Flat A', demo: true },
   ],
   workflows: [
+    {label:'Compare the two software versions',description:'Select Manager or Engineer in FINDR. Open Settings → Version to compare the fictional Manager’s Panel and XT2 System readouts. Close returns to Settings.',pdfPage:16},
+    {label:'Read Notes and Flat Activity',description:'In Manager or Engineer mode, open Settings → Notes or Flat Activity. Review the fictional site note or compare three sample tally counts; neither screen changes a record.',pdfPage:17},
     {label:'Change a fictional display label',description:'In Manager mode open Settings and Configure Flats. Select the built-in sample row, choose a demo label and save. Compare the Flat Status display. This does not enrol or remove devices.',pdfPage:14},
     { label: 'Recognise normal status', description: 'Find the No Calls and System OK labels shown on the touchscreen homepage.', pdfPage: 5 },
     { label: 'Recognise disconnected status', description: 'Compare the illustrative Offline label with the normal example.', pdfPage: 5 },

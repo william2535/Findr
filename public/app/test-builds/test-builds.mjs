@@ -1,4 +1,4 @@
-import {trainers} from './registry.mjs?findr_release=0.43.173';
+import {trainers} from './registry.mjs?findr_release=0.43.173-menu-depth-1';
 import {trainerSearchIndex, matchesTrainer} from './lib/trainer-search.mjs?findr_release=0.43.131';
 
 const content = document.querySelector('#content');
@@ -361,8 +361,8 @@ function duonetScreen(screen){
 }
 function duonetMap(){
   return `<details class="mx-map" open><summary>Duonet V3 menu map</summary><ul class="mx-tree">
-    <li>Open the fictional <b>Supervisor demo</b>. Choose <b>3. View Logs → 2. Current Faults</b> after loading a fault sample.</li>
-    <li><b>3. View Logs → 5. Event Logs</b> shows the log filters. All Events, Fire Event and Fault Event are playable.</li>
+    <li>Load the fictional status reports and open the <b>Supervisor demo → 3. View Logs</b>. Browse Warnings, Faults, Disablements and Tests. Load a fault example to populate Current Faults.</li>
+    <li><b>3. View Logs → 5. Event Logs</b> shows the log filters. Browse All Events or any of the four event-type groups.</li>
     <li>Arrows move the highlight. Number keys highlight the numbered choice; Enter opens it. Esc returns.</li>
     <li>The role selector changes the read-only menus. Silent Test is a reference only; its zone picker and finish are not simulated.</li>
   </ul></details>`;
@@ -861,8 +861,16 @@ function xt2ManagerScreen(state,screen){
   }
   if(state.screen==='settings'){
     return header+heading+`<div class="xt2-home"><div class="xt2-tiles">${key('configure-flats','Configure Flats')}
-      ${key('network-reference','Network','',state.role!=='engineer')}</div><p>Manager configures the fictional display label. Network is Engineer reference only.</p></div>`;
+      ${key('version','Version')}${key('notes','Notes')}${key('flat-activity','Flat Activity')}
+      ${key('network-reference','Network','',state.role!=='engineer')}</div><p>Read sample information or practise editing the fictional display label. Network is Engineer reference only.</p></div>`;
   }
+  if(state.screen==='version')return header+heading+`<div class="xt2-call-table"><table aria-label="Sample software versions">
+    <thead><tr><th>Component</th><th>Fictional version</th></tr></thead><tbody><tr><td>Manager’s Panel</td><td>${esc(screen.versions.display)}</td></tr>
+    <tr><td>XT2 System</td><td>${esc(screen.versions.controller)}</td></tr></tbody></table></div><div class="xt2-home"><p>Commands are not available in this trainer.</p>${key('close-settings','Close')}</div>`;
+  if(state.screen==='notes')return header+heading+`<div class="xt2-home"><p>${esc(screen.lines[0])}</p>${key('close-settings','Close')}</div>`;
+  if(state.screen==='flat-activity')return header+heading+`<div class="xt2-call-table"><table aria-label="Sample flat activity">
+    <thead><tr><th>Flat</th><th>Tally</th></tr></thead><tbody>${screen.rows.map(row=>`<tr><td>${esc(row.flat)}</td><td>${row.tally}</td></tr>`).join('')}</tbody></table></div>
+    <div class="xt2-home"><p>Read-only sample totals.</p>${key('close-settings','Close')}</div>`;
   if(state.screen==='network-reference')return header+heading+`<div class="xt2-home"><p>Network is an Engineer tab. Address fields are not reproduced.</p>${key('close-settings','Close')}</div>`;
   if(state.screen==='configure'){
     return header+heading+`<div class="xt2-call-table"><table aria-label="Fictional Configure Flats">

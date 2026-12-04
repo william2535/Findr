@@ -1,0 +1,14 @@
+# Experimental trainer menu-depth pass
+
+Only FINDR Test Lab builds are in scope. The original emulator pages and trainer engines are untouched. These are model-specific, offline exercises with fictional records, not commissioning tools or hardware validation. A menu label, reference page or example of an active state is not an implemented control.
+
+## Pass 1
+
+| Test Lab build | New playable menus | Evidence | Still open |
+| --- | --- | --- | --- |
+| Fike Duonet V3 main panel | Supervisor → View Logs has independently browsable warning, fault, disablement and test reports. Event Log → By Event Type has distinct samples for user actions, panel events, fire and faults. Escape restores the parent selection. | [Fike 26-0810 Issue 5, pp. 14–15](https://my.fike.com/_fike_docs/Fire_Detection/Control_Panels/EN_Panels_FST/Duonet_and_Quadnet/Manuals/DN_UserGuide_V2V3_26-0810-5.pdf#page=14); exact V3 menu diagram and descriptions. | Device/address/date/network filters need verified entry screens. The Current Tests report is a snapshot; starting or ending a walk test remains reference only. |
+| Tynetec Advent XT2 Manager’s Display Panel | Manager and Engineer can open Version, Notes and Flat Activity from Settings. User cannot. Version shows separate fictional display/controller values, and Flat Activity shows three demo tally rows. | [Legrand Care FM0817-6, pp. 11 and 16–17](https://www.tynetec.co.uk/wp-content/uploads/2026/01/FM0817-6-Managers-Panel-User-Manual.pdf#page=16); same unit and edition. | Privileged commands, tally reset and real settings are intentionally inactive. The manufacturer's update video is listed but was not used as evidence for these menu paths. |
+
+## Next evidence checks
+
+Use the [capability audit](capability-audit.md) for earlier model-specific checks. Review the current registry, not the number at the end of that older report. For each model record the hardware/firmware boundary, source edition and page or timestamp, menu entry and return, and cases that remain reference only. Start with manufacturer menu diagrams and screen images; use vendor demos or bench footage to corroborate ambiguous keys and not to substitute a different product. Expand the verified menu by category rather than copying controls between manufacturers.
