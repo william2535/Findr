@@ -2723,3 +2723,33 @@ button.iq145-tab{cursor:pointer;touch-action:manipulation}
 .sal162-scroll td,.sal162-scroll th{padding:.45em .33em;overflow-wrap:anywhere;text-align:left}
 .sal162-scroll th{background:linear-gradient(#f1f1f1,#dddfdf);color:#2c3b41;font-size:.86em}
 .sal162-scroll tr:nth-child(even){background:#f2f2f3}
+
+/* Castle 1600 remote: ivory shell, red LED window and a right-hand hinged card. */
+.cas163-front{box-sizing:border-box;display:grid;grid-template-columns:.65fr 1.55fr .72fr;width:min(100%,33rem);margin:auto;gap:clamp(.22rem,1.2vw,.55rem);padding:clamp(.43rem,2vw,1.05rem);border:2px solid #bfbfb1;border-bottom-color:#98988a;border-radius:5px;background:linear-gradient(145deg,#edecdf,#d1d1c4);color:#36392f;box-shadow:0 8px 23px #0008}
+.cas163-front .leds[hidden]{display:none}
+.cas163-left{min-width:0;display:grid;align-content:start;gap:.6em;justify-items:start;padding:.45em .25em;border-right:1px solid #b4b5a8;font:800 clamp(.39rem,1.4vw,.68rem)/1 system-ui;color:#465041}
+.cas163-left span{color:#376042}
+.cas163-vents{width:100%;height:clamp(22px,6vw,45px);background:repeating-linear-gradient(#7c8174 0,#7c8174 1px,transparent 1px,transparent 5px)}
+.cas163-left b{margin-top:1.7em}
+.cas163-centre{box-sizing:border-box;min-width:0;padding:clamp(.2rem,1.3vw,.55rem);border:1px solid #a4a799;background:#e6e6d9;border-radius:4px}
+.cas163-window{display:grid;place-items:center;margin:0 0 .3em;background:#dadace;border:1px solid #c1c1b5;padding:.3em;border-radius:3px}
+.cas163-window .lcd{position:relative;box-sizing:border-box;display:grid;place-items:center;width:48%;min-width:3em;min-height:1.35em;margin:0;padding:0 .25em;border-radius:2px;border:1px solid #372225;background:linear-gradient(#371c22,#1e1114);color:#ff5b50;text-shadow:0 0 5px #ed443c;font:800 clamp(1.18rem,5vw,2.23rem)/1.3 monospace}
+.cas163-alt{display:grid}
+.cas163-alt b{grid-area:1/1}
+.cas163-alt b+b{opacity:0}
+@media(prefers-reduced-motion:no-preference){
+ .cas163-alt b:first-child{animation:cas163-flip 1.6s steps(1,end) infinite}
+ .cas163-alt b+b{animation:cas163-flip 1.6s -.8s steps(1,end) infinite}
+ .cas163-ready{animation:cas163-pulse 1.6s ease infinite}
+}
+@keyframes cas163-flip{0%{opacity:1}50%,100%{opacity:0}}
+@keyframes cas163-pulse{50%{opacity:.48}}
+.cas163-pad{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(2px,.7vw,5px);padding:.12em}
+.cas163-pad span,.cas163-pad button{display:grid;place-items:center;box-sizing:border-box;min-height:clamp(1.3rem,5vw,2.1rem);padding:0;border:1px solid #686e67;border-radius:3px;background:linear-gradient(#aeb3ac,#858d84);color:#202922;font:900 clamp(.7rem,2.1vw,.98rem)/1 system-ui}
+.cas163-pad button{touch-action:manipulation;cursor:pointer}
+.cas163-pad button[aria-disabled=false]{border-color:#264c3e;box-shadow:inset 0 0 0 1px #5e8770}
+.cas163-pad button[aria-disabled=true]{cursor:default}
+.cas163-pad button:focus-visible{outline:2px solid #0b674d;outline-offset:1px}
+.cas163-flap{min-width:0;align-self:stretch;padding:.45em .2em;border-left:2px solid #aeb2a5;box-shadow:inset 1px 0 #f8f8f1;background:#dadbd1;color:#4f5a50;font:800 clamp(.35rem,1.1vw,.61rem)/1.1 system-ui}
+.cas163-flap i{display:block;height:clamp(7px,3vw,13px);border-bottom:1px solid #b4baaf}
+.cas163-help{margin:.6em auto 0;width:min(100%,33rem);color:#e9e6d5;font:700 .76rem/1.25 system-ui;text-align:center}

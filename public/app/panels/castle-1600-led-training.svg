@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 292" role="img" aria-label="Castle Care-Tech 1600 LED keypad with open blank training flap">
+<defs><linearGradient id="shell" x2="1" y2="1"><stop stop-color="#edece1"/><stop offset="1" stop-color="#c9ccbf"/></linearGradient>
+<pattern id="keys" x="177" y="108" width="55" height="35" patternUnits="userSpaceOnUse"><rect width="47" height="27" rx="4" fill="#919b90" stroke="#626c62"/></pattern></defs>
+<rect x="20" y="36" width="500" height="223" rx="7" fill="url(#shell)" stroke="#a4a998" stroke-width="3"/>
+<path d="M150 46v204M407 46v204" stroke="#a4a998" stroke-width="2"/>
+<g fill="#415c46" font-family="sans-serif" font-size="12" font-weight="bold"><text x="42" y="70">• POWER</text><text x="42" y="220">CASTLE</text></g>
+<path d="M44 99h70m-70 7h70m-70 7h70m-70 7h70m-70 7h70m-70 7h70" stroke="#778378" stroke-width="2"/>
+<rect x="176" y="53" width="216" height="48" rx="5" fill="#d4d6c9"/>
+<rect x="251" y="59" width="65" height="36" rx="4" fill="#311d22"/>
+<text x="283" y="85" text-anchor="middle" fill="#ff6759" font-size="23" font-family="monospace" font-weight="bold">E</text>
+<rect x="177" y="108" width="216" height="136" fill="url(#keys)"/>
+<g fill="#202922" text-anchor="middle" font-weight="bold" font-family="monospace" font-size="17"><text x="201" y="128">1</text><text x="255" y="128">2</text><text x="310" y="128">3</text><text x="365" y="128">A</text>
+<text x="201" y="163">4</text><text x="255" y="163">5</text><text x="310" y="163">6</text><text x="365" y="163">B</text>
+<text x="201" y="198">7</text><text x="255" y="198">8</text><text x="310" y="198">9</text><text x="365" y="198">C</text>
+<text x="201" y="233">*</text><text x="255" y="233">0</text><text x="310" y="233">#</text><text x="365" y="233">D</text></g>
+<text x="420" y="70" fill="#516258" font-weight="bold" font-size="10" font-family="sans-serif">SAMPLE ZONES</text>
+<path d="M421 88h86m-86 16h86m-86 16h86m-86 16h86m-86 16h86" stroke="#aab3a9"/>
+</svg>

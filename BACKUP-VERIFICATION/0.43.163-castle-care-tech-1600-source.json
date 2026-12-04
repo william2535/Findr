@@ -1,0 +1,21 @@
+{
+  "version": "0.43.163",
+  "previousCommit": "cbb9e2c8f0cedec5b63ee3e68e51cafb90a97871",
+  "backupBranch": "backup/web-0.43.162-before-castle-care-tech-1600",
+  "scope": "Add Castle Care-Tech 1600 read-only LED history and timestamp trainer. Original trainers unchanged.",
+  "sha256": {
+    "docs/manual-emulator-audit/castle-care-tech-1600-evidence.md": "9de7734292ee66ec159bcca9bcf5c0d65be8c3e3bacac628e358617dd88f9d70",
+    "public/app-release.json": "535ab9f29c8d109b073dee8aa1b68c9b6692d4a5b7e550c90342644d8ff7ed07",
+    "public/app/app.mjs": "1e1b93e6740ee887779b19caee2ca8237f20e521fd805f115cfff9dc6ef113ac",
+    "public/app/index.html": "b8cd6cd9e07eed8e4fa5461660d957d5520845d881543c0d57928474e954b7d3",
+    "public/app/panels/castle-1600-led-training.svg": "18a1f1a698bccd72d3e1042a119c34b69f21e6a229b63806e70226040adcd582",
+    "public/app/test-builds/castle-care-tech-1600-log.mjs": "3e526e322547ff3519f9be4134eec5c64edae133200c9c4e906006248833843a",
+    "public/app/test-builds/index.html": "3071594e5fc19d97e0f32f2c26e04017b476a46f4b150dfcfc60825a844d5d3c",
+    "public/app/test-builds/registry.mjs": "a56a4c1116307f033f30b3ce8311a9ba5d34f94b8903e4d77a11c7a4c25cadf9",
+    "public/app/test-builds/test-builds.css": "990dc665616245e1c5f76d26259a0db784ff06605665a13f0537c27645a04458",
+    "public/app/test-builds/test-builds.mjs": "17bf0102024b5438379aeefa658629adad3850b59e063056e87fa8be59a72e9e",
+    "public/app/version.mjs": "c973870b4e8108cf60244b3b3436601a7336a54e14e405e1dfa202bb35574926",
+    "scripts/qa-manual-test-builds.py": "9b44e9455775eb5a6003d32835ab8d592d9d3e23b9efdda3a2f534b576ab20a4",
+    "tests/test-build-castle-care-tech-1600.test.mjs": "77efdaecda776129c329aa839a047d66dce11e78ad91deda45c1a731e5dabbec"
+  }
+}

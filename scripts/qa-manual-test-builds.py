@@ -100,6 +100,7 @@ const sequence={
  'fenwalnet-8000-ml-versions':['7','1'],
  'ademco-accord-led-log':['0'],
  'salto-space-cu4000-audit':['audit-trail'],
+ 'castle-care-tech-1600-log':['3','0','hash'],
  'tynetec-advent-xt2-manager':['event-log','demo-flat-a','refresh'],
  'risco-lightsys-air':['comms-trouble'],
  'c-tec-cast-zfp':['demo-fault','faults','down','fault-detail'],
@@ -115,7 +116,7 @@ console.log(JSON.stringify(trainers.map(t=>{
  if (!differs(state)) throw Error('Exercise does not change the visible trainer: '+t.id);
  const end=t.view(state);
  const lamps=(end.indicators || []).filter(i=>i.color || i.pattern === 'flashing');
- return {id:t.id,title:t.title,category:t.category,illustration:t.illustration||null,keys,initial:t.fascia==="id2000"?start.lines[0]:start.title,result:t.fascia==="id2000"?end.lines[0]:t.fascia==="castle-euro-mini-lcd"?end.display[0]:t.fascia==="mircom-fx-2000-ds-trouble"?end.lines[2]:t.fascia==="ade-accenta-gen4-lcd-log"?end.lines[0]:t.fascia==="gamewell-fci-7100-log"?"TROUBLE RESTORED":t.fascia==="ge-vigilant-vs2-history"?end.lines[2]:t.fascia==="faraday-mpc6000-history"?end.lines[1]:end.title,lamps};
+ return {id:t.id,title:t.title,category:t.category,illustration:t.illustration||null,keys,initial:["id2000","castle-care-tech-1600-log"].includes(t.fascia)?start.lines[0]:start.title,result:["id2000","castle-care-tech-1600-log"].includes(t.fascia)?end.lines[0]:t.fascia==="castle-euro-mini-lcd"?end.display[0]:t.fascia==="mircom-fx-2000-ds-trouble"?end.lines[2]:t.fascia==="ade-accenta-gen4-lcd-log"?end.lines[0]:t.fascia==="gamewell-fci-7100-log"?"TROUBLE RESTORED":t.fascia==="ge-vigilant-vs2-history"?end.lines[2]:t.fascia==="faraday-mpc6000-history"?end.lines[1]:end.title,lamps};
 })));
 """
 
@@ -356,6 +357,15 @@ def smoke(browser, root, models, width, offline):
                 cfkey("restore").click()
                 expect(display.locator(".cf3-rows li")).to_have_count(1)
                 expect(display.locator(".cf3-detail")).to_contain_text("Fault restored")
+            if model["id"] == "castle-care-tech-1600-log":
+                front=player.locator(".cas163-front")
+                front.get_by_role("button",name="#",exact=True).click()
+                expect(display.locator('[aria-label="F-4"]')).to_be_visible()
+                front.get_by_role("button",name="#",exact=True).click()
+                expect(display).to_have_text(".")
+                front.get_by_role("button",name="*",exact=True).click()
+                expect(display).to_have_text("E")
+                assert front.evaluate("(el) => el.scrollWidth <= el.clientWidth")
             if model["id"] == "salto-space-cu4000-audit":
                 front=player.locator(".sal162-shell")
                 front.get_by_role("button",name="Filter Source",exact=True).click()
