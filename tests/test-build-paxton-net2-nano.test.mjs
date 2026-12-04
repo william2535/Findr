@@ -14,7 +14,7 @@ test('the exact Net2 Nano board, pack and Paxton page are attached', async () =>
   assert.equal(trainer.category, 'Access control');
   assert.equal(new URL(trainer.source.url).hostname, 'www.paxton-access.com');
   assert.match(trainer.source.title, /ins-30075/);
-  assert.deepEqual(trainer.workflows.map(workflow => workflow.pdfPage), [5, 4, 2, 2, 2]);
+  assert.deepEqual(trainer.workflows.map(workflow => workflow.pdfPage), [2, 3, 5, 4, 2, 2, 2]);
   await access(new URL(`panels/${trainer.image}`, app));
 });
 
