@@ -12,3 +12,9 @@ Only FINDR Test Lab builds are in scope. The original emulator pages and trainer
 ## Next evidence checks
 
 Use the [capability audit](capability-audit.md) for earlier model-specific checks. Review the current registry, not the number at the end of that older report. For each model record the hardware/firmware boundary, source edition and page or timestamp, menu entry and return, and cases that remain reference only. Start with manufacturer menu diagrams and screen images; use vendor demos or bench footage to corroborate ambiguous keys and not to substitute a different product. Expand the verified menu by category rather than copying controls between manufacturers.
+
+## Pass 2
+
+| Test Lab build | New playable menus | Evidence | Still open |
+| --- | --- | --- | --- |
+| Ziton ZP3 main panel, software 3.12 | Numbered Operator tree opens Point status, Archives, and System status. Report rows browse independently, Escape restores the highlighted parent choice, and the Keypad test reports supported keys until one is pressed twice consecutively. | [503-1160ZE-U-12 Rev 12.0, PDF pp. 36–38](https://rfsystems.co.za/wp-content/uploads/2024/07/ZP3-V3.12-User-Guide.pdf#page=36), Figure 14 and Table 18/21. The guide shows the first two numbered menu levels and report tree, but not screenshots of the individual report screens. Those LCD details are trainer renderings and the report numbering follows the documented order. The existing video link is for fascia reference only. | Archives has a preselected practice date, and Point status uses a browseable sample. The real address/date-entry screens, printer, lamp timing and privileged controls are not reproduced. |

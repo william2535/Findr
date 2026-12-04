@@ -1,4 +1,4 @@
-import {trainers} from './registry.mjs?findr_release=0.43.173-menu-depth-1';
+import {trainers} from './registry.mjs?findr_release=0.43.173-menu-depth-2';
 import {trainerSearchIndex, matchesTrainer} from './lib/trainer-search.mjs?findr_release=0.43.131';
 
 const content = document.querySelector('#content');
@@ -236,9 +236,11 @@ function zp3Map(t){
   return `<p><a href="${esc(t.video.url)}" target="_blank" rel="noopener noreferrer">${esc(t.video.title)}</a><br>
     <small>Fascia reference; menu behaviour is scoped to the software 3.12 guide.</small></p>
     <details class="mx-map" open><summary>ZP3 menu map</summary><ul class="mx-tree">
-      <li><b>Menu → 1. Operator → 2. Reports to display → 2. Software version</b> (F1: peripheral view).</li>
+      <li><b>Menu → 1. Operator → 2. Reports to display</b>: Point status, Software version (F1: peripheral view), Archives and System status.</li>
+      <li><b>System status</b>: browse sample Outputs, Points, Points disabled or ECUs. Escape backs up one menu.</li>
+      <li><b>Operator → 5. Keypad test</b>: active practice keys display their name; press the same key twice to finish.</li>
       <li><b>Fault</b> shows zones; <b>View points</b> shows device records. Arrows browse events, not numbered menus.</li>
-      <li>Other menu and front-panel labels are for recognition only. This is a fictional display and never connects to equipment.</li>
+      <li>Printer, lamp test and other controls remain reference only. The records are fictional.</li>
     </ul></details>`;
 }
 function sentriFascia(){

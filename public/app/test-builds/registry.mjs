@@ -32,7 +32,7 @@ import {trainer as lightsysAir} from './risco-lightsys-air.mjs?findr_release=0.4
 import {trainer as adventXt2} from './tynetec-advent-xt2-manager.mjs?findr_release=0.43.173-menu-depth-1';
 import {trainer as castZfp} from './c-tec-cast-zfp.mjs?findr_release=0.43.172';
 import {trainer as net2Nano} from './paxton-net2-nano.mjs?findr_release=0.43.172';
-import {trainer as zitonZp3} from './ziton-zp3.mjs?findr_release=0.43.102';
+import {trainer as zitonZp3} from './ziton-zp3.mjs?findr_release=0.43.173-menu-depth-2';
 
 import {trainer as castXfp} from './c-tec-cast-xfp.mjs?findr_release=0.43.84';
 

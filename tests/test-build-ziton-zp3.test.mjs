@@ -64,3 +64,36 @@ test('Maintenance is a role-gated reference and does not mutate the sample fault
   const back=trainer.press(ref,'practice-role:operator');
   assert.equal(trainer.view(back).title,'Fault alarms by zone');
 });
+
+test('point status and archives browse distinct fictional records and restore the selected menu',()=>{
+ const keys=['demo-faults','menu','digit-1','digit-2'];
+ const point=run(...keys,'digit-1','keypad-down');
+ assert.deepEqual(trainer.view(point).lines,['1026 · Demo meeting room 3','Optical smoke · Zone 007','Sensitivity: Normal','Condition: Fault']);
+ assert.equal(trainer.view(trainer.press(point,'back')).selectedRow,0);
+ const archives=run(...keys,'digit-3','down','down','down','down');
+ assert.equal(trainer.view(archives).current,'Fire event · 10:01');
+ assert.equal(trainer.view(trainer.press(archives,'up')).current,'Status restored · 10:04');
+ assert.equal(trainer.view(trainer.press(archives,'back')).selectedRow,2);
+});
+test('System status drills into all four read-only report types',()=>{
+ const system=['menu','digit-1','digit-2','digit-4'];
+ for(const [index,title] of ['OUTPUTS','POINTS','POINTS DISABLED',"ECU'S"].entries()){
+  const opened=run(...system,'digit-'+(index+1));
+  assert.equal(trainer.view(opened).title,title);
+  assert.equal(trainer.view(trainer.press(opened,'back')).selectedRow,index);
+  assert.equal(trainer.press(opened,'disable'),opened);
+ }
+ const disabled=trainer.view(run(...system,'digit-3','down'));
+ assert.equal(disabled.lines[2],'Record 1 of 1');
+ assert.match(disabled.lines[0],/^1052/);
+});
+test('Keypad test reports active keys and repeated key exits without operating it',()=>{
+ const start=run('menu','digit-1','digit-5','home','digit-4');
+ assert.equal(trainer.view(start).lines[0],'Last key: 4');
+ assert.equal(trainer.press(start,'reset'),start);
+ const next=trainer.press(start,'home');
+ assert.equal(trainer.view(next).lines[0],'Last key: Home');
+ const end=trainer.press(next,'home');
+ assert.equal(trainer.view(end).title,'OPERATOR');
+ assert.equal(trainer.view(end).selectedRow,4);
+});
