@@ -1,0 +1,20 @@
+{
+  "version": "0.43.171",
+  "previousCommit": "bbd6536f74418c4618e04dadad6320610f1a0b5f",
+  "backupBranch": "backup/web-0.43.170-before-cast-zfp-depth",
+  "scope": "Improve existing CAST ZFP read-only training menus. Exactly 100 experimental trainers; original picker unchanged.",
+  "sha256": {
+    "docs/manual-emulator-audit/cast-zfp-menu-audit.md": "fc291b7285693c449159e392d6c23929c49c92181c55af634769fea776161258",
+    "docs/manual-emulator-audit/trainer-depth-pass.md": "1b65ad23766ec3892bf92eefa220c5427c12ee0fe87bac7d5133773d038f5abf",
+    "public/app-release.json": "5acc333daa2926b131d8edd828d6cdaae43c2d954c1ab7776801f7339d6cff19",
+    "public/app/app.mjs": "b1f74ae12c46bb50e552b462341c951d1be06a987ea905a11d65fe04116249aa",
+    "public/app/index.html": "cabde4a81b2dcb61e966b31285cd965b26c65e27ce13c6bff6bea24bafe4acec",
+    "public/app/test-builds/c-tec-cast-zfp.mjs": "9e54ce8bca00ca7bc734002270df5be1de6e61cada645a8082cdd90f8f2e77e7",
+    "public/app/test-builds/index.html": "53534f7627842dc27afcb15216729d081caaed66e12f980e4cce8cc92b6c4bdb",
+    "public/app/test-builds/registry.mjs": "9d64d03b547c6c5eba7e0d09d0a52880869136eaba408401d07412582f61f681",
+    "public/app/test-builds/test-builds.mjs": "bde684bc9cde49b25fc86b5f1da9126912f4e058b5507f1955c997c3f98187a4",
+    "public/app/version.mjs": "d853ef3a797f11e06d43e730fa87da225accce1ff18ca8b9872b25d7c19770b8",
+    "scripts/qa-manual-test-builds.py": "06285e348484bedaee0941a32b8c3bcf88188b066d29168ec51b02bd5f91db55",
+    "tests/test-build-c-tec-cast-zfp.test.mjs": "11b6d3160cec5a1f98031395392c1f221c2adf52b89fc26abe2ed85c655cc2f7"
+  }
+}

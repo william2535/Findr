@@ -26,3 +26,8 @@
 | Engineering §§8.6–8.8 | Commissioning functions, event log functions and disablement functions | Reference only; the playable logs above use the separate AL2 route. |
 
 The numbered **sections** index the documentation. They are not codes or keypad menu options. On the documented CAST user interface, menus are labelled touch buttons. Numbers in the demo are counts, panel/loop/device addresses or list positions; the firmware fields aren't real site data. Don't assume one installation's options, optional module wiring, printer or firmware apply to another.
+
+### Depth pass
+- [CAST engineer manual §8.5.1, pp. 33–34](https://c-tec.com/download?wpdmdl=12958#page=33): Device Manager shows fitted and unpopulated loop positions. The exercise uses a small fictional subset and adds an inert empty position, plus type and location for a fitted device.
+- [CAST engineer manual §8.7, p. 54](https://c-tec.com/download?wpdmdl=12958#page=54): Level 3 Event Log Functions now opens the fictional mixed or alarm-only log. Back retains the choice and returns to Level 3. No printing or log clearing is supported.
+- Read Live Data, Intensive Poll and output controls are not simulated; they are not harmless read-only lookups on the installed panel.

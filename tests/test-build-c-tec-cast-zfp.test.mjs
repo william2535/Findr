@@ -135,7 +135,7 @@ test('only the engineer can find a fictional spare, and it takes two confirmatio
   const first=use(setup,'find-new','pick-loop','confirm-find','find-yes');
   assert.equal(first.hasSpare,false);
   const stored=use(first,'find-yes','show-loop');
-  assert.deepEqual(view(stored).menu.map(x=>x.id),['address-1','address-2','address-3']);
+  assert.deepEqual(view(stored).menu.map(x=>x.id),['address-1','address-2','address-3','empty-address']);
   const test=use(stored,'menu','engineering','walk-test','zone-1','fixture-3');
   assert.deepEqual(test.tested,[3]);
   assert.equal(use(test,'zone-1').tested.length,0);
@@ -153,14 +153,39 @@ test('removing the spare updates the loop list without touching starter records'
   assert.equal(use(pending,'back','back').hasSpare,true);
   const removed=press(pending,'delete-yes');
   assert.equal(removed.hasSpare,false);
-  assert.deepEqual(view(removed).menu.map(x=>x.id),['address-1','address-2']);
+  assert.deepEqual(view(removed).menu.map(x=>x.id),['address-1','address-2','empty-address']);
 });
 
 test('Switching status examples preserves the spare; Reset demo clears it',()=>{
   const stored=use(initialState(),'practice-role:al3','commissioning','auto-address','find-new','pick-loop','confirm-find','find-yes','find-yes');
   const normal=use(stored,'demo-normal','menu','engineering','device-manager','show-loop');
   const fault=use(normal,'demo-fault','menu','engineering','device-manager','show-loop');
-  for(const state of [normal,fault])assert.deepEqual(view(state).menu.map(o=>o.id),['address-1','address-2','address-3']);
+  for(const state of [normal,fault])assert.deepEqual(view(state).menu.map(o=>o.id),['address-1','address-2','address-3','empty-address']);
   const reset=use(initialState(),'practice-role:al3','engineering','device-manager','show-loop');
-  assert.deepEqual(view(reset).menu.map(o=>o.id),['address-1','address-2']);
+  assert.deepEqual(view(reset).menu.map(o=>o.id),['address-1','address-2','empty-address']);
+});
+
+test('Engineer Event Log Functions browses both logs and returns to the right menu',()=>{
+  const start=use(initialState(),'demo-fault','practice-role:al3');
+  const logMenu=press(start,'engineering-event');
+  assert.equal(view(logMenu).title,'Event Log Functions');
+  assert.match(view(press(logMenu,'event-log')).lines[0],/11:16 · Fault/);
+  const alarm=use(logMenu,'alarm-log','down');
+  assert.match(view(alarm).lines[0],/09:20 · Fire/);
+  assert.equal(press(alarm,'clear-log'),alarm);
+  assert.equal(press(alarm,'print'),alarm);
+  assert.equal(view(press(alarm,'back')).current,'Show Alarm Log');
+  assert.equal(view(use(alarm,'back','back')).current,'Event Log Functions');
+  const l2=use(initialState(),'practice-role:al2');
+  assert.equal(press(l2,'engineering-event'),l2);
+});
+test('Device Manager distinguishes fitted detector data from empty positions',()=>{
+  const list=use(initialState(),'practice-role:al3','engineering','device-manager','show-loop');
+  assert.equal(view(list).menu.find(o=>o.id==='empty-address').disabled,true);
+  assert.equal(press(list,'empty-address'),list);
+  const device=press(list,'address-1');
+  assert.ok(view(device).lines.includes('Loop 1 · Detection zone 1'));
+  assert.ok(view(device).lines.includes('Optical smoke detector'));
+  for(const key of ['read-live-data','intensive-poll','device-outputs','disable','reset'])assert.equal(press(device,key),device);
+  assert.equal(view(press(device,'back')).current,view(list).menu[0].label);
 });

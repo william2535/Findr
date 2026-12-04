@@ -1,4 +1,4 @@
-import {trainers} from './registry.mjs?findr_release=0.43.170';
+import {trainers} from './registry.mjs?findr_release=0.43.171';
 import {trainerSearchIndex, matchesTrainer} from './lib/trainer-search.mjs?findr_release=0.43.131';
 
 const content = document.querySelector('#content');

@@ -20,9 +20,9 @@ const scene={ 'demo-normal':'none','demo-fault':'faults','demo-fire':'alarm','de
 const roles=[{id:'al1',label:'Level 1 · General user'},{id:'al2',label:'Level 2 · Authorised user'},{id:'al3',label:'Level 3 · Engineer'}];
 const zones=[{id:1,name:'Demo reception',device:'Demo reception smoke detector'},{id:2,name:'Demo workshop',device:'Demo workshop call point'}];
 const fixtures=[
-  {id:1,zone:1,address:'017',device:zones[0].device},
-  {id:2,zone:2,address:'018',device:zones[1].device},
-  {id:3,zone:1,address:'019',device:'Demo spare heat detector'},
+  {id:1,zone:1,address:'017',type:'Optical smoke detector',device:zones[0].device},
+  {id:2,zone:2,address:'018',type:'Manual call point',device:zones[1].device},
+  {id:3,zone:1,address:'019',type:'Heat detector',device:'Demo spare heat detector'},
 ];
 const inventory=s=>fixtures.filter(f=>f.id!==3||s.hasSpare);
 const initialState=(level=1)=>({screen:'status',scenario:'none',cursor:0,level,role:'al'+level,from:'',selected:'',lamps:false,onTest:[],tested:[],hasSpare:false,findNew:false,loopPicked:false,deviceOrigin:"engineering",deviceNotice:""});
@@ -39,7 +39,7 @@ const al1=[select('reference-al2','Access Level 2',true),select('reference-al3',
 const al2=[select('reference-al3','Access Level 3',true),select('display-log','Display Event Log'),select('reference-disable','Disablement Functions',true),
   select('counter','Alarm Counter'),select('reference-date','Set Time/Date',true),select('reference-code','Change AL2 Code',true)];
 const logMenu=[select('event-log','Show Event Log'),select('alarm-log','Show Alarm Log')];
-const al3=[select('engineering','Engineering Functions'),select('commissioning','Commissioning Functions'),select('engineering-event','Event Log Functions',true),select('engineering-disable','Disablement Functions',true)];
+const al3=[select('engineering','Engineering Functions'),select('commissioning','Commissioning Functions'),select('engineering-event','Event Log Functions'),select('engineering-disable','Disablement Functions',true)];
 const engineering=[select('device-manager','Device Manager'),select('walk-test','Walk Test'),select('clear-tests','Clear All Tests')];
 const options=s=>s.screen==='menu1'?al1:s.screen==='menu2'?al2:s.screen==='menu3'?al3:
   s.screen==='engineering'?engineering:s.screen==='log-menu'?logMenu:
@@ -49,7 +49,7 @@ const options=s=>s.screen==='menu1'?al1:s.screen==='menu2'?al2:s.screen==='menu3
     {...select('confirm-find','GO!'),disabled:!s.findNew||!s.loopPicked||s.hasSpare}]:
   ['confirm-find','confirm-find-again'].includes(s.screen)?[select('find-no','✕ Cancel'),select('find-yes','✓ Confirm')]:
   s.screen==='device-manager'?[select('show-loop','Loop 1')]:
-  s.screen==='show-loop'?inventory(s).map(f=>select('address-'+f.id,f.address+' · '+f.device)):
+  s.screen==='show-loop'?[...inventory(s).map(f=>select('address-'+f.id,f.address+' · '+f.device)),{...select('empty-address','020 · No device fitted'),disabled:true}]:
   s.screen==='address-spare'?[select('edit-delete','Edit/Del Device')]:
   s.screen==='edit-delete'?[select('delete-spare','Remove demo detector')]:
   s.screen==='delete-spare'?[select('delete-yes','Confirm removal in simulator')]:[];
@@ -75,7 +75,7 @@ function press(s,key){
   if(key==='back'){
     if(['fault-detail','fire-detail'].includes(s.screen))return {...s,screen:s.scenario,selected:''};
     if(logScreen(s.screen))return change(s,'log-menu',{selected:s.screen});
-    if(s.screen==='log-menu')return change(s,'menu2',{selected:'display-log'});
+    if(s.screen==='log-menu')return change(s,s.level===3?'menu3':'menu2',{selected:s.level===3?'engineering-event':'display-log'});
     if(s.screen==='counter')return change(s,s.from,{selected:'counter'});
     if(s.screen==='walk-results')return change(s,'walk-test');
     if(s.screen==='walk-test')return change(s,'engineering',{selected:'walk-test'});
@@ -109,7 +109,7 @@ function press(s,key){
     if(key==='clear-tests')return s.onTest.length?change(s,'engineering',{onTest:[],tested:[],selected:'clear-tests'}):s;
     if(key==='lamp-test')return change(s,'versions',{lamps:true});
     if(key==='counter')return change(s,'counter',{from:s.screen});
-    if(key==='display-log')return change(s,'log-menu',{from:'menu2',selected:''});
+    if(key==='display-log'||key==='engineering-event')return change(s,'log-menu',{from:s.screen,selected:''});
     return change(s,key,{selected:''});
   }
   if(key==='up'||key==='down'){
@@ -139,19 +139,19 @@ function view(s){
   }
   if(s.screen==='address-info'){
     const f=inventory(s).find(f=>'address-'+f.id===s.deviceChoice);
-    return render('Loop device',[f.address+' · '+f.device,'Starter fixture · read only']);
+    return render('Loop device',[f.address+' · '+f.device,'Loop 1 · Detection zone '+f.zone,f.type,'Fitted device · Sample record']);
   }
   const deviceNotes={
     'auto-address':s.hasSpare?'The demo spare is already present.':'This exercise only supports Find New Devices; existing records cannot be overwritten.',
     'confirm-find':'Confirm finding new devices on fictional Loop 1.',
     'confirm-find-again':'Confirm adding the new demo fixture while preserving existing fictional records.',
     'device-manager':s.deviceNotice||'Choose the fictional loop to check its device records.',
-    'show-loop':s.deviceNotice||'Select a fictional address.',
+    'show-loop':s.deviceNotice||'Select a fitted sample device to identify it. Empty addresses have no record to open.',
     'edit-delete':'Only the practice spare can be removed.',
     'delete-spare':'This confirmation belongs to FINDR. Only the fictional spare record will change.',
   };
   const menu=options(s);
-  if(menu.length)return render({menu1:'Access Level 1',menu2:'Access Level 2',menu3:'Access Level 3',engineering:'Engineering Functions', 'log-menu':'Event Log',
+  if(menu.length)return render({menu1:'Access Level 1',menu2:'Access Level 2',menu3:'Access Level 3',engineering:'Engineering Functions', 'log-menu':s.level===3?'Event Log Functions':'Event Log',
     commissioning:'Commissioning Functions','auto-address':'Auto Address','confirm-find':'Find New Devices','confirm-find-again':'Find New Devices · Confirm',
     'device-manager':'Device Manager','show-loop':'Loop 1 · Devices','address-spare':'019 · Demo spare heat detector','edit-delete':'Edit/Del Device','delete-spare':'Remove demo detector'}[s.screen],
     menu.map(o=>o.label),{menu:menu.map(o=>o.id==='clear-tests'?{...o,disabled:!s.onTest.length}:o),current:menu.find(o=>o.id===s.selected)?.label||'',selected:s.selected,
@@ -205,6 +205,8 @@ export const trainer={
     {label:'Read the two alarm counters',description:'Open Menu → View Alarm Counter. Counts since last clear and since installation are shown separately.',pdfPage:15},
     {label:'Compare event and alarm logs',description:'Open the read-only AL2 demo → Display Event Log. Switch between mixed entries and alarm entries and see the selected filter when you return.',pdfPage:18},
     {label:'Add or remove the spare demo detector',description:'In Level 3 try Commissioning Functions → Auto Address → Find New Devices. Confirm twice for the fictional loop. Then open its new address in Device Manager and choose Edit/Del Device to remove the practice spare.',pdfPage:48,sourceUrl:'https://c-tec.com/download?wpdmdl=12958#page=48'},
+    {label:'Compare fitted and empty loop addresses',description:'Open Level 3 → Engineering Functions → Device Manager → Loop 1. Inspect address 017 and compare it with the unpopulated address 020.',pdfPage:33,sourceUrl:'https://c-tec.com/download?wpdmdl=12958#page=33'},
+    {label:'Compare logs in Engineer mode',description:'Open Level 3 → Event Log Functions. Compare the mixed Event Log with the Alarm Log, then return to the Engineer menu. All records are fictional and read-only.',pdfPage:54,sourceUrl:'https://c-tec.com/download?wpdmdl=12958#page=54'},
     {label:'Start and end a practice walk test',description:'Choose Level 3 Engineer → Engineering Functions → Walk Test. Toggle a fictional zone ON TEST and simulate a detector. Toggle it back to NORMAL or return to Engineering Functions and select Clear All Tests.',pdfPage:40,sourceUrl:'https://c-tec.com/download?wpdmdl=12958#page=40'},
   ],
   initialState,press,view,
