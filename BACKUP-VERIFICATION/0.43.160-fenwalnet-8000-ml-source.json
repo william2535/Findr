@@ -1,0 +1,21 @@
+{
+  "version": "0.43.160",
+  "previousCommit": "5328504e538d7b72c88e2198e140eb316e006461",
+  "backupBranch": "backup/web-0.43.159-before-fenwalnet-8000-ml",
+  "scope": "Add FenwalNET 8000-ML List Versions trainer with fictional CPU and display versions. Original trainers unchanged.",
+  "sha256": {
+    "docs/manual-emulator-audit/fenwalnet-8000-ml-evidence.md": "408025b8c6b59a280048384a0bd113b6293a7216d01776f2f8230bf6e16ce3fc",
+    "public/app-release.json": "c03eddf785207924c3a2fd45d87e929bdcfba972c25ccee73b09fb62cd2e91c9",
+    "public/app/app.mjs": "3dd3e82746130f9ac2de57753f722cde77da398b4f6bab179d0087089e71e6b5",
+    "public/app/index.html": "2848705dc6b3c213c344a60a91463a39e0df18090d8c8815f53dba98c6d79ba7",
+    "public/app/panels/fenwalnet-8000-ml-training.svg": "dfe2d0ecc8506162ab031521e42765bab96693a49ddc6d7b6b08fc2d4d88db8c",
+    "public/app/test-builds/fenwalnet-8000-ml-versions.mjs": "aa3f26f9fe90c0e812d041330af427a410d96e4605b190d6d4df1e6a6048f391",
+    "public/app/test-builds/index.html": "8b28b5113f8c08bbd5517ce9accd574995f4447991744f365ec60dac4375b2de",
+    "public/app/test-builds/registry.mjs": "b53146852f79caf9c2e85f79a0c14f53fd88452ead65c2cd06ed6cc75c722f3a",
+    "public/app/test-builds/test-builds.css": "a5638237d87d0a3977ee9ccb66f84eb05babad0faf2eba59f4cd3f3a90a305e0",
+    "public/app/test-builds/test-builds.mjs": "c887c231a3289a91f9926dc30e3e3af7023af332cd206cf467b2b9b8e16fceb3",
+    "public/app/version.mjs": "85219f63aa2c83c2c8b700bcf8a185825775ee5a07241f742eb49cd30002bf06",
+    "scripts/qa-manual-test-builds.py": "34ddff6f82785d47ba674e093f787f2a438bfa074ca5058aac287f0acd8262c2",
+    "tests/test-build-fenwalnet-8000-ml.test.mjs": "5a1c5b6dd590d2e818985717a063edbf3a7e369f257f69a59609f5e53f45443d"
+  }
+}

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 370" role="img" aria-label="Illustration of red FenwalNET 8000-ML fire panel">
+<defs><linearGradient id="case" x2="1" y2="1"><stop stop-color="#df482c"/><stop offset="1" stop-color="#ae2618"/></linearGradient>
+<pattern id="keys" width="25" height="17" patternUnits="userSpaceOnUse"><rect width="20" height="13" rx="2" fill="#dbe1dc"/></pattern></defs>
+<rect x="91" y="11" width="278" height="345" rx="5" fill="#751b14"/>
+<rect x="100" y="16" width="260" height="330" rx="4" fill="url(#case)"/>
+<rect x="119" y="39" width="218" height="179" rx="2" fill="#bfc0b5" stroke="#e1e1d5" stroke-width="4"/>
+<text x="129" y="57" fill="#282b30" font-family="sans-serif" font-size="10" font-weight="bold">FenwalNET 8000-ML</text>
+<rect x="129" y="64" width="198" height="139" rx="2" fill="#34416a"/>
+<rect x="138" y="73" width="180" height="42" rx="2" fill="#b1cb7b"/>
+<text x="145" y="89" fill="#31461f" font-family="monospace" font-size="10">LIST VERSIONS</text>
+<text x="145" y="103" fill="#31461f" font-family="monospace" font-size="8.5">1: MAIN CPU</text>
+<rect x="138" y="122" width="52" height="61" rx="2" fill="url(#keys)"/>
+<rect x="199" y="122" width="74" height="61" rx="2" fill="url(#keys)"/>
+<rect x="284" y="122" width="34" height="61" rx="2" fill="url(#keys)"/>
+<circle cx="143" cy="192" r="3" fill="#92e798"/><circle cx="186" cy="192" r="3" fill="#757d91"/><circle cx="235" cy="192" r="3" fill="#757d91"/>
+<circle cx="344" cy="251" r="6" fill="#b7b8af" stroke="#727570" stroke-width="2"/>
+</svg>

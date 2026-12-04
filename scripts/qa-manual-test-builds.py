@@ -97,6 +97,7 @@ const sequence={
  'radionics-d7024-history':['history','nine'],
  'napco-firelink-event-history':['history','full'],
  'tdsi-gardis-archived-events':['archive','get'],
+ 'fenwalnet-8000-ml-versions':['7','1'],
  'tynetec-advent-xt2-manager':['event-log','demo-flat-a','refresh'],
  'risco-lightsys-air':['comms-trouble'],
  'c-tec-cast-zfp':['demo-fault','faults','down','fault-detail'],
@@ -353,6 +354,16 @@ def smoke(browser, root, models, width, offline):
                 cfkey("restore").click()
                 expect(display.locator(".cf3-rows li")).to_have_count(1)
                 expect(display.locator(".cf3-detail")).to_contain_text("Fault restored")
+            if model["id"] == "fenwalnet-8000-ml-versions":
+                front=player.locator(".fen160-box")
+                expect(display.locator('[aria-current="true"]')).to_have_text("Main CPU")
+                front.get_by_role("button",name="Backspace").click()
+                front.get_by_role("button",name="4",exact=True).click()
+                front.get_by_role("button",name="1",exact=True).click()
+                expect(display.locator('[aria-current="true"]')).to_have_text("Main Display")
+                expect(display).to_contain_text("Main Display Boot Version")
+                assert front.get_by_role("button",name="SYSTEM RESET").count() == 0
+                assert front.evaluate("(el) => el.scrollWidth <= el.clientWidth")
             if model["id"] == "tdsi-gardis-archived-events":
                 front=player.locator(".tds159-shell")
                 expect(display).to_contain_text("4 sample events")
