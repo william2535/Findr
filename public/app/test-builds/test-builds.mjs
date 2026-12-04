@@ -1,4 +1,4 @@
-import {trainers} from './registry.mjs?findr_release=0.43.161';
+import {trainers} from './registry.mjs?findr_release=0.43.162';
 import {trainerSearchIndex, matchesTrainer} from './lib/trainer-search.mjs?findr_release=0.43.131';
 
 const content = document.querySelector('#content');
@@ -982,6 +982,31 @@ function veritasR8PlusScreen(screen){
 
 // Insert alongside the other model-specific fascia/LCD renderers.
 // Keep the existing fascia dispatch unchanged for other trainers.
+function sal162Fascia(){
+ return '<div class="sal162-shell"><div class="lcd" aria-label="Salto Space practice console"></div><ul class="leds" hidden></ul></div>';
+}
+function sal162Screen(s){
+ const labels={date:'Date/Time',operation:'Operation',source:'Source',person:'Cardholder/Operator'};
+ const wrapLabel=label=>esc(label).replace('/','/<wbr>');
+ const icon='<svg aria-hidden="true" viewBox="0 0 20 20"><path d="M2 3h16l-6 7v5l-4 2v-7z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>';
+ const button=(key,txt,label,extra='')=>`<button type="button" data-key="${key}" aria-label="${esc(label)}" ${extra}>${txt}</button>`;
+ const fields=Object.keys(labels);
+ const f=s.applied,d=s.draft;
+ const control=(name,t,label)=>`<label><span>${label}</span><input data-sal162-field="${name}" type="${t}" value="${esc(d[name])}" maxlength="45"></label>`;
+ const section=s.editing&&(s.editing==='date'?control('from','date','From')+control('to','date','To'):s.editing==='operation'?`<label><span>Operation</span><select data-sal162-field="operation" aria-label="Operation"><option value="">All operations</option>${s.ops.map(op=>`<option${d.operation===op?' selected':''}>${esc(op)}</option>`).join('')}</select></label>`:control(s.editing,'text',labels[s.editing]));
+ const displayRow=(row)=>`<tr><td><time datetime="${row[0]}T${row[1]}">${row[0]} · ${row[1]}</time></td>${row.slice(2).map(cell=>`<td>${esc(cell||'—')}</td>`).join('')}</tr>`;
+ return `<div class="sal162-ui"><div class="sal162-head"><b>salto <span>space</span></b><small>FINDR offline practice</small></div>
+ <div class="sal162-nav"><span>Access points</span><span>Cardholders</span><span>Keys</span><b aria-current="true">Monitoring</b><span>Tools</span><span>System</span></div>
+ <div class="sal162-work">${s.screen==='monitoring'?`<h3>Monitoring</h3><p>Choose the sample Audit trail to review fictional events.</p>${button('audit-trail','Audit trail','Audit trail')}`:
+ `<h3 aria-current="page">Audit trail</h3>
+ <div class="sal162-chips"><span>Date/Time · ${esc(f.from)} to ${esc(f.to)}</span>${fields.slice(1).filter(name=>f[name]).map(name=>button('remove-'+name,esc(labels[name]+': '+f[name])+' ×','Remove '+labels[name]+' filter')).join('')}</div>
+ <div class="sal162-funnels">${fields.map(name=>button('filter-'+name,icon+'<span>'+wrapLabel(labels[name])+'</span>','Filter '+labels[name],`aria-expanded="${String(s.editing===name)}"`)).join('')}</div>
+ ${section?`<div class="sal162-dialog" aria-label="${esc(labels[s.editing])} filter">${section}${button('search','Search','Search')}${button('cancel','Cancel','Cancel')}<p class="sal162-error" role="alert" hidden>From must come before or match To.</p></div>`:''}
+ <p class="sal162-count" role="status">${s.rows.length} sample event${s.rows.length===1?'':'s'}</p>
+ <div class="sal162-scroll" tabindex="0" aria-label="Sample audit events"><table><thead><tr>${Object.values(labels).map(label=>`<th scope="col">${wrapLabel(label)}</th>`).join('')}</tr></thead><tbody>${s.rows.length?s.rows.map(displayRow).join(''):'<tr><td colspan="4">No matching sample events</td></tr>'}</tbody></table></div>`}
+ </div></div>`;
+}
+
 function acc161Fascia(){
  const labels=['Full set','Part set','Night set','Test','','Isolate','','Code','Chime','Escape','Log','Easy set'];
  const keys=['1','2','3','4','5','6','7','8','9','✓','0','#'];
@@ -2294,6 +2319,7 @@ function euroMiniScreen(screen){
 
 function renderTrainer(t) {
   let state = t.initialState(), lampTimeout, fermax123Timeout;
+  const sal162 = t.fascia === 'salto-space-cu4000-audit';
   const acc161 = t.fascia === 'ademco-accord-led-log';
   const fen160 = t.fascia === 'fenwalnet-8000-ml-versions';
   const tds159 = t.fascia === 'tdsi-gardis-archived-events';
@@ -2374,6 +2400,11 @@ function renderTrainer(t) {
   const workflowLink = w => {
     // Digital copies with numbered HTML pages can link directly to the manual page.
     const source = new URL(t.source.url);
+    if(w.sourceSection){
+      const direct=new URL(w.sourceUrl||source.href);
+      const href=direct.protocol==='https:'&&direct.origin===source.origin?direct.href:source.href;
+      return `<a href="${esc(href)}" target="_blank" rel="noopener noreferrer">${esc(w.sourceSection)}</a>`;
+    }
     if (w.sourceUrl) {
       try {
         const direct = new URL(w.sourceUrl);
@@ -2393,8 +2424,8 @@ function renderTrainer(t) {
     ${t.roles?.length?`<div class="lab-access-bar"><label for="lab-access-role">Practice access mode</label>
       <select id="lab-access-role" data-lab-role>${t.roles.map(role=>`<option value="${esc(role.id)}"${role.id===state.role?' selected':''}>${esc(role.label)} mode</option>`).join('')}</select>
       <small>Switches the practice menus and actions. No real access code required.</small></div>`:''}
-    <div class="player${mx?' mx-player':id3?' id3-player':dx?' dx-player':zp?' zp3-player':st?' sentri-player':mx4?' mx4-player':duo?' duo-player':cpa?' cpa-player':cfp?' cfp-player':haes?' haes-player':cast?' cast-zfp-player':xfp?' xfp-player':pearl?' pearl-player':pr65?' pr65-player':axis?' axis-en-player':twin?' tf-player':id2?' id2-player':p63?' p63-player':d20?' d20-player':p61?' p61-player':xt2?' xt2-player':m690?' m690-player':s98?' s98-player':vr8?' r8p-player vr8-player':r8p?' r8p-player':emin?' emin-player':sl10?' sl10-player':t5?' t5-player':o40?' o40-player':ag4?' ag4-player':air?' ag4-player air-player':co125?' co125-player':(pplus||pnano)?' pax-player':exg?' exgo-player':cf3?' cf3-player':ca104?' care104-player':se105?' se105-player':ax106?' axis106-player':hk107?' hik107-player':ho108?' hoch108-player':sp109?' spc109-player':gf110?' gfe110-player':em111?' ems111-player':fc112?' fc112-player':dh113?' dahua113-player':zt114?' zeta114-player':ap115?' ampac115-player':ai116?' aip116-player':bo117?' bosch117-player':ds118?' sprite118-player':cy119?' cygnus119-player':fl120?' firelite120-player':es121?' est121-player':kf122?' kfp122-player':fm123?' fermax123-player':si124?' siemens124-player':ni126?' nittan126-player':hw127?' hrde127-player':ty128?' tyco128-player':vi129?' videx129-player':ax130?' axis130-player':sv132?' svr132-player':aj133?' ajax133-player':be134?' bell134-player':vp135?' vis135-player':po136?' pot136-player':xt137?' xts137-player':hk138?' hkc138-player':es139?' ess139-player':sk140?' sk140-player':mir141?' mir141-player':ade142?' ade142-player':gw143?' gw143-player':ats144?' ats144-player':iq145?' iq145-player':apex146?' apex146-player':dmp147?' dmp147-player':ultra148?' ultra148-player':ac149?' ac149-player':esp150?' esp150-player':vs151?' vs151-player':lyn152?' lyn152-player':pa153?' pa153-player':cd154?' cd154-player':far155?' far155-player':aba156?' aba156-player':rad157?' rad157-player':nap158?' nap158-player':tds159?' tds159-player':fen160?' fen160-player':acc161?' acc161-player':''}"><section class="board${mx?' mx-board':''}" aria-label="Practice panel">
-      ${mx ? mxproFascia() : id3 ? id3000Fascia() : dx ? morleyFascia() : zp ? zp3Fascia() : st ? sentriFascia() : mx4 ? mx4Fascia() : duo ? duonetFascia() : cpa ? cpaFascia() : cfp ? cfpFascia() : haes ? haesFascia() : cast ? castZfpFascia() : xfp ? castXfpFascia() : pearl ? pearlFascia() : pr65 ? protec6500Fascia() : axis ? axisEnFascia() : twin ? twinflexFascia() : id2 ? id2000Fascia() : p63 ? protec6300Fascia() : d20 ? dimension20Fascia() : p61 ? protec6100Fascia() : xt2 ? xt2ManagerFascia() : m690 ? ts690Fascia() : s98 ? scantronic9930Fascia() : (r8p || vr8) ? veritasR8PlusFascia(vr8) : emin ? euroMiniFascia() : sl10 ? sterlingFascia() : t5 ? ts510Fascia() : o40 ? orisec40kFascia() : (ag4 || air) ? agility4Fascia(air) : co125 ? comelit125Fascia() : pplus ? net2PlusFascia() : pnano ? net2NanoFascia() : exg ? exgoFascia() : cf3 ? cf3000Fascia() : ca104 ? careAssistFascia() : se105 ? simplex105Fascia() : ax106 ? axis106Fascia() : hk107 ? hik107Fascia() : ho108 ? hoch108Fascia() : sp109 ? spc109Fascia() : gf110 ? gfe110Fascia() : em111 ? ems111Fascia() : fc112 ? fc112Fascia() : dh113 ? dahua113Fascia(t) : zt114 ? zeta114Fascia(t) : ap115 ? ampac115Fascia(t) : ai116 ? aip116Fascia(t) : bo117 ? bosch117Fascia(t) : ds118 ? sprite118Fascia(t) : cy119 ? cygnus119Fascia(t) : fl120 ? firelite120Fascia(t) : es121 ? est121Fascia(t) : kf122 ? kfp122Fascia(t) : fm123 ? fermax123Fascia(t) : si124 ? siemens124Fascia(t) : ni126 ? nittan126Fascia(t) : hw127 ? hrde127Fascia(t) : ty128 ? tyco128Fascia(t) : vi129 ? videx129Fascia() : ax130 ? axis130Fascia() : sv132 ? svr132Fascia(t) : aj133 ? ajax133Fascia(t) : be134 ? bell134Fascia() : vp135 ? vis135Fascia() : po136 ? pot136Fascia() : xt137 ? xts137Fascia() : hk138 ? hkc138Fascia() : es139 ? ess139Fascia() : sk140 ? sk140Fascia() : mir141 ? mir141Fascia() : ade142 ? ade142Fascia() : gw143 ? gw143Fascia() : ats144 ? ats144Fascia() : iq145 ? iq145Fascia() : apex146 ? apex146Fascia() : dmp147 ? dmp147Fascia() : ultra148 ? ultra148Fascia() : ac149 ? ac149Fascia() : esp150 ? esp150Fascia() : vs151 ? vs151Fascia() : lyn152 ? lyn152Fascia() : pa153 ? pa153Fascia() : cd154 ? cd154Fascia() : far155 ? far155Fascia() : aba156 ? aba156Fascia() : rad157 ? rad157Fascia() : nap158 ? nap158Fascia() : tds159 ? tds159Fascia() : fen160 ? fen160Fascia() : acc161 ? acc161Fascia() : `${modelPhoto(t).replace('<img','<img class="fascia"')}
+    <div class="player${mx?' mx-player':id3?' id3-player':dx?' dx-player':zp?' zp3-player':st?' sentri-player':mx4?' mx4-player':duo?' duo-player':cpa?' cpa-player':cfp?' cfp-player':haes?' haes-player':cast?' cast-zfp-player':xfp?' xfp-player':pearl?' pearl-player':pr65?' pr65-player':axis?' axis-en-player':twin?' tf-player':id2?' id2-player':p63?' p63-player':d20?' d20-player':p61?' p61-player':xt2?' xt2-player':m690?' m690-player':s98?' s98-player':vr8?' r8p-player vr8-player':r8p?' r8p-player':emin?' emin-player':sl10?' sl10-player':t5?' t5-player':o40?' o40-player':ag4?' ag4-player':air?' ag4-player air-player':co125?' co125-player':(pplus||pnano)?' pax-player':exg?' exgo-player':cf3?' cf3-player':ca104?' care104-player':se105?' se105-player':ax106?' axis106-player':hk107?' hik107-player':ho108?' hoch108-player':sp109?' spc109-player':gf110?' gfe110-player':em111?' ems111-player':fc112?' fc112-player':dh113?' dahua113-player':zt114?' zeta114-player':ap115?' ampac115-player':ai116?' aip116-player':bo117?' bosch117-player':ds118?' sprite118-player':cy119?' cygnus119-player':fl120?' firelite120-player':es121?' est121-player':kf122?' kfp122-player':fm123?' fermax123-player':si124?' siemens124-player':ni126?' nittan126-player':hw127?' hrde127-player':ty128?' tyco128-player':vi129?' videx129-player':ax130?' axis130-player':sv132?' svr132-player':aj133?' ajax133-player':be134?' bell134-player':vp135?' vis135-player':po136?' pot136-player':xt137?' xts137-player':hk138?' hkc138-player':es139?' ess139-player':sk140?' sk140-player':mir141?' mir141-player':ade142?' ade142-player':gw143?' gw143-player':ats144?' ats144-player':iq145?' iq145-player':apex146?' apex146-player':dmp147?' dmp147-player':ultra148?' ultra148-player':ac149?' ac149-player':esp150?' esp150-player':vs151?' vs151-player':lyn152?' lyn152-player':pa153?' pa153-player':cd154?' cd154-player':far155?' far155-player':aba156?' aba156-player':rad157?' rad157-player':nap158?' nap158-player':tds159?' tds159-player':fen160?' fen160-player':acc161?' acc161-player':sal162?' sal162-player':''}"><section class="board${mx?' mx-board':''}" aria-label="Practice panel">
+      ${mx ? mxproFascia() : id3 ? id3000Fascia() : dx ? morleyFascia() : zp ? zp3Fascia() : st ? sentriFascia() : mx4 ? mx4Fascia() : duo ? duonetFascia() : cpa ? cpaFascia() : cfp ? cfpFascia() : haes ? haesFascia() : cast ? castZfpFascia() : xfp ? castXfpFascia() : pearl ? pearlFascia() : pr65 ? protec6500Fascia() : axis ? axisEnFascia() : twin ? twinflexFascia() : id2 ? id2000Fascia() : p63 ? protec6300Fascia() : d20 ? dimension20Fascia() : p61 ? protec6100Fascia() : xt2 ? xt2ManagerFascia() : m690 ? ts690Fascia() : s98 ? scantronic9930Fascia() : (r8p || vr8) ? veritasR8PlusFascia(vr8) : emin ? euroMiniFascia() : sl10 ? sterlingFascia() : t5 ? ts510Fascia() : o40 ? orisec40kFascia() : (ag4 || air) ? agility4Fascia(air) : co125 ? comelit125Fascia() : pplus ? net2PlusFascia() : pnano ? net2NanoFascia() : exg ? exgoFascia() : cf3 ? cf3000Fascia() : ca104 ? careAssistFascia() : se105 ? simplex105Fascia() : ax106 ? axis106Fascia() : hk107 ? hik107Fascia() : ho108 ? hoch108Fascia() : sp109 ? spc109Fascia() : gf110 ? gfe110Fascia() : em111 ? ems111Fascia() : fc112 ? fc112Fascia() : dh113 ? dahua113Fascia(t) : zt114 ? zeta114Fascia(t) : ap115 ? ampac115Fascia(t) : ai116 ? aip116Fascia(t) : bo117 ? bosch117Fascia(t) : ds118 ? sprite118Fascia(t) : cy119 ? cygnus119Fascia(t) : fl120 ? firelite120Fascia(t) : es121 ? est121Fascia(t) : kf122 ? kfp122Fascia(t) : fm123 ? fermax123Fascia(t) : si124 ? siemens124Fascia(t) : ni126 ? nittan126Fascia(t) : hw127 ? hrde127Fascia(t) : ty128 ? tyco128Fascia(t) : vi129 ? videx129Fascia() : ax130 ? axis130Fascia() : sv132 ? svr132Fascia(t) : aj133 ? ajax133Fascia(t) : be134 ? bell134Fascia() : vp135 ? vis135Fascia() : po136 ? pot136Fascia() : xt137 ? xts137Fascia() : hk138 ? hkc138Fascia() : es139 ? ess139Fascia() : sk140 ? sk140Fascia() : mir141 ? mir141Fascia() : ade142 ? ade142Fascia() : gw143 ? gw143Fascia() : ats144 ? ats144Fascia() : iq145 ? iq145Fascia() : apex146 ? apex146Fascia() : dmp147 ? dmp147Fascia() : ultra148 ? ultra148Fascia() : ac149 ? ac149Fascia() : esp150 ? esp150Fascia() : vs151 ? vs151Fascia() : lyn152 ? lyn152Fascia() : pa153 ? pa153Fascia() : cd154 ? cd154Fascia() : far155 ? far155Fascia() : aba156 ? aba156Fascia() : rad157 ? rad157Fascia() : nap158 ? nap158Fascia() : tds159 ? tds159Fascia() : fen160 ? fen160Fascia() : acc161 ? acc161Fascia() : sal162 ? sal162Fascia() : `${modelPhoto(t).replace('<img','<img class="fascia"')}
       <div class="lcd" role="status" aria-live="polite" aria-atomic="true"></div>
       <ul class="leds" role="list" aria-label="Simulated indicators"></ul>
       ${buttons(false)?`<p class="eyebrow">SUPPORTED PANEL KEYS</p><div class="keys">${buttons(false)}</div>`:''}
@@ -2611,7 +2642,7 @@ function renderTrainer(t) {
       button.setAttribute('aria-disabled',String(t.press(state,button.dataset.key)===state));
     }
     const tdsFocus=tds159&&lcd.contains(document.activeElement)?document.activeElement.dataset.key:null;
-    lcd.innerHTML = acc161 ? acc161Screen(screen) : fen160 ? fen160Screen(screen) : tds159 ? tds159Screen(screen) : nap158 ? nap158Screen(screen) : rad157 ? rad157Screen(screen) : aba156 ? aba156Screen(screen) : far155 ? far155Screen(screen) : cd154 ? cd154Screen(screen) : pa153 ? pa153Screen(screen) : lyn152 ? lyn152Screen(screen) : vs151 ? vs151Screen(screen) : esp150 ? esp150Screen(screen) : ac149 ? ac149Screen(screen) : ultra148 ? ultra148Screen(screen) : dmp147 ? dmp147Screen(screen) : apex146 ? apex146Screen(screen) : iq145 ? iq145Screen(screen) : ats144 ? ats144Screen(screen) : gw143 ? gw143Screen(screen) : ade142 ? ade142Screen(screen) : mir141 ? mir141Screen(screen) : sk140 ? sk140Screen(screen) : es139 ? ess139Screen(screen) : hk138 ? hkc138Screen(screen) : xt137 ? xts137Screen(screen) : po136 ? pot136Screen(screen) : vp135 ? vis135Screen(screen) : be134 ? bell134Screen(screen) : aj133 ? ajax133Screen(screen) : sv132 ? svr132Screen(screen) : ax130 ? axis130Screen(screen) : vi129 ? videx129Screen(screen) : ty128 ? tyco128Screen(screen) : hw127 ? hrde127Screen(state,screen) : ni126 ? nittan126Screen(state,screen) : si124 ? siemens124Screen(state,screen) : fm123 ? fermax123Screen(state,screen) : kf122 ? kfp122Screen(state,screen) : es121 ? est121Screen(screen) : fl120 ? firelite120Screen(state,screen) : cy119 ? cygnus119Screen(state,screen) : ds118 ? sprite118Screen(screen) : bo117 ? bosch117Screen(state,screen) : ai116 ? aip116Screen(state,screen) : ap115 ? ampac115Screen(state,screen) : zt114 ? zeta114Screen(state,screen) : dh113 ? dahua113Screen(state,screen) : fc112 ? fc112Screen(screen) : em111 ? ems111Screen(screen) : gf110 ? gfe110Screen(screen) : sp109 ? spc109Screen(screen,state) : ho108 ? hoch108Screen(screen) : hk107 ? hik107Screen(state,screen) : ax106 ? axis106Screen(state,screen) : se105 ? simplex105Screen(screen) : ca104 ? careAssistScreen(screen) : cf3 ? cf3000Screen(state,screen) : exg ? exgoScreen(screen) : (pplus||pnano) ? net2EventsScreen(state,screen) : co125 ? comelit125Screen(state,screen) : (ag4 || air) ? agility4Screen(screen) : o40 ? orisec40kScreen(screen) : sl10 ? sterlingScreen(screen) : emin ? euroMiniScreen(screen) : (r8p || vr8 || t5) ? veritasR8PlusScreen(screen) : s98 ? scantronic9930Screen(screen) : m690 ? ts690Screen(state,screen) : xt2 ? xt2ManagerScreen(state,screen) : p61 ? protec6100Screen(screen) : d20 ? dimension20Screen(screen) : p63 ? protec6300Screen(screen) : id2 ? id2000Screen(screen) : twin ? twinflexScreen(screen) : axis ? axisEnScreen(screen) : pr65 ? protec6500Screen(screen) : pearl ? pearlScreen(screen) : xfp ? castXfpScreen(screen) : cast ? castZfpScreen(screen) : id3 ? id3000Screen(screen) : zp ? zp3Screen(screen) : st ? sentriScreen(screen) : mx4 ? mx4Display(screen) : duo ? duonetScreen(screen) : haes ? haesScreen(screen) : `<strong>${esc(screen.title)}</strong>${dx?morleyRows(screen):cpa?screen.lines.map((line,i)=>`<p${i===0&&screen.current?' aria-current="true"':''}>${esc(line)}</p>`).join(''):matrix}`;
+    lcd.innerHTML = sal162 ? sal162Screen(screen) : acc161 ? acc161Screen(screen) : fen160 ? fen160Screen(screen) : tds159 ? tds159Screen(screen) : nap158 ? nap158Screen(screen) : rad157 ? rad157Screen(screen) : aba156 ? aba156Screen(screen) : far155 ? far155Screen(screen) : cd154 ? cd154Screen(screen) : pa153 ? pa153Screen(screen) : lyn152 ? lyn152Screen(screen) : vs151 ? vs151Screen(screen) : esp150 ? esp150Screen(screen) : ac149 ? ac149Screen(screen) : ultra148 ? ultra148Screen(screen) : dmp147 ? dmp147Screen(screen) : apex146 ? apex146Screen(screen) : iq145 ? iq145Screen(screen) : ats144 ? ats144Screen(screen) : gw143 ? gw143Screen(screen) : ade142 ? ade142Screen(screen) : mir141 ? mir141Screen(screen) : sk140 ? sk140Screen(screen) : es139 ? ess139Screen(screen) : hk138 ? hkc138Screen(screen) : xt137 ? xts137Screen(screen) : po136 ? pot136Screen(screen) : vp135 ? vis135Screen(screen) : be134 ? bell134Screen(screen) : aj133 ? ajax133Screen(screen) : sv132 ? svr132Screen(screen) : ax130 ? axis130Screen(screen) : vi129 ? videx129Screen(screen) : ty128 ? tyco128Screen(screen) : hw127 ? hrde127Screen(state,screen) : ni126 ? nittan126Screen(state,screen) : si124 ? siemens124Screen(state,screen) : fm123 ? fermax123Screen(state,screen) : kf122 ? kfp122Screen(state,screen) : es121 ? est121Screen(screen) : fl120 ? firelite120Screen(state,screen) : cy119 ? cygnus119Screen(state,screen) : ds118 ? sprite118Screen(screen) : bo117 ? bosch117Screen(state,screen) : ai116 ? aip116Screen(state,screen) : ap115 ? ampac115Screen(state,screen) : zt114 ? zeta114Screen(state,screen) : dh113 ? dahua113Screen(state,screen) : fc112 ? fc112Screen(screen) : em111 ? ems111Screen(screen) : gf110 ? gfe110Screen(screen) : sp109 ? spc109Screen(screen,state) : ho108 ? hoch108Screen(screen) : hk107 ? hik107Screen(state,screen) : ax106 ? axis106Screen(state,screen) : se105 ? simplex105Screen(screen) : ca104 ? careAssistScreen(screen) : cf3 ? cf3000Screen(state,screen) : exg ? exgoScreen(screen) : (pplus||pnano) ? net2EventsScreen(state,screen) : co125 ? comelit125Screen(state,screen) : (ag4 || air) ? agility4Screen(screen) : o40 ? orisec40kScreen(screen) : sl10 ? sterlingScreen(screen) : emin ? euroMiniScreen(screen) : (r8p || vr8 || t5) ? veritasR8PlusScreen(screen) : s98 ? scantronic9930Screen(screen) : m690 ? ts690Screen(state,screen) : xt2 ? xt2ManagerScreen(state,screen) : p61 ? protec6100Screen(screen) : d20 ? dimension20Screen(screen) : p63 ? protec6300Screen(screen) : id2 ? id2000Screen(screen) : twin ? twinflexScreen(screen) : axis ? axisEnScreen(screen) : pr65 ? protec6500Screen(screen) : pearl ? pearlScreen(screen) : xfp ? castXfpScreen(screen) : cast ? castZfpScreen(screen) : id3 ? id3000Screen(screen) : zp ? zp3Screen(screen) : st ? sentriScreen(screen) : mx4 ? mx4Display(screen) : duo ? duonetScreen(screen) : haes ? haesScreen(screen) : `<strong>${esc(screen.title)}</strong>${dx?morleyRows(screen):cpa?screen.lines.map((line,i)=>`<p${i===0&&screen.current?' aria-current="true"':''}>${esc(line)}</p>`).join(''):matrix}`;
     if(co125Focus){
       const target=[...lcd.querySelectorAll('[data-co125-field],[data-pax-field],[data-axis106-field],[data-hik107-field],[data-dahua113-field],[data-key]')].find(el=>(el.dataset.co125Field||el.dataset.paxField||el.dataset.axis106Field||el.dataset.hik107Field||el.dataset.dahua113Field||el.dataset.key)===co125Focus);
       if(ni126&&(!target||target.disabled))lcd.querySelector('[data-nittan126-heading]')?.focus({preventScroll:true});
@@ -3105,6 +3136,20 @@ function renderTrainer(t) {
     }
     content.querySelector('[data-screen-note]').textContent = [screen.note, flashNote].filter(Boolean).join(' ');
   };
+  if(sal162){
+    const sync = event=>{
+      const field=event.target.dataset.sal162Field;
+      if(field)state=t.press(state,'set',{field,value:event.target.value});
+    };
+    lcd.addEventListener('input',sync);
+    lcd.addEventListener('change',sync);
+    lcd.addEventListener('keydown',event=>{
+      if(event.key==='Enter'&&event.target.tagName==='INPUT'&&event.target.dataset.sal162Field){
+        event.preventDefault();
+        lcd.querySelector('[data-key="search"]')?.click();
+      }
+    });
+  }
   if(tds159){
     lcd.addEventListener('input',event=>{
       const field=event.target.dataset.tds159Field;
@@ -3170,6 +3215,20 @@ function renderTrainer(t) {
   content.querySelector('.board').addEventListener('click',event=>{
     const key = event.target.closest('button');
     if (key?.dataset.key && key.getAttribute('aria-disabled')!=='true') {
+      if(sal162){
+        const action=key.dataset.key, before=state;
+        state=t.press(state,action);
+        if(action==='search'&&state===before&&state.editing==='date'){
+          lcd.querySelector('.sal162-error').hidden=false;
+          return;
+        }
+        paint();
+        const focus=action.startsWith('filter-')?lcd.querySelector('[data-sal162-field]'):
+          action==='audit-trail'?lcd.querySelector('[data-key="filter-date"]'):
+          state.screen==='audit'?lcd.querySelector('[data-key="filter-'+(before.editing||action.replace('remove-',''))+'"]'):null;
+        focus?.focus({preventScroll:true});
+        return;
+      }
       state=t.press(state,zp&&key.dataset.key.startsWith('keypad-')?key.dataset.key.slice(7):key.dataset.key);
       if(acc161&&key.dataset.key==='0'){
         clearInterval(acc161Clock);

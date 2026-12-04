@@ -24,7 +24,7 @@ test('all panel packs remain represented, with only real published model/pack cr
       assert.equal(new URL(w.sourceUrl).origin,new URL(t.source.url).origin);
     }
     assert.ok(existsSync(here('panels/'+t.image)));
-    assert.ok(t.workflows.length>0 && t.workflows.every(w=>w.label && Number.isInteger(w.pdfPage) && w.pdfPage>0));
+    assert.ok(t.workflows.length>0 && t.workflows.every(w=>w.label && ((Number.isInteger(w.pdfPage) && w.pdfPage>0) || (typeof w.sourceSection==="string" && w.sourceSection.trim() && w.sourceUrl && new URL(w.sourceUrl).hash.length>1))));
     assert.equal(new Set(t.controls.map(k=>k.id)).size,t.controls.length);
     const state=t.initialState(),view=t.view(state);
     assert.ok(view.title && Array.isArray(view.lines));

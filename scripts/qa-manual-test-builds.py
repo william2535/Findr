@@ -99,6 +99,7 @@ const sequence={
  'tdsi-gardis-archived-events':['archive','get'],
  'fenwalnet-8000-ml-versions':['7','1'],
  'ademco-accord-led-log':['0'],
+ 'salto-space-cu4000-audit':['audit-trail'],
  'tynetec-advent-xt2-manager':['event-log','demo-flat-a','refresh'],
  'risco-lightsys-air':['comms-trouble'],
  'c-tec-cast-zfp':['demo-fault','faults','down','fault-detail'],
@@ -355,6 +356,17 @@ def smoke(browser, root, models, width, offline):
                 cfkey("restore").click()
                 expect(display.locator(".cf3-rows li")).to_have_count(1)
                 expect(display.locator(".cf3-detail")).to_contain_text("Fault restored")
+            if model["id"] == "salto-space-cu4000-audit":
+                front=player.locator(".sal162-shell")
+                front.get_by_role("button",name="Filter Source",exact=True).click()
+                front.get_by_label("Source",exact=True).fill("Workshop")
+                expect(front.get_by_role("status")).to_have_text("7 sample events")
+                front.get_by_role("button",name="Search",exact=True).click()
+                expect(front.get_by_role("status")).to_have_text("3 sample events")
+                front.get_by_role("button",name="Remove Source filter").click()
+                expect(front.get_by_role("status")).to_have_text("7 sample events")
+                assert front.get_by_role("button",name="Purge").count()==0
+                assert front.evaluate("(el) => el.scrollWidth <= el.clientWidth")
             if model["id"] == "ademco-accord-led-log":
                 front=player.locator(".acc161-unit")
                 expect(front.locator('[data-zone="3"]')).to_have_attribute("aria-current","true")

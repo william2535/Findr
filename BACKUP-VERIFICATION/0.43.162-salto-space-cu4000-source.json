@@ -1,0 +1,22 @@
+{
+  "version": "0.43.162",
+  "previousCommit": "64389e9af95c7601b50e27d64831593147690615",
+  "backupBranch": "backup/web-0.43.161-before-salto-space-cu4000",
+  "scope": "Add a read-only Salto Space Audit trail trainer for fictional CU4000 doors. Original trainers unchanged.",
+  "sha256": {
+    "docs/manual-emulator-audit/salto-space-cu4000-evidence.md": "000da8cb8dddf18ca8e110b78a12de5b859ec83775539d9ecfdc04fec2b90c61",
+    "public/app-release.json": "fc2cf6df026bdc3b53d0dbd220dbb87feb545673d209f1bb35e9d683043ff111",
+    "public/app/app.mjs": "2ae72246993c5113d5a807631fae16773279603ba33d24ab58188775258b81a2",
+    "public/app/index.html": "e0d3e16959e63c6b4b988daaac998cb2367eb9a8db31afb94910255c107c59eb",
+    "public/app/panels/salto-space-audit-training.svg": "24b0779a9e72dcdbbf0a6cfb251b13aead615106c9ce3cd555a1dea700a4ffde",
+    "public/app/test-builds/index.html": "ecc24c3a4718620317b2ccff8a6349ae5175a0e12f0950a29c6b99a1b2fbfc49",
+    "public/app/test-builds/registry.mjs": "689b80dcbdbc0a08bb487239828f59c92017e203f5fc0a3e4519c30ab20187e5",
+    "public/app/test-builds/salto-space-cu4000-audit.mjs": "cd8914969abfc75778430609ec3d18e427728be1bee64c038c633b73aeec4d3f",
+    "public/app/test-builds/test-builds.css": "a47277f39da0bc9f45f8874471a1ea233e27fa40f555921cd611913ef3b41b6c",
+    "public/app/test-builds/test-builds.mjs": "9fbb271eedbc4cf814185f697d128f4f4678f1bd7c3bb79963c658c808936da3",
+    "public/app/version.mjs": "930904eab94f56a19497ac1abd5fd71793213a2becfc73eaa49973c55aabe6ac",
+    "scripts/qa-manual-test-builds.py": "3f1a538745325f3e151003b70072e6db58216f44c50ea6f95ab590fb505ff851",
+    "tests/test-build-lab.test.mjs": "0007f2b1f52b8f4502f88f9f167e57e522c9dd71daa2492bcc8ddeb1eb7cc007",
+    "tests/test-build-salto-space-cu4000.test.mjs": "a7b6e1f79b2160fc5348f9e02d797856de80179261e442ce6088a9bacefb60b2"
+  }
+}
