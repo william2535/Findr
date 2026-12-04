@@ -1,0 +1,21 @@
+{
+  "version": "0.43.165",
+  "previousCommit": "9fae0df52b250beaece9d4ee79970ae297a98f56",
+  "backupBranch": "backup/web-0.43.164-before-pac-511-dci",
+  "scope": "Add PAC 511 DCi DIN-mount read-only indicator snapshots. Original trainers unchanged.",
+  "sha256": {
+    "docs/manual-emulator-audit/pac-511-dci-evidence.md": "aec2cd8e9c27299cd5388502e66006d9a2f9729bea11c87cd9e7b760476cef99",
+    "public/app-release.json": "23e66e6678d630b611d28f6d3f34a41c20e28791ad11ed2184b8ce372eec6033",
+    "public/app/app.mjs": "656dfae62a8b4baaa6ff1f225e53c16f94640a05cba15d93073c1cd27c50afe5",
+    "public/app/index.html": "ae138d24bc4a53eb6070ef0f3a0c888957566efdb859c05ffeb3bbe8c50e36f2",
+    "public/app/panels/pac-511-dci-indicators-training.svg": "cb13b5d5f467c7f4bda3d901525db27248ac3e24e9c05650a37bbcbd917856d2",
+    "public/app/test-builds/index.html": "4873ff75218429c4741c7d6d4b47561b5d85efe437afed4aceadc083a045774f",
+    "public/app/test-builds/pac-511-dci-indicators.mjs": "4bce04ff3c41b788d4ae34cd8ba832af7b6a15090b97f91909d6e0beeea6ee4c",
+    "public/app/test-builds/registry.mjs": "fb296465c77b2feefc485032e476c002b1775322964dbf2bad71caab0771861f",
+    "public/app/test-builds/test-builds.css": "b9a0f61b9b9f71b1b25b45f86af3e14827dcb1f8b9397a053342b539bb735732",
+    "public/app/test-builds/test-builds.mjs": "87ca0ecf000878c73cfce1b96d33a72e97771f52e34a03c4b417ac774a4240c6",
+    "public/app/version.mjs": "cbd5de67ba42ee6cc459b4a1d7ae5983e506de396614e9edfe69d65ba7640e13",
+    "scripts/qa-manual-test-builds.py": "5547da9b7fa47ad64385081305e186bf25a2ae387d77ecd1f2060bf8002b25f9",
+    "tests/test-build-pac-511-dci.test.mjs": "da931a5b9f8cf17bc534810965cf351b5f0807a190b5bb7022f56fc532e29e73"
+  }
+}

@@ -102,6 +102,7 @@ const sequence={
  'salto-space-cu4000-audit':['audit-trail'],
  'castle-care-tech-1600-log':['3','0','hash'],
  'lynteck-nexus-8-log':['yes'],
+ 'pac-511-dci-indicators':['sample-a'],
  'tynetec-advent-xt2-manager':['event-log','demo-flat-a','refresh'],
  'risco-lightsys-air':['comms-trouble'],
  'c-tec-cast-zfp':['demo-fault','faults','down','fault-detail'],
@@ -358,6 +359,13 @@ def smoke(browser, root, models, width, offline):
                 cfkey("restore").click()
                 expect(display.locator(".cf3-rows li")).to_have_count(1)
                 expect(display.locator(".cf3-detail")).to_contain_text("Fault restored")
+            if model["id"] == "pac-511-dci-indicators":
+                expect(player.get_by_role("img",name="Red indicator on")).to_be_visible()
+                player.get_by_role("button",name="This controller",exact=True).click()
+                expect(display.locator('[data-correct="true"]')).to_contain_text("sent by this controller")
+                player.get_by_role("button",name="Sample B",exact=True).click()
+                expect(player.get_by_role("img",name="Green indicator on")).to_be_visible()
+                assert player.locator(".pac165-board").get_by_role("button").count()==0
             if model["id"] == "lynteck-nexus-8-log":
                 front=player.locator(".nex164-unit")
                 caption=player.locator(".nex164-caption")
