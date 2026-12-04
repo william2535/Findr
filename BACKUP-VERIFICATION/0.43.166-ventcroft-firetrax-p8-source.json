@@ -1,0 +1,21 @@
+{
+  "version": "0.43.166",
+  "previousCommit": "3908aa8e5345c899d4e4f202302de0d99f6ddfb1",
+  "backupBranch": "backup/web-0.43.165-before-ventcroft-firetrax-p8",
+  "scope": "Add FireTrax VFT-P8 offline lamp preview and fault snapshots. Original trainers unchanged.",
+  "sha256": {
+    "docs/manual-emulator-audit/ventcroft-firetrax-p8-evidence.md": "84c822ce660f10e6674b0749530d2db584a743cbe7c5f9bcad6a71b07d407935",
+    "public/app-release.json": "f8d49565137123c89c8c351812c70681d70988b92467760077288cd98d44559b",
+    "public/app/app.mjs": "83cafe0c615114005f80c56cf6c8dea08c9f782f37360e4f56475b8793148874",
+    "public/app/index.html": "fbd6f503a65976a2f4364c636440047c0f44fef515eabba5930e3c5622e5126e",
+    "public/app/panels/ventcroft-firetrax-p8-training.svg": "c640dbb97d9ceeb2c4608e6b316806aa085a51a67454d6ac6279bc844ec08fe0",
+    "public/app/test-builds/index.html": "825652e85e61b13ab5bb1b7394bc48549a5f8b69e66f7de1930ad3b16924ecbe",
+    "public/app/test-builds/registry.mjs": "de415a1301ad265ab2ec0f573eb77f513a10021ae92e7245cb35e474c57fe0ac",
+    "public/app/test-builds/test-builds.css": "a00c975074975afa264d4ccc6698590287cd53936a3197b2a0b71e1c913ff7aa",
+    "public/app/test-builds/test-builds.mjs": "d7e24a1c8a34e42cf12e205549e3303313a30354e23db8dab669279079337757",
+    "public/app/test-builds/ventcroft-firetrax-p8-lamps.mjs": "aaf4ccecbbedcad5aed677120a9c612f0de6f4ac00bae7f2521a278c307f4bc5",
+    "public/app/version.mjs": "cdf090ae46967f1af0241076e9d34488fc87463855ec73378879b8d6ca83e778",
+    "scripts/qa-manual-test-builds.py": "6d052f246623a27d1ffff8fc44619f1fdb93fe419f7bd4c66f8ad41af8d7775f",
+    "tests/test-build-ventcroft-firetrax-p8.test.mjs": "d94a90ed2433301e4660af11df02c8565a2d0bf9b792ef51137feff74f758f0b"
+  }
+}

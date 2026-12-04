@@ -2791,3 +2791,42 @@ button.iq145-tab{cursor:pointer;touch-action:manipulation}
 .pac165-panel button:focus-visible{outline:2px solid #f3cc73;outline-offset:1px}
 .pac165-status{display:block;color:#fff;margin:.47em 0 .2em}
 .pac165-result[data-correct=true]{color:#beffba}
+
+/* FireTrax Professional VFT-P8, grey enclosure with a vertical oval key bank. */
+.ven166-case{width:min(100%,41rem);margin:auto;min-width:0}
+.ven166-case .leds[hidden]{display:none}
+.ven166-case .lcd{padding:0;margin:0;background:none;border:0;box-shadow:none;text-shadow:none;overflow:visible}
+.ven166-face{box-sizing:border-box;padding:clamp(.45rem,2.8vw,1.45rem) clamp(.3rem,1.8vw,.9rem);background:linear-gradient(135deg,#888b88,#434846);border:2px solid #666b68;border-radius:5px;box-shadow:0 8px 22px #0008}
+.ven166-fascia{display:grid;grid-template-columns:1fr .24fr;gap:.25rem;padding:clamp(.2rem,.95vw,.45rem);box-sizing:border-box;background:linear-gradient(#d4d6cf,#aaaead);border:1px solid #454c48;border-radius:4px;color:#30362f}
+.ven166-panel{min-width:0;display:grid;grid-template-columns:.73fr 1.8fr .60fr;grid-template-rows:auto 1fr;align-items:start;gap:clamp(2px,1vw,6px);padding:.1rem;font:800 clamp(.29rem,1.15vw,.72rem)/1.04 system-ui}
+.ven166-stat,.ven166-zones,.ven166-sub,.ven166-output{min-width:0;display:grid;gap:2px;padding:.16rem;border:1px solid #79817e;border-radius:3px;background:#cbd0c9}
+.ven166-output{min-height:2.3em}
+.ven166-zones b,.ven166-output b{text-align:center}
+.ven166-zones>div{display:grid;grid-template-columns:1.5fr repeat(8,minmax(0,1fr));gap:1px}
+.ven166-zones>div .ven166-light{display:grid;justify-items:center;grid-template-columns:1fr;padding:0}
+.ven166-sub{grid-template-columns:repeat(4,minmax(0,1fr));margin:.25rem 0}
+.ven166-sub .ven166-light{display:grid;grid-template-columns:1fr;justify-items:center;text-align:center}
+.ven166-light{display:grid;grid-template-columns:auto minmax(0,1fr);gap:.12em;align-items:center;min-width:0;overflow-wrap:anywhere}
+.ven166-light span{color:#31352e}
+.ven166-light i{display:block;width:clamp(3px,1.1vw,8px);height:clamp(3px,1.1vw,8px);border-radius:50%;background:#646c61;border:1px solid #3f4c44;box-sizing:border-box}
+.ven166-light[data-lit=true].green i{background:#55f17a;box-shadow:0 0 4px #268840}
+.ven166-light[data-lit=true].amber i{background:#ffe12a;box-shadow:0 0 4px #b78e19}
+.ven166-light[data-lit=true].red i{background:#ff4f45;box-shadow:0 0 4px #b43228}
+.ven166-light[data-lit=true] span{font-weight:950;text-decoration:underline}
+.ven166-name{grid-column:1/-1;display:grid;align-self:end;min-height:clamp(1.35rem,8vw,3rem);padding:.35em;text-align:right;color:#303933}
+.ven166-name b{font-size:clamp(.69rem,2.8vw,1.25rem);font-style:italic}
+.ven166-controls{position:relative;display:grid;align-content:start;gap:.08rem;min-width:0;background:#737976;border-radius:3px;box-sizing:border-box;padding:.12rem;font:750 clamp(.34rem,1.12vw,.70rem)/1.02 system-ui}
+.ven166-keyhole{width:.83em;height:.83em;justify-self:end;border:1px solid #363b39;background:#aeb6b1;border-radius:50%}
+.ven166-controls>span,.ven166-controls button{width:100%;box-sizing:border-box;display:flex;align-items:center;gap:.15em;min-height:1.8em;padding:.12em;border:0;background:none;color:#f9fbf7;font:inherit;text-align:left;overflow-wrap:anywhere}
+.ven166-controls i{display:block;flex:0 0 .84em;height:.56em;border:1px solid #303831;border-radius:50%;background:linear-gradient(#eaece6,#9da6a0)}
+.ven166-controls button{cursor:pointer;touch-action:manipulation;border:1px solid #f5e1a7;padding:.16em;color:#fff7dd;border-radius:3px}
+.ven166-controls button[aria-disabled=true]{cursor:default}
+.ven166-controls button[aria-disabled=true] i{background:#fbea9a}
+.ven166-controls button:focus-visible,.ven166-options button:focus-visible{outline:2px solid #ffd34f;outline-offset:1px}
+.ven166-practice{margin:.55rem auto 0;box-sizing:border-box;padding:.5rem;background:#1b211c;color:#eef4eb;border:1px solid #49554f;border-radius:5px;font:680 .76rem/1.26 system-ui}
+.ven166-practice h3,.ven166-practice p{margin:.14rem 0 .4rem}
+.ven166-options{display:flex;flex-wrap:wrap;gap:.3rem}
+.ven166-options button{flex:1 1 auto;min-width:0;padding:.34rem;border:1px solid #7b9382;background:#283d31;color:#f1f6ee;border-radius:3px;font:inherit;cursor:pointer;touch-action:manipulation}
+.ven166-options button[aria-pressed=true]{background:#47765c}
+.ven166-options button[aria-disabled=true]{cursor:default}
+.ven166-controls button{min-height:1.75rem;font-size:clamp(.48rem,1.32vw,.75rem);font-weight:850}

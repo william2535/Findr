@@ -103,6 +103,7 @@ const sequence={
  'castle-care-tech-1600-log':['3','0','hash'],
  'lynteck-nexus-8-log':['yes'],
  'pac-511-dci-indicators':['sample-a'],
+ 'ventcroft-firetrax-p8-lamps':['example-zone','test-lamps'],
  'tynetec-advent-xt2-manager':['event-log','demo-flat-a','refresh'],
  'risco-lightsys-air':['comms-trouble'],
  'c-tec-cast-zfp':['demo-fault','faults','down','fault-detail'],
@@ -359,6 +360,12 @@ def smoke(browser, root, models, width, offline):
                 cfkey("restore").click()
                 expect(display.locator(".cf3-rows li")).to_have_count(1)
                 expect(display.locator(".cf3-detail")).to_contain_text("Fault restored")
+            if model["id"] == "ventcroft-firetrax-p8-lamps":
+                expect(display.locator('[data-lit="true"]')).to_have_count(30)
+                expect(display.get_by_role("status")).to_contain_text("silent cue")
+                expect(display.get_by_role("heading",name="Sample Zone 3 fault")).to_be_visible(timeout=5000)
+                expect(display.locator('[data-lit="true"]')).to_have_count(3)
+                assert display.evaluate("(el) => el.scrollWidth <= el.clientWidth")
             if model["id"] == "pac-511-dci-indicators":
                 expect(player.get_by_role("img",name="Red indicator on")).to_be_visible()
                 player.get_by_role("button",name="This controller",exact=True).click()
