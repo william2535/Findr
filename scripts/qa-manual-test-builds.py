@@ -98,6 +98,7 @@ const sequence={
  'napco-firelink-event-history':['history','full'],
  'tdsi-gardis-archived-events':['archive','get'],
  'fenwalnet-8000-ml-versions':['7','1'],
+ 'ademco-accord-led-log':['0'],
  'tynetec-advent-xt2-manager':['event-log','demo-flat-a','refresh'],
  'risco-lightsys-air':['comms-trouble'],
  'c-tec-cast-zfp':['demo-fault','faults','down','fault-detail'],
@@ -354,6 +355,12 @@ def smoke(browser, root, models, width, offline):
                 cfkey("restore").click()
                 expect(display.locator(".cf3-rows li")).to_have_count(1)
                 expect(display.locator(".cf3-detail")).to_contain_text("Fault restored")
+            if model["id"] == "ademco-accord-led-log":
+                front=player.locator(".acc161-unit")
+                expect(front.locator('[data-zone="3"]')).to_have_attribute("aria-current","true")
+                expect(display.locator('[aria-current="true"]')).to_have_text("Zone 3 · 2/16")
+                expect(front.get_by_role("button",name="0 · Log")).to_be_disabled()
+                assert front.evaluate("(el) => el.scrollWidth <= el.clientWidth")
             if model["id"] == "fenwalnet-8000-ml-versions":
                 front=player.locator(".fen160-box")
                 expect(display.locator('[aria-current="true"]')).to_have_text("Main CPU")

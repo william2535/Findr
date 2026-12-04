@@ -1,0 +1,21 @@
+{
+  "version": "0.43.161",
+  "previousCommit": "4f1b2794aca54239f1a605df77c2d3b4b788e0c0",
+  "backupBranch": "backup/web-0.43.160-before-ademco-accord-led",
+  "scope": "Add read-only local Ademco Accord LED keypad, with automatic fictional zone log replay. Original trainers unchanged.",
+  "sha256": {
+    "docs/manual-emulator-audit/ademco-accord-led-evidence.md": "e486389bb4d615050bf107c8d20a64a9f8edcdb78a49fb7fd39ab7630aee3953",
+    "public/app-release.json": "0fbb8f7deaaf90552595836a7589ecb4029d3585f9c7c771fd0683023020c9dc",
+    "public/app/app.mjs": "0a9ebd677230277775cedf4b9a5af8fb31aec56d8df5f3919c27cb71f70dc78b",
+    "public/app/index.html": "3ab4a53296b01e1aa20d29e763be2301c5e207d4f9b3c19fa61e0ffe898878a0",
+    "public/app/panels/ademco-accord-led-training.svg": "175eaefe4fd4af8c532cc8f98d65cd903bbb9b0e7530cbc6d5313ed01c9eaa28",
+    "public/app/test-builds/ademco-accord-led-log.mjs": "e869604c9d0f96c4145454b70e6028a2ee3b496c9d3f2791f9b33e342e0e98ad",
+    "public/app/test-builds/index.html": "e98d17ca0d1e5cc33ec87c437031d67ff0fdd024586931d59370ddb8971314a4",
+    "public/app/test-builds/registry.mjs": "7057c01673477b1f0607ed5de6c56fb0b78af76a7e4b98d17efb6239698721d6",
+    "public/app/test-builds/test-builds.css": "4c55d63a757da8fc252f662b9cccca3f5f468ee64a79269dbadb5a2221c4fe90",
+    "public/app/test-builds/test-builds.mjs": "fc3c112a1ba231900eff431212fc08185de070cd94181e253ef5e47f9bc26742",
+    "public/app/version.mjs": "d26d63d6c964fb0fcbfa46731b4dbcc8f34c926a464db91f0524d13a07a056a8",
+    "scripts/qa-manual-test-builds.py": "cf1145c494ab29bb8a038a4e1041bcfa6c02510e26eec0e7bc07283b7b48c6b5",
+    "tests/test-build-ademco-accord-led.test.mjs": "56821ddf0ee7d143d0dfdffb422b88d280f789334b472769843863d8e9b2ca56"
+  }
+}

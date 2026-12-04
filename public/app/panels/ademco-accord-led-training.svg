@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 340" role="img" aria-label="Ademco Accord LED keypad illustration">
+<defs><linearGradient id="case" x2="1" y2="1"><stop stop-color="#f7f3e3"/><stop offset="1" stop-color="#c4c2b2"/></linearGradient>
+<pattern id="buttons" x="120" y="129" width="80" height="40" patternUnits="userSpaceOnUse"><rect width="72" height="34" rx="4" fill="#e9e6db" stroke="#a4a291"/></pattern></defs>
+<rect x="87" y="15" width="306" height="309" rx="21" fill="url(#case)" stroke="#9c998e" stroke-width="4"/>
+<text x="240" y="57" font-size="22" letter-spacing="3" font-weight="bold" fill="#434534" text-anchor="middle" font-family="sans-serif">ACCORD</text>
+<rect x="107" y="72" width="266" height="230" rx="7" fill="#c9c7b8" stroke="#a9a89a" stroke-width="3"/>
+<g text-anchor="middle" font-family="sans-serif" font-size="9" fill="#443c35">
+<circle cx="133" cy="89" r="4"/><circle cx="162" cy="89" r="4"/><circle cx="191" cy="89" r="4" fill="#be2d20"/><circle cx="220" cy="89" r="4"/><circle cx="249" cy="89" r="4"/><circle cx="278" cy="89" r="4"/><circle cx="307" cy="89" r="4"/><circle cx="336" cy="89" r="4"/>
+<text x="133" y="104">1</text><text x="162" y="104">2</text><text x="191" y="104">3</text><text x="220" y="104">4</text><text x="249" y="104">5</text><text x="278" y="104">6</text><text x="307" y="104">7</text><text x="336" y="104">8</text>
+<text x="151" y="119">TAMPER</text><text x="235" y="119">DAY</text><text x="314" y="119">POWER</text></g>
+<rect x="119" y="128" width="237" height="160" fill="url(#buttons)"/>
+<g text-anchor="middle" font-family="sans-serif" font-size="16" font-weight="bold" fill="#37362c">
+<text x="156" y="151">1</text><text x="236" y="151">2</text><text x="316" y="151">3</text>
+<text x="156" y="191">4</text><text x="236" y="191">5</text><text x="316" y="191">6</text>
+<text x="156" y="231">7</text><text x="236" y="231">8</text><text x="316" y="231">9</text>
+<text x="156" y="271">✓</text><text x="236" y="268">0</text><text x="236" y="278" font-size="7">LOG</text><text x="316" y="271">#</text></g>
+</svg>

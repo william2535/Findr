@@ -2660,3 +2660,33 @@ button.iq145-tab{cursor:pointer;touch-action:manipulation}
 .fen160-leds i{width:4px;height:4px;border-radius:50%;background:#848b94}
 .fen160-leds i.lit{background:#86e888;box-shadow:0 0 4px #74cf7e}
 .fen160-lock{position:absolute;right:3.5%;bottom:30%;width:7px;height:7px;border:1px solid #72736e;border-radius:50%;background:#d6d4c5}
+
+/* Accord LED remote: keypad face, with a separate training-only playback caption. */
+.acc161-player .leds[hidden]{display:none}
+.acc161-unit{box-sizing:border-box;width:min(100%,21rem);margin:auto;padding:.9rem clamp(.55rem,2.5vw,1.1rem) 1.25rem;border:2px solid #c6c3b7;border-bottom-color:#99978c;border-right-color:#a7a598;border-radius:13px;background:linear-gradient(130deg,#f6f2df,#d6d4c5);box-shadow:0 8px 20px #0008;color:#34362f}
+.acc161-inset{padding:clamp(.3rem,2.15vw,.7rem);border:2px solid #b0ad9f;border-radius:5px;background:linear-gradient(#c1c0b0,#d3d1c2);box-shadow:inset 0 0 0 1px #e8e6d5}
+.acc161-brand{display:block;margin-bottom:.6em;text-align:center;color:#4a4a37;font:900 clamp(.67rem,2.2vw,1rem)/1 system-ui;letter-spacing:.17em}
+.acc161-zone,.acc161-system{display:grid;gap:2px;text-align:center;font:800 clamp(.4rem,1.4vw,.68rem)/1.1 system-ui}
+.acc161-zone{grid-template-columns:repeat(8,minmax(0,1fr));margin-bottom:.35rem}
+.acc161-system{grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:.5rem}
+.acc161-zone span,.acc161-system span{display:grid;justify-items:center;gap:.15em}
+.acc161-zone i,.acc161-system i{width:clamp(6px,1.5vw,9px);height:6px;display:block;border-radius:45%;background:#60453f;box-shadow:inset 0 1px 2px #291c18}
+.acc161-zone [aria-current=true]{font-weight:900;color:#fff;background:#76221a;border-radius:3px;padding:.1em 0}
+.acc161-zone [aria-current=true] i{background:#ff9283;box-shadow:0 0 5px #fa6858}
+.acc161-system .lit i{background:#6ea253;box-shadow:0 0 3px #8acb72}
+.acc161-pad{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px}
+.acc161-pad span,.acc161-pad button{margin:0;min-height:clamp(1.65rem,7vw,2.2rem);min-width:0;display:grid;align-content:center;justify-items:center;padding:.1em;border:1px solid #a19e92;border-radius:3px;background:linear-gradient(#f5f2e9,#d4d2c4);color:#252622;font:800 clamp(.61rem,2vw,.9rem)/1 system-ui}
+.acc161-pad small{font-size:.6em;font-weight:770;min-height:1em}
+.acc161-pad button{touch-action:manipulation;cursor:pointer;border-color:#787769}
+.acc161-pad button[aria-disabled=true]{cursor:default;filter:brightness(.83)}
+.acc161-pad button:focus-visible{outline:2px solid #296d48;outline-offset:1px}
+.acc161-player .board .lcd{width:min(100%,21rem);box-sizing:border-box;margin:.65rem auto 0;min-height:4.7em;padding:.35em .6em;border:1px solid #525231;border-radius:5px;background:#1b1b15;color:#f7e394;text-shadow:none;text-align:center;font:680 .75rem/1.3 system-ui}
+.acc161-player .lcd small,.acc161-player .lcd strong{display:block}
+.acc161-player .lcd small{color:#ddd8b9}
+.acc161-player .lcd [aria-current=true]{color:#ffec9d}
+.acc161-pulse{min-height:1em}
+.acc161-pad small{color:#3d4036;font-size:clamp(.47rem,1.5vw,.62rem)}
+@media(prefers-reduced-motion:no-preference){
+ .acc161-pulse{animation:acc161-beep .36s ease-out}
+}
+@keyframes acc161-beep{from{opacity:.42}to{opacity:1}}
