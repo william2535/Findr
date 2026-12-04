@@ -22,7 +22,12 @@
 | §6.6 | Clean the Display | Label mapped, lockout timer intentionally not simulated. |
 | §7.7 | Display Event Log → Show Event Log / Show Alarm Log | Interactive read-only lists, newest first. No printing, clearing, or input of real site data. |
 | §7.2–7.6, §7.8, §7.10–7.13 | Output controls, disablement settings, printer, time/date, code edits, supervisory controls | Names mapped where documented. Conditional or configuration-dependent branches are not simulated. |
-| Engineering §8.5 (notably §8.5.1 Device Manager, §8.5.8 Show Loop Status, §8.5.13 Show System Details) | Engineering labels | Reference only. No testing, programming, real diagnostic readings, or commands. |
-| Engineering §§8.6–8.8 | Commissioning functions, event log functions and disablement functions | Reference only; the playable logs above use the separate AL2 route. |
+| Engineering §8.5 (notably §8.5.1 Device Manager, §8.5.8 Show Loop Status, §8.5.13 Show System Details) | Engineering functions | Device Manager, simulated walk test and Clear All Tests support fictional fixtures. Loop Status and System Details remain reference only; no real diagnostic readings or commands. |
+| Engineering §§8.6–8.8 | Commissioning and Engineer event logs | The offline Find New Devices exercise handles only the fictional spare. The Engineer menu opens both read-only logs. Disablement functions are not simulated. |
 
 The numbered **sections** index the documentation. They are not codes or keypad menu options. On the documented CAST user interface, menus are labelled touch buttons. Numbers in the demo are counts, panel/loop/device addresses or list positions; the firmware fields aren't real site data. Don't assume one installation's options, optional module wiring, printer or firmware apply to another.
+
+### Depth pass
+- [CAST engineer manual §8.5.1, pp. 33–34](https://c-tec.com/download?wpdmdl=12958#page=33): Device Manager shows fitted and unpopulated loop positions. The exercise uses a small fictional subset and adds an inert empty position, plus type and location for a fitted device.
+- [CAST engineer manual §8.7, p. 54](https://c-tec.com/download?wpdmdl=12958#page=54): Level 3 Event Log Functions now opens the fictional mixed or alarm-only log. Back retains the choice and returns to Level 3. No printing or log clearing is supported.
+- Read Live Data, Intensive Poll and output controls are not simulated; they are not harmless read-only lookups on the installed panel.

@@ -1,4 +1,4 @@
-import {trainers} from './registry.mjs?findr_release=0.43.170';
+import {trainers} from './registry.mjs?findr_release=0.43.171';
 import {trainerSearchIndex, matchesTrainer} from './lib/trainer-search.mjs?findr_release=0.43.131';
 
 const content = document.querySelector('#content');
@@ -529,7 +529,9 @@ function castZfpAudit(t){
       ['Engineering Functions → Walk Test / Clear All Tests','§§8.5.6–8.5.7','Playable with fictional detectors only'],
       ['Device Manager → Edit/Del Device','§8.5.1.4','Playable for a fictional spare detector only'],
       ['Commissioning Functions → Auto Address → Find New Devices','§8.6.2','Playable as an offline fixture exercise; no other commissioning commands'],
-      ['Event Log Functions and Disablement Functions','§§8.7–8.8','Not simulated']]],
+      ['Device Manager → Loop devices','§8.5.1','Playable read-only; fitted and empty sample addresses'],
+      ['Event Log Functions → Show Event Log / Show Alarm Log','§8.7','Playable read-only; no clearing or printing'],
+      ['Disablement Functions','§8.8','Not simulated']]],
   ];
   return `<details class="mx-map" open><summary>CAST ZFP menu and settings audit</summary>
     <p>The § numbers below are manual section references, not numbers to enter on the touchscreen. Counts, zone numbers, panel/loop/address and log positions are fictional readings. The CAST guide does not show a numbered operator command menu.</p>
