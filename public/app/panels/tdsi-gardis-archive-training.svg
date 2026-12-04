@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 536 335" role="img" aria-labelledby="t"><title id="t">TDSi GARDiS Dashboard archived events practice preview</title>
+<rect x="7" y="7" width="522" height="321" rx="6" fill="#383939" stroke="#737675" stroke-width="4"/>
+<path d="M9 9h518v41H9zM9 50h111v276H9z" fill="#111212"/><rect x="9" y="50" width="111" height="32" fill="#0979ac"/>
+<text x="22" y="38" fill="#d3d7da" font-family="system-ui,sans-serif" font-size="24" font-weight="760">GΛRDiS</text>
+<g fill="#e8ebec" font-family="system-ui,sans-serif" font-size="12"><text x="20" y="71">Dashboard</text><text x="20" y="108">People</text><text x="20" y="136">Credentials</text><text x="20" y="165">Sites</text><text x="20" y="194">Equipment</text><text x="20" y="223">Reports</text></g>
+<rect x="130" y="58" width="385" height="252" fill="#f7f8f7" stroke="#b9bebe"/>
+<path d="M130 61h385v35H130z" fill="#e6e9e8"/><text x="142" y="82" fill="#32495a" font-family="system-ui,sans-serif" font-size="14" font-weight="800">Archived events</text>
+<rect x="413" y="65" width="90" height="24" rx="3" fill="#2677a5"/><text x="424" y="81" fill="#fff" font-family="system-ui,sans-serif" font-size="11">Get events</text>
+<g fill="#fff" stroke="#b0bfc5"><rect x="139" y="110" width="80" height="76"/><rect x="227" y="110" width="80" height="76"/><rect x="315" y="110" width="80" height="76"/><rect x="403" y="110" width="100" height="76"/></g>
+<g fill="#2c4a5c" font-family="system-ui,sans-serif" font-size="11" font-weight="750"><text x="146" y="127">Event types</text><text x="235" y="127">From</text><text x="326" y="127">To</text><text x="412" y="127">Keywords</text></g>
+<g fill="#e7eef1" stroke="#b0c2cc"><path d="M148 139h61v12h-61zm0 20h61v12h-61zm88-20h61v12h-61zm0 20h61v12h-61zm88-20h61v12h-61zm0 20h61v12h-61zm88-20h83v12h-83z"/></g>
+<path d="M139 198h364v24H139z" fill="#dbe4ec"/><path d="M139 223h364v21H139zm0 44h364v21H139z" fill="#edf1f3"/><path d="M139 245h364v21H139z" fill="#f6f6f5"/>
+<g fill="#2d4758" font-family="system-ui,sans-serif" font-size="11"><text x="145" y="215" font-weight="700">3 sample events</text><text x="147" y="237">15:18</text><text x="227" y="237">ACU online</text><text x="147" y="258">15:08</text><text x="227" y="258">Door closed</text><text x="147" y="281">14:58</text><text x="227" y="281">Access granted</text></g>
+</svg>

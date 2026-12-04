@@ -1,0 +1,21 @@
+{
+  "version": "0.43.159",
+  "previousCommit": "8209cdf20a4b54e6ad28e8a50fc2ca3d147d7248",
+  "backupBranch": "backup/web-0.43.158-before-tdsi-gardis",
+  "scope": "Add TDSi GARDiS offline archived event filters with sample fixtures. Original trainers unchanged.",
+  "sha256": {
+    "docs/manual-emulator-audit/tdsi-gardis-evidence.md": "1fa0a5982bc4a4c704581c50853fb5cfeac77ed79ff01734c4bccdea62d627a6",
+    "public/app-release.json": "1e26534fb2efbb0a2462275826e30c19b17bcad0335f9fdfe896e96434228891",
+    "public/app/app.mjs": "4d28fb5bb014dcccf0c2b429532e7ba23b77dd91f29276146ea3f5dc847d0bbb",
+    "public/app/index.html": "5d7b60530f64e7a503fef40b532499a978a6c263b108ad9214c62196d289438e",
+    "public/app/panels/tdsi-gardis-archive-training.svg": "58735387edba1b7916e40ff3aa2bddea11080b41bec5ee066c89a4b65ec6acb6",
+    "public/app/test-builds/index.html": "2fd949a0210fe3444d8ba2da81e97c90eb331b33161e5cc7f01e8a3aa00ef9ba",
+    "public/app/test-builds/registry.mjs": "63e1ec0ca7fb9af2c62ebe15cfc243750e3695c9febea5ef550b9162440bd75e",
+    "public/app/test-builds/tdsi-gardis-archived-events.mjs": "f13a063fd38d776ab65362e4420a17a7b416477886a57d409b9bba56565fc641",
+    "public/app/test-builds/test-builds.css": "ac4ce343b9c94132a9882fdb470e98ebfebec1beec85fc1301496943efdd398c",
+    "public/app/test-builds/test-builds.mjs": "16865b023c82ccd9b6c2dc0c3de4a37b766f33aa49c0fabdad943b4284ac912d",
+    "public/app/version.mjs": "efd9579b3c6232f1c2dd14015a25691b5d3a9ca5063ac2223dd0bb6562d6aa58",
+    "scripts/qa-manual-test-builds.py": "d399d4ea86f972fee48b848924bafc88e98281f5f7f8b289414959cafe9eef7f",
+    "tests/test-build-tdsi-gardis.test.mjs": "10cc24c6e44ce670239bea1fba8be4d74c563b11619369af442087b16e857e3c"
+  }
+}

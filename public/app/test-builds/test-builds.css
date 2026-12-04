@@ -2603,3 +2603,38 @@ button.iq145-tab{cursor:pointer;touch-action:manipulation}
 .nap158-ui header{box-sizing:border-box;width:100%;max-width:none;margin:0}
 .nap158-ui footer small{color:#3a413d;font-size:.74em}
 .nap158-ui footer button{white-space:nowrap;font-size:.85em}
+
+/* TDSi GARDiS UM0105 Issue 9 Dashboard and archive. */
+.tds159-player{grid-template-columns:minmax(0,1fr)}
+.tds159-shell{width:min(100%,56rem);margin:auto;box-sizing:border-box;border:2px solid #515557;border-radius:5px;overflow:hidden;box-shadow:0 8px 21px #0009}
+.tds159-shell .leds[hidden]{display:none}
+.tds159-shell .lcd{margin:0;padding:0;min-height:0;border:0;border-radius:0;box-shadow:none;background:#343434;color:#14181b;text-shadow:none;font:650 clamp(9px,1.54vw,15px)/1.18 system-ui}
+.tds159-top{display:flex;justify-content:space-between;color:#eef0f1;background:#101111;padding:.45em .5em}
+.tds159-top b{font-size:1.3em;letter-spacing:.08em}
+.tds159-top b span{color:#45a6d7}
+.tds159-layout{display:grid;grid-template-columns:minmax(0,17%) minmax(0,1fr)}
+.tds159-layout nav{display:flex;flex-direction:column;align-items:stretch;background:#111;color:#eee;font-size:.72em}
+.tds159-layout nav :is(span,button){padding:.45em .28em;text-align:left}
+.tds159-layout nav button{background:#0867a0;border:0;color:white;text-align:left}
+.tds159-work{min-width:0;padding:0 .35em .4em}
+.tds159-crumb{padding:.35em;color:#eee}
+.tds159-card{background:#f4f4f4;border:1px solid #dedede;padding:0;margin:0}
+.tds159-tabs{display:flex;align-items:center;background:#e7e7e7;gap:2px;padding:.28em}
+.tds159-tabs span{padding:.3em;color:#54595e}
+.tds159-ui button{font:inherit;cursor:pointer;touch-action:manipulation;border:1px solid #9babb7;color:#234054;padding:.3em .42em;border-radius:3px;background:#eef1f3}
+.tds159-ui button:focus-visible,.tds159-ui input:focus-visible{outline:2px solid #1c74ab;outline-offset:1px}
+.tds159-ui button[aria-pressed=true]{background:#bde1f3;border-color:#6ea9c9;color:#15425e}
+.tds159-ui button[aria-disabled=true]{cursor:default}
+.tds159-controls{display:flex;justify-content:space-between;align-items:center;padding:.26em .4em;background:#fafafa;border-top:1px solid #ddd}
+.tds159-controls button{background:#2377ad;border-color:#13618e;color:white}
+.tds159-filters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.25em;padding:.38em;background:#fff}
+.tds159-filters fieldset{min-width:0;padding:.28em;margin:0;border:1px solid #d5dce0}
+.tds159-filters legend{padding:0 .15em;color:#274f67}
+.tds159-filters button{display:block;margin:.15em 0}
+.tds159-filters label{display:grid;gap:2px;margin:.2em 0}
+.tds159-filters input{box-sizing:border-box;width:100%;min-width:0;border:1px solid #aab9c4;color:#243447;background:#fff;border-radius:2px;font:inherit;padding:.2em .24em}
+.tds159-results{background:#e8ebee;margin:.28em;min-height:3em}
+.tds159-results>b{padding:.27em .45em;display:block;color:#214a66}
+.tds159-results div{display:grid;grid-template-columns:.8fr 1fr 1.1fr;gap:.18em;padding:.36em .28em;border-top:1px solid #d6d9db;background:#f6f6f6;font-size:.82em}
+.tds159-card p{margin:.4em;padding:.38em}
+@media(max-width:480px){.tds159-layout{grid-template-columns:minmax(0,1fr)}.tds159-layout nav{display:none}.tds159-filters{grid-template-columns:repeat(2,minmax(0,1fr))}}

@@ -96,6 +96,7 @@ const sequence={
  'abacus-72-lcd-log':['3','1'],
  'radionics-d7024-history':['history','nine'],
  'napco-firelink-event-history':['history','full'],
+ 'tdsi-gardis-archived-events':['archive','get'],
  'tynetec-advent-xt2-manager':['event-log','demo-flat-a','refresh'],
  'risco-lightsys-air':['comms-trouble'],
  'c-tec-cast-zfp':['demo-fault','faults','down','fault-detail'],
@@ -352,6 +353,17 @@ def smoke(browser, root, models, width, offline):
                 cfkey("restore").click()
                 expect(display.locator(".cf3-rows li")).to_have_count(1)
                 expect(display.locator(".cf3-detail")).to_contain_text("Fault restored")
+            if model["id"] == "tdsi-gardis-archived-events":
+                front=player.locator(".tds159-shell")
+                expect(display).to_contain_text("4 sample events")
+                front.get_by_role("textbox",name="Keyword",exact=True).fill("Lobby")
+                front.get_by_role("button",name="Add keyword",exact=True).click()
+                front.get_by_role("button",name="Get events",exact=True).click()
+                expect(display).to_contain_text("2 sample events")
+                front.get_by_role("button",name="Door",exact=True).click()
+                front.get_by_role("button",name="Get events",exact=True).click()
+                expect(display).to_contain_text("1 sample event")
+                assert display.evaluate("(el) => el.scrollWidth <= el.clientWidth")
             if model["id"] == "napco-firelink-event-history":
                 front=player.locator(".nap158-tablet")
                 expect(display.locator(".nap158-rows>.nap158-grid")).to_have_count(8)
