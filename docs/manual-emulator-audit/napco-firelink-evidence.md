@@ -1,0 +1,4 @@
+# NAPCO FireLink FL-FACP32 · fictional Panel Event History
+- [NAPCO FireLink A792 product leaflet](https://napcosecurity.com/media/pdfs/A792-FireLink-Cloud-Program.pdf#page=1), visually inspected: shows the exact FL-FACP32 hardware family and the separate portal, including tablet screenshots of System Settings and the red-heading/dark-table Panel Event History. The marked historical controls are Get Full and Get Latest. This trainer depicts the software report; the cabinet photo in the catalogue is distinct.
+- [NAPCO technical library FireLink web overview](https://tech.napcosecurity.com/index.php/faq/details/id/1511/?embed=iframe) matched by title and description only. Exact video playback or internal panel button sequences not assumed.
+- The record table and history sizes are fixed, local fixtures. No account, real radio identifiers, cloud connections, deployment, downloads, configuration, or access to real data. Other tiles are recognition only.

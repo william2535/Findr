@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 446" role="img" aria-labelledby="t"><title id="t">Napco FireLink historical log training tablet</title>
+<rect x="8" y="8" width="324" height="430" rx="20" fill="#d8dddd" stroke="#a3a7a6" stroke-width="3"/><circle cx="170" cy="23" r="3" fill="#525b60"/>
+<rect x="27" y="39" width="286" height="356" rx="3" fill="#f3f3f0" stroke="#5e6363" stroke-width="2"/>
+<path d="M28 40h284v33H28z" fill="#a81d25"/><text x="170" y="61" text-anchor="middle" fill="#fff" font-family="system-ui,sans-serif" font-size="14" font-weight="800">PANEL EVENT HISTORY</text>
+<path d="M28 75h284v25H28z" fill="#d6d8d5"/><path d="M28 100h284v249H28z" fill="#20221f"/>
+<g fill="#2b2e2b" font-family="system-ui,sans-serif" font-size="10" font-weight="700"><text x="38" y="91">Date / time</text><text x="127" y="91">Event</text><text x="234" y="91">Device</text></g>
+<path d="M29 131h283m-283 31h283m-283 31h283m-283 31h283m-283 31h283m-283 31h283m-283 31h283" stroke="#5c5e57"/>
+<g font-family="system-ui,sans-serif" font-size="10" font-weight="650"><text x="39" y="122" fill="#a8e89c">Dec 03 · 15:14</text><text x="126" y="122" fill="#a8e89c">AC restored</text><text x="39" y="153" fill="#ffe276">Dec 03 · 15:03</text><text x="126" y="153" fill="#ffe276">AC trouble</text><text x="39" y="183" fill="#a8e89c">Dec 03 · 14:35</text><text x="126" y="183" fill="#a8e89c">Supervisory restore</text><text x="126" y="214" fill="#ffb9a6">Supervisory event</text><text x="126" y="246" fill="#ffe276">Device trouble</text></g>
+<rect x="36" y="363" width="75" height="21" rx="6" fill="#a35210"/><rect x="229" y="363" width="75" height="21" rx="6" fill="#3e6a99"/>
+<g fill="#fff" font-family="system-ui,sans-serif" font-size="10" font-weight="700"><text x="49" y="377">Get Full</text><text x="242" y="377">Get Latest</text></g>
+<circle cx="170" cy="413" r="9" fill="#b6c0bf" stroke="#818888"/>
+</svg>

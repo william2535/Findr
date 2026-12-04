@@ -95,6 +95,7 @@ const sequence={
  'faraday-mpc6000-history':['m4','m4','m4','m2'],
  'abacus-72-lcd-log':['3','1'],
  'radionics-d7024-history':['history','nine'],
+ 'napco-firelink-event-history':['history','full'],
  'tynetec-advent-xt2-manager':['event-log','demo-flat-a','refresh'],
  'risco-lightsys-air':['comms-trouble'],
  'c-tec-cast-zfp':['demo-fault','faults','down','fault-detail'],
@@ -351,6 +352,14 @@ def smoke(browser, root, models, width, offline):
                 cfkey("restore").click()
                 expect(display.locator(".cf3-rows li")).to_have_count(1)
                 expect(display.locator(".cf3-detail")).to_contain_text("Fault restored")
+            if model["id"] == "napco-firelink-event-history":
+                front=player.locator(".nap158-tablet")
+                expect(display.locator(".nap158-rows>.nap158-grid")).to_have_count(8)
+                front.get_by_role("button",name="Get Latest sample events",exact=True).click()
+                expect(display.locator(".nap158-rows>.nap158-grid")).to_have_count(3)
+                front.get_by_role("button",name="Return",exact=True).click()
+                expect(display).to_contain_text("FireLink System Settings")
+                assert display.evaluate("(el) => el.scrollWidth <= el.clientWidth")
             if model["id"] == "radionics-d7024-history":
                 front=player.locator(".rad157-face")
                 expect(display).to_contain_text("LOCAL TRBL")

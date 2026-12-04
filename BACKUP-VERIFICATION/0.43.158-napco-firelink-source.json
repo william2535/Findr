@@ -1,0 +1,21 @@
+{
+  "version": "0.43.158",
+  "previousCommit": "d37cdde1977854a22b65ebf15bb22f30bf546902",
+  "backupBranch": "backup/web-0.43.157-before-napco-firelink",
+  "scope": "Add a read-only offline Napco FireLink Panel Event History trainer. Original trainers unchanged.",
+  "sha256": {
+    "docs/manual-emulator-audit/napco-firelink-evidence.md": "131a3e30d8119ead9df3a73ea5a67a26a511d7ba4e8622e1852a4c9674c8f7de",
+    "public/app-release.json": "af8c784256944a2b5f66ab9d458df0f86c2e1819f1f544cecf3b8cf46a90046a",
+    "public/app/app.mjs": "8ffe553cee07f6502fd3d8eefb5988a537121ee6a6cfb067452528aa58b6b2b3",
+    "public/app/index.html": "7a48351ae6021e1baabf4fa64ae1ef71f6ac6620fb23ec10ba8d2e1094e590f8",
+    "public/app/panels/napco-firelink-history-training.svg": "1e97347e9c0dd878da2c5474cfe8ad65dd81e7159c69600a0794c4d49cce2f31",
+    "public/app/test-builds/index.html": "db2694f6d2de660d1cecc595177fb4a9c28890370a9d3485d194e927ea5ef0b4",
+    "public/app/test-builds/napco-firelink-event-history.mjs": "00e45fedc72e578d0ff1c4b6a24ad378014c8cf13956d46d3c1e1d4f9c62d275",
+    "public/app/test-builds/registry.mjs": "04c87b39207a6639b65fc9526a7b4b992156e561672453d2358e5cc4452e2375",
+    "public/app/test-builds/test-builds.css": "6130ff95792a435160f96d01f7367ccb358f84a26813388d173bca770a31c65b",
+    "public/app/test-builds/test-builds.mjs": "e9322e11ca3d0fce2b33cfdf128a9b0a50d1383a79e3dc7dd615ec36c5f3bf2a",
+    "public/app/version.mjs": "3a7511ed851cd0ec848c48495383c8c16becf029b30c3119c71241d247de917c",
+    "scripts/qa-manual-test-builds.py": "6bf5f888c7fb702d18b416e8243ba2c263dd06463f37e08d69124245e982e0ab",
+    "tests/test-build-napco-firelink.test.mjs": "b3146b49c9428ba82a3ad2408359e00a2aeef5534626df2c981f8bc3c67c8334"
+  }
+}
