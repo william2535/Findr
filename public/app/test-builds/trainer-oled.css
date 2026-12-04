@@ -1,0 +1,16 @@
+/* Match the main app's outlined, see-through cards. Do not target the
+   simulated hardware, screens, highlighted rows, buttons or inputs. */
+body { isolation: isolate; }
+.ambient-sparks {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  user-select: none;
+}
+@media (prefers-reduced-motion: reduce), print {
+  .ambient-sparks { display: none; }
+}
+#content :is(.card, .pack-list li, .board, .scope, .feedback) {
+  background: transparent;
+}

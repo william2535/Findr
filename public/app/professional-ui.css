@@ -453,14 +453,28 @@ footer > span { flex: none; }
   background-image: none;
 }
 
-/* Gent trainers: keep the actual panel skins, status borders and actions intact.
-   Use a light OLED-black wash so the existing gold sparks show through. */
+/* Trainer UI only: the shared gold backdrop should show through app text
+   cards, without altering the simulated fascia, LCD, keys or active states. */
 .gent-root :is(.gent-card, .gent-stat, .gent-lesson-card, .gent-help-card,
-  .gent-source, .gent-map-node, .nano-panel-card) {
-  background: rgba(0, 0, 0, .14);
-}
-.gent-root :is(.gent-practice-code, .gent-device-row, .gent-callout, .nano-next-cue) {
-  background: rgba(0, 0, 0, .10);
+  .gent-source, .gent-map-node, .nano-panel-card, .gent-practice-code,
+  .gent-device-row, .gent-callout, .nano-next-cue),
+.emulator-landing :is(.emulator-intro, .emulator-other-tools),
+.emulator-page :is(.emulator-session-bar, .emulator-reset-confirm,
+  .emulator-keypad-stage, .emulator-feedback, .emulator-current,
+  .emulator-demo-panel, .emulator-detail, .emulator-value,
+  .emulator-source-links a, .emulator-evidence-gap, .emulator-hint-guide,
+  .emulator-hint-next),
+.practice-page :is(.practice-intro-note, .practice-search-section,
+  .practice-omit-callout, .practice-omission-explainer, .practice-session-note,
+  .practice-feedback, .practice-task-card, .practice-reference-card,
+  .practice-demo-inputs, .practice-source-list article),
+.conventional-root :is(.conventional-card, .conventional-hold-note,
+  .conventional-simulation-status, .conventional-mode-helper, .conventional-mobile-cue,
+  .cfp-engineering-card, .sigma-engineering-card, .sigma-callout-intro,
+  .xfp-card, .xfp-message),
+.twinflex-trainer :is(.twinflex-card, .twinflex-notice),
+.minerva-trainer :is(.minerva-card, .minerva-notice, .minerva-actions > details) {
+  background: transparent;
 }
 
 /* Clear picture-library cards, image bays and saved-pack previews.
