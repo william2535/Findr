@@ -2869,3 +2869,36 @@ button.iq145-tab{cursor:pointer;touch-action:manipulation}
 
 .eat167-result th:nth-child(3){width:12%;white-space:nowrap}
 @media(max-width:430px){.eat167-arrows button span{display:none}.eat167-arrows button{min-height:1.8rem}.eat167-arrows button i{font-size:1.45rem}}
+
+/* Kentec Taktis: grey enclosure, blue/purple touchscreen and separate annunciator bank. */
+.tak168-case{position:relative;box-sizing:border-box;width:min(100%,40rem);margin:auto;padding:clamp(.45rem,2.2vw,1.2rem) clamp(.35rem,2.15vw,1.1rem) .5rem;border:2px solid #8b9392;border-right-color:#263130;border-bottom-color:#313939;border-radius:4px;background:linear-gradient(142deg,#adb4b2,#737d7e);box-shadow:0 8px 25px #0009}
+.tak168-case .leds[hidden]{display:none}
+.tak168-bezel{display:grid;grid-template-columns:clamp(6px,3.4vw,20px) minmax(0,1fr) clamp(6px,3.4vw,20px);gap:clamp(2px,.65vw,5px);padding:clamp(.18rem,.8vw,.43rem);background:#243335;border:1px solid #819598;border-radius:3px}
+.tak168-side{border:1px solid #56686c;border-radius:2px;background:repeating-linear-gradient(#b2bdbb 0 4px,#748582 4px 7px) no-repeat}
+.tak168-bezel .lcd{margin:0;padding:0;min-height:0;overflow:hidden;background:#104570;color:#223540;border:1px solid #19242b;border-radius:3px;text-shadow:none;box-shadow:none}
+.tak168-ui{font:700 clamp(.57rem,1.45vw,.86rem)/1.22 system-ui;letter-spacing:normal}
+.tak168-tabs{align-items:stretch;display:grid;grid-template-columns:.74fr .84fr 1.15fr 1.1fr;gap:2px;padding:.24rem;color:#213642}
+.tak168-tabs>*{text-align:center;border-radius:3px;padding:.28em .16em;background:linear-gradient(#eef2f4,#bbc6ca);overflow-wrap:anywhere}
+.tak168-tabs b{outline:1px solid #e89cf0;color:#334535}
+.tak168-work{margin:.12rem .26rem .28rem;padding:.43em;border:3px solid #8f2d91;border-radius:5px;background:#f0f3f4;color:#28323b}
+.tak168-work h3,.tak168-work p{margin:.08rem 0 .35rem}
+.tak168-work h3{font:850 1.15em/1.2 system-ui}
+.tak168-work button{border:1px solid #796079;border-radius:4px;padding:.28em .4em;background:#f6eef7;color:#472a4a;font:inherit;cursor:pointer;overflow-wrap:anywhere;min-width:0;touch-action:manipulation}
+.tak168-work button[aria-pressed=true]{background:#713878;border-color:#55265e;color:#fff}
+.tak168-work button[aria-disabled=true]{color:#605b62;cursor:default;background:#e1dfe3}
+.tak168-work button:focus-visible,.tak168-ui select:focus-visible{outline:2px solid #107ba9;outline-offset:1px}
+.tak168-filters>div,.tak168-toolbar{display:flex;flex-wrap:wrap;gap:.22rem;margin:.25rem 0}
+.tak168-ui select{padding:.13em;color:#283744;background:#edf4fa;border:1px solid #8696a4;border-radius:3px;font:inherit}
+.tak168-filters label{align-self:center}
+.tak168-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.83fr);gap:.25em;align-items:center;margin:.17em 0}
+.tak168-row button{text-align:left}
+.tak168-row span{overflow-wrap:anywhere}
+.tak168-count{color:#40536e}
+.tak168-detail{padding:.33rem;background:#e1e9ee;border:1px solid #9cabba;border-radius:3px}
+.tak168-detail strong{display:block;padding:.22em;background:#704077;color:#fff}
+.tak168-detail dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(3.5rem,1fr));gap:.2rem;margin:.35rem 0}
+.tak168-detail dt{color:#354d60}.tak168-detail dd{margin:0}
+.tak168-bottom{display:flex;gap:.3em;flex-wrap:wrap;justify-content:space-between;align-items:center;padding:.2rem .36rem;color:#f0f6f8}
+.tak168-lock{display:block;margin:.27rem auto;width:.48rem;height:.48rem;border:2px solid #52615a;background:#bbc1b8;border-radius:50%}
+.tak168-bank{width:63%;height:clamp(18px,6.5vw,43px);margin:auto;border:2px solid #506466;border-radius:4px;background:radial-gradient(#9ba7a5 20%,#2e3939 28%) 0 0/7px 7px}
+.tak168-logo{display:block;margin:.3rem 0 0;text-align:center;color:#21302d;font:850 clamp(.52rem,1.66vw,.84rem)/1 system-ui}

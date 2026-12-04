@@ -1,0 +1,21 @@
+{
+  "version": "0.43.168",
+  "previousCommit": "b6de4615709a5f35b64d245eb15cf2ec00c18ad8",
+  "backupBranch": "backup/web-0.43.167-before-kentec-taktis",
+  "scope": "Add Kentec Taktis read-only device filter and details trainer. Original trainers unchanged.",
+  "sha256": {
+    "docs/manual-emulator-audit/kentec-taktis-evidence.md": "929a25fb079f71998f5916c365d46e0c59ce36d65375fce3a64eb2ffdae3bae8",
+    "public/app-release.json": "7dc154f523e12d7f5a229b798f27b06ff003a90300d38fa82cd21285d7705207",
+    "public/app/app.mjs": "bd1ba267cfdff0589850e2f71767333a2055984a266532de50a0c7a109845471",
+    "public/app/index.html": "8b18278b879dd27d7660a03e0a3ff268ef4d51ff6a59544bb7f573f501586196",
+    "public/app/panels/kentec-taktis-devices-training.svg": "221da12d45ce3f332bccf2099ec3e07bc3abe373d08d8c4c8808ca5b347bb539",
+    "public/app/test-builds/index.html": "8f3e8caad8e06feb39031ef221eba04dc6df83a97d5d0382e816d5419130f39d",
+    "public/app/test-builds/kentec-taktis-view-devices.mjs": "3101c09c51a57344842e9c6a3819269e5e8f7e235f21b8743957f82a977a927f",
+    "public/app/test-builds/registry.mjs": "096e59bf4def1c6f833e63ec3f3f91f0649d2a41a9be071258bf416437605ebd",
+    "public/app/test-builds/test-builds.css": "de87b075e8ecfc9fddaf335b56f919d222a00a15ee090a64646a22aaa4f3fbf9",
+    "public/app/test-builds/test-builds.mjs": "473393997e7df1de406ae74d5f23fd97f8e68c637f9e17286ca56b89e1ae31b6",
+    "public/app/version.mjs": "2279a494a7d7c01e9a418e5c1b27508d9f51ee096386102087badc25ff31b2d3",
+    "scripts/qa-manual-test-builds.py": "9632d17c9ef886085273dc7b73774ba0070ec9871c499bc5b796e9c19a0ecf80",
+    "tests/test-build-kentec-taktis.test.mjs": "83ec9dce11fb00864c1109d86a8da0a5a5a428eb08d2b8dff5dc3938ef36f2a5"
+  }
+}

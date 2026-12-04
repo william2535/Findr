@@ -105,6 +105,7 @@ const sequence={
  'pac-511-dci-indicators':['sample-a'],
  'ventcroft-firetrax-p8-lamps':['example-zone','test-lamps'],
  'eaton-xdetect-event-log':['event-log','view-log','filter-fault'],
+ 'kentec-taktis-view-devices':['view-devices','sel-101','more'],
  'tynetec-advent-xt2-manager':['event-log','demo-flat-a','refresh'],
  'risco-lightsys-air':['comms-trouble'],
  'c-tec-cast-zfp':['demo-fault','faults','down','fault-detail'],
@@ -361,6 +362,17 @@ def smoke(browser, root, models, width, offline):
                 cfkey("restore").click()
                 expect(display.locator(".cf3-rows li")).to_have_count(1)
                 expect(display.locator(".cf3-detail")).to_contain_text("Fault restored")
+            if model["id"] == "kentec-taktis-view-devices":
+                expect(display.get_by_role("status")).to_contain_text("Sample lobby smoke")
+                display.get_by_role("button",name="Back",exact=True).click()
+                display.get_by_role("button",name="Zone",exact=True).click()
+                display.locator('[data-tak168-value]').select_option("3")
+                display.get_by_role("button",name="Smoke detector",exact=True).click()
+                expect(display.get_by_role("status")).to_contain_text("1 sample device")
+                display.get_by_role("button",name="Sample stair smoke",exact=True).click()
+                display.get_by_role("button",name="More Details",exact=True).click()
+                expect(display.get_by_role("status")).to_contain_text("No reply")
+                assert display.evaluate("(el) => el.scrollWidth <= el.clientWidth")
             if model["id"] == "eaton-xdetect-event-log":
                 expect(display.get_by_role("table")).to_contain_text("Supply trouble recorded")
                 expect(display.locator('tbody tr')).to_have_count(5)
