@@ -1,0 +1,21 @@
+{
+  "version": "0.43.164",
+  "previousCommit": "ed43fad509a89cd356ad603294aaf35916e8b74b",
+  "backupBranch": "backup/web-0.43.163-before-lynteck-nexus-8",
+  "scope": "Add Lynteck Nexus 8 read-only two-character history trainer. Original trainers unchanged.",
+  "sha256": {
+    "docs/manual-emulator-audit/lynteck-nexus-8-evidence.md": "86895939624292aaba17bfbc4bfa842f5c6d3ced25e1902c568731b8c9c17e4b",
+    "public/app-release.json": "25f12deb409d3d1fe5d47ec03af5f67aaede9d6d456d7f22ee61cc9410c9bd8d",
+    "public/app/app.mjs": "ff46eb6fef4a167a8e3b57f5c99057502753afe0fd866229b5bc651e3ea23920",
+    "public/app/index.html": "614388a0c39c2009a4641c68c0dd63f0e88349d43df56d13ec77b30a55f12f57",
+    "public/app/panels/lynteck-nexus8-led-training.svg": "88076575346bdeba80b145db6bed1ca9cdea10d9bb038999ad72404503b5f09c",
+    "public/app/test-builds/index.html": "f8741d7d725776837ce260f66cb3406c0959017348342debf5f3478b32a659fd",
+    "public/app/test-builds/lynteck-nexus-8-log.mjs": "97d00657d3c787a04c5129e32e37629230228a4f546cff9136202f1190f875e1",
+    "public/app/test-builds/registry.mjs": "a865737a71496ab62e680a38b39bfa8efa3dab3e1c74b4f1c738bb5c5a819bd8",
+    "public/app/test-builds/test-builds.css": "819e1a49f98c9264e3b4bf528f071a7b4b88ad2042d852400462a571911ecc28",
+    "public/app/test-builds/test-builds.mjs": "75ac52a8bdf45c8aef666ff133ddc26355bfee1f93c16da00e0ed4cc31290cf0",
+    "public/app/version.mjs": "b3472ad8ba8e2c325ca42cdd1aef50ed928945e0f6bb1e5783bbd4c48467a19b",
+    "scripts/qa-manual-test-builds.py": "71e734bcf08f28fbe93b21cf4a62b19c0addb55ad7746e5d57004c88affa4617",
+    "tests/test-build-lynteck-nexus-8.test.mjs": "8ff859003e70c5ace0dbc6a97384d207172c3c01afdacbd9869e34d19916864f"
+  }
+}

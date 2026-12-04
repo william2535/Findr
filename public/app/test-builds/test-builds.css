@@ -2753,3 +2753,21 @@ button.iq145-tab{cursor:pointer;touch-action:manipulation}
 .cas163-flap{min-width:0;align-self:stretch;padding:.45em .2em;border-left:2px solid #aeb2a5;box-shadow:inset 1px 0 #f8f8f1;background:#dadbd1;color:#4f5a50;font:800 clamp(.35rem,1.1vw,.61rem)/1.1 system-ui}
 .cas163-flap i{display:block;height:clamp(7px,3vw,13px);border-bottom:1px solid #b4baaf}
 .cas163-help{margin:.6em auto 0;width:min(100%,33rem);color:#e9e6d5;font:700 .76rem/1.25 system-ui;text-align:center}
+
+/* Lynteck Nexus 8 RKP, using the original monochrome open-flap drawing. */
+.nex164-unit{box-sizing:border-box;width:min(100%,20rem);margin:auto;padding:clamp(.55rem,2.7vw,1rem);border:2px solid #aaa9a3;border-right-color:#969790;border-radius:15px 15px 10px 10px;background:linear-gradient(135deg,#eeeae0,#cdcec5);color:#303638;box-shadow:0 10px 23px #000a}
+.nex164-unit .leds[hidden]{display:none}
+.nex164-upper{display:grid;grid-template-columns:1fr 1.2fr 1fr;align-items:center;text-align:center;gap:.45rem;margin:-.1rem 0 .45rem;font:900 clamp(.55rem,2vw,.91rem)/1 system-ui;letter-spacing:.06em}
+.nex164-upper i{background:#dfded3;border:1px solid #a5a597;min-height:clamp(1.25rem,5.5vw,2.4rem);border-radius:9px 7px 4px 5px}
+.nex164-window{padding:.23rem;background:#d3d2c8;border:1px solid #b0b1a4;border-radius:5px}
+.nex164-window .lcd{min-height:1.27em;margin:0;padding:.05em .75em;box-sizing:border-box;border:2px solid #69615f;border-radius:3px;background:linear-gradient(#332223,#1a1517);color:#ff6968;text-shadow:0 0 6px #e65055;text-align:center;font:800 clamp(1.48rem,6vw,2.5rem)/1.25 monospace;letter-spacing:.24em}
+.nex164-keyboard{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.3rem;padding:clamp(.36rem,2vw,.65rem) .18rem .45rem}
+.nex164-keyboard span,.nex164-keyboard button{box-sizing:border-box;min-width:0;min-height:clamp(1.5rem,6vw,2.2rem);display:grid;align-content:center;justify-items:center;padding:.13em;border:1px solid #85877d;border-radius:50%;background:linear-gradient(#f5f3eb,#c7c9bf);color:#252a24;font:850 clamp(.58rem,1.9vw,.91rem)/1 system-ui}
+.nex164-keyboard button{cursor:pointer;touch-action:manipulation}
+.nex164-keyboard button[aria-disabled=false]{border-color:#396051;background:linear-gradient(#e5f2e4,#b1ceba)}
+.nex164-keyboard button[aria-disabled=true]{cursor:default}
+.nex164-keyboard button:focus-visible{outline:2px solid #126652;outline-offset:1px}
+.nex164-keyboard small{display:block;color:#303b36;font-size:.69em}
+.nex164-flap{height:clamp(2rem,11vw,4rem);border-radius:0 0 10px 10px;border:1px solid #a7a99b;background:linear-gradient(166deg,#cccec0,#e6e5d9);transform:perspective(170px) rotateX(-9deg);transform-origin:top}
+.nex164-flap i{display:block;margin:0 auto;width:18%;height:.43rem;border:1px solid #abab9b;border-top:0;background:#d3d4c7}
+.nex164-caption{width:min(100%,20rem);margin:.55rem auto 0;text-align:center;color:#e9e5d4;font:680 .8rem/1.3 system-ui}
