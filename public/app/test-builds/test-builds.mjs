@@ -1,4 +1,4 @@
-import {trainers} from './registry.mjs?findr_release=0.43.169';
+import {trainers} from './registry.mjs?findr_release=0.43.170';
 import {trainerSearchIndex, matchesTrainer} from './lib/trainer-search.mjs?findr_release=0.43.131';
 
 const content = document.querySelector('#content');
@@ -990,7 +990,15 @@ function insp169Screen(s){
  const chips=Object.entries(s.categories).map(([id,label])=>k('filter-'+id,label,s.filter===id)).join('');
  const header=`<div class="insp169-status"><b>NOTIFIER · INSPIRE E10</b><label>Practice access <select data-insp169-role><option value="l1"${s.role==='l1'?' selected':''}>Level 1</option><option value="l2"${s.role==='l2'?' selected':''}>Level 2</option></select></label></div>`;
  return `${header}${s.screen==='home'?`<div class="insp169-safe">${k('menu','Menu')}<h3>SAFE</h3></div><p>Findr offline practice</p>`
- :s.screen==='menu'?`<h3>Menu</h3><div class="insp169-menu">${k('event-history','Event History',null,s.role!=='l2')}${k('back','Back')}</div>${s.role==='l1'?'<p>Event History needs Level 2 practice.</p>':''}`
+ :s.screen==='menu'?`<h3>Menu</h3><div class="insp169-menu">${k('event-history','Event History',null,s.role!=='l2')}${k('system-information','System Information',null,s.role!=='l2')}${k('back','Back')}</div>${s.role==='l1'?'<p>History and System Information need Level 2 practice.</p>':''}`
+ :s.screen==='system'?`<div class="insp169-title"><h3>System Information</h3>${k('back','Back')}</div>
+ <div class="insp169-info"><b>About Panel</b><dl><dt>Panel name</dt><dd>FINDR training panel</dd><dt>Serial number</dt><dd>DEMO-E10</dd><dt>SW version</dt><dd>Demo 1.0</dd></dl>
+ <b>Module Details</b><button type="button" data-key="loop-module" aria-expanded="${s.moduleOpen}">Notifier EMEA Fieldbus Loop Module ${s.moduleOpen?'⌃':'⌄'}</button>
+ ${s.moduleOpen?`<p>Slot 3 · Example module</p><div class="insp169-menu">${k('loop-1','Loop 1')}${k('loop-2','Loop 2')}</div>`:''}</div>`
+ :s.screen==='loop'?`<div class="insp169-title"><h3>Loop ${s.loop}</h3>${k('back','Back')}</div>
+ <div class="insp169-info" aria-label="Sample loop devices">${s.loopDevices.map(d=>k('device-'+d.address,d.address+' · '+d.name+' ›')).join('')}</div>`
+ :s.screen==='device'?`<div class="insp169-title"><h3>Device details</h3>${k('back','Back')}</div>
+ <div class="insp169-info"><b>${esc(s.device.name)}</b><dl><dt>Loop</dt><dd>${s.device.loop}</dd><dt>Address</dt><dd>${esc(s.device.address)}</dd><dt>Type</dt><dd>${esc(s.device.kind)}</dd><dt>Detection zone</dt><dd>${s.device.zone}</dd></dl></div>`
  :`<div class="insp169-title"><h3>Event History</h3>${k('back','Back')}${k('search','Search',s.search)}</div>
  <div class="insp169-filters"><b>Quick Filters</b>${chips}</div>
  ${s.search?`<label class="insp169-search">Search events<input data-insp169-term value="${esc(s.term)}" maxlength="40"></label>`:''}

@@ -21,3 +21,22 @@ test('INSPIRE Level 1 cannot open history and commands are absent',()=>{
  const history=run('menu','event-history');
  for(const s of [menu,history,t.initialState()])for(const key of ['reset','evacuate','silence','mute','test','disable','enable','PIN','clear','delete','commission','export'])assert.strictEqual(t.press(s,key),s);
 });
+test('Level 2 System Information shows two distinct demo loops and device details',()=>{
+ const about=run('menu','system-information');
+ assert.equal(t.view(about).title,'System Information');
+ assert.strictEqual(t.press(about,'loop-2'),about);
+ const module=t.press(about,'loop-module');
+ const loop=t.press(module,'loop-2');
+ assert.deepEqual(t.view(loop).loopDevices.map(d=>d.address),['009','012']);
+ assert.strictEqual(t.press(loop,'device-023'),loop);
+ const selected=t.press(loop,'device-009');
+ assert.equal(t.view(selected).device.zone,3);
+ assert.equal(t.view(selected).device.name,'Sample stair smoke');
+ assert.deepEqual(t.press(selected,'back'),loop);
+ assert.equal(t.view(t.press(loop,'back')).moduleOpen,true);
+ assert.equal(t.view(run('menu','system-information','loop-module','loop-1')).loopDevices.length,3);
+ assert.equal(t.view(t.press(selected,'role-l1')).screen,'home');
+ const l1=run('role-l1','menu');
+ assert.strictEqual(t.press(l1,'system-information'),l1);
+ for(const state of [about,module,loop,selected])for(const key of ['disable','enable','test','remove','commission','silence','search','event-706'])assert.strictEqual(t.press(state,key),state);
+});

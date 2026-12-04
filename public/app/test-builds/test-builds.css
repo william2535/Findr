@@ -2934,3 +2934,9 @@ button.iq145-tab{cursor:pointer;touch-action:manipulation}
 .insp169-cat{border-radius:8px;background:#70562e;color:#fff;padding:.14em;justify-self:start}
 .insp169-cat.fire{background:#922b31}.insp169-cat.test{background:#23547a}
 .insp169-detail{display:grid;gap:.14rem;background:#2f3c42;margin:.26rem 0 0;padding:.28rem;color:#efeff0}
+
+.insp169-info{display:grid;gap:.3rem;padding:.3rem .4rem;overflow-wrap:anywhere}
+.insp169-info dl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:.2rem .35rem;margin:0 0 .2rem}
+.insp169-info dt{color:#b9c4c7}.insp169-info dd{margin:0}
+.insp169-info>button{text-align:start;min-height:32px}
+.insp169-info>button[aria-expanded=true]{background:#3c555e}

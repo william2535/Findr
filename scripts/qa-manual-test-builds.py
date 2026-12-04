@@ -122,7 +122,7 @@ console.log(JSON.stringify(trainers.map(t=>{
  if (!differs(state)) throw Error('Exercise does not change the visible trainer: '+t.id);
  const end=t.view(state);
  const lamps=(end.indicators || []).filter(i=>i.color || i.pattern === 'flashing');
- return {id:t.id,title:t.title,category:t.category,illustration:t.illustration||null,keys,initial:["id2000","castle-care-tech-1600-log","lynteck-nexus-8-log"].includes(t.fascia)?start.lines[0]:start.title,result:["id2000","castle-care-tech-1600-log","lynteck-nexus-8-log"].includes(t.fascia)?end.lines[0]:t.fascia==="castle-euro-mini-lcd"?end.display[0]:t.fascia==="mircom-fx-2000-ds-trouble"?end.lines[2]:t.fascia==="ade-accenta-gen4-lcd-log"?end.lines[0]:t.fascia==="gamewell-fci-7100-log"?"TROUBLE RESTORED":t.fascia==="ge-vigilant-vs2-history"?end.lines[2]:t.fascia==="faraday-mpc6000-history"?end.lines[1]:end.title,lamps};
+ return {id:t.id,title:t.title,category:t.category,illustration:t.illustration||null,keys,initial:["id2000","castle-care-tech-1600-log","lynteck-nexus-8-log"].includes(t.fascia)?start.lines[0]:start.title,result:t.fascia==="lynteck-nexus-8-log"?end.code:["id2000","castle-care-tech-1600-log"].includes(t.fascia)?end.lines[0]:t.fascia==="castle-euro-mini-lcd"?end.display[0]:t.fascia==="mircom-fx-2000-ds-trouble"?end.lines[2]:t.fascia==="ade-accenta-gen4-lcd-log"?end.lines[0]:t.fascia==="gamewell-fci-7100-log"?"TROUBLE RESTORED":t.fascia==="ge-vigilant-vs2-history"?end.lines[2]:t.fascia==="faraday-mpc6000-history"?end.lines[1]:end.title,lamps};
 })));
 """
 
@@ -374,6 +374,23 @@ def smoke(browser, root, models, width, offline):
                 display.locator('[data-insp169-role]').select_option("l1")
                 display.get_by_role("button",name="Menu",exact=True).click()
                 expect(display.get_by_role("button",name="Event History",exact=True)).to_be_disabled()
+                expect(display.get_by_role("button",name="System Information",exact=True)).to_be_disabled()
+                display.locator('[data-insp169-role]').select_option("l2")
+                display.get_by_role("button",name="Menu",exact=True).click()
+                display.get_by_role("button",name="System Information",exact=True).press("Enter")
+                expect(display.get_by_text("DEMO-E10",exact=True)).to_be_visible()
+                module=display.get_by_role("button",name="Notifier EMEA Fieldbus Loop Module",exact=False)
+                expect(module).to_have_attribute("aria-expanded","false")
+                module.press("Enter")
+                expect(module).to_have_attribute("aria-expanded","true")
+                display.get_by_role("button",name="Loop 2",exact=True).click()
+                expect(display.get_by_role("button",name="009 · Sample stair smoke ›",exact=True)).to_be_visible()
+                expect(display.get_by_text("Sample lobby call point",exact=False)).to_have_count(0)
+                display.get_by_role("button",name="009 · Sample stair smoke ›",exact=True).click()
+                expect(display.get_by_text("Detection zone",exact=True)).to_be_visible()
+                expect(display.get_by_text("3",exact=True)).to_be_visible()
+                display.get_by_role("button",name="Back",exact=True).click()
+                expect(display.get_by_role("heading",name="Loop 2",exact=True)).to_be_visible()
                 assert display.evaluate("(el) => el.scrollWidth <= el.clientWidth")
             if model["id"] == "kentec-taktis-view-devices":
                 expect(display.get_by_role("status")).to_contain_text("Sample lobby smoke")
