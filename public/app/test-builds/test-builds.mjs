@@ -1,4 +1,4 @@
-import {trainers} from './registry.mjs?findr_release=0.43.173-menu-depth-3';
+import {trainers} from './registry.mjs?findr_release=0.43.173-menu-depth-4';
 import {trainerSearchIndex, matchesTrainer} from './lib/trainer-search.mjs?findr_release=0.43.131';
 
 const content = document.querySelector('#content');
@@ -1975,7 +1975,12 @@ function bosch117Fascia(t){
 function bosch117Screen(s,v){
  const k=(id,text,attrs='')=>`<button type="button" data-key="${id}" ${attrs}>${esc(text)}</button>`;
  const title=`<header><strong tabindex="-1" data-bosch117-heading>${esc(v.title)}</strong><span>Practice screen</span></header>`;
- if(s.page==='home')return title+`<div class="bosch117-options">${k('maintenance','Maintenance')}</div>`;
+ if(s.page==='home')return title+`<div class="bosch117-options">${k('diagnostics','Diagnostics')}${k('maintenance','Maintenance')}</div>`;
+ if(s.page==='diagnostics')return title+`<div class="bosch117-options">${k('modules','Modules')}${k('passport','Panel passport')}${k('history','History log')}</div><small>Element details and hardware tests: reference only.</small>`;
+ if(s.page==='modules')return title+`<div class="bosch117-options">${k('by-number','By number')}</div>`;
+ if(s.page==='module-list')return title+`<div class="bosch117-options">${v.modules.map(m=>k('slot-'+m.slot,m.slot+' · '+m.type)).join('')}</div>`;
+ if(s.page==='module-menu')return title+`<div class="bosch117-options"><p>Slot ${esc(v.selected.slot)} · ${esc(v.selected.type)}</p>${k('module-status','Module status')}</div>`;
+ if(s.page==='passport'||s.page==='module-status')return title+`<div class="bosch117-results" role="list" aria-label="Fictional diagnostic details">${v.report.map(([label,value])=>`<article role="listitem"><strong>${esc(label)}</strong><p>${esc(value)}</p></article>`).join('')}</div>`;
  if(s.page==='maintenance')return title+`<div class="bosch117-options">${k('history','History log')}</div>`;
  if(s.page==='filter')return title+`<div class="bosch117-options">${k('types','Event types')}${k('all','Show all · remove filter')}</div>`;
  if(s.page==='types')return title+`<div class="bosch117-options">${v.kinds.map(t=>k('kind-'+t.toLowerCase(),t,s.draft===t?'aria-current="true" aria-pressed="true"':'aria-pressed="false"')).join('')}</div><div class="bosch117-bar">${k('show','Show in history log',s.draft?'':'disabled')}</div>`;

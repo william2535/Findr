@@ -64,7 +64,7 @@ import {trainer as ap115} from './ampac-firefinder-plus-en54.mjs?findr_release=0
 
 import {trainer as ai116} from './aiphone-gt-dmb-n.mjs?findr_release=0.43.116';
 
-import {trainer as bo117} from './bosch-avenar-panel-8000.mjs?findr_release=0.43.117';
+import {trainer as bo117} from './bosch-avenar-panel-8000.mjs?findr_release=0.43.173-menu-depth-4';
 
 import {trainer as ds118} from './dedicated-micros-digital-sprite-2.mjs?findr_release=0.43.118';
 
