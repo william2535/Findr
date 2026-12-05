@@ -11,7 +11,20 @@ const events = [
   { kind: 'fault', label: 'Prior equipment fault', date: '03/12/26', time: '11:20', where: 'Fictional panel 1' },
 ];
 const logTypes=[['fire','1 Fires'],['non-fire','2 All non fire'],['fault','3 Faults'],['disable','4 Disablements'],['test','5 Tests']];
-const initialState=()=>({scenario:'normal',screen:'status',pick:0,from:null,selected:''});
+// One fictional panel and card, with a populated and an empty loop.
+const devices=[
+  {id:'001',type:'Optical smoke detector',location:'Demo entrance',zone:'01',condition:'Normal'},
+  {id:'004',type:'Optical smoke detector',location:'Demo store',zone:'01',condition:'Normal'},
+  {id:'007',type:'Manual call point',location:'Demo rear exit',zone:'02',condition:'Normal'},
+  {id:'011',type:'Heat detector',location:'Demo workshop',zone:'03',condition:'Normal'},
+  {id:'014',type:'Optical smoke detector',location:'Demo office',zone:'03',condition:'Normal'},
+  {id:'018',type:'Manual call point',location:'Demo reception',zone:'01',condition:'Normal'},
+];
+const loops=[{id:'1',devices},{id:'2',devices:[]}];
+const systemItems=[['device-detail','Device Detail'],['panel-summary','Panel Summary'],['device-state','Device State']];
+const systemBack={'system-view':'status','panel-summary':'system-view','select-card':'system-view','select-loop':'select-card',
+  'device-state':'select-loop','device-list':'select-loop','device-help':'device-state'};
+const initialState=()=>({scenario:'normal',screen:'status',pick:0,from:null,selected:'',route:null,device:null});
 const earlier=event=>event.date.split('/').reverse().join('-').replace(/^26-/,'2026-')+'T'+event.time;
 const filtered=(type,from)=>events.filter(event=>(type==='non-fire'?event.kind!=='fire':event.kind===type)&&(!from||earlier(event)>=from));
 
@@ -19,9 +32,12 @@ function press(state,key){
   if(key==='demo-normal')return initialState();
   if(key==='demo-auxiliary')return {...initialState(),scenario:'auxiliary'};
   if(key==='demo-return')return {...state,screen:'status'};
+  if(key==='system-view')return {...state,screen:'system-view',route:null,device:null,systemSelected:null};
   if(key==='history')return {...state,screen:'history'};
   if(key==='fault-summary'&&state.screen==='status'&&state.scenario==='auxiliary')return {...state,screen:'detail'};
   if(key==='exit'){
+    if(state.screen==='device-detail')return {...state,screen:state.route,device:null};
+    if(Object.hasOwn(systemBack,state.screen))return {...state,screen:systemBack[state.screen]};
     if(state.screen==='filtered')return {...state,screen:'types'};
     if(['types','count','fire-history','other-history'].includes(state.screen))return {...state,screen:'history'};
     return {...state,screen:'status'};
@@ -31,6 +47,18 @@ function press(state,key){
     if(key==='all-non-fires')return {...state,screen:'other-history',selected:key};
     if(key==='types')return {...state,screen:'types',pick:0,from:null,selected:'types'};
     if(key==='count')return {...state,screen:'count',selected:'count'};
+  }
+  if(state.screen==='system-view'){
+    if(key==='panel-summary')return {...state,screen:key,systemSelected:key};
+    if(key==='device-detail'||key==='device-state')return {...state,screen:'select-card',
+      systemSelected:key,route:key==='device-state'?'device-state':'device-list'};
+  }
+  if(state.screen==='select-card'&&key==='card-1')return {...state,screen:'select-loop'};
+  if(state.screen==='select-loop'&&key==='loop-1')return {...state,screen:state.route};
+  if(state.screen==='device-list'||state.screen==='device-state'){
+    if(state.screen==='device-state'&&key==='device-help')return {...state,screen:'device-help'};
+    const device=devices.find(entry=>key==='device-'+entry.id);
+    if(device)return {...state,screen:'device-detail',device:device.id};
   }
   if(state.screen==='count'&&key==='ok')return {...state,screen:'history'};
   if(state.screen==='types'){
@@ -54,6 +82,29 @@ function view(state) {
     ...(example.specific ? { pattern: 'flashing' } : {}),
   }));
   const note = 'Only selected read-only display features are simulated. Example labels and entries are fictional; no hardware or outputs are connected.';
+  const deviceScreen=(title,lines,menu=[],extra={})=>({title,lines,menu,indicators,note,showLines:true,...extra});
+  if(state.screen==='system-view')return deviceScreen('System View',[],systemItems,{selected:state.systemSelected,
+    current:systemItems.find(row=>row[0]===state.systemSelected)?.[1]});
+  if(state.screen==='panel-summary')return deviceScreen('Panel Summary',['Fictional panel 1 · Loop card 1',
+    ...loops.map(loop=>'Loop '+loop.id+' · '+loop.devices.length+' assigned devices')]);
+  if(state.screen==='select-card')return deviceScreen('Card Selection',['Fictional panel 1'],[['card-1','Loop Card 1']]);
+  if(state.screen==='select-loop')return deviceScreen('Loop Selection',['Fictional panel 1 · Loop card 1'],
+    loops.map(loop=>['loop-'+loop.id,'Loop '+loop.id+' · '+loop.devices.length+' devices',!loop.devices.length]));
+  if(state.screen==='device-list'||state.screen==='device-state'){
+    const grid=state.screen==='device-state';
+    const list=devices.slice(0,20).map(d=>['device-'+d.id,grid?d.id+' · '+d.condition:d.id+' · '+d.location]);
+    if(grid)list.push(['device-help','Help']);
+    return deviceScreen(grid?'Device State':'Device Selection',['Fictional panel 1 · Loop 1'],list,
+      {note:grid?'Touch a device tile to open its report. FINDR uses labelled tiles, not the original icon art.':'Only assigned addresses appear in this fictional loop.'});
+  }
+  if(state.screen==='device-help')return deviceScreen('Device State · Help',[
+    'A tile shows a demo address and its current status.','Touch a tile for Device Detail.','This guide revision does not show pre-alarm here.'],
+    [],{note:'FINDR help summary, not a reproduction of the hardware help screen.'});
+  if(state.screen==='device-detail'){
+    const d=devices.find(row=>row.id===state.device);
+    if(d)return deviceScreen('Device Detail',['Fictional panel 1 · Loop 1 · Address '+d.id,d.type,
+      d.location+' · Zone '+d.zone,'Device state: '+d.condition]);
+  }
   if (state?.screen === 'detail' && example.specific) {
     return { title: 'Fault detail', lines: [example.specific, 'Fictional panel 1', 'The summary opens more detail about the reported fault.'],
       indicators, note: 'The unaccepted fault indicators are shown with the documented flashing marker; the trainer cannot act on a fault.' };
@@ -94,6 +145,7 @@ export const trainer = {
   controls: [
     { id: 'fault-summary', label: 'Fault summary · view' },
     { id: 'history', label: 'Open History demo', demo: true },
+    { id: 'system-view', label: 'Open System View demo', demo: true },
     { id: 'all-fires', label: 'View all fires' },
     { id: 'all-non-fires', label: 'View all non-fires' },
     ...['types','count','exit','ok','today','accept','up','down'].map(id=>({id,label:id})),
@@ -103,6 +155,9 @@ export const trainer = {
     { id: 'demo-return', label: 'Return to sample status', demo: true },
   ],
   workflows: [
+    page(36, 'Read the panel summary', 'Open System View and choose Panel Summary to compare assigned devices on both fictional loops. The single-panel scenario skips the panel picker.'),
+    page(37, 'Inspect loop devices by state', 'Choose Device State, Loop Card 1 and populated Loop 1. Open a numbered device tile, then Exit to return to the same list.'),
+    page(33, 'Find the same device through Device Detail', 'Open Device Detail, choose Loop Card 1 and populated Loop 1, then select an assigned address to read its sample report.'),
     page(13, 'Recognise the paired fault indications', 'Find General Fault and Aux Supply Fault in the fictional auxiliary supply example.'),
     page(27, 'Open individual fault information', 'Open the sample fault summary to read more detail without changing anything.'),
     page(55, 'Filter fire history', 'In History, view the historical fire entry on its own. These are synthetic events.'),

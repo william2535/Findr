@@ -1,4 +1,4 @@
-import {trainers} from './registry.mjs?findr_release=0.43.173-menu-depth-2';
+import {trainers} from './registry.mjs?findr_release=0.43.173-menu-depth-3';
 import {trainerSearchIndex, matchesTrainer} from './lib/trainer-search.mjs?findr_release=0.43.131';
 
 const content = document.querySelector('#content');
@@ -620,14 +620,15 @@ function protec6500Fascia(){
   </div><ul class="leds" role="list" aria-label="Simulated indicator states"></ul>`;
 }
 function protec6500Screen(screen){
-  const key=(id,label,chosen=false)=>`<button type="button" data-key="${id}"${chosen?' class="pr65-chosen" aria-current="true"':''}>${esc(label)}</button>`;
+  const key=(id,label,chosen=false,blocked=false)=>`<button type="button" data-key="${id}"${blocked?' disabled':''}${chosen?' class="pr65-chosen" aria-current="true"':''}>${esc(label)}</button>`;
   const fault=screen.indicators.some(item=>item.active);
-  const logMenu=screen.menu?`<div class="pr65-menu"${screen.modal?' inert':''}>${screen.menu.map(([id,label])=>key(id,label,id===screen.selected)).join('')}</div>`:'';
-  const main=screen.modal?`${logMenu}<div class="pr65-pop" role="group" aria-label="Historic alarm count"><b>Historic Alarm Count</b><p>${esc(screen.lines[0])}</p>${key('ok','OK')}</div>`
+  const logMenu=screen.menu?`<div class="pr65-menu"${screen.modal?' inert':''}>${screen.menu.map(([id,label,blocked])=>key(id,label,id===screen.selected,blocked)).join('')}</div>`:'';
+  const lines=`<div class="pr65-lines">${screen.lines.map(line=>`<p>${esc(line)}</p>`).join('')}</div>`;
+  const main=screen.showLines?`${screen.lines.length?lines:''}${screen.menu.length?logMenu:''}`:screen.modal?`${logMenu}<div class="pr65-pop" role="group" aria-label="Historic alarm count"><b>Historic Alarm Count</b><p>${esc(screen.lines[0])}</p>${key('ok','OK')}</div>`
     :logMenu||(screen.title==='Select log type'?`<div class="pr65-types"><div>${screen.lines.map((label,i)=>key('type-'+i,label,i===screen.selectedRow)).join('')}</div>
       <div class="pr65-filters">${key('up','↑')}${key('today','Today')}${key('down','↓')}</div>
       <label>Date <input type="datetime-local" data-pr65-date value="${esc(screen.from||'')}" aria-label="Filter from date and time"></label></div>`
-      :`<div class="pr65-lines">${screen.lines.map(line=>`<p>${esc(line)}</p>`).join('')}</div>`);
+      :lines);
   return `<div class="pr65-status"><span>Status: ${fault?'Fault':'Normal'}</span><span>06/12/26 · Demo</span></div>
     <div class="pr65-tabs" aria-label="System event indicators"><span>0 Fires</span>${fault?key('fault-summary','1 Fault'): '<span>0 Faults</span>'}
       <span>0 Disabled</span><span>0 Tests</span><span>0 Other</span></div>

@@ -58,3 +58,27 @@ test('6500 historic count popup is read-only and OK restores its selected histor
   assert.equal(trainer.press(count,'reset'),count);
   assert.equal(trainer.view(trainer.press(count,'ok')).current,'Historic Alarm Count');
 });
+
+test('System View skips the panel picker for this single-panel sample, and summary and empty loop agree',()=>{
+ const state=['system-view','panel-summary'].reduce(trainer.press,trainer.initialState());
+ assert.match(trainer.view(state).lines.join(' '),/Loop 1 · 6 assigned devices.*Loop 2 · 0 assigned devices/);
+ const system=trainer.press(state,'exit');
+ assert.equal(trainer.view(system).selected,'panel-summary');
+ const loop=['device-state','card-1'].reduce(trainer.press,system);
+ assert.deepEqual(trainer.view(loop).menu[1],['loop-2','Loop 2 · 0 devices',true]);
+ assert.equal(trainer.press(loop,'loop-2'),loop);
+});
+
+test('Device State and direct Device Detail use the same record and keep distinct return paths',()=>{
+ const open=(entry)=>['system-view',entry,'card-1','loop-1'].reduce(trainer.press,trainer.initialState());
+ const grid=open('device-state'),list=open('device-detail');
+ assert.equal(trainer.view(grid).menu.filter(([id])=>/^device-\d+$/.test(id)).length,6);
+ assert.equal(trainer.press(grid,'device-999'),grid);
+ assert.equal(trainer.view(trainer.press(grid,'device-help')).title,'Device State · Help');
+ const a=trainer.press(grid,'device-011'), b=trainer.press(list,'device-011');
+ assert.deepEqual(trainer.view(a).lines,trainer.view(b).lines);
+ assert.match(trainer.view(a).lines.join(' '),/011.*Heat detector.*Demo workshop/);
+ assert.equal(trainer.press(a,'exit').screen,'device-state');
+ assert.equal(trainer.press(b,'exit').screen,'device-list');
+ for(const k of ['actuate','disable','login','export','sound-alarms','reset'])assert.equal(trainer.press(a,k),a);
+});
